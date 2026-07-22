@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:kingdommentor_app/core/theme/app_theme.dart';
+import 'package:kingdommentor_app/core/widgets/shimmer_loading.dart';
 import 'package:kingdommentor_app/features/prayer/models/prayer_request.dart';
 import 'package:kingdommentor_app/features/prayer/providers/prayer_provider.dart';
 import 'package:kingdommentor_app/features/prayer/presentation/screens/submit_prayer_modal.dart';
@@ -110,23 +111,15 @@ class _PrayerRoomScreenState extends ConsumerState<PrayerRoomScreen> {
                 streamAsync.when(
                   data: (requests) {
                     if (requests.isEmpty) {
-                      return Container(
-                        padding: const EdgeInsets.all(48),
-                        decoration: BoxDecoration(
-                          color: AppTheme.cardNavy,
-                          borderRadius: BorderRadius.circular(24),
-                          border: Border.all(color: AppTheme.glassBorder),
-                        ),
-                        child: Center(
-                          child: Column(
-                            children: [
-                              const Icon(Icons.auto_awesome, size: 64, color: AppTheme.primaryGold),
-                              const SizedBox(height: 16),
-                              Text('The Prayer Altar is Quiet', style: GoogleFonts.outfit(fontSize: 22, fontWeight: FontWeight.bold, color: AppTheme.textLight)),
-                              const SizedBox(height: 8),
-                              Text('Be the first to submit a prayer request or praise testimony!', style: GoogleFonts.inter(color: AppTheme.textMuted)),
-                            ],
-                          ),
+                      return RichEmptyState(
+                        icon: Icons.volunteer_activism,
+                        iconColor: const Color(0xFF8B5CF6),
+                        title: 'The Prayer Altar is Open',
+                        subtitle: 'Be the first to bring a request to the global prayer altar. Intercessors are standing ready!',
+                        ctaLabel: 'Submit Prayer Request',
+                        onCta: () => showDialog(
+                          context: context,
+                          builder: (_) => const SubmitPrayerModal(),
                         ),
                       );
                     }
@@ -240,8 +233,18 @@ class _PrayerRoomScreenState extends ConsumerState<PrayerRoomScreen> {
                       },
                     );
                   },
-                  loading: () => const Center(child: CircularProgressIndicator(color: AppTheme.primaryGold)),
-                  error: (err, _) => Center(child: Text('Error loading Altar: $err')),
+                  loading: () => Column(
+                    children: List.generate(4, (_) => Padding(
+                      padding: const EdgeInsets.only(bottom: 16),
+                      child: ShimmerBox(height: 120, borderRadius: 16),
+                    )),
+                  ),
+                  error: (err, _) => RichEmptyState(
+                    icon: Icons.wifi_off,
+                    iconColor: AppTheme.errorRed,
+                    title: 'Could Not Load Prayer Altar',
+                    subtitle: 'Please check your connection and try again.',
+                  ),
                 ),
               ],
             ),

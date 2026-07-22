@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:kingdommentor_app/core/theme/app_theme.dart';
+import 'package:kingdommentor_app/core/widgets/shimmer_loading.dart';
 import 'package:kingdommentor_app/features/community/models/community_post.dart';
 import 'package:kingdommentor_app/features/community/providers/community_provider.dart';
 import 'package:kingdommentor_app/features/community/presentation/screens/create_post_modal.dart';
@@ -47,16 +48,14 @@ class CommunityFeedScreen extends ConsumerWidget {
       body: postsAsync.when(
         data: (posts) {
           if (posts.isEmpty) {
-            return Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Icon(Icons.forum_outlined, size: 64, color: AppTheme.textMuted),
-                  const SizedBox(height: 16),
-                  Text('No posts in this community yet.', style: GoogleFonts.outfit(fontSize: 20, color: AppTheme.textMuted)),
-                  const SizedBox(height: 8),
-                  const Text('Be the first disciple or mentor to start a discussion!'),
-                ],
+            return RichEmptyState(
+              icon: Icons.forum_outlined,
+              title: 'Start the Conversation!',
+              subtitle: 'Be the first disciple or mentor to share an encouragement, question, or announcement in this cohort community.',
+              ctaLabel: 'Post Something',
+              onCta: () => showDialog(
+                context: context,
+                builder: (_) => CreatePostModal(programId: programId),
               ),
             );
           }
@@ -122,8 +121,21 @@ class CommunityFeedScreen extends ConsumerWidget {
             ),
           );
         },
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (err, _) => Center(child: Text('Error loading feed: $err')),
+        loading: () => Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            children: List.generate(4, (_) => Padding(
+              padding: const EdgeInsets.only(bottom: 16),
+              child: ShimmerBox(height: 110, borderRadius: 16),
+            )),
+          ),
+        ),
+        error: (err, _) => RichEmptyState(
+          icon: Icons.wifi_off,
+          iconColor: AppTheme.errorRed,
+          title: 'Could Not Load Community',
+          subtitle: 'Please check your connection and try again.',
+        ),
       ),
     );
   }

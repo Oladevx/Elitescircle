@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:kingdommentor_app/core/theme/app_theme.dart';
+import 'package:kingdommentor_app/core/widgets/shimmer_loading.dart';
 import 'package:kingdommentor_app/features/programs/models/mentorship_program.dart';
 import 'package:kingdommentor_app/features/programs/providers/program_provider.dart';
 import 'package:go_router/go_router.dart';
@@ -31,133 +32,98 @@ class _ProgramDiscoveryScreenState extends ConsumerState<ProgramDiscoveryScreen>
 
     return Scaffold(
       appBar: AppBar(
-        title: Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                gradient: AppTheme.goldGradient,
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: const Icon(Icons.auto_awesome, color: Colors.black, size: 20),
-            ),
-            const SizedBox(width: 12),
-            Text('KingdomMentor', style: GoogleFonts.outfit(fontWeight: FontWeight.bold, fontSize: 22)),
-          ],
-        ),
+        title: Text('Discipleship Programs', style: GoogleFonts.outfit(fontWeight: FontWeight.bold, fontSize: 20, color: AppTheme.textLight)),
         actions: [
           IconButton(
-            icon: const Icon(Icons.psychology, color: AppTheme.primaryGold),
-            tooltip: 'AI Disciple Assistant',
-            onPressed: () => context.go('/ai/chat'),
-          ),
-          IconButton(
-            icon: const Icon(Icons.volunteer_activism, color: AppTheme.primaryGold),
-            tooltip: 'Prayer Room',
-            onPressed: () => context.go('/prayer'),
-          ),
-          IconButton(
-            icon: const Icon(Icons.shopping_bag, color: AppTheme.primaryGold),
-            tooltip: 'Digital Store',
-            onPressed: () => context.go('/store'),
-          ),
-          IconButton(
-            icon: const Icon(Icons.dashboard, color: AppTheme.primaryGold),
-            tooltip: 'Student Dashboard',
-            onPressed: () => context.go('/dashboard'),
-          ),
-          IconButton(
-            icon: const Icon(Icons.admin_panel_settings, color: AppTheme.primaryGold),
-            tooltip: 'Admin Center',
-            onPressed: () => context.go('/admin/dashboard'),
+            icon: const Icon(Icons.add_circle_outline, color: AppTheme.primaryGold),
+            tooltip: 'Create Program',
+            onPressed: () => context.go('/programs/create'),
           ),
           const SizedBox(width: 8),
-          IconButton(
-            icon: const Icon(Icons.account_circle, size: 28),
-            onPressed: () => context.go('/profile'),
-          ),
-          const SizedBox(width: 12),
         ],
       ),
       body: SingleChildScrollView(
         child: Column(
           children: [
-            // High-End Hero Banner
+            // ── Hero banner
             Container(
               width: double.infinity,
-              padding: EdgeInsets.symmetric(horizontal: isDesktop ? 64 : 20, vertical: isDesktop ? 48 : 32),
+              padding: EdgeInsets.symmetric(
+                horizontal: isDesktop ? 64 : 20,
+                vertical: isDesktop ? 44 : 28,
+              ),
               decoration: const BoxDecoration(
                 gradient: AppTheme.heroGradient,
-                border: Border(bottom: BorderSide(color: AppTheme.glassBorder, width: 1)),
+                border: Border(bottom: BorderSide(color: AppTheme.glassBorder)),
               ),
               child: Center(
                 child: Container(
-                  constraints: const BoxConstraints(maxWidth: 1100),
+                  constraints: const BoxConstraints(maxWidth: 900),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
                         decoration: BoxDecoration(
-                          color: AppTheme.primaryGold.withOpacity(0.15),
+                          color: AppTheme.primaryGold.withOpacity(0.12),
                           borderRadius: BorderRadius.circular(20),
-                          border: Border.all(color: AppTheme.primaryGold.withOpacity(0.4)),
+                          border: Border.all(color: AppTheme.primaryGold.withOpacity(0.35)),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            const Icon(Icons.verified, color: AppTheme.primaryGold, size: 16),
-                            const SizedBox(width: 8),
-                            Text(
-                              'VERIFIED APOSTOLIC & PROPHETIC MENTORSHIPS',
-                              style: GoogleFonts.outfit(color: AppTheme.primaryGold, fontSize: 12, fontWeight: FontWeight.bold, letterSpacing: 1),
-                            ),
+                            const Icon(Icons.verified, color: AppTheme.primaryGold, size: 14),
+                            const SizedBox(width: 7),
+                            Text('VERIFIED APOSTOLIC & PROPHETIC MENTORSHIPS',
+                                style: GoogleFonts.outfit(color: AppTheme.primaryGold, fontSize: 10, fontWeight: FontWeight.bold, letterSpacing: 1)),
                           ],
                         ),
                       ),
                       const SizedBox(height: 16),
                       Text(
-                        'Empowering Kingdom Disciples Worldwide',
+                        'Empowering\nKingdom Disciples',
                         style: GoogleFonts.outfit(
-                          fontSize: isDesktop ? 40 : 28,
+                          fontSize: isDesktop ? 42 : 30,
                           fontWeight: FontWeight.w800,
                           color: AppTheme.textLight,
-                          height: 1.15,
+                          height: 1.1,
+                          letterSpacing: -1,
                         ),
                       ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 10),
                       Text(
-                        'Connect with vetted Apostles, Pastors, and Ministry Leaders for transformative cohort programs, 1-on-1 consultations, and live prophetic masterclasses.',
-                        style: GoogleFonts.inter(color: AppTheme.textMuted, fontSize: isDesktop ? 16 : 14, height: 1.6),
+                        'Discover mentorship programs led by verified Apostles, Pastors, and Ministry Leaders.',
+                        style: GoogleFonts.inter(color: AppTheme.textMuted, fontSize: isDesktop ? 15 : 13, height: 1.6),
                       ),
-                      const SizedBox(height: 28),
+                      const SizedBox(height: 24),
 
-                      // Search & Filter Bar
-                      Row(
-                        children: [
-                          Expanded(
-                            child: TextField(
-                              controller: _searchController,
-                              style: const TextStyle(color: AppTheme.textLight),
-                              decoration: InputDecoration(
-                                hintText: 'Search mentorships by title, topic, or minister...',
-                                prefixIcon: const Icon(Icons.search, color: AppTheme.primaryGold),
-                                suffixIcon: _searchQuery.isNotEmpty
-                                    ? IconButton(
-                                        icon: const Icon(Icons.clear, color: AppTheme.textMuted),
-                                        onPressed: () {
-                                          _searchController.clear();
-                                          setState(() => _searchQuery = '');
-                                        },
-                                      )
-                                    : null,
-                              ),
-                              onChanged: (val) {
-                                setState(() => _searchQuery = val.trim());
-                              },
-                            ),
+                      // Search bar
+                      Container(
+                        decoration: BoxDecoration(
+                          color: AppTheme.cardNavy,
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(color: AppTheme.glassBorderBright),
+                          boxShadow: AppTheme.softGlow,
+                        ),
+                        child: TextField(
+                          controller: _searchController,
+                          style: const TextStyle(color: AppTheme.textLight),
+                          decoration: InputDecoration(
+                            hintText: 'Search programs by title, topic, or minister...',
+                            prefixIcon: const Icon(Icons.search, color: AppTheme.primaryGold),
+                            border: InputBorder.none,
+                            enabledBorder: InputBorder.none,
+                            focusedBorder: InputBorder.none,
+                            contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+                            suffixIcon: _searchQuery.isNotEmpty
+                                ? IconButton(
+                              icon: const Icon(Icons.close, color: AppTheme.textMuted, size: 18),
+                              onPressed: () { _searchController.clear(); setState(() => _searchQuery = ''); },
+                            )
+                                : null,
                           ),
-                        ],
+                          onChanged: (v) => setState(() => _searchQuery = v.trim()),
+                        ),
                       ),
                     ],
                   ),
@@ -165,7 +131,7 @@ class _ProgramDiscoveryScreenState extends ConsumerState<ProgramDiscoveryScreen>
               ),
             ),
 
-            // Catalog Section
+            // ── Catalog
             Padding(
               padding: EdgeInsets.symmetric(horizontal: isDesktop ? 64 : 16, vertical: 32),
               child: Center(
@@ -174,24 +140,23 @@ class _ProgramDiscoveryScreenState extends ConsumerState<ProgramDiscoveryScreen>
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // Filter Pills
+                      // Filter pills
                       SingleChildScrollView(
                         scrollDirection: Axis.horizontal,
                         child: Row(
                           children: [
                             _buildFilterChip('All Programs', null),
-                            const SizedBox(width: 10),
-                            _buildFilterChip('Free Discipleship', ProgramType.free),
-                            const SizedBox(width: 10),
-                            _buildFilterChip('Paid (One-Time)', ProgramType.paidOneTime),
-                            const SizedBox(width: 10),
-                            _buildFilterChip('Paid (Monthly)', ProgramType.paidMonthly),
+                            const SizedBox(width: 8),
+                            _buildFilterChip('Free', ProgramType.free),
+                            const SizedBox(width: 8),
+                            _buildFilterChip('Paid One-Time', ProgramType.paidOneTime),
+                            const SizedBox(width: 8),
+                            _buildFilterChip('Paid Monthly', ProgramType.paidMonthly),
                           ],
                         ),
                       ),
                       const SizedBox(height: 28),
 
-                      // Program Cards Grid
                       programsAsync.when(
                         data: (programs) {
                           final filtered = _selectedType == null
@@ -199,17 +164,14 @@ class _ProgramDiscoveryScreenState extends ConsumerState<ProgramDiscoveryScreen>
                               : programs.where((p) => p.programType == _selectedType).toList();
 
                           if (filtered.isEmpty) {
-                            return Center(
-                              child: Padding(
-                                padding: const EdgeInsets.all(48),
-                                child: Column(
-                                  children: [
-                                    const Icon(Icons.menu_book, size: 64, color: AppTheme.textMuted),
-                                    const SizedBox(height: 16),
-                                    Text('No mentorship programs match your filter criteria.', style: GoogleFonts.outfit(fontSize: 18, color: AppTheme.textMuted)),
-                                  ],
-                                ),
-                              ),
+                            return RichEmptyState(
+                              icon: Icons.menu_book,
+                              title: _searchQuery.isNotEmpty
+                                  ? 'No programs match "$_searchQuery"'
+                                  : 'No Programs Yet',
+                              subtitle: 'Be the first to launch a discipleship program on ElitesCircle, or check back soon as mentors onboard.',
+                              ctaLabel: 'Create a Program',
+                              onCta: () => context.go('/programs/create'),
                             );
                           }
 
@@ -218,18 +180,34 @@ class _ProgramDiscoveryScreenState extends ConsumerState<ProgramDiscoveryScreen>
                             physics: const NeverScrollableScrollPhysics(),
                             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                               crossAxisCount: isDesktop ? 3 : 1,
-                              crossAxisSpacing: 24,
-                              mainAxisSpacing: 24,
-                              childAspectRatio: isDesktop ? 0.85 : 1.15,
+                              crossAxisSpacing: 20,
+                              mainAxisSpacing: 20,
+                              childAspectRatio: isDesktop ? 0.88 : 1.2,
                             ),
                             itemCount: filtered.length,
-                            itemBuilder: (context, index) {
-                              return _buildProgramCard(context, filtered[index]);
-                            },
+                            itemBuilder: (context, index) => _ProgramCard(program: filtered[index]),
                           );
                         },
-                        loading: () => const Center(child: CircularProgressIndicator(color: AppTheme.primaryGold)),
-                        error: (err, _) => Center(child: Text('Error loading programs: $err')),
+                        loading: () => GridView.builder(
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: isDesktop ? 3 : 1,
+                            crossAxisSpacing: 20,
+                            mainAxisSpacing: 20,
+                            childAspectRatio: isDesktop ? 0.88 : 1.2,
+                          ),
+                          itemCount: isDesktop ? 6 : 3,
+                          itemBuilder: (_, __) => const ShimmerProgramCard(),
+                        ),
+                        error: (err, _) => RichEmptyState(
+                          icon: Icons.wifi_off,
+                          iconColor: AppTheme.errorRed,
+                          title: 'Connection Error',
+                          subtitle: 'Could not load programs. Please check your connection and try again.',
+                          ctaLabel: 'Retry',
+                          onCta: () => ref.invalidate(publishedProgramsProvider),
+                        ),
                       ),
                     ],
                   ),
@@ -244,37 +222,61 @@ class _ProgramDiscoveryScreenState extends ConsumerState<ProgramDiscoveryScreen>
 
   Widget _buildFilterChip(String label, ProgramType? type) {
     final isSelected = _selectedType == type;
-
-    return FilterChip(
-      selected: isSelected,
-      label: Text(label, style: TextStyle(color: isSelected ? Colors.black : AppTheme.textLight, fontWeight: FontWeight.bold, fontSize: 13)),
-      backgroundColor: AppTheme.surfaceNavy,
-      selectedColor: AppTheme.primaryGold,
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20), side: BorderSide(color: isSelected ? AppTheme.primaryGold : AppTheme.glassBorder)),
-      onSelected: (_) => setState(() => _selectedType = type),
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 180),
+      child: FilterChip(
+        selected: isSelected,
+        label: Text(label,
+            style: GoogleFonts.outfit(
+              color: isSelected ? Colors.black : AppTheme.textLight,
+              fontWeight: FontWeight.bold,
+              fontSize: 12,
+            )),
+        backgroundColor: AppTheme.surfaceNavy,
+        selectedColor: AppTheme.primaryGold,
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: BorderSide(color: isSelected ? AppTheme.primaryGold : AppTheme.glassBorder),
+        ),
+        onSelected: (_) => setState(() => _selectedType = type),
+      ),
     );
   }
+}
 
-  Widget _buildProgramCard(BuildContext context, MentorshipProgram program) {
-    return Container(
-      decoration: BoxDecoration(
-        color: AppTheme.cardNavy,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppTheme.glassBorder, width: 1.2),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.4),
-            blurRadius: 12,
-            offset: const Offset(0, 6),
+// ─── Program card with hover effect ──────────────────────────────────────────
+class _ProgramCard extends StatefulWidget {
+  final MentorshipProgram program;
+  const _ProgramCard({required this.program});
+
+  @override
+  State<_ProgramCard> createState() => _ProgramCardState();
+}
+
+class _ProgramCardState extends State<_ProgramCard> {
+  bool _hovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return MouseRegion(
+      onEnter: (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
+      child: GestureDetector(
+        onTap: () => context.go('/programs/${widget.program.id}'),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          transform: _hovered ? (Matrix4.identity()..translate(0.0, -4.0)) : Matrix4.identity(),
+          decoration: BoxDecoration(
+            gradient: _hovered ? AppTheme.cardGradient : null,
+            color: _hovered ? null : AppTheme.cardNavy,
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(
+              color: _hovered ? AppTheme.glassBorderBright : AppTheme.glassBorder,
+              width: _hovered ? 1.5 : 1.2,
+            ),
+            boxShadow: _hovered ? AppTheme.cardShadow : AppTheme.softGlow,
           ),
-        ],
-      ),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(20),
-          onTap: () => context.go('/programs/${program.id}'),
           child: Padding(
             padding: const EdgeInsets.all(22),
             child: Column(
@@ -290,78 +292,85 @@ class _ProgramDiscoveryScreenState extends ConsumerState<ProgramDiscoveryScreen>
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                           decoration: BoxDecoration(
-                            color: AppTheme.surfaceNavy,
+                            gradient: LinearGradient(
+                              colors: [AppTheme.primaryGold.withOpacity(0.15), AppTheme.primaryGold.withOpacity(0.05)],
+                            ),
                             borderRadius: BorderRadius.circular(8),
                             border: Border.all(color: AppTheme.primaryGold.withOpacity(0.3)),
                           ),
                           child: Text(
-                            program.programType.displayName,
+                            widget.program.programType.displayName,
                             style: const TextStyle(color: AppTheme.primaryGold, fontSize: 11, fontWeight: FontWeight.bold),
                           ),
                         ),
-                        Row(
-                          children: [
-                            const Icon(Icons.people, size: 14, color: AppTheme.textMuted),
-                            const SizedBox(width: 4),
-                            Text(
-                              '${program.enrolledCount}/${program.maxStudents}',
-                              style: const TextStyle(color: AppTheme.textMuted, fontSize: 12, fontWeight: FontWeight.bold),
-                            ),
-                          ],
-                        ),
+                        Row(children: [
+                          const Icon(Icons.people, size: 13, color: AppTheme.textMuted),
+                          const SizedBox(width: 4),
+                          Text(
+                            '${widget.program.enrolledCount}/${widget.program.maxStudents}',
+                            style: const TextStyle(color: AppTheme.textMuted, fontSize: 12),
+                          ),
+                        ]),
                       ],
                     ),
                     const SizedBox(height: 14),
                     Text(
-                      program.title,
+                      widget.program.title,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.outfit(fontSize: 19, fontWeight: FontWeight.bold, color: AppTheme.textLight, height: 1.25),
+                      style: GoogleFonts.outfit(fontSize: 18, fontWeight: FontWeight.bold, color: AppTheme.textLight, height: 1.25),
                     ),
                     const SizedBox(height: 8),
-                    Row(
-                      children: [
-                        const Icon(Icons.stars, color: AppTheme.primaryGold, size: 16),
-                        const SizedBox(width: 6),
-                        Text(
-                          program.mentorName ?? 'Kingdom Mentor',
-                          style: GoogleFonts.inter(color: AppTheme.primaryGold, fontSize: 13, fontWeight: FontWeight.bold),
-                        ),
-                      ],
-                    ),
+                    Row(children: [
+                      const Icon(Icons.stars, color: AppTheme.primaryGold, size: 15),
+                      const SizedBox(width: 6),
+                      Text(
+                        widget.program.mentorName ?? 'Kingdom Mentor',
+                        style: GoogleFonts.inter(color: AppTheme.primaryGold, fontSize: 13, fontWeight: FontWeight.w600),
+                      ),
+                    ]),
                     const SizedBox(height: 10),
                     Text(
-                      program.description,
+                      widget.program.description,
                       maxLines: 3,
                       overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.inter(color: AppTheme.textMuted, fontSize: 13, height: 1.45),
+                      style: GoogleFonts.inter(color: AppTheme.textMuted, fontSize: 13, height: 1.5),
                     ),
                   ],
                 ),
-                Column(
-                  children: [
-                    const Divider(color: AppTheme.surfaceNavy, height: 24),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          program.price == 0 ? 'FREE' : '\$${program.price.toStringAsFixed(2)}',
-                          style: GoogleFonts.outfit(fontSize: 20, fontWeight: FontWeight.w800, color: AppTheme.textLight),
+                Column(children: [
+                  Divider(color: AppTheme.glassBorder.withOpacity(0.5), height: 24),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        widget.program.price == 0 ? 'FREE' : '\$${widget.program.price.toStringAsFixed(2)}',
+                        style: GoogleFonts.outfit(fontSize: 20, fontWeight: FontWeight.w800, color: AppTheme.textLight),
+                      ),
+                      Container(
+                        height: 36,
+                        decoration: BoxDecoration(
+                          gradient: AppTheme.goldGradient,
+                          borderRadius: BorderRadius.circular(10),
+                          boxShadow: _hovered ? AppTheme.goldGlow : [],
                         ),
-                        ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppTheme.primaryGold,
-                            foregroundColor: Colors.black,
-                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                        child: Material(
+                          color: Colors.transparent,
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(10),
+                            onTap: () => context.go('/programs/${widget.program.id}'),
+                            child: const Padding(
+                              padding: EdgeInsets.symmetric(horizontal: 16),
+                              child: Center(
+                                child: Text('View', style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Colors.black)),
+                              ),
+                            ),
                           ),
-                          onPressed: () => context.go('/programs/${program.id}'),
-                          child: const Text('View Program', style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold)),
                         ),
-                      ],
-                    ),
-                  ],
-                ),
+                      ),
+                    ],
+                  ),
+                ]),
               ],
             ),
           ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:kingdommentor_app/core/theme/app_theme.dart';
+import 'package:kingdommentor_app/core/widgets/shimmer_loading.dart';
 import 'package:kingdommentor_app/features/store/models/digital_product.dart';
 import 'package:kingdommentor_app/features/store/providers/store_provider.dart';
 import 'package:go_router/go_router.dart';
@@ -45,11 +46,12 @@ class DigitalStoreMarketplaceScreen extends ConsumerWidget {
                 productsAsync.when(
                   data: (products) {
                     if (products.isEmpty) {
-                      return const Card(
-                        child: Padding(
-                          padding: EdgeInsets.all(32),
-                          child: Center(child: Text('No digital products currently listed.')),
-                        ),
+                      return RichEmptyState(
+                        icon: Icons.library_books_outlined,
+                        title: 'Digital Resources Coming Soon',
+                        subtitle: 'Our mentors are preparing eBooks, audio teachings, workbooks and ministry toolkits. Check back soon!',
+                        ctaLabel: 'My Digital Library',
+                        onCta: () => context.go('/store/library'),
                       );
                     }
 
@@ -117,8 +119,26 @@ class DigitalStoreMarketplaceScreen extends ConsumerWidget {
                       },
                     );
                   },
-                  loading: () => const Center(child: CircularProgressIndicator()),
-                  error: (err, _) => Center(child: Text('Error loading products: $err')),
+                  loading: () => GridView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: isDesktop ? 3 : 1,
+                      childAspectRatio: 0.82,
+                      crossAxisSpacing: 16,
+                      mainAxisSpacing: 16,
+                    ),
+                    itemCount: isDesktop ? 6 : 3,
+                    itemBuilder: (_, __) => const ShimmerProgramCard(),
+                  ),
+                  error: (err, _) => RichEmptyState(
+                    icon: Icons.wifi_off,
+                    iconColor: AppTheme.errorRed,
+                    title: 'Could Not Load Store',
+                    subtitle: 'Please check your connection and try again.',
+                    ctaLabel: 'Retry',
+                    onCta: () => ref.invalidate(digitalStoreProductsProvider),
+                  ),
                 ),
               ],
             ),

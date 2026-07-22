@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:kingdommentor_app/core/theme/app_theme.dart';
+import 'package:kingdommentor_app/core/widgets/shimmer_loading.dart';
 import 'package:kingdommentor_app/features/certificates/providers/certificate_provider.dart';
 import 'package:kingdommentor_app/features/programs/providers/program_provider.dart';
 import 'package:go_router/go_router.dart';
@@ -126,36 +127,12 @@ class StudentDashboardScreen extends ConsumerWidget {
                 enrolledAsync.when(
                   data: (programs) {
                     if (programs.isEmpty) {
-                      return Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.all(32),
-                        decoration: BoxDecoration(
-                          color: AppTheme.surfaceNavy,
-                          borderRadius: BorderRadius.circular(20),
-                          border: Border.all(color: AppTheme.glassBorder),
-                        ),
-                        child: Column(
-                          children: [
-                            const Icon(Icons.auto_stories, size: 56, color: AppTheme.primaryGold),
-                            const SizedBox(height: 16),
-                            Text(
-                              'Start Your Discipleship Journey',
-                              style: GoogleFonts.outfit(fontSize: 22, fontWeight: FontWeight.bold, color: AppTheme.textLight),
-                            ),
-                            const SizedBox(height: 8),
-                            Text(
-                              'You are not currently enrolled in any active mentorship cohorts. Discover programs led by verified ministry leaders worldwide.',
-                              textAlign: TextAlign.center,
-                              style: GoogleFonts.inter(color: AppTheme.textMuted, height: 1.5),
-                            ),
-                            const SizedBox(height: 24),
-                            ElevatedButton.icon(
-                              onPressed: () => context.go('/discovery'),
-                              icon: const Icon(Icons.explore),
-                              label: const Text('Browse Discipleship Catalog'),
-                            ),
-                          ],
-                        ),
+                      return RichEmptyState(
+                        icon: Icons.auto_stories,
+                        title: 'No Active Cohorts Yet',
+                        subtitle: 'Enroll in a discipleship program led by verified Kingdom ministers to see your cohorts here.',
+                        ctaLabel: 'Browse Discipleship Programs',
+                        onCta: () => context.go('/discovery'),
                       );
                     }
 
@@ -209,8 +186,18 @@ class StudentDashboardScreen extends ConsumerWidget {
                       },
                     );
                   },
-                  loading: () => const Center(child: CircularProgressIndicator(color: AppTheme.primaryGold)),
-                  error: (err, _) => Text('Error loading enrolled programs: $err'),
+                  loading: () => Column(
+                    children: List.generate(3, (_) => Padding(
+                      padding: const EdgeInsets.only(bottom: 16),
+                      child: ShimmerBox(height: 80, borderRadius: 16),
+                    )),
+                  ),
+                  error: (err, _) => RichEmptyState(
+                    icon: Icons.wifi_off,
+                    iconColor: AppTheme.errorRed,
+                    title: 'Could Not Load Programs',
+                    subtitle: 'Please check your connection and try again.',
+                  ),
                 ),
                 const SizedBox(height: 32),
 
@@ -220,26 +207,13 @@ class StudentDashboardScreen extends ConsumerWidget {
                 certificatesAsync.when(
                   data: (certs) {
                     if (certs.isEmpty) {
-                      return Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.all(28),
-                        decoration: BoxDecoration(
-                          color: AppTheme.surfaceNavy,
-                          borderRadius: BorderRadius.circular(20),
-                          border: Border.all(color: AppTheme.glassBorder),
-                        ),
-                        child: Row(
-                          children: [
-                            const Icon(Icons.verified, color: AppTheme.primaryGold, size: 40),
-                            const SizedBox(width: 20),
-                            Expanded(
-                              child: Text(
-                                'Complete 100% of a program\'s curriculum and pass all quizzes to automatically earn your verifiable kingdom certificate with QR code validation.',
-                                style: GoogleFonts.inter(color: AppTheme.textMuted, height: 1.5),
-                              ),
-                            ),
-                          ],
-                        ),
+                      return RichEmptyState(
+                        icon: Icons.workspace_premium,
+                        iconColor: AppTheme.successGreen,
+                        title: 'No Certificates Yet',
+                        subtitle: 'Complete 100% of a program\'s curriculum to automatically earn your verifiable Kingdom certificate with QR code validation.',
+                        ctaLabel: 'Start a Program',
+                        onCta: () => context.go('/discovery'),
                       );
                     }
 
@@ -266,8 +240,18 @@ class StudentDashboardScreen extends ConsumerWidget {
                       },
                     );
                   },
-                  loading: () => const Center(child: CircularProgressIndicator(color: AppTheme.primaryGold)),
-                  error: (err, _) => Text('Error loading certificates: $err'),
+                  loading: () => Column(
+                    children: List.generate(2, (_) => Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: ShimmerBox(height: 72, borderRadius: 12),
+                    )),
+                  ),
+                  error: (err, _) => RichEmptyState(
+                    icon: Icons.wifi_off,
+                    iconColor: AppTheme.errorRed,
+                    title: 'Could Not Load Certificates',
+                    subtitle: 'Please try again later.',
+                  ),
                 ),
               ],
             ),

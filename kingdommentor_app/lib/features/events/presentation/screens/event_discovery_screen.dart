@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:kingdommentor_app/core/theme/app_theme.dart';
+import 'package:kingdommentor_app/core/widgets/shimmer_loading.dart';
 import 'package:kingdommentor_app/features/events/models/kingdom_event.dart';
 import 'package:kingdommentor_app/features/events/providers/event_provider.dart';
 import 'package:go_router/go_router.dart';
@@ -50,11 +51,12 @@ class EventDiscoveryScreen extends ConsumerWidget {
                 eventsAsync.when(
                   data: (events) {
                     if (events.isEmpty) {
-                      return const Card(
-                        child: Padding(
-                          padding: EdgeInsets.all(32),
-                          child: Center(child: Text('No upcoming kingdom events currently scheduled.')),
-                        ),
+                      return RichEmptyState(
+                        icon: Icons.event_available,
+                        title: 'No Upcoming Events Yet',
+                        subtitle: 'Kingdom conferences, prophetic summits, and virtual gatherings will appear here. Stay tuned!',
+                        ctaLabel: 'View My Tickets',
+                        onCta: () => context.go('/events/tickets'),
                       );
                     }
 
@@ -128,8 +130,20 @@ class EventDiscoveryScreen extends ConsumerWidget {
                       },
                     );
                   },
-                  loading: () => const Center(child: CircularProgressIndicator()),
-                  error: (err, _) => Center(child: Text('Error loading events: $err')),
+                  loading: () => Column(
+                    children: List.generate(3, (_) => Padding(
+                      padding: const EdgeInsets.only(bottom: 16),
+                      child: ShimmerBox(height: 140, borderRadius: 16),
+                    )),
+                  ),
+                  error: (err, _) => RichEmptyState(
+                    icon: Icons.wifi_off,
+                    iconColor: AppTheme.errorRed,
+                    title: 'Could Not Load Events',
+                    subtitle: 'Please check your connection and try again.',
+                    ctaLabel: 'Retry',
+                    onCta: () => ref.invalidate(upcomingEventsProvider),
+                  ),
                 ),
               ],
             ),

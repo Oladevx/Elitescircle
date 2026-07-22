@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:kingdommentor_app/core/theme/app_theme.dart';
+import 'package:kingdommentor_app/core/widgets/app_shell.dart';
+import 'package:kingdommentor_app/features/home/presentation/screens/home_screen.dart';
 import 'package:kingdommentor_app/features/auth/presentation/screens/login_screen.dart';
 import 'package:kingdommentor_app/features/auth/presentation/screens/signup_screen.dart';
 import 'package:kingdommentor_app/features/auth/presentation/screens/mentor_profile_screen.dart';
@@ -50,13 +52,28 @@ void main() async {
     ),
   );
 
-  runApp(const ProviderScope(child: KingdomMentorApp()));
+  runApp(const ProviderScope(child: ElitesCircleApp()));
 }
 
+// ─── Smooth page transition ──────────────────────────────────────────────────
+CustomTransitionPage<T> _fadeThrough<T>(BuildContext ctx, GoRouterState state, Widget child) {
+  return CustomTransitionPage<T>(
+    key: state.pageKey,
+    child: child,
+    transitionDuration: const Duration(milliseconds: 280),
+    transitionsBuilder: (context, animation, secondaryAnimation, child) {
+      return FadeTransition(
+        opacity: CurvedAnimation(parent: animation, curve: Curves.easeOut),
+        child: child,
+      );
+    },
+  );
+}
+
+// ─── Router ──────────────────────────────────────────────────────────────────
 final _router = GoRouter(
-  initialLocation: '/discovery',
+  initialLocation: '/home',
   errorBuilder: (context, state) {
-    // Graceful error fallback for OAuth redirect query parameters
     final uriStr = state.uri.toString();
     if (uriStr.contains('error') || uriStr.contains('code=')) {
       return Scaffold(
@@ -64,7 +81,7 @@ final _router = GoRouter(
           decoration: const BoxDecoration(gradient: AppTheme.heroGradient),
           child: Center(
             child: Container(
-              constraints: const BoxConstraints(maxWidth: 550),
+              constraints: const BoxConstraints(maxWidth: 520),
               padding: const EdgeInsets.all(36),
               margin: const EdgeInsets.all(24),
               decoration: BoxDecoration(
@@ -75,9 +92,10 @@ final _router = GoRouter(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(Icons.info_outline, color: AppTheme.warningAmber, size: 56),
+                  const Icon(Icons.info_outline, color: AppTheme.warningAmber, size: 52),
                   const SizedBox(height: 16),
-                  Text('Authentication Redirect Notice', style: GoogleFonts.outfit(fontSize: 22, fontWeight: FontWeight.bold, color: AppTheme.textLight)),
+                  Text('Authentication Notice',
+                      style: GoogleFonts.outfit(fontSize: 22, fontWeight: FontWeight.bold, color: AppTheme.textLight)),
                   const SizedBox(height: 12),
                   Text(
                     'If you see "Unable to exchange external code", ensure "Skip nonce checks" is enabled in Supabase Provider settings.',
@@ -85,18 +103,11 @@ final _router = GoRouter(
                     style: GoogleFonts.inter(color: AppTheme.textMuted, height: 1.5),
                   ),
                   const SizedBox(height: 24),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
+                  Wrap(
+                    spacing: 12,
                     children: [
-                      ElevatedButton(
-                        onPressed: () => context.go('/login'),
-                        child: const Text('Back to Login'),
-                      ),
-                      const SizedBox(width: 12),
-                      OutlinedButton(
-                        onPressed: () => context.go('/discovery'),
-                        child: const Text('Go Home'),
-                      ),
+                      ElevatedButton(onPressed: () => context.go('/login'), child: const Text('Back to Login')),
+                      OutlinedButton(onPressed: () => context.go('/home'), child: const Text('Go Home')),
                     ],
                   ),
                 ],
@@ -106,169 +117,190 @@ final _router = GoRouter(
         ),
       );
     }
-
     return Scaffold(
       body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text('Page Not Found', style: GoogleFonts.outfit(fontSize: 24, fontWeight: FontWeight.bold)),
-            const SizedBox(height: 16),
-            ElevatedButton(
-              onPressed: () => context.go('/discovery'),
-              child: const Text('Return Home'),
-            ),
-          ],
-        ),
+        child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+          const Icon(Icons.search_off, size: 64, color: AppTheme.textMuted),
+          const SizedBox(height: 16),
+          Text('Page Not Found', style: GoogleFonts.outfit(fontSize: 24, fontWeight: FontWeight.bold, color: AppTheme.textLight)),
+          const SizedBox(height: 24),
+          ElevatedButton(onPressed: () => context.go('/home'), child: const Text('Return Home')),
+        ]),
       ),
     );
   },
   routes: [
-    GoRoute(
-      path: '/',
-      builder: (context, state) => const ProgramDiscoveryScreen(),
-    ),
+    // ── Auth routes (no shell) ──────────────────────────────────────────
     GoRoute(
       path: '/login',
-      builder: (context, state) => const LoginScreen(),
+      pageBuilder: (ctx, state) => _fadeThrough(ctx, state, const LoginScreen()),
     ),
     GoRoute(
       path: '/signup',
-      builder: (context, state) => const SignupScreen(),
-    ),
-    GoRoute(
-      path: '/profile',
-      builder: (context, state) => const MentorProfileScreen(),
-    ),
-    GoRoute(
-      path: '/mentor/apply',
-      builder: (context, state) => const MentorOnboardingScreen(),
-    ),
-    GoRoute(
-      path: '/admin/queue',
-      builder: (context, state) => const AdminVerificationQueueScreen(),
-    ),
-    GoRoute(
-      path: '/discovery',
-      builder: (context, state) => const ProgramDiscoveryScreen(),
-    ),
-    GoRoute(
-      path: '/programs/create',
-      builder: (context, state) => const MentorProgramBuilderScreen(),
-    ),
-    GoRoute(
-      path: '/programs/:id',
-      builder: (context, state) => ProgramDetailScreen(programId: state.pathParameters['id']!),
-    ),
-    GoRoute(
-      path: '/cohort/:id',
-      builder: (context, state) => CohortDashboardScreen(programId: state.pathParameters['id']!),
-    ),
-    GoRoute(
-      path: '/checkout',
-      builder: (context, state) {
-        final extra = state.extra as Map<String, dynamic>? ?? {};
-        return CheckoutScreen(
-          programId: extra['programId'] ?? '',
-          price: (extra['price'] as num?)?.toDouble() ?? 0.0,
-          title: extra['title'] ?? 'Mentorship Program',
-        );
-      },
-    ),
-    GoRoute(
-      path: '/payment/status/:providerTxId',
-      builder: (context, state) => PaymentStatusScreen(providerTxId: state.pathParameters['providerTxId']!),
-    ),
-    GoRoute(
-      path: '/mentor/earnings',
-      builder: (context, state) => const MentorEarningsScreen(),
-    ),
-    GoRoute(
-      path: '/community/:programId',
-      builder: (context, state) => CommunityFeedScreen(programId: state.pathParameters['programId']!),
-    ),
-    GoRoute(
-      path: '/community/post/:postId',
-      builder: (context, state) => PostDetailScreen(postId: state.pathParameters['postId']!),
-    ),
-    GoRoute(
-      path: '/curriculum/:programId',
-      builder: (context, state) => CurriculumPlayerScreen(programId: state.pathParameters['programId']!),
-    ),
-    GoRoute(
-      path: '/dashboard',
-      builder: (context, state) => const StudentDashboardScreen(),
+      pageBuilder: (ctx, state) => _fadeThrough(ctx, state, const SignupScreen()),
     ),
     GoRoute(
       path: '/verify/:code',
-      builder: (context, state) => PublicCertificateVerificationScreen(verificationCode: state.pathParameters['code']!),
+      pageBuilder: (ctx, state) => _fadeThrough(
+          ctx, state, PublicCertificateVerificationScreen(verificationCode: state.pathParameters['code']!)),
     ),
-    GoRoute(
-      path: '/booking/availability',
-      builder: (context, state) => const MentorAvailabilityScreen(),
-    ),
-    GoRoute(
-      path: '/booking/calendar/:mentorId',
-      builder: (context, state) => ConsultationBookingCalendarScreen(mentorId: state.pathParameters['mentorId']!),
-    ),
-    GoRoute(
-      path: '/live/:sessionId',
-      builder: (context, state) => LiveSessionPlayerScreen(sessionId: state.pathParameters['sessionId']!),
-    ),
-    GoRoute(
-      path: '/prayer',
-      builder: (context, state) => const PrayerRoomScreen(),
-    ),
-    GoRoute(
-      path: '/store',
-      builder: (context, state) => const DigitalStoreMarketplaceScreen(),
-    ),
-    GoRoute(
-      path: '/store/library',
-      builder: (context, state) => const MyDigitalLibraryScreen(),
-    ),
-    GoRoute(
-      path: '/events',
-      builder: (context, state) => const EventDiscoveryScreen(),
-    ),
-    GoRoute(
-      path: '/events/tickets',
-      builder: (context, state) => const MyTicketsScreen(),
-    ),
-    GoRoute(
-      path: '/events/scanner',
-      builder: (context, state) => const StaffTicketScannerScreen(),
-    ),
-    GoRoute(
-      path: '/notifications/preferences',
-      builder: (context, state) => const NotificationPreferencesScreen(),
-    ),
-    GoRoute(
-      path: '/admin/dashboard',
-      builder: (context, state) => const AdminDashboardScreen(),
-    ),
-    GoRoute(
-      path: '/mentor/analytics',
-      builder: (context, state) => const MentorAnalyticsScreen(),
-    ),
-    GoRoute(
-      path: '/ai/chat',
-      builder: (context, state) => const DiscipleAssistantChatScreen(),
-    ),
-    GoRoute(
-      path: '/ai/search',
-      builder: (context, state) => const SermonSemanticSearchView(),
+
+    // ── Main app routes wrapped in AppShell ─────────────────────────────
+    ShellRoute(
+      builder: (context, state, child) {
+        return AppShell(location: state.uri.toString(), child: child);
+      },
+      routes: [
+        GoRoute(
+          path: '/',
+          redirect: (_, __) => '/home',
+        ),
+        GoRoute(
+          path: '/home',
+          pageBuilder: (ctx, state) => _fadeThrough(ctx, state, const HomeScreen()),
+        ),
+        GoRoute(
+          path: '/discovery',
+          pageBuilder: (ctx, state) => _fadeThrough(ctx, state, const ProgramDiscoveryScreen()),
+        ),
+        GoRoute(
+          path: '/profile',
+          pageBuilder: (ctx, state) => _fadeThrough(ctx, state, const MentorProfileScreen()),
+        ),
+        GoRoute(
+          path: '/mentor/apply',
+          pageBuilder: (ctx, state) => _fadeThrough(ctx, state, const MentorOnboardingScreen()),
+        ),
+        GoRoute(
+          path: '/admin/queue',
+          pageBuilder: (ctx, state) => _fadeThrough(ctx, state, const AdminVerificationQueueScreen()),
+        ),
+        GoRoute(
+          path: '/programs/create',
+          pageBuilder: (ctx, state) => _fadeThrough(ctx, state, const MentorProgramBuilderScreen()),
+        ),
+        GoRoute(
+          path: '/programs/:id',
+          pageBuilder: (ctx, state) => _fadeThrough(ctx, state,
+              ProgramDetailScreen(programId: state.pathParameters['id']!)),
+        ),
+        GoRoute(
+          path: '/cohort/:id',
+          pageBuilder: (ctx, state) => _fadeThrough(ctx, state,
+              CohortDashboardScreen(programId: state.pathParameters['id']!)),
+        ),
+        GoRoute(
+          path: '/checkout',
+          pageBuilder: (ctx, state) {
+            final extra = state.extra as Map<String, dynamic>? ?? {};
+            return _fadeThrough(
+              ctx, state,
+              CheckoutScreen(
+                programId: extra['programId'] ?? '',
+                price: (extra['price'] as num?)?.toDouble() ?? 0.0,
+                title: extra['title'] ?? 'Mentorship Program',
+              ),
+            );
+          },
+        ),
+        GoRoute(
+          path: '/payment/status/:providerTxId',
+          pageBuilder: (ctx, state) => _fadeThrough(ctx, state,
+              PaymentStatusScreen(providerTxId: state.pathParameters['providerTxId']!)),
+        ),
+        GoRoute(
+          path: '/mentor/earnings',
+          pageBuilder: (ctx, state) => _fadeThrough(ctx, state, const MentorEarningsScreen()),
+        ),
+        GoRoute(
+          path: '/community/:programId',
+          pageBuilder: (ctx, state) => _fadeThrough(ctx, state,
+              CommunityFeedScreen(programId: state.pathParameters['programId']!)),
+        ),
+        GoRoute(
+          path: '/community/post/:postId',
+          pageBuilder: (ctx, state) => _fadeThrough(ctx, state,
+              PostDetailScreen(postId: state.pathParameters['postId']!)),
+        ),
+        GoRoute(
+          path: '/curriculum/:programId',
+          pageBuilder: (ctx, state) => _fadeThrough(ctx, state,
+              CurriculumPlayerScreen(programId: state.pathParameters['programId']!)),
+        ),
+        GoRoute(
+          path: '/dashboard',
+          pageBuilder: (ctx, state) => _fadeThrough(ctx, state, const StudentDashboardScreen()),
+        ),
+        GoRoute(
+          path: '/booking/availability',
+          pageBuilder: (ctx, state) => _fadeThrough(ctx, state, const MentorAvailabilityScreen()),
+        ),
+        GoRoute(
+          path: '/booking/calendar/:mentorId',
+          pageBuilder: (ctx, state) => _fadeThrough(ctx, state,
+              ConsultationBookingCalendarScreen(mentorId: state.pathParameters['mentorId']!)),
+        ),
+        GoRoute(
+          path: '/live/:sessionId',
+          pageBuilder: (ctx, state) => _fadeThrough(ctx, state,
+              LiveSessionPlayerScreen(sessionId: state.pathParameters['sessionId']!)),
+        ),
+        GoRoute(
+          path: '/prayer',
+          pageBuilder: (ctx, state) => _fadeThrough(ctx, state, const PrayerRoomScreen()),
+        ),
+        GoRoute(
+          path: '/store',
+          pageBuilder: (ctx, state) => _fadeThrough(ctx, state, const DigitalStoreMarketplaceScreen()),
+        ),
+        GoRoute(
+          path: '/store/library',
+          pageBuilder: (ctx, state) => _fadeThrough(ctx, state, const MyDigitalLibraryScreen()),
+        ),
+        GoRoute(
+          path: '/events',
+          pageBuilder: (ctx, state) => _fadeThrough(ctx, state, const EventDiscoveryScreen()),
+        ),
+        GoRoute(
+          path: '/events/tickets',
+          pageBuilder: (ctx, state) => _fadeThrough(ctx, state, const MyTicketsScreen()),
+        ),
+        GoRoute(
+          path: '/events/scanner',
+          pageBuilder: (ctx, state) => _fadeThrough(ctx, state, const StaffTicketScannerScreen()),
+        ),
+        GoRoute(
+          path: '/notifications/preferences',
+          pageBuilder: (ctx, state) => _fadeThrough(ctx, state, const NotificationPreferencesScreen()),
+        ),
+        GoRoute(
+          path: '/admin/dashboard',
+          pageBuilder: (ctx, state) => _fadeThrough(ctx, state, const AdminDashboardScreen()),
+        ),
+        GoRoute(
+          path: '/mentor/analytics',
+          pageBuilder: (ctx, state) => _fadeThrough(ctx, state, const MentorAnalyticsScreen()),
+        ),
+        GoRoute(
+          path: '/ai/chat',
+          pageBuilder: (ctx, state) => _fadeThrough(ctx, state, const DiscipleAssistantChatScreen()),
+        ),
+        GoRoute(
+          path: '/ai/search',
+          pageBuilder: (ctx, state) => _fadeThrough(ctx, state, const SermonSemanticSearchView()),
+        ),
+      ],
     ),
   ],
 );
 
-class KingdomMentorApp extends StatelessWidget {
-  const KingdomMentorApp({super.key});
+class ElitesCircleApp extends StatelessWidget {
+  const ElitesCircleApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
-      title: 'KingdomMentor',
+      title: 'ElitesCircle',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.darkTheme,
       routerConfig: _router,
