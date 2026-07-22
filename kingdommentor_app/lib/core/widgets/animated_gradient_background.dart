@@ -40,45 +40,47 @@ class _AnimatedGradientBackgroundState extends State<AnimatedGradientBackground>
     return AnimatedBuilder(
       animation: _controller,
       builder: (context, child) {
-        return Stack(
-          children: [
-            // Base gradient
-            Container(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: colors,
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
+        return SizedBox.expand(
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              // Base gradient fills the entire area
+              Container(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: colors,
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
                 ),
               ),
-            ),
-            // Floating orbs
-            _FloatingOrb(
-              animation: _controller,
-              left: 0.1, top: 0.15,
-              size: 280, phaseOffset: 0.0,
-              color: AppTheme.primaryGold.withOpacity(0.07),
-            ),
-            _FloatingOrb(
-              animation: _controller,
-              left: 0.7, top: 0.05,
-              size: 340, phaseOffset: 0.33,
-              color: AppTheme.accentPurple.withOpacity(0.06),
-            ),
-            _FloatingOrb(
-              animation: _controller,
-              left: 0.4, top: 0.6,
-              size: 240, phaseOffset: 0.66,
-              color: AppTheme.primaryGold.withOpacity(0.05),
-            ),
-            // Stars layer
-            CustomPaint(
-              painter: _StarfieldPainter(animation: _controller),
-              size: Size.infinite,
-            ),
-            // Content
-            widget.child,
-          ],
+              // Floating orbs
+              _FloatingOrb(
+                animation: _controller,
+                left: 0.1, top: 0.15,
+                size: 280, phaseOffset: 0.0,
+                color: AppTheme.primaryGold.withOpacity(0.07),
+              ),
+              _FloatingOrb(
+                animation: _controller,
+                left: 0.7, top: 0.05,
+                size: 340, phaseOffset: 0.33,
+                color: AppTheme.accentPurple.withOpacity(0.06),
+              ),
+              _FloatingOrb(
+                animation: _controller,
+                left: 0.4, top: 0.6,
+                size: 240, phaseOffset: 0.66,
+                color: AppTheme.primaryGold.withOpacity(0.05),
+              ),
+              // Stars layer
+              CustomPaint(
+                painter: _StarfieldPainter(animation: _controller),
+              ),
+              // Content on top of background
+              Positioned.fill(child: widget.child),
+            ],
+          ),
         );
       },
     );

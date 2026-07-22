@@ -67,126 +67,131 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
 
   // ─── Hero Section ──────────────────────────────────────────────────────
   Widget _buildHero(bool isDesktop) {
-    return AnimatedGradientBackground(
-      gradientColors: const [Color(0xFF0D1F40), Color(0xFF07101F), Color(0xFF060D1A)],
-      child: Container(
-        constraints: BoxConstraints(minHeight: isDesktop ? 620 : 480),
-        padding: EdgeInsets.symmetric(
-          horizontal: isDesktop ? 80 : 24,
-          vertical: isDesktop ? 80 : 60,
+    return Stack(
+      children: [
+        // Animated gradient background
+        Positioned.fill(
+          child: AnimatedGradientBackground(
+            gradientColors: const [Color(0xFF0D1F40), Color(0xFF07101F), Color(0xFF060D1A)],
+            child: const SizedBox.expand(),
+          ),
         ),
-        child: Center(
-          child: Container(
-            constraints: const BoxConstraints(maxWidth: 900),
-            child: FadeTransition(
-              opacity: _heroFade,
-              child: SlideTransition(
-                position: _heroSlide,
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    // Badge pill
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 7),
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          colors: [
-                            AppTheme.primaryGold.withOpacity(0.2),
-                            AppTheme.primaryGold.withOpacity(0.08),
+        // Content on top
+        Container(
+          constraints: BoxConstraints(minHeight: isDesktop ? 620 : 480),
+          padding: EdgeInsets.symmetric(
+            horizontal: isDesktop ? 80 : 24,
+            vertical: isDesktop ? 80 : 60,
+          ),
+          child: Center(
+            child: Container(
+              constraints: const BoxConstraints(maxWidth: 900),
+              child: FadeTransition(
+                opacity: _heroFade,
+                child: SlideTransition(
+                  position: _heroSlide,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      // Badge pill
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 7),
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: [
+                              AppTheme.primaryGold.withOpacity(0.2),
+                              AppTheme.primaryGold.withOpacity(0.08),
+                            ],
+                          ),
+                          borderRadius: BorderRadius.circular(30),
+                          border: Border.all(color: AppTheme.primaryGold.withOpacity(0.45)),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(Icons.verified, color: AppTheme.primaryGold, size: 15),
+                            const SizedBox(width: 8),
+                            Text(
+                              'APOSTOLIC & PROPHETIC MENTORSHIPS',
+                              style: GoogleFonts.outfit(
+                                color: AppTheme.primaryGold,
+                                fontSize: 11,
+                                fontWeight: FontWeight.bold,
+                                letterSpacing: 1.2,
+                              ),
+                            ),
                           ],
                         ),
-                        borderRadius: BorderRadius.circular(30),
-                        border: Border.all(color: AppTheme.primaryGold.withOpacity(0.45)),
                       ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
+
+                      const SizedBox(height: 28),
+
+                      Text(
+                        'Your Kingdom\nMentorship Journey\nStarts Here.',
+                        textAlign: TextAlign.center,
+                        style: GoogleFonts.outfit(
+                          fontSize: isDesktop ? 58 : 38,
+                          fontWeight: FontWeight.w800,
+                          color: AppTheme.textLight,
+                          height: 1.08,
+                          letterSpacing: -1.5,
+                        ),
+                      ),
+
+                      const SizedBox(height: 24),
+
+                      Text(
+                        'Connect with verified Apostles, Pastors & Ministry Leaders for transformative cohort programs, 1-on-1 consultations, and live prophetic masterclasses.',
+                        textAlign: TextAlign.center,
+                        style: GoogleFonts.inter(
+                          color: AppTheme.textMuted,
+                          fontSize: isDesktop ? 18 : 15,
+                          height: 1.7,
+                        ),
+                      ),
+
+                      const SizedBox(height: 40),
+
+                      Wrap(
+                        alignment: WrapAlignment.center,
+                        spacing: 16,
+                        runSpacing: 12,
                         children: [
-                          const Icon(Icons.verified, color: AppTheme.primaryGold, size: 15),
-                          const SizedBox(width: 8),
-                          Text(
-                            'APOSTOLIC & PROPHETIC MENTORSHIPS',
-                            style: GoogleFonts.outfit(
-                              color: AppTheme.primaryGold,
-                              fontSize: 11,
-                              fontWeight: FontWeight.bold,
-                              letterSpacing: 1.2,
-                            ),
+                          _GoldButton(
+                            label: 'Browse Programs',
+                            icon: Icons.explore,
+                            onTap: () => context.go('/discovery'),
+                            large: isDesktop,
+                          ),
+                          _OutlineButton(
+                            label: 'Become a Mentor',
+                            icon: Icons.stars_rounded,
+                            onTap: () => context.go('/mentor/apply'),
+                            large: isDesktop,
                           ),
                         ],
                       ),
-                    ),
 
-                    const SizedBox(height: 28),
+                      const SizedBox(height: 36),
 
-                    // Headline
-                    Text(
-                      'Your Kingdom\nMentorship Journey\nStarts Here.',
-                      textAlign: TextAlign.center,
-                      style: GoogleFonts.outfit(
-                        fontSize: isDesktop ? 58 : 38,
-                        fontWeight: FontWeight.w800,
-                        color: AppTheme.textLight,
-                        height: 1.08,
-                        letterSpacing: -1.5,
+                      Wrap(
+                        alignment: WrapAlignment.center,
+                        spacing: 20,
+                        runSpacing: 10,
+                        children: [
+                          _socialProofItem(Icons.shield_outlined, 'Verified Mentors Only'),
+                          _socialProofItem(Icons.workspace_premium_outlined, 'Official Certificates'),
+                          _socialProofItem(Icons.lock_outlined, 'Secure Payments'),
+                        ],
                       ),
-                    ),
-
-                    const SizedBox(height: 24),
-
-                    // Subtitle
-                    Text(
-                      'Connect with verified Apostles, Pastors & Ministry Leaders for transformative cohort programs, 1-on-1 consultations, and live prophetic masterclasses.',
-                      textAlign: TextAlign.center,
-                      style: GoogleFonts.inter(
-                        color: AppTheme.textMuted,
-                        fontSize: isDesktop ? 18 : 15,
-                        height: 1.7,
-                      ),
-                    ),
-
-                    const SizedBox(height: 40),
-
-                    // CTAs
-                    Wrap(
-                      alignment: WrapAlignment.center,
-                      spacing: 16,
-                      runSpacing: 12,
-                      children: [
-                        _GoldButton(
-                          label: 'Browse Programs',
-                          icon: Icons.explore,
-                          onTap: () => context.go('/discovery'),
-                          large: isDesktop,
-                        ),
-                        _OutlineButton(
-                          label: 'Become a Mentor',
-                          icon: Icons.stars_rounded,
-                          onTap: () => context.go('/mentor/apply'),
-                          large: isDesktop,
-                        ),
-                      ],
-                    ),
-
-                    const SizedBox(height: 36),
-
-                    // Social proof row
-                    Wrap(
-                      alignment: WrapAlignment.center,
-                      spacing: 20,
-                      runSpacing: 10,
-                      children: [
-                        _socialProofItem(Icons.shield_outlined, 'Verified Mentors Only'),
-                        _socialProofItem(Icons.workspace_premium_outlined, 'Official Certificates'),
-                        _socialProofItem(Icons.lock_outlined, 'Secure Payments'),
-                      ],
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
           ),
         ),
-      ),
+      ],
     );
   }
 
