@@ -120,7 +120,7 @@ class _ProgramDiscoveryScreenState extends ConsumerState<ProgramDiscoveryScreen>
                         'Empowering Kingdom Disciples Worldwide',
                         style: GoogleFonts.outfit(
                           fontSize: isDesktop ? 40 : 28,
-                          fontWeight: FontWeight.extrabold,
+                          fontWeight: FontWeight.w800,
                           color: AppTheme.textLight,
                           height: 1.15,
                         ),
@@ -181,11 +181,11 @@ class _ProgramDiscoveryScreenState extends ConsumerState<ProgramDiscoveryScreen>
                           children: [
                             _buildFilterChip('All Programs', null),
                             const SizedBox(width: 10),
-                            _buildFilterChip('Cohort Classes', ProgramType.cohortBased),
+                            _buildFilterChip('Free Discipleship', ProgramType.free),
                             const SizedBox(width: 10),
-                            _buildFilterChip('Self-Paced Courses', ProgramType.selfPaced),
+                            _buildFilterChip('Paid (One-Time)', ProgramType.paidOneTime),
                             const SizedBox(width: 10),
-                            _buildFilterChip('1-on-1 Mentorship', ProgramType.oneOnOne),
+                            _buildFilterChip('Paid (Monthly)', ProgramType.paidMonthly),
                           ],
                         ),
                       ),
@@ -346,7 +346,7 @@ class _ProgramDiscoveryScreenState extends ConsumerState<ProgramDiscoveryScreen>
                       children: [
                         Text(
                           program.price == 0 ? 'FREE' : '\$${program.price.toStringAsFixed(2)}',
-                          style: GoogleFonts.outfit(fontSize: 20, fontWeight: FontWeight.extrabold, color: AppTheme.textLight),
+                          style: GoogleFonts.outfit(fontSize: 20, fontWeight: FontWeight.w800, color: AppTheme.textLight),
                         ),
                         ElevatedButton(
                           style: ElevatedButton.styleFrom(
