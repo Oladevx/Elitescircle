@@ -46,7 +46,7 @@ class StudentDashboardScreen extends ConsumerWidget {
                       children: [
                         Text(
                           'My Discipleship Overview',
-                          style: GoogleFonts.outfit(fontSize: 30, fontWeight: FontWeight.extrabold, color: AppTheme.textLight),
+                          style: GoogleFonts.outfit(fontSize: 30, fontWeight: FontWeight.w800, color: AppTheme.textLight),
                         ),
                         const SizedBox(height: 6),
                         Text(
@@ -81,9 +81,9 @@ class StudentDashboardScreen extends ConsumerWidget {
                             const Icon(Icons.class_, color: AppTheme.primaryGold, size: 32),
                             const SizedBox(height: 12),
                             enrolledAsync.when(
-                              data: (p) => Text('${p.length}', style: GoogleFonts.outfit(fontSize: 28, fontWeight: FontWeight.extrabold)),
+                              data: (p) => Text('${p.length}', style: GoogleFonts.outfit(fontSize: 28, fontWeight: FontWeight.w800)),
                               loading: () => const SizedBox(height: 24, width: 24, child: CircularProgressIndicator(strokeWidth: 2, color: AppTheme.primaryGold)),
-                              error: (_, __) => Text('0', style: GoogleFonts.outfit(fontSize: 28, fontWeight: FontWeight.extrabold)),
+                              error: (_, __) => Text('0', style: GoogleFonts.outfit(fontSize: 28, fontWeight: FontWeight.w800)),
                             ),
                             const SizedBox(height: 4),
                             const Text('Enrolled Cohorts', style: TextStyle(color: AppTheme.textMuted, fontSize: 13)),
@@ -106,9 +106,9 @@ class StudentDashboardScreen extends ConsumerWidget {
                             const Icon(Icons.workspace_premium, color: AppTheme.successGreen, size: 32),
                             const SizedBox(height: 12),
                             certificatesAsync.when(
-                              data: (c) => Text('${c.length}', style: GoogleFonts.outfit(fontSize: 28, fontWeight: FontWeight.extrabold)),
+                              data: (c) => Text('${c.length}', style: GoogleFonts.outfit(fontSize: 28, fontWeight: FontWeight.w800)),
                               loading: () => const SizedBox(height: 24, width: 24, child: CircularProgressIndicator(strokeWidth: 2, color: AppTheme.primaryGold)),
-                              error: (_, __) => Text('0', style: GoogleFonts.outfit(fontSize: 28, fontWeight: FontWeight.extrabold)),
+                              error: (_, __) => Text('0', style: GoogleFonts.outfit(fontSize: 28, fontWeight: FontWeight.w800)),
                             ),
                             const SizedBox(height: 4),
                             const Text('Earned Kingdom Certificates', style: TextStyle(color: AppTheme.textMuted, fontSize: 13)),

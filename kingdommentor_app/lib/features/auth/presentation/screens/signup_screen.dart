@@ -139,7 +139,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                   'Join KingdomMentor',
                   style: GoogleFonts.outfit(
                     fontSize: 38,
-                    fontWeight: FontWeight.extrabold,
+                    fontWeight: FontWeight.w800,
                     color: Colors.white,
                     letterSpacing: -0.5,
                   ),
@@ -179,7 +179,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
             'Create Account',
             style: GoogleFonts.outfit(
               fontSize: 30,
-              fontWeight: FontWeight.extrabold,
+              fontWeight: FontWeight.w800,
               color: AppTheme.textLight,
             ),
           ),

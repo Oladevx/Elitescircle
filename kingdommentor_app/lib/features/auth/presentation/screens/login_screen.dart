@@ -142,7 +142,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   'KingdomMentor',
                   style: GoogleFonts.outfit(
                     fontSize: 38,
-                    fontWeight: FontWeight.extrabold,
+                    fontWeight: FontWeight.w800,
                     color: Colors.white,
                     letterSpacing: -0.5,
                   ),
@@ -199,7 +199,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             'Sign In',
             style: GoogleFonts.outfit(
               fontSize: 30,
-              fontWeight: FontWeight.extrabold,
+              fontWeight: FontWeight.w800,
               color: AppTheme.textLight,
             ),
           ),

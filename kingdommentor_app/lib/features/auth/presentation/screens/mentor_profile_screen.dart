@@ -65,7 +65,7 @@ class MentorProfileScreen extends ConsumerWidget {
                           children: [
                             Container(
                               padding: const EdgeInsets.all(4),
-                              decoration: BoxDecoration(
+                              decoration: const BoxDecoration(
                                 gradient: AppTheme.goldGradient,
                                 shape: BoxShape.circle,
                               ),
@@ -93,7 +93,7 @@ class MentorProfileScreen extends ConsumerWidget {
                                         profile.fullName,
                                         style: GoogleFonts.outfit(
                                           fontSize: 24,
-                                          fontWeight: FontWeight.extrabold,
+                                          fontWeight: FontWeight.w800,
                                           color: AppTheme.textLight,
                                         ),
                                       ),
@@ -211,7 +211,7 @@ class MentorProfileScreen extends ConsumerWidget {
               Text(
                 'Welcome to KingdomMentor',
                 textAlign: TextAlign.center,
-                style: GoogleFonts.outfit(fontSize: 32, fontWeight: FontWeight.extrabold, color: AppTheme.textLight),
+                style: GoogleFonts.outfit(fontSize: 32, fontWeight: FontWeight.w800, color: AppTheme.textLight),
               ),
               const SizedBox(height: 12),
               Text(
