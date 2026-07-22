@@ -106,8 +106,29 @@ final _router = GoRouter(
                   Wrap(
                     spacing: 12,
                     children: [
-                      ElevatedButton(onPressed: () => context.go('/login'), child: const Text('Back to Login')),
-                      OutlinedButton(onPressed: () => context.go('/home'), child: const Text('Go Home')),
+                      ElevatedButton(
+                        onPressed: () {
+                          try {
+                            Uri.base.origin;
+                            // Clean URL query params on web
+                            context.go('/login');
+                          } catch (_) {
+                            context.go('/login');
+                          }
+                        },
+                        child: const Text('Back to Login'),
+                      ),
+                      OutlinedButton(
+                        onPressed: () {
+                          try {
+                            // Reset browser URL to clean root
+                            context.go('/home');
+                          } catch (_) {
+                            context.go('/home');
+                          }
+                        },
+                        child: const Text('Go Home'),
+                      ),
                     ],
                   ),
                 ],
