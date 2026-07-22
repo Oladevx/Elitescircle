@@ -38,48 +38,51 @@ class MentorProfileScreen extends ConsumerWidget {
       body: profileAsync.when(
         data: (profile) {
           if (profile == null) {
-            return Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Text('Please sign in to view your profile.'),
-                  const SizedBox(height: 16),
-                  ElevatedButton(
-                    onPressed: () => context.go('/login'),
-                    child: const Text('Go to Login'),
-                  ),
-                ],
-              ),
-            );
+            return _buildGuestGuestView(context);
           }
 
           return SingleChildScrollView(
             padding: const EdgeInsets.all(24),
             child: Center(
               child: Container(
-                constraints: const BoxConstraints(maxWidth: 800),
+                constraints: const BoxConstraints(maxWidth: 850),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     // Top User Header Card
-                    Card(
+                    Container(
+                      decoration: BoxDecoration(
+                        color: AppTheme.cardNavy,
+                        borderRadius: BorderRadius.circular(24),
+                        border: Border.all(color: AppTheme.glassBorder, width: 1.5),
+                        boxShadow: [
+                          BoxShadow(color: Colors.black.withOpacity(0.4), blurRadius: 16, offset: const Offset(0, 8)),
+                        ],
+                      ),
                       child: Padding(
-                        padding: const EdgeInsets.all(24),
+                        padding: const EdgeInsets.all(28),
                         child: Row(
                           children: [
-                            CircleAvatar(
-                              radius: 36,
-                              backgroundColor: AppTheme.primaryGold,
-                              child: Text(
-                                profile.fullName.isNotEmpty ? profile.fullName[0].toUpperCase() : 'U',
-                                style: GoogleFonts.outfit(
-                                  fontSize: 32,
-                                  fontWeight: FontWeight.bold,
-                                  color: Colors.black,
+                            Container(
+                              padding: const EdgeInsets.all(4),
+                              decoration: BoxDecoration(
+                                gradient: AppTheme.goldGradient,
+                                shape: BoxShape.circle,
+                              ),
+                              child: CircleAvatar(
+                                radius: 36,
+                                backgroundColor: AppTheme.surfaceNavy,
+                                child: Text(
+                                  profile.fullName.isNotEmpty ? profile.fullName[0].toUpperCase() : 'U',
+                                  style: GoogleFonts.outfit(
+                                    fontSize: 32,
+                                    fontWeight: FontWeight.bold,
+                                    color: AppTheme.primaryGold,
+                                  ),
                                 ),
                               ),
                             ),
-                            const SizedBox(width: 20),
+                            const SizedBox(width: 24),
                             Expanded(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -89,28 +92,29 @@ class MentorProfileScreen extends ConsumerWidget {
                                       Text(
                                         profile.fullName,
                                         style: GoogleFonts.outfit(
-                                          fontSize: 22,
-                                          fontWeight: FontWeight.bold,
+                                          fontSize: 24,
+                                          fontWeight: FontWeight.extrabold,
                                           color: AppTheme.textLight,
                                         ),
                                       ),
                                       if (profile.isMentor) ...[
                                         const SizedBox(width: 8),
-                                        const Icon(Icons.verified, color: AppTheme.primaryGold, size: 20),
+                                        const Icon(Icons.verified, color: AppTheme.primaryGold, size: 22),
                                       ],
                                     ],
                                   ),
                                   const SizedBox(height: 4),
                                   Text(
                                     profile.email,
-                                    style: GoogleFonts.inter(color: AppTheme.textMuted),
+                                    style: GoogleFonts.inter(color: AppTheme.textMuted, fontSize: 14),
                                   ),
-                                  const SizedBox(height: 8),
+                                  const SizedBox(height: 12),
                                   Wrap(
                                     spacing: 8,
                                     children: profile.roles.map((role) {
                                       return Chip(
                                         backgroundColor: AppTheme.surfaceNavy,
+                                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                                         label: Text(
                                           role.displayName,
                                           style: const TextStyle(
@@ -155,7 +159,7 @@ class MentorProfileScreen extends ConsumerWidget {
                           return _buildMentorApplyCallout(context);
                         }
                       },
-                      loading: () => const Center(child: CircularProgressIndicator()),
+                      loading: () => const Center(child: CircularProgressIndicator(color: AppTheme.primaryGold)),
                       error: (err, _) => Card(
                         child: Padding(
                           padding: const EdgeInsets.all(16),
@@ -169,8 +173,70 @@ class MentorProfileScreen extends ConsumerWidget {
             ),
           );
         },
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => const Center(child: CircularProgressIndicator(color: AppTheme.primaryGold)),
         error: (err, stack) => Center(child: Text('Error: $err')),
+      ),
+    );
+  }
+
+  Widget _buildGuestGuestView(BuildContext context) {
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(32),
+      child: Center(
+        child: Container(
+          constraints: const BoxConstraints(maxWidth: 700),
+          padding: const EdgeInsets.all(40),
+          decoration: BoxDecoration(
+            color: AppTheme.cardNavy,
+            borderRadius: BorderRadius.circular(28),
+            border: Border.all(color: AppTheme.glassBorder, width: 1.5),
+            boxShadow: [
+              BoxShadow(color: Colors.black.withOpacity(0.5), blurRadius: 20, offset: const Offset(0, 10)),
+            ],
+          ),
+          child: Column(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  gradient: AppTheme.goldGradient,
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(color: AppTheme.primaryGold.withOpacity(0.4), blurRadius: 24),
+                  ],
+                ),
+                child: const Icon(Icons.account_circle_outlined, size: 56, color: Colors.black),
+              ),
+              const SizedBox(height: 24),
+              Text(
+                'Welcome to KingdomMentor',
+                textAlign: TextAlign.center,
+                style: GoogleFonts.outfit(fontSize: 32, fontWeight: FontWeight.extrabold, color: AppTheme.textLight),
+              ),
+              const SizedBox(height: 12),
+              Text(
+                'Sign in or create your free account to access your discipleship cohorts, watch curriculum lectures, earn certificates, and connect with mentors.',
+                textAlign: TextAlign.center,
+                style: GoogleFonts.inter(color: AppTheme.textMuted, fontSize: 15, height: 1.6),
+              ),
+              const SizedBox(height: 32),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  ElevatedButton(
+                    onPressed: () => context.go('/login'),
+                    child: const Text('Sign In to Account'),
+                  ),
+                  const SizedBox(width: 16),
+                  OutlinedButton(
+                    onPressed: () => context.go('/signup'),
+                    child: const Text('Create Free Account'),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

@@ -30,6 +30,13 @@ class AuthRepository {
     );
   }
 
+  Future<bool> signInWithGoogle() async {
+    return await _supabase.auth.signInWithOAuth(
+      OAuthProvider.google,
+      redirectTo: 'https://elitescircle.web.app',
+    );
+  }
+
   Future<void> signOut() async {
     await _supabase.auth.signOut();
   }
