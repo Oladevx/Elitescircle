@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:kingdommentor_app/core/theme/app_theme.dart';
 import 'package:kingdommentor_app/features/auth/presentation/screens/login_screen.dart';
@@ -54,7 +55,79 @@ void main() async {
 
 final _router = GoRouter(
   initialLocation: '/discovery',
+  errorBuilder: (context, state) {
+    // Graceful error fallback for OAuth redirect query parameters
+    final uriStr = state.uri.toString();
+    if (uriStr.contains('error') || uriStr.contains('code=')) {
+      return Scaffold(
+        body: Container(
+          decoration: const BoxDecoration(gradient: AppTheme.heroGradient),
+          child: Center(
+            child: Container(
+              constraints: const BoxConstraints(maxWidth: 550),
+              padding: const EdgeInsets.all(36),
+              margin: const EdgeInsets.all(24),
+              decoration: BoxDecoration(
+                color: AppTheme.cardNavy,
+                borderRadius: BorderRadius.circular(24),
+                border: Border.all(color: AppTheme.glassBorder),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.info_outline, color: AppTheme.warningAmber, size: 56),
+                  const SizedBox(height: 16),
+                  Text('Authentication Redirect Notice', style: GoogleFonts.outfit(fontSize: 22, fontWeight: FontWeight.bold, color: AppTheme.textLight)),
+                  const SizedBox(height: 12),
+                  Text(
+                    'If you see "Unable to exchange external code", ensure "Skip nonce checks" is enabled in Supabase Provider settings.',
+                    textAlign: TextAlign.center,
+                    style: GoogleFonts.inter(color: AppTheme.textMuted, height: 1.5),
+                  ),
+                  const SizedBox(height: 24),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      ElevatedButton(
+                        onPressed: () => context.go('/login'),
+                        child: const Text('Back to Login'),
+                      ),
+                      const SizedBox(width: 12),
+                      OutlinedButton(
+                        onPressed: () => context.go('/discovery'),
+                        child: const Text('Go Home'),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Scaffold(
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text('Page Not Found', style: GoogleFonts.outfit(fontSize: 24, fontWeight: FontWeight.bold)),
+            const SizedBox(height: 16),
+            ElevatedButton(
+              onPressed: () => context.go('/discovery'),
+              child: const Text('Return Home'),
+            ),
+          ],
+        ),
+      ),
+    );
+  },
   routes: [
+    GoRoute(
+      path: '/',
+      builder: (context, state) => const ProgramDiscoveryScreen(),
+    ),
     GoRoute(
       path: '/login',
       builder: (context, state) => const LoginScreen(),
