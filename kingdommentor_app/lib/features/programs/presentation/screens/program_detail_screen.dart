@@ -27,30 +27,34 @@ class _ProgramDetailScreenState extends ConsumerState<ProgramDetailScreen> {
 
       if (result['success'] == true) {
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Hallelujah! You have successfully enrolled in this program.'),
-              backgroundColor: AppTheme.successGreen,
-            ),
-          );
+          ScaffoldMessenger.of(context).clearSnackBars();
           ref.refresh(publishedProgramsProvider(null));
           ref.refresh(studentEnrolledProgramsProvider);
           context.go('/cohort/${program.id}');
         }
       } else {
         if (mounted) {
+          ScaffoldMessenger.of(context).clearSnackBars();
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(result['error'] ?? 'Enrollment failed'),
               backgroundColor: AppTheme.errorRed,
+              behavior: SnackBarBehavior.floating,
+              margin: const EdgeInsets.only(bottom: 70, left: 16, right: 16),
             ),
           );
         }
       }
     } catch (e) {
       if (mounted) {
+        ScaffoldMessenger.of(context).clearSnackBars();
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error: $e'), backgroundColor: AppTheme.errorRed),
+          SnackBar(
+            content: Text('Error: $e'),
+            backgroundColor: AppTheme.errorRed,
+            behavior: SnackBarBehavior.floating,
+            margin: const EdgeInsets.only(bottom: 70, left: 16, right: 16),
+          ),
         );
       }
     } finally {
@@ -74,7 +78,7 @@ class _ProgramDetailScreenState extends ConsumerState<ProgramDetailScreen> {
         future: repo.fetchProgramById(widget.programId),
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(child: CircularProgressIndicator());
+            return const Center(child: CircularProgressIndicator(color: AppTheme.primaryGold));
           }
           final program = snapshot.data;
           if (program == null) {
@@ -85,12 +89,12 @@ class _ProgramDetailScreenState extends ConsumerState<ProgramDetailScreen> {
 
           return Center(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.all(24),
+              padding: EdgeInsets.all(isDesktop ? 24 : 14),
               child: Container(
                 constraints: BoxConstraints(maxWidth: isDesktop ? 900 : 500),
                 child: Card(
                   child: Padding(
-                    padding: EdgeInsets.all(isDesktop ? 36 : 20),
+                    padding: EdgeInsets.all(isDesktop ? 36 : 18),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -113,12 +117,12 @@ class _ProgramDetailScreenState extends ConsumerState<ProgramDetailScreen> {
                         const SizedBox(height: 16),
                         Text(
                           program.title,
-                          style: GoogleFonts.outfit(fontSize: 28, fontWeight: FontWeight.bold, color: AppTheme.textLight),
+                          style: GoogleFonts.outfit(fontSize: isDesktop ? 28 : 22, fontWeight: FontWeight.bold, color: AppTheme.textLight, height: 1.2),
                         ),
                         const SizedBox(height: 8),
                         Text(
                           'Led by ${program.mentorName ?? "Kingdom Mentor"} · ${program.durationWeeks} Weeks Duration',
-                          style: GoogleFonts.inter(color: AppTheme.textMuted, fontSize: 14),
+                          style: GoogleFonts.inter(color: AppTheme.textMuted, fontSize: 13),
                         ),
                         const Divider(height: 32, color: Colors.white10),
                         Text(
@@ -128,7 +132,7 @@ class _ProgramDetailScreenState extends ConsumerState<ProgramDetailScreen> {
                         const SizedBox(height: 12),
                         Text(
                           program.description,
-                          style: GoogleFonts.inter(color: AppTheme.textMuted, height: 1.6, fontSize: 15),
+                          style: GoogleFonts.inter(color: AppTheme.textMuted, height: 1.6, fontSize: 14),
                         ),
                         const SizedBox(height: 24),
                         Container(

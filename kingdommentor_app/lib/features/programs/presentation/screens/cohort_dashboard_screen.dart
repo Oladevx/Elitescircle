@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:kingdommentor_app/core/theme/app_theme.dart';
 import 'package:kingdommentor_app/features/auth/providers/auth_provider.dart';
-import 'package:kingdommentor_app/features/auth/providers/profile_provider.dart';
 import 'package:kingdommentor_app/features/programs/models/mentorship_program.dart';
 import 'package:kingdommentor_app/features/programs/providers/program_provider.dart';
 import 'package:go_router/go_router.dart';
@@ -40,14 +39,26 @@ class _CohortDashboardScreenState extends ConsumerState<CohortDashboardScreen> {
       ref.refresh(cohortAnnouncementsProvider(widget.programId));
 
       if (mounted) {
+        ScaffoldMessenger.of(context).clearSnackBars();
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Announcement posted!'), backgroundColor: AppTheme.successGreen),
+          const SnackBar(
+            content: Text('Announcement posted!'),
+            backgroundColor: AppTheme.successGreen,
+            behavior: SnackBarBehavior.floating,
+            margin: EdgeInsets.only(bottom: 70, left: 16, right: 16),
+          ),
         );
       }
     } catch (e) {
       if (mounted) {
+        ScaffoldMessenger.of(context).clearSnackBars();
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error: $e'), backgroundColor: AppTheme.errorRed),
+          SnackBar(
+            content: Text('Error: $e'),
+            backgroundColor: AppTheme.errorRed,
+            behavior: SnackBarBehavior.floating,
+            margin: const EdgeInsets.only(bottom: 70, left: 16, right: 16),
+          ),
         );
       }
     }
@@ -62,8 +73,14 @@ class _CohortDashboardScreenState extends ConsumerState<CohortDashboardScreen> {
       setState(() {});
     } catch (e) {
       if (mounted) {
+        ScaffoldMessenger.of(context).clearSnackBars();
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Failed: $e'), backgroundColor: AppTheme.errorRed),
+          SnackBar(
+            content: Text('Failed: $e'),
+            backgroundColor: AppTheme.errorRed,
+            behavior: SnackBarBehavior.floating,
+            margin: const EdgeInsets.only(bottom: 70, left: 16, right: 16),
+          ),
         );
       }
     }
@@ -75,6 +92,7 @@ class _CohortDashboardScreenState extends ConsumerState<CohortDashboardScreen> {
     final currentUser = ref.watch(currentUserProvider);
     final rosterAsync = ref.watch(cohortRosterProvider(widget.programId));
     final announcementsAsync = ref.watch(cohortAnnouncementsProvider(widget.programId));
+    final isDesktop = MediaQuery.of(context).size.width > 900;
 
     return Scaffold(
       appBar: AppBar(
@@ -88,7 +106,7 @@ class _CohortDashboardScreenState extends ConsumerState<CohortDashboardScreen> {
         future: repo.fetchProgramById(widget.programId),
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(child: CircularProgressIndicator());
+            return const Center(child: CircularProgressIndicator(color: AppTheme.primaryGold));
           }
           final program = snapshot.data;
           if (program == null) {
@@ -98,7 +116,7 @@ class _CohortDashboardScreenState extends ConsumerState<CohortDashboardScreen> {
           final isMentorOwner = currentUser?.id == program.mentorId;
 
           return SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
+            padding: EdgeInsets.all(isDesktop ? 24 : 16),
             child: Center(
               child: Container(
                 constraints: const BoxConstraints(maxWidth: 1000),
@@ -108,46 +126,58 @@ class _CohortDashboardScreenState extends ConsumerState<CohortDashboardScreen> {
                     // Program Banner Header Card
                     Card(
                       child: Padding(
-                        padding: const EdgeInsets.all(24),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        padding: const EdgeInsets.all(20),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Column(
+                            Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(
-                                  program.title,
-                                  style: GoogleFonts.outfit(fontSize: 24, fontWeight: FontWeight.bold, color: AppTheme.textLight),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        program.title,
+                                        style: GoogleFonts.outfit(
+                                          fontSize: isDesktop ? 24 : 20,
+                                          fontWeight: FontWeight.bold,
+                                          color: AppTheme.textLight,
+                                          height: 1.2,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 6),
+                                      Text(
+                                        'Status: ${program.status.displayName}',
+                                        style: GoogleFonts.inter(color: AppTheme.primaryGold, fontWeight: FontWeight.bold, fontSize: 13),
+                                      ),
+                                    ],
+                                  ),
                                 ),
-                                const SizedBox(height: 4),
-                                Text('Status: ${program.status.displayName}', style: const TextStyle(color: AppTheme.primaryGold)),
-                              ],
-                            ),
-                            if (isMentorOwner) ...[
-                              Row(
-                                children: [
+                                if (isMentorOwner) ...[
+                                  const SizedBox(width: 12),
                                   if (program.status == ProgramStatus.draft)
                                     ElevatedButton.icon(
                                       style: ElevatedButton.styleFrom(backgroundColor: AppTheme.successGreen),
                                       onPressed: () => _toggleStatus(program, ProgramStatus.published),
-                                      icon: const Icon(Icons.publish),
-                                      label: const Text('Publish Cohort'),
+                                      icon: const Icon(Icons.publish, size: 16),
+                                      label: const Text('Publish'),
                                     ),
                                   if (program.status == ProgramStatus.published)
                                     OutlinedButton.icon(
                                       style: OutlinedButton.styleFrom(foregroundColor: AppTheme.warningAmber),
                                       onPressed: () => _toggleStatus(program, ProgramStatus.closed),
-                                      icon: const Icon(Icons.lock),
-                                      label: const Text('Close Enrollment'),
+                                      icon: const Icon(Icons.lock, size: 16),
+                                      label: const Text('Close'),
                                     ),
                                 ],
-                              ),
-                            ],
+                              ],
+                            ),
                           ],
                         ),
                       ),
                     ),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 20),
 
                     // Mentor Broadcast Form
                     if (isMentorOwner) ...[
@@ -174,7 +204,7 @@ class _CohortDashboardScreenState extends ConsumerState<CohortDashboardScreen> {
                                 alignment: Alignment.centerRight,
                                 child: ElevatedButton.icon(
                                   onPressed: () => _postAnnouncement(currentUser!.id),
-                                  icon: const Icon(Icons.send),
+                                  icon: const Icon(Icons.send, size: 16),
                                   label: const Text('Broadcast Message'),
                                 ),
                               ),
@@ -191,7 +221,12 @@ class _CohortDashboardScreenState extends ConsumerState<CohortDashboardScreen> {
                     announcementsAsync.when(
                       data: (announcements) {
                         if (announcements.isEmpty) {
-                          return const Card(child: Padding(padding: EdgeInsets.all(20), child: Text('No announcements yet.')));
+                          return const Card(
+                            child: Padding(
+                              padding: EdgeInsets.all(20),
+                              child: Text('No announcements yet for this cohort.', style: TextStyle(color: AppTheme.textMuted)),
+                            ),
+                          );
                         }
                         return ListView.builder(
                           shrinkWrap: true,
@@ -211,45 +246,68 @@ class _CohortDashboardScreenState extends ConsumerState<CohortDashboardScreen> {
                           },
                         );
                       },
-                      loading: () => const CircularProgressIndicator(),
+                      loading: () => const CircularProgressIndicator(color: AppTheme.primaryGold),
                       error: (err, _) => Text('Error loading announcements: $err'),
                     ),
                     const SizedBox(height: 24),
 
                     // Cohort Student Roster
-                    Text('Enrolled Disciples (${program.enrolledCount})', style: GoogleFonts.outfit(fontSize: 20, fontWeight: FontWeight.bold)),
-                    const SizedBox(height: 12),
                     rosterAsync.when(
                       data: (roster) {
-                        if (roster.isEmpty) {
-                          return const Card(child: Padding(padding: EdgeInsets.all(20), child: Text('No students currently enrolled.')));
-                        }
-                        return ListView.builder(
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          itemCount: roster.length,
-                          itemBuilder: (context, index) {
-                            final item = roster[index];
-                            return Card(
-                              child: ListTile(
-                                leading: const CircleAvatar(backgroundColor: AppTheme.primaryGold, child: Icon(Icons.person, color: Colors.black)),
-                                title: Text(item.studentName ?? 'Disciple Student'),
-                                subtitle: Text('Enrolled: ${item.enrolledAt.toIso8601String().split("T")[0]}'),
-                                trailing: isMentorOwner
-                                    ? IconButton(
-                                        icon: const Icon(Icons.person_remove, color: AppTheme.errorRed),
-                                        onPressed: () async {
-                                          await repo.removeStudentFromCohort(widget.programId, item.studentId);
-                                          ref.refresh(cohortRosterProvider(widget.programId));
-                                        },
-                                      )
-                                    : null,
+                        final displayCount = roster.isNotEmpty ? roster.length : program.enrolledCount;
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text('Enrolled Disciples ($displayCount)', style: GoogleFonts.outfit(fontSize: 20, fontWeight: FontWeight.bold)),
+                            const SizedBox(height: 12),
+                            if (roster.isEmpty)
+                              Card(
+                                child: Padding(
+                                  padding: const EdgeInsets.all(20),
+                                  child: Row(
+                                    children: [
+                                      const Icon(Icons.groups, color: AppTheme.primaryGold, size: 28),
+                                      const SizedBox(width: 14),
+                                      Expanded(
+                                        child: Text(
+                                          'Cohort open! Disciples will appear in the roster here upon enrollment.',
+                                          style: GoogleFonts.inter(color: AppTheme.textMuted, fontSize: 13),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              )
+                            else
+                              ListView.builder(
+                                shrinkWrap: true,
+                                physics: const NeverScrollableScrollPhysics(),
+                                itemCount: roster.length,
+                                itemBuilder: (context, index) {
+                                  final item = roster[index];
+                                  return Card(
+                                    margin: const EdgeInsets.only(bottom: 10),
+                                    child: ListTile(
+                                      leading: const CircleAvatar(backgroundColor: AppTheme.primaryGold, child: Icon(Icons.person, color: Colors.black)),
+                                      title: Text(item.studentName ?? 'Kingdom Disciple', style: const TextStyle(fontWeight: FontWeight.bold)),
+                                      subtitle: Text('Enrolled: ${item.enrolledAt.toIso8601String().split("T")[0]}', style: const TextStyle(fontSize: 12)),
+                                      trailing: isMentorOwner
+                                          ? IconButton(
+                                              icon: const Icon(Icons.person_remove, color: AppTheme.errorRed),
+                                              onPressed: () async {
+                                                await repo.removeStudentFromCohort(widget.programId, item.studentId);
+                                                ref.refresh(cohortRosterProvider(widget.programId));
+                                              },
+                                            )
+                                          : null,
+                                    ),
+                                  );
+                                },
                               ),
-                            );
-                          },
+                          ],
                         );
                       },
-                      loading: () => const CircularProgressIndicator(),
+                      loading: () => const CircularProgressIndicator(color: AppTheme.primaryGold),
                       error: (err, _) => Text('Error loading roster: $err'),
                     ),
                   ],

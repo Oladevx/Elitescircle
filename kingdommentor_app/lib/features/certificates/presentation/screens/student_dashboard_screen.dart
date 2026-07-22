@@ -18,7 +18,7 @@ class StudentDashboardScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Student Discipleship Dashboard'),
+        title: const Text('Discipleship Dashboard'),
         actions: [
           IconButton(
             icon: const Icon(Icons.explore, color: AppTheme.primaryGold),
@@ -39,38 +39,64 @@ class StudentDashboardScreen extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'My Discipleship Overview',
-                          style: GoogleFonts.outfit(fontSize: 30, fontWeight: FontWeight.w800, color: AppTheme.textLight),
+                if (isDesktop)
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'My Discipleship Overview',
+                              style: GoogleFonts.outfit(fontSize: 30, fontWeight: FontWeight.w800, color: AppTheme.textLight),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              'Track your enrolled cohorts, access learning curriculum, and download earned certificates.',
+                              style: GoogleFonts.inter(color: AppTheme.textMuted, fontSize: 14, height: 1.4),
+                            ),
+                          ],
                         ),
-                        const SizedBox(height: 6),
-                        Text(
-                          'Track your enrolled cohorts, access learning curriculum, and download earned certificates.',
-                          style: GoogleFonts.inter(color: AppTheme.textMuted, fontSize: 14),
-                        ),
-                      ],
-                    ),
-                    ElevatedButton.icon(
-                      onPressed: () => context.go('/discovery'),
-                      icon: const Icon(Icons.search),
-                      label: const Text('Explore Programs'),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 28),
+                      ),
+                      const SizedBox(width: 16),
+                      ElevatedButton.icon(
+                        onPressed: () => context.go('/discovery'),
+                        icon: const Icon(Icons.search),
+                        label: const Text('Explore Programs'),
+                      ),
+                    ],
+                  )
+                else
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'My Discipleship Overview',
+                        style: GoogleFonts.outfit(fontSize: 24, fontWeight: FontWeight.w800, color: AppTheme.textLight),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        'Track your enrolled cohorts, access learning curriculum, and download earned certificates.',
+                        style: GoogleFonts.inter(color: AppTheme.textMuted, fontSize: 13, height: 1.4),
+                      ),
+                      const SizedBox(height: 14),
+                      ElevatedButton.icon(
+                        onPressed: () => context.go('/discovery'),
+                        icon: const Icon(Icons.search),
+                        label: const Text('Explore Programs'),
+                      ),
+                    ],
+                  ),
+                const SizedBox(height: 24),
 
                 // Metrics Row
                 Row(
                   children: [
                     Expanded(
                       child: Container(
-                        padding: const EdgeInsets.all(22),
+                        padding: const EdgeInsets.all(20),
                         decoration: BoxDecoration(
                           color: AppTheme.cardNavy,
                           borderRadius: BorderRadius.circular(20),
@@ -79,23 +105,23 @@ class StudentDashboardScreen extends ConsumerWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Icon(Icons.class_, color: AppTheme.primaryGold, size: 32),
-                            const SizedBox(height: 12),
+                            const Icon(Icons.class_, color: AppTheme.primaryGold, size: 28),
+                            const SizedBox(height: 10),
                             enrolledAsync.when(
-                              data: (p) => Text('${p.length}', style: GoogleFonts.outfit(fontSize: 28, fontWeight: FontWeight.w800)),
+                              data: (p) => Text('${p.length}', style: GoogleFonts.outfit(fontSize: 26, fontWeight: FontWeight.w800)),
                               loading: () => const SizedBox(height: 24, width: 24, child: CircularProgressIndicator(strokeWidth: 2, color: AppTheme.primaryGold)),
-                              error: (_, __) => Text('0', style: GoogleFonts.outfit(fontSize: 28, fontWeight: FontWeight.w800)),
+                              error: (_, __) => Text('0', style: GoogleFonts.outfit(fontSize: 26, fontWeight: FontWeight.w800)),
                             ),
                             const SizedBox(height: 4),
-                            const Text('Enrolled Cohorts', style: TextStyle(color: AppTheme.textMuted, fontSize: 13)),
+                            Text('Enrolled Cohorts', style: GoogleFonts.inter(color: AppTheme.textMuted, fontSize: 12)),
                           ],
                         ),
                       ),
                     ),
-                    const SizedBox(width: 16),
+                    const SizedBox(width: 14),
                     Expanded(
                       child: Container(
-                        padding: const EdgeInsets.all(22),
+                        padding: const EdgeInsets.all(20),
                         decoration: BoxDecoration(
                           color: AppTheme.cardNavy,
                           borderRadius: BorderRadius.circular(20),
@@ -104,15 +130,15 @@ class StudentDashboardScreen extends ConsumerWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Icon(Icons.workspace_premium, color: AppTheme.successGreen, size: 32),
-                            const SizedBox(height: 12),
+                            const Icon(Icons.workspace_premium, color: AppTheme.successGreen, size: 28),
+                            const SizedBox(height: 10),
                             certificatesAsync.when(
-                              data: (c) => Text('${c.length}', style: GoogleFonts.outfit(fontSize: 28, fontWeight: FontWeight.w800)),
+                              data: (c) => Text('${c.length}', style: GoogleFonts.outfit(fontSize: 26, fontWeight: FontWeight.w800)),
                               loading: () => const SizedBox(height: 24, width: 24, child: CircularProgressIndicator(strokeWidth: 2, color: AppTheme.primaryGold)),
-                              error: (_, __) => Text('0', style: GoogleFonts.outfit(fontSize: 28, fontWeight: FontWeight.w800)),
+                              error: (_, __) => Text('0', style: GoogleFonts.outfit(fontSize: 26, fontWeight: FontWeight.w800)),
                             ),
                             const SizedBox(height: 4),
-                            const Text('Earned Kingdom Certificates', style: TextStyle(color: AppTheme.textMuted, fontSize: 13)),
+                            Text('Earned Certificates', style: GoogleFonts.inter(color: AppTheme.textMuted, fontSize: 12)),
                           ],
                         ),
                       ),
@@ -122,7 +148,7 @@ class StudentDashboardScreen extends ConsumerWidget {
                 const SizedBox(height: 32),
 
                 // Active Enrolled Programs Section
-                Text('Active Discipleship Cohorts', style: GoogleFonts.outfit(fontSize: 24, fontWeight: FontWeight.bold)),
+                Text('Active Discipleship Cohorts', style: GoogleFonts.outfit(fontSize: 22, fontWeight: FontWeight.bold)),
                 const SizedBox(height: 14),
                 enrolledAsync.when(
                   data: (programs) {
@@ -146,35 +172,48 @@ class StudentDashboardScreen extends ConsumerWidget {
                           margin: const EdgeInsets.only(bottom: 16),
                           child: Padding(
                             padding: const EdgeInsets.all(16),
-                            child: Row(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                CircleAvatar(
-                                  radius: 24,
-                                  backgroundColor: AppTheme.primaryGold,
-                                  child: const Icon(Icons.school, color: Colors.black),
+                                Row(
+                                  children: [
+                                    CircleAvatar(
+                                      radius: 20,
+                                      backgroundColor: AppTheme.primaryGold,
+                                      child: const Icon(Icons.school, color: Colors.black, size: 20),
+                                    ),
+                                    const SizedBox(width: 14),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            prog.title,
+                                            style: GoogleFonts.outfit(fontSize: 17, fontWeight: FontWeight.bold, color: AppTheme.textLight),
+                                          ),
+                                          const SizedBox(height: 2),
+                                          Text(
+                                            'Led by ${prog.mentorName ?? "Kingdom Mentor"} · ${prog.durationWeeks} Weeks',
+                                            style: const TextStyle(color: AppTheme.textMuted, fontSize: 12),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                                const SizedBox(width: 16),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Text(prog.title, style: GoogleFonts.outfit(fontSize: 18, fontWeight: FontWeight.bold)),
-                                      const SizedBox(height: 4),
-                                      Text('Led by ${prog.mentorName ?? "Kingdom Mentor"} · ${prog.durationWeeks} Weeks', style: const TextStyle(color: AppTheme.textMuted, fontSize: 13)),
-                                    ],
-                                  ),
-                                ),
+                                const SizedBox(height: 14),
                                 Wrap(
                                   spacing: 8,
+                                  runSpacing: 8,
                                   children: [
                                     OutlinedButton.icon(
                                       onPressed: () => context.go('/community/${prog.id}'),
-                                      icon: const Icon(Icons.forum, size: 16),
+                                      icon: const Icon(Icons.forum, size: 15),
                                       label: const Text('Community'),
                                     ),
                                     ElevatedButton.icon(
                                       onPressed: () => context.go('/curriculum/${prog.id}'),
-                                      icon: const Icon(Icons.play_circle, size: 16),
+                                      icon: const Icon(Icons.play_circle, size: 15),
                                       label: const Text('Curriculum'),
                                     ),
                                   ],
@@ -187,8 +226,8 @@ class StudentDashboardScreen extends ConsumerWidget {
                     );
                   },
                   loading: () => Column(
-                    children: List.generate(3, (_) => Padding(
-                      padding: const EdgeInsets.only(bottom: 16),
+                    children: List.generate(3, (_) => const Padding(
+                      padding: EdgeInsets.only(bottom: 16),
                       child: ShimmerBox(height: 80, borderRadius: 16),
                     )),
                   ),
@@ -202,7 +241,7 @@ class StudentDashboardScreen extends ConsumerWidget {
                 const SizedBox(height: 32),
 
                 // Earned Certificates Showcase
-                Text('Verifiable Kingdom Certificates', style: GoogleFonts.outfit(fontSize: 24, fontWeight: FontWeight.bold)),
+                Text('Verifiable Kingdom Certificates', style: GoogleFonts.outfit(fontSize: 22, fontWeight: FontWeight.bold)),
                 const SizedBox(height: 14),
                 certificatesAsync.when(
                   data: (certs) {
@@ -226,14 +265,14 @@ class StudentDashboardScreen extends ConsumerWidget {
                         return Card(
                           margin: const EdgeInsets.only(bottom: 12),
                           child: ListTile(
-                            leading: const Icon(Icons.verified, color: AppTheme.primaryGold, size: 36),
-                            title: Text(cert.programTitleSnapshot, style: const TextStyle(fontWeight: FontWeight.bold)),
-                            subtitle: Text('Code: ${cert.verificationCode} · Issued: ${cert.issuedAt.toIso8601String().split("T")[0]}'),
+                            leading: const Icon(Icons.verified, color: AppTheme.primaryGold, size: 32),
+                            title: Text(cert.programTitleSnapshot, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
+                            subtitle: Text('Code: ${cert.verificationCode} · Issued: ${cert.issuedAt.toIso8601String().split("T")[0]}', style: const TextStyle(fontSize: 12)),
                             trailing: ElevatedButton.icon(
                               style: ElevatedButton.styleFrom(backgroundColor: AppTheme.surfaceNavy),
                               onPressed: () => context.go('/verify/${cert.verificationCode}'),
-                              icon: const Icon(Icons.qr_code_scanner, color: AppTheme.primaryGold, size: 18),
-                              label: const Text('Verify / Preview'),
+                              icon: const Icon(Icons.qr_code_scanner, color: AppTheme.primaryGold, size: 16),
+                              label: const Text('Verify'),
                             ),
                           ),
                         );
@@ -241,12 +280,12 @@ class StudentDashboardScreen extends ConsumerWidget {
                     );
                   },
                   loading: () => Column(
-                    children: List.generate(2, (_) => Padding(
-                      padding: const EdgeInsets.only(bottom: 12),
+                    children: List.generate(2, (_) => const Padding(
+                      padding: EdgeInsets.only(bottom: 12),
                       child: ShimmerBox(height: 72, borderRadius: 12),
                     )),
                   ),
-                  error: (err, _) => RichEmptyState(
+                  error: (err, _) => const RichEmptyState(
                     icon: Icons.wifi_off,
                     iconColor: AppTheme.errorRed,
                     title: 'Could Not Load Certificates',
