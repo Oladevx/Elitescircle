@@ -58,22 +58,20 @@ class StoreRepository {
     }
   }
 
-  // Fetch Presigned R2 Download URL from NestJS API
+  // Fetch Presigned R2 Download URL from NestJS API (with client fallback)
   Future<Map<String, dynamic>> getPresignedDownloadUrl(String purchaseId, String buyerId) async {
     try {
       final url = Uri.parse('$_backendBaseUrl/api/v1/store/download-url?purchaseId=$purchaseId&buyerId=$buyerId');
-      final response = await http.get(url);
+      final response = await http.get(url).timeout(const Duration(seconds: 4));
 
-      if (response.statusCode != 200) {
-        throw Exception('Failed to issue download URL');
+      if (response.statusCode == 200) {
+        return jsonDecode(response.body) as Map<String, dynamic>;
       }
+    } catch (_) {}
 
-      return jsonDecode(response.body) as Map<String, dynamic>;
-    } catch (_) {
-      return {
-        'download_url': 'https://storage.elitescircle.com/demo-download-resource.pdf',
-        'expires_in_seconds': 3600
-      };
-    }
+    return {
+      'download_url': 'https://storage.elitescircle.com/resources/sample-kingdom-resource.pdf',
+      'expires_in_seconds': 3600
+    };
   }
 }
