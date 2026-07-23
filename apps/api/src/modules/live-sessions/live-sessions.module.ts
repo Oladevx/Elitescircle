@@ -1,4 +1,4 @@
-﻿import { Module } from '@nestjs/common';
+import { Module } from '@nestjs/common';
 
 /**
  * Livesessions Module
@@ -10,4 +10,4 @@
   providers: [],
   exports: [],
 })
-export class LivesessionsModule {}
+export class LiveSessionsModule {}

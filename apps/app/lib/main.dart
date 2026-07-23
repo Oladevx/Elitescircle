@@ -1,27 +1,23 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'core/router/app_router.dart';
-import 'core/theme/app_theme.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:kingdom_mentor_app/core/router/app_router.dart';
+import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   // ── Load Environment Variables ─────────────────────────────
-  await dotenv.load(fileName: '.env');
+  await dotenv.load();
 
   // ── Initialize Supabase ────────────────────────────────────
   await Supabase.initialize(
     url: dotenv.env['SUPABASE_URL'] ?? '',
-    anonKey: dotenv.env['SUPABASE_ANON_KEY'] ?? '',
-    authOptions: const FlutterAuthClientOptions(
-      authFlowType: AuthFlowType.pkce,
-    ),
+    publishableKey: dotenv.env['SUPABASE_ANON_KEY'] ?? '',
   );
 
   runApp(
-    // ── Riverpod Root ─────────────────────────────────────────
     const ProviderScope(
       child: KingdomMentorApp(),
     ),
@@ -37,14 +33,8 @@ class KingdomMentorApp extends ConsumerWidget {
 
     return MaterialApp.router(
       title: 'KingdomMentor',
-      debugShowCheckedModeBanner: false,
-
-      // ── Theme ───────────────────────────────────────────────
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
-      themeMode: ThemeMode.system,
-
-      // ── Routing ─────────────────────────────────────────────
       routerConfig: router,
     );
   }

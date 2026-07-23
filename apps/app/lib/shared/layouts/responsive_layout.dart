@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
-import '../theme/app_theme.dart';
+import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
 
 /// Responsive layout helper — single widget that branches mobile vs desktop.
-/// Usage: ResponsiveLayout(mobile: mobileWidget, desktop: desktopWidget)
 class ResponsiveLayout extends StatelessWidget {
   const ResponsiveLayout({
-    super.key,
     required this.mobile,
     required this.desktop,
     this.tablet,
+    super.key,
   });
 
   final Widget mobile;
@@ -29,11 +28,9 @@ class ResponsiveLayout extends StatelessWidget {
     );
   }
 
-  /// Check if current screen is mobile-width
   static bool isMobile(BuildContext context) =>
-      MediaQuery.of(context).size.width < AppBreakpoints.tablet;
+      MediaQuery.sizeOf(context).width < AppBreakpoints.tablet;
 
-  /// Check if current screen is desktop-width
   static bool isDesktop(BuildContext context) =>
-      MediaQuery.of(context).size.width >= AppBreakpoints.desktop;
+      MediaQuery.sizeOf(context).width >= AppBreakpoints.desktop;
 }

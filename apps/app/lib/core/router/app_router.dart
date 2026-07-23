@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'route_names.dart';
+import 'package:go_router/go_router.dart';
+import 'package:kingdom_mentor_app/core/router/route_names.dart';
 
 /// App router provider — watches auth state and redirects accordingly.
 /// Full implementation in Loop 4 (Auth) and Loop 5 (Navigation Shells).
-/// This stub boots the app to a placeholder home screen.
 final appRouterProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     initialLocation: RouteNames.splash,
@@ -18,14 +17,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ),
     ],
     errorBuilder: (context, state) => Scaffold(
-      body: Center(
-        child: Text('Route not found: ${state.uri}'),
-      ),
+      body: Center(child: Text('Route not found: ${state.uri}')),
     ),
   );
 });
 
-/// Temporary splash placeholder — replaced in Loop 4
 class _SplashPlaceholder extends StatelessWidget {
   const _SplashPlaceholder();
 
@@ -51,7 +47,7 @@ class _SplashPlaceholder extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              'Loop 1 scaffold — Auth in Loop 4',
+              'Scaffold — Auth coming in Loop 4',
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             const SizedBox(height: 32),

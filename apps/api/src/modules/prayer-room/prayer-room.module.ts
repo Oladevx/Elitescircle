@@ -1,4 +1,4 @@
-﻿import { Module } from '@nestjs/common';
+import { Module } from '@nestjs/common';
 
 /**
  * Prayerroom Module
@@ -10,4 +10,4 @@
   providers: [],
   exports: [],
 })
-export class PrayerroomModule {}
+export class PrayerRoomModule {}
