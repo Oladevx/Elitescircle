@@ -10,12 +10,12 @@ final profileRepositoryProvider = Provider<ProfileRepository>((ref) {
   return ProfileRepository(ref.watch(supabaseClientProvider));
 });
 
-// Stream provider for current logged-in user profile
-final currentUserProfileProvider = StreamProvider<UserProfile?>((ref) {
+// Future provider for current logged-in user profile (resilient against WebSocket delays)
+final currentUserProfileProvider = FutureProvider<UserProfile?>((ref) async {
   final user = ref.watch(currentUserProvider);
-  if (user == null) return Stream.value(null);
+  if (user == null) return null;
   
-  return ref.watch(profileRepositoryProvider).streamUserProfile(user.id);
+  return ref.watch(profileRepositoryProvider).fetchUserProfile(user.id);
 });
 
 // Future provider for current student profile

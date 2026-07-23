@@ -27,14 +27,15 @@ class ProfileRepository {
     );
   }
 
-  // Fetch Base Profile with automatic fallback on DB permission errors
+  // Fetch Base Profile with automatic fallback on DB permission errors or timeouts
   Future<UserProfile?> fetchUserProfile(String userId) async {
     try {
       final response = await _supabase
           .from('profiles')
           .select()
           .eq('id', userId)
-          .maybeSingle();
+          .maybeSingle()
+          .timeout(const Duration(seconds: 3));
 
       if (response == null) return _fallbackProfile(userId);
       return UserProfile.fromJson(response);
