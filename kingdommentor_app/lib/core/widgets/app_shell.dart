@@ -236,13 +236,23 @@ class _AppShellState extends ConsumerState<AppShell> with SingleTickerProviderSt
         tooltip: 'Sign In',
       );
     }
-    return OutlinedButton(
-      style: OutlinedButton.styleFrom(
-        padding: const EdgeInsets.symmetric(vertical: 12),
-        side: const BorderSide(color: AppTheme.primaryGold),
+    return SizedBox(
+      width: double.infinity,
+      child: ElevatedButton.icon(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: AppTheme.primaryGold,
+          foregroundColor: Colors.black,
+          padding: const EdgeInsets.symmetric(vertical: 12),
+          elevation: 2,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        ),
+        onPressed: () => context.go('/login'),
+        icon: const Icon(Icons.login, size: 16),
+        label: Text(
+          'Sign In / Sign Up',
+          style: GoogleFonts.outfit(fontWeight: FontWeight.bold, fontSize: 13),
+        ),
       ),
-      onPressed: () => context.go('/login'),
-      child: const Text('Sign In / Sign Up'),
     );
   }
 

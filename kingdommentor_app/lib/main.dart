@@ -1,3 +1,4 @@
+import 'dart:html' as html;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -109,9 +110,8 @@ final _router = GoRouter(
                       ElevatedButton(
                         onPressed: () {
                           try {
-                            Uri.base.origin;
-                            // Clean URL query params on web
-                            context.go('/login');
+                            // Full web URL clean redirect to strip ?error= query params
+                            html.window.location.href = '${html.window.location.origin}/#/login';
                           } catch (_) {
                             context.go('/login');
                           }
@@ -121,8 +121,7 @@ final _router = GoRouter(
                       OutlinedButton(
                         onPressed: () {
                           try {
-                            // Reset browser URL to clean root
-                            context.go('/home');
+                            html.window.location.href = '${html.window.location.origin}/#/home';
                           } catch (_) {
                             context.go('/home');
                           }
