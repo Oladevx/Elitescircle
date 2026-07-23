@@ -72,9 +72,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> with SingleTickerProv
   }
 
   Future<void> _handleGoogleSignIn() async {
-    setState(() {
-      _errorMessage = 'Google OAuth sign-in requires Google Client ID setup in your Supabase Dashboard (Authentication -> Providers -> Google). Please sign in using your Email & Password below.';
-    });
+    setState(() { _isGoogleLoading = true; _errorMessage = null; _successMessage = null; });
+    try {
+      await ref.read(authRepositoryProvider).signInWithGoogle();
+    } catch (e) {
+      setState(() => _errorMessage = 'Google sign-in error: $e');
+    } finally {
+      if (mounted) setState(() => _isGoogleLoading = false);
+    }
   }
 
   Future<void> _handleForgotPassword() async {
