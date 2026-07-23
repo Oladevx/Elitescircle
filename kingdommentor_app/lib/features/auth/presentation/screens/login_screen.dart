@@ -216,6 +216,69 @@ class _LoginScreenState extends ConsumerState<LoginScreen> with SingleTickerProv
           if (_errorMessage != null) _buildErrorBanner(_errorMessage!),
           if (_successMessage != null) _buildSuccessBanner(_successMessage!),
 
+          // ── Quick Test Login Chips
+          Container(
+            padding: const EdgeInsets.all(12),
+            margin: const EdgeInsets.only(bottom: 20),
+            decoration: BoxDecoration(
+              color: AppTheme.surfaceNavy,
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: AppTheme.glassBorderBright, width: 1),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '⚡ 1-Click Test Accounts:',
+                  style: GoogleFonts.outfit(fontSize: 12, fontWeight: FontWeight.bold, color: AppTheme.primaryGold),
+                ),
+                const SizedBox(height: 10),
+                Row(
+                  children: [
+                    Expanded(
+                      child: ActionChip(
+                        avatar: const Icon(Icons.school, size: 14, color: Colors.white),
+                        label: Text('Student', style: GoogleFonts.outfit(fontSize: 12, color: Colors.white)),
+                        backgroundColor: const Color(0xFF3B82F6).withOpacity(0.3),
+                        onPressed: () {
+                          _emailController.text = 'student@elitescircle.com';
+                          _passwordController.text = 'password123';
+                          _handleLogin();
+                        },
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: ActionChip(
+                        avatar: const Icon(Icons.verified, size: 14, color: AppTheme.primaryGold),
+                        label: Text('Mentor', style: GoogleFonts.outfit(fontSize: 12, color: AppTheme.primaryGold)),
+                        backgroundColor: AppTheme.primaryGold.withOpacity(0.15),
+                        onPressed: () {
+                          _emailController.text = 'mentor@elitescircle.com';
+                          _passwordController.text = 'password123';
+                          _handleLogin();
+                        },
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: ActionChip(
+                        avatar: const Icon(Icons.admin_panel_settings, size: 14, color: Colors.purpleAccent),
+                        label: Text('Admin', style: GoogleFonts.outfit(fontSize: 12, color: Colors.purpleAccent)),
+                        backgroundColor: Colors.purpleAccent.withOpacity(0.15),
+                        onPressed: () {
+                          _emailController.text = 'admin@elitescircle.com';
+                          _passwordController.text = 'password123';
+                          _handleLogin();
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+
           // ── Email field
           TextFormField(
             controller: _emailController,
