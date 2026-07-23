@@ -72,7 +72,8 @@ class _MentorProgramBuilderScreenState extends ConsumerState<MentorProgramBuilde
             backgroundColor: AppTheme.successGreen,
           ),
         );
-        ref.refresh(mentorProgramsProvider);
+        ref.invalidate(publishedProgramsProvider);
+        ref.invalidate(mentorProgramsProvider);
         context.go('/cohort/$programId');
       }
     } catch (e) {

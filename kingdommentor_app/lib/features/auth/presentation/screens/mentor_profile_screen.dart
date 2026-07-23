@@ -288,6 +288,29 @@ class MentorProfileScreen extends ConsumerWidget {
               mentor.biography,
               style: GoogleFonts.inter(color: AppTheme.textMuted, height: 1.5),
             ),
+            if (status == VerificationStatus.pending) ...[
+              const SizedBox(height: 16),
+              Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: AppTheme.warningAmber.withOpacity(0.15),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: AppTheme.warningAmber.withOpacity(0.4), width: 1),
+                ),
+                child: Row(
+                  children: [
+                    const Icon(Icons.hourglass_top_rounded, color: AppTheme.warningAmber, size: 24),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        'Application Under Review: Your Kingdom Mentor application is currently being reviewed by the Admin Council. You will be notified as soon as your verification status is updated.',
+                        style: GoogleFonts.inter(color: AppTheme.warningAmber, fontSize: 13, height: 1.4),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
             if (mentor.verificationRejectionReason != null) ...[
               const SizedBox(height: 16),
               Container(

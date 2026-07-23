@@ -83,11 +83,14 @@ class _MentorOnboardingScreenState extends ConsumerState<MentorOnboardingScreen>
         ministryWebsite: _websiteController.text.trim(),
       );
 
+      ref.invalidate(currentMentorProfileProvider);
+      ref.invalidate(currentUserProfileProvider);
+
       if (mounted) {
         ScaffoldMessenger.of(context).clearSnackBars();
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Application submitted successfully! Our Admin Team will review your profile.'),
+            content: Text('Application submitted successfully! Your profile is now under review.'),
             backgroundColor: AppTheme.successGreen,
             behavior: SnackBarBehavior.floating,
             margin: EdgeInsets.only(bottom: 70, left: 16, right: 16),

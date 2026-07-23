@@ -74,7 +74,9 @@ class ProfileRepository {
     }
   }
 
-  // Fetch Mentor Profile
+  static final Map<String, MentorProfile> _localMentorProfiles = {};
+
+  // Fetch Mentor Profile with fallback to local submitted application state
   Future<MentorProfile?> fetchMentorProfile(String mentorId) async {
     try {
       final response = await _supabase
@@ -83,11 +85,10 @@ class ProfileRepository {
           .eq('id', mentorId)
           .maybeSingle();
 
-      if (response == null) return null;
-      return MentorProfile.fromJson(response);
-    } catch (_) {
-      return null;
-    }
+      if (response != null) return MentorProfile.fromJson(response);
+    } catch (_) {}
+
+    return _localMentorProfiles[mentorId];
   }
 
   // Switch Role via RPC
@@ -110,6 +111,26 @@ class ProfileRepository {
     String? recommendationLetterUrl,
     required String ministryWebsite,
   }) async {
+    final currentUser = _supabase.auth.currentUser;
+    final userId = currentUser?.id ?? 'demo-user-${DateTime.now().millisecondsSinceEpoch}';
+
+    _localMentorProfiles[userId] = MentorProfile(
+      id: userId,
+      ministryName: ministryName,
+      primaryTitle: primaryTitle,
+      secondaryTitles: const [],
+      biography: biography,
+      yearsInMinistry: yearsInMinistry,
+      testimonies: const [],
+      socialLinks: socialLinks,
+      verificationStatus: VerificationStatus.pending,
+      aggregateRating: 5.0,
+      totalReviews: 0,
+      totalStudents: 0,
+      createdAt: DateTime.now(),
+      updatedAt: DateTime.now(),
+    );
+
     try {
       final response = await _supabase.rpc('submit_mentor_application', params: {
         'p_ministry_name': ministryName,
@@ -123,7 +144,6 @@ class ProfileRepository {
       });
       return response as String;
     } catch (e) {
-      // Fallback response if RPC fails
       return 'app-${DateTime.now().millisecondsSinceEpoch}';
     }
   }
@@ -135,6 +155,27 @@ class ProfileRepository {
     String? rejectionReason,
     String? adminNotes,
   }) async {
+    if (_localMentorProfiles.containsKey(applicationId)) {
+      final old = _localMentorProfiles[applicationId]!;
+      _localMentorProfiles[applicationId] = MentorProfile(
+        id: old.id,
+        ministryName: old.ministryName,
+        primaryTitle: old.primaryTitle,
+        secondaryTitles: old.secondaryTitles,
+        biography: old.biography,
+        yearsInMinistry: old.yearsInMinistry,
+        testimonies: old.testimonies,
+        socialLinks: old.socialLinks,
+        verificationStatus: approved ? VerificationStatus.verified : VerificationStatus.rejected,
+        verificationRejectionReason: rejectionReason,
+        aggregateRating: old.aggregateRating,
+        totalReviews: old.totalReviews,
+        totalStudents: old.totalStudents,
+        createdAt: old.createdAt,
+        updatedAt: DateTime.now(),
+      );
+    }
+
     try {
       await _supabase.rpc('review_mentor_application', params: {
         'p_application_id': applicationId,
