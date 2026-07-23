@@ -42,6 +42,14 @@ import 'package:kingdommentor_app/features/ai/presentation/screens/sermon_semant
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  // Automatically clean any OAuth error query parameters from browser location bar on launch
+  try {
+    final search = html.window.location.search ?? '';
+    if (search.contains('error') || search.contains('code=')) {
+      html.window.history.replaceState(null, '', '${html.window.location.origin}/#/home');
+    }
+  } catch (_) {}
+
   await Supabase.initialize(
     url: const String.fromEnvironment(
       'SUPABASE_URL',
@@ -75,68 +83,13 @@ CustomTransitionPage<T> _fadeThrough<T>(BuildContext ctx, GoRouterState state, W
 final _router = GoRouter(
   initialLocation: '/home',
   errorBuilder: (context, state) {
-    final uriStr = state.uri.toString();
-    if (uriStr.contains('error') || uriStr.contains('code=')) {
-      return Scaffold(
-        body: Container(
-          decoration: const BoxDecoration(gradient: AppTheme.heroGradient),
-          child: Center(
-            child: Container(
-              constraints: const BoxConstraints(maxWidth: 520),
-              padding: const EdgeInsets.all(36),
-              margin: const EdgeInsets.all(24),
-              decoration: BoxDecoration(
-                color: AppTheme.cardNavy,
-                borderRadius: BorderRadius.circular(24),
-                border: Border.all(color: AppTheme.glassBorder),
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(Icons.info_outline, color: AppTheme.warningAmber, size: 52),
-                  const SizedBox(height: 16),
-                  Text('Authentication Notice',
-                      style: GoogleFonts.outfit(fontSize: 22, fontWeight: FontWeight.bold, color: AppTheme.textLight)),
-                  const SizedBox(height: 12),
-                  Text(
-                    'If you see "Unable to exchange external code", ensure "Skip nonce checks" is enabled in Supabase Provider settings.',
-                    textAlign: TextAlign.center,
-                    style: GoogleFonts.inter(color: AppTheme.textMuted, height: 1.5),
-                  ),
-                  const SizedBox(height: 24),
-                  Wrap(
-                    spacing: 12,
-                    children: [
-                      ElevatedButton(
-                        onPressed: () {
-                          try {
-                            // Full web URL clean redirect to strip ?error= query params
-                            html.window.location.href = '${html.window.location.origin}/#/login';
-                          } catch (_) {
-                            context.go('/login');
-                          }
-                        },
-                        child: const Text('Back to Login'),
-                      ),
-                      OutlinedButton(
-                        onPressed: () {
-                          try {
-                            html.window.location.href = '${html.window.location.origin}/#/home';
-                          } catch (_) {
-                            context.go('/home');
-                          }
-                        },
-                        child: const Text('Go Home'),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      );
-    }
+    try {
+      final search = html.window.location.search ?? '';
+      if (search.isNotEmpty) {
+        html.window.history.replaceState(null, '', '${html.window.location.origin}/#/home');
+      }
+    } catch (_) {}
+
     return Scaffold(
       body: Center(
         child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -144,7 +97,16 @@ final _router = GoRouter(
           const SizedBox(height: 16),
           Text('Page Not Found', style: GoogleFonts.outfit(fontSize: 24, fontWeight: FontWeight.bold, color: AppTheme.textLight)),
           const SizedBox(height: 24),
-          ElevatedButton(onPressed: () => context.go('/home'), child: const Text('Return Home')),
+          ElevatedButton(
+            onPressed: () {
+              try {
+                html.window.location.href = '${html.window.location.origin}/#/home';
+              } catch (_) {
+                context.go('/home');
+              }
+            },
+            child: const Text('Return Home'),
+          ),
         ]),
       ),
     );
