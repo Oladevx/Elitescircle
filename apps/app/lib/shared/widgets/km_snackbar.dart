@@ -1,0 +1,61 @@
+import 'package:flutter/material.dart';
+import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
+
+enum KMSnackbarType { success, error, warning, info }
+
+/// Snackbar utility for consistent toast notifications across the app.
+abstract class KMSnackbar {
+  static void show(
+    BuildContext context, {
+    required String message,
+    KMSnackbarType type = KMSnackbarType.info,
+    Duration duration = const Duration(seconds: 4),
+    SnackBarAction? action,
+  }) {
+    final theme = Theme.of(context);
+
+    Color bg;
+    Color fg;
+    IconData icon;
+
+    switch (type) {
+      case KMSnackbarType.success:
+        bg = AppTheme.successLight;
+        fg = Colors.white;
+        icon = Icons.check_circle_outline_rounded;
+      case KMSnackbarType.error:
+        bg = theme.colorScheme.error;
+        fg = theme.colorScheme.onError;
+        icon = Icons.error_outline_rounded;
+      case KMSnackbarType.warning:
+        bg = AppTheme.warningLight;
+        fg = Colors.black;
+        icon = Icons.warning_amber_rounded;
+      case KMSnackbarType.info:
+        bg = theme.colorScheme.primary;
+        fg = theme.colorScheme.onPrimary;
+        icon = Icons.info_outline_rounded;
+    }
+
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        backgroundColor: bg,
+        duration: duration,
+        action: action,
+        content: Row(
+          children: [
+            Icon(icon, color: fg, size: 20),
+            const SizedBox(width: AppSpacing.sm),
+            Expanded(
+              child: Text(
+                message,
+                style: TextStyle(color: fg, fontSize: 14),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
