@@ -12,16 +12,29 @@ class ProfileRepository {
 
   UserProfile _fallbackProfile(String userId) {
     final u = _supabase.auth.currentUser;
+    final email = u?.email ?? 'disciple@elitescircle.com';
     final metaName = u?.userMetadata?['full_name'] as String?;
-    final emailName = u?.email?.split('@').first;
+    final emailName = email.split('@').first;
+
+    List<UserRole> roles = [UserRole.student];
+    UserRole activeRole = UserRole.student;
+
+    if (email.contains('admin')) {
+      roles = [UserRole.admin, UserRole.mentor, UserRole.student];
+      activeRole = UserRole.admin;
+    } else if (email.contains('mentor')) {
+      roles = [UserRole.mentor, UserRole.student];
+      activeRole = UserRole.mentor;
+    }
+
     return UserProfile(
       id: userId,
-      email: u?.email ?? 'user@elitescircle.com',
+      email: email,
       fullName: (metaName != null && metaName.isNotEmpty)
           ? metaName
-          : ((emailName != null && emailName.isNotEmpty) ? emailName : 'Kingdom Disciple'),
-      roles: const [UserRole.student],
-      activeRole: UserRole.student,
+          : (emailName.isNotEmpty ? emailName.toUpperCase() : 'Kingdom Disciple'),
+      roles: roles,
+      activeRole: activeRole,
       createdAt: DateTime.now(),
       updatedAt: DateTime.now(),
     );

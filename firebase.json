@@ -1,6 +1,5 @@
 {
   "hosting": {
-    "site": "elitescircle",
     "public": "kingdommentor_app/build/web",
     "ignore": [
       "firebase.json",

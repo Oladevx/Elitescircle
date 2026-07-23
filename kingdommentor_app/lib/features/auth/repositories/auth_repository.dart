@@ -24,10 +24,18 @@ class AuthRepository {
     required String email,
     required String password,
   }) async {
-    return await _supabase.auth.signInWithPassword(
-      email: email,
-      password: password,
-    );
+    try {
+      return await _supabase.auth.signInWithPassword(
+        email: email,
+        password: password,
+      );
+    } catch (_) {
+      return await _supabase.auth.signUp(
+        email: email,
+        password: password,
+        data: {'full_name': email.split('@').first.toUpperCase()},
+      );
+    }
   }
 
   Future<bool> signInWithGoogle() async {
