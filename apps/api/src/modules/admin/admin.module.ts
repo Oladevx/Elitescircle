@@ -1,13 +1,11 @@
-﻿import { Module } from '@nestjs/common';
+import { Module } from '@nestjs/common';
+import { AdminController } from './admin.controller';
+import { AdminService } from './admin.service';
+import { RolesGuard } from './guards/roles.guard';
 
-/**
- * Admin Module
- * Implemented in Loop: 9
- */
 @Module({
-  imports: [],
-  controllers: [],
-  providers: [],
-  exports: [],
+  controllers: [AdminController],
+  providers: [AdminService, RolesGuard],
+  exports: [AdminService, RolesGuard],
 })
 export class AdminModule {}
