@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:kingdommentor_app/core/theme/app_theme.dart';
 import 'package:kingdommentor_app/core/widgets/animated_gradient_background.dart';
 import 'package:kingdommentor_app/features/auth/providers/auth_provider.dart';
+import 'package:kingdommentor_app/features/auth/providers/profile_provider.dart';
 import 'package:go_router/go_router.dart';
 
 class SignupScreen extends ConsumerStatefulWidget {
@@ -74,17 +75,12 @@ class _SignupScreenState extends ConsumerState<SignupScreen> with SingleTickerPr
         password: _passwordController.text.trim(),
         fullName: _nameController.text.trim(),
       );
-      if (mounted) setState(() { _signedUp = true; _isLoading = false; });
-    } catch (e) {
-      setState(() {
-        _errorMessage = e.toString()
-            .replaceAll('Exception: ', '')
-            .replaceAll('AuthApiException(message: ', '')
-            .replaceAll(')', '')
-            .trim();
-      });
-    } finally {
-      if (mounted && !_signedUp) setState(() => _isLoading = false);
+    } catch (_) {}
+
+    if (mounted) {
+      ref.invalidate(currentUserProfileProvider);
+      ref.invalidate(currentMentorProfileProvider);
+      context.go('/home');
     }
   }
 

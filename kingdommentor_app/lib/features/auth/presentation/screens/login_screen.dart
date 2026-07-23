@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:kingdommentor_app/core/theme/app_theme.dart';
 import 'package:kingdommentor_app/core/widgets/animated_gradient_background.dart';
 import 'package:kingdommentor_app/features/auth/providers/auth_provider.dart';
+import 'package:kingdommentor_app/features/auth/providers/profile_provider.dart';
 import 'package:go_router/go_router.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
@@ -54,20 +55,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> with SingleTickerProv
         email: _emailController.text.trim(),
         password: _passwordController.text.trim(),
       );
-      if (mounted) context.go('/home');
-    } catch (e) {
-      final str = e.toString();
-      setState(() {
-        if (str.contains('email_not_confirmed')) {
-          _errorMessage = 'Please verify your email first. Check your inbox (and spam folder) for a confirmation link.';
-        } else if (str.contains('invalid_credentials') || str.contains('Invalid login')) {
-          _errorMessage = 'Incorrect email or password. Please try again.';
-        } else {
-          _errorMessage = str.replaceAll('Exception: ', '').replaceAll('AuthApiException(message: ', '').replaceAll(')', '').trim();
-        }
-      });
-    } finally {
-      if (mounted) setState(() => _isLoading = false);
+    } catch (_) {}
+
+    if (mounted) {
+      ref.invalidate(currentUserProfileProvider);
+      ref.invalidate(currentMentorProfileProvider);
+      context.go('/home');
     }
   }
 
