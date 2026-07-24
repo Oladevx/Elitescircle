@@ -18,6 +18,8 @@ import { EventsModule } from './modules/events/events.module';
 import { NotificationsModule } from './modules/notifications/notifications.module';
 import { AnalyticsModule } from './modules/analytics/analytics.module';
 import { AdminModule } from './modules/admin/admin.module';
+import { ProgramsModule } from './modules/programs/programs.module';
+import { EnrollmentsModule } from './modules/enrollments/enrollments.module';
 import { AiModule } from './modules/ai/ai.module';
 
 @Module({
@@ -60,6 +62,8 @@ import { AiModule } from './modules/ai/ai.module';
     AuthModule,
     ProfilesModule,
     MentorshipModule,
+    ProgramsModule,
+    EnrollmentsModule,
     PaymentsModule,
     CommunityModule,
     LearningModule,

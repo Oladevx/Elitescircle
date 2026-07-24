@@ -11,6 +11,8 @@ import 'package:kingdom_mentor_app/features/auth/screens/signup_screen.dart';
 import 'package:kingdom_mentor_app/features/auth/screens/splash_screen.dart';
 import 'package:kingdom_mentor_app/features/auth/screens/verify_email_screen.dart';
 import 'package:kingdom_mentor_app/features/dev/screens/style_guide_screen.dart';
+import 'package:kingdom_mentor_app/features/enrollments/screens/mentor_roster_screen.dart';
+import 'package:kingdom_mentor_app/features/enrollments/screens/student_my_programs_screen.dart';
 import 'package:kingdom_mentor_app/features/profiles/screens/mentor_profile_editor_screen.dart';
 import 'package:kingdom_mentor_app/features/profiles/screens/student_profile_screen.dart';
 import 'package:kingdom_mentor_app/features/programs/screens/mentor_programs_list_screen.dart';
@@ -124,11 +126,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: RouteNames.studentPrograms,
-            builder: (context, state) => const PlaceholderFeatureScreen(
-              featureName: 'My Programs & Courses',
-              loopReference: 'Loop 12 (Enrollment & Programs)',
-              icon: Icons.school_rounded,
-            ),
+            builder: (context, state) => const StudentMyProgramsScreen(),
           ),
           GoRoute(
             path: RouteNames.studentPrayerRoom,
@@ -203,11 +201,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: RouteNames.mentorStudents,
-            builder: (context, state) => const PlaceholderFeatureScreen(
-              featureName: 'Student Roster',
-              loopReference: 'Loop 12 (Enrollment Roster)',
-              icon: Icons.groups_rounded,
-            ),
+            builder: (context, state) => const MentorRosterScreen(),
           ),
           GoRoute(
             path: RouteNames.mentorLearning,
