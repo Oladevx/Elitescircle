@@ -1,13 +1,20 @@
-﻿import { Module } from '@nestjs/common';
+import { Module } from '@nestjs/common';
+import { PaymentsController } from './payments.controller';
+import { PaymentsService } from './payments.service';
+import { PaymentProviderFactory } from './services/payment-provider-factory.service';
+import { PaystackPaymentAdapter } from './adapters/paystack.adapter';
+import { FlutterwavePaymentAdapter } from './adapters/flutterwave.adapter';
+import { StripePaymentAdapter } from './adapters/stripe.adapter';
 
-/**
- * Payments Module
- * Implemented in Loop: 13,14,15,16,17
- */
 @Module({
-  imports: [],
-  controllers: [],
-  providers: [],
-  exports: [],
+  controllers: [PaymentsController],
+  providers: [
+    PaymentsService,
+    PaymentProviderFactory,
+    PaystackPaymentAdapter,
+    FlutterwavePaymentAdapter,
+    StripePaymentAdapter,
+  ],
+  exports: [PaymentsService, PaymentProviderFactory],
 })
 export class PaymentsModule {}
