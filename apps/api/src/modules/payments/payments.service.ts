@@ -124,23 +124,42 @@ export class PaymentsService {
     };
   }
 
-  async handleWebhook(providerName: string, headers: any, rawBody: any): Promise<{ received: boolean }> {
+  async handleWebhook(providerName: string, headers: any, rawBody: any): Promise<{ received: boolean; isDuplicate?: boolean }> {
     const adapter = this.providerFactory.getAdapterByName(providerName);
 
     const isValid = adapter.verifyWebhookSignature(headers, rawBody);
     if (!isValid) {
-      this.logger.warn(`Invalid webhook signature for provider ${providerName}`);
+      this.logger.warn(`Security Warning: Invalid webhook signature received for provider ${providerName}`);
       throw new BadRequestException('Invalid signature');
     }
 
     const event = adapter.parseWebhookEvent(rawBody);
-    this.logger.log(`Received verified webhook event [${event.eventType}] for provider ${providerName}`);
+    this.logger.log(`Received verified webhook event [${event.eventType}] for provider ${providerName} (txId: ${event.providerTxId})`);
 
-    if (event.eventType === 'payment_succeeded') {
-      await this.supabase
-        .from('payments')
-        .update({ status: 'succeeded', updated_at: new Date().toISOString() })
-        .eq('provider_tx_id', event.providerTxId);
+    // Check payment record by provider_tx_id
+    const { data: payment } = await this.supabase
+      .from('payments')
+      .select('id, status')
+      .eq('provider_tx_id', event.providerTxId)
+      .single();
+
+    if (payment) {
+      // Idempotency check: if already processed, return 200 no-op
+      if (payment.status === 'succeeded' && event.eventType === 'payment_succeeded') {
+        this.logger.log(`Duplicate webhook event for payment ${payment.id}. No-op returned.`);
+        return { received: true, isDuplicate: true };
+      }
+
+      if (event.eventType === 'payment_succeeded') {
+        await this.supabase.rpc('finalize_paid_enrollment_atomic', {
+          p_payment_id: payment.id,
+          p_provider_tx_id: event.providerTxId,
+        });
+      } else if (event.eventType === 'refund_created') {
+        await this.supabase.rpc('revoke_refunded_enrollment_atomic', {
+          p_payment_id: payment.id,
+        });
+      }
     }
 
     return { received: true };
