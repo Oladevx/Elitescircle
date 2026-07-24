@@ -128,7 +128,7 @@ export class CertificatesService {
       programTitle: cert.program_title,
       issuedAt: cert.issued_at,
       pdfUrl: cert.pdf_url,
-      issuer: 'KingdomMentor International Academy',
+      issuer: 'ElitesCircle Leadership Academy',
     };
   }
 }

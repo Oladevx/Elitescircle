@@ -71,14 +71,14 @@ class _StudentDashboardHomeScreenState extends State<StudentDashboardHomeScreen>
                     ),
                     const SizedBox(height: 20),
                     Text(
-                      'Welcome to KingdomMentor!',
+                      'Welcome to ElitesCircle!',
                       style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'You are not enrolled in any mentorship programs yet. Explore curated programs from verified Kingdom mentors to begin your journey.',
-                      style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey[600]),
+                      'You are not enrolled in any mentorship programs yet. Explore curated programs from verified ElitesCircle mentors to begin your journey.',
+                      style: theme.textTheme.bodySmall?.copyWith(color: Colors.grey[600]),
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 24),

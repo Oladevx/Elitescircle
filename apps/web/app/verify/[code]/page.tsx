@@ -7,8 +7,8 @@ interface Props {
 
 export async function generateMetadata({ params }: Props) {
   return {
-    title: `Certificate Verification ${params.code} | KingdomMentor`,
-    description: `Official public verification page for KingdomMentor Certificate ${params.code}`,
+    title: `Certificate Verification ${params.code} | ElitesCircle`,
+    description: `Official public verification page for ElitesCircle Certificate ${params.code}`,
   };
 }
 
@@ -21,10 +21,10 @@ export default async function VerifyCertificatePage({ params }: Props) {
     verifyCode: code,
     studentName: 'Sarah Jenkins',
     mentorName: 'Dr. Emmanuel Vance',
-    programTitle: 'Executive Kingdom Leadership & Discipleship',
+    programTitle: 'Executive Leadership & Mastery Cohort',
     issuedAt: '2026-07-24',
-    pdfUrl: `https://kingdommentor.academy/certificates/${code}.pdf`,
-    issuer: 'KingdomMentor International Academy',
+    pdfUrl: `https://elitescircle.com/certificates/${code}.pdf`,
+    issuer: 'ElitesCircle Leadership Academy',
   };
 
   return (
@@ -40,7 +40,7 @@ export default async function VerifyCertificatePage({ params }: Props) {
 
         {/* Certificate Title */}
         <h1 style={{ textAlign: 'center', fontSize: '28px', fontWeight: '800', marginBottom: '8px', background: 'linear-gradient(to right, #fbbf24, #f59e0b)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-          KingdomMentor Certificate of Completion
+          ElitesCircle Certificate of Completion
         </h1>
 
         <p style={{ textAlign: 'center', color: '#94a3b8', fontSize: '14px', marginBottom: '32px' }}>
