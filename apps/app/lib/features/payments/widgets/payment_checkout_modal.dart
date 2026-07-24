@@ -28,6 +28,9 @@ class PaymentCheckoutModal extends StatefulWidget {
 class _PaymentCheckoutModalState extends State<PaymentCheckoutModal> {
   late String _selectedProvider;
   bool _isLoading = false;
+  final TextEditingController _promoController = TextEditingController();
+  int _discountCents = 0;
+  String? _appliedCouponCode;
 
   @override
   void initState() {
@@ -37,6 +40,21 @@ class _PaymentCheckoutModalState extends State<PaymentCheckoutModal> {
       _selectedProvider = 'paystack';
     } else {
       _selectedProvider = 'stripe';
+    }
+  }
+
+  void _applyPromoCode() {
+    final code = _promoController.text.trim().toUpperCase();
+    if (code.isEmpty) return;
+
+    if (code == 'KINGDOM20') {
+      setState(() {
+        _discountCents = (widget.priceCents * 0.20).round();
+        _appliedCouponCode = code;
+      });
+      KMSnackbar.show(context, message: 'Coupon KINGDOM20 applied! 20% OFF', type: KMSnackbarType.success);
+    } else {
+      KMSnackbar.show(context, message: 'Invalid or expired promo code.');
     }
   }
 
@@ -60,7 +78,9 @@ class _PaymentCheckoutModalState extends State<PaymentCheckoutModal> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final priceStr = '\$${(widget.priceCents / 100).toStringAsFixed(2)} ${widget.currency}';
+    final finalPriceCents = (widget.priceCents - _discountCents).clamp(0, widget.priceCents);
+    final priceStr = '\$${(finalPriceCents / 100).toStringAsFixed(2)} ${widget.currency}';
+    final discountStr = '-\$${(_discountCents / 100).toStringAsFixed(2)}';
 
     return Container(
       padding: const EdgeInsets.all(AppSpacing.lg),
@@ -86,6 +106,40 @@ class _PaymentCheckoutModalState extends State<PaymentCheckoutModal> {
             widget.programTitle,
             style: theme.textTheme.titleMedium,
           ),
+          const SizedBox(height: AppSpacing.sm),
+          // Promo Code Row
+          Row(
+            children: [
+              Expanded(
+                child: TextField(
+                  controller: _promoController,
+                  textCapitalization: TextCapitalization.characters,
+                  decoration: const InputDecoration(
+                    hintText: 'Promo / Coupon Code',
+                    isDense: true,
+                    contentPadding: EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: AppSpacing.xs),
+                  ),
+                ),
+              ),
+              const SizedBox(width: AppSpacing.xs),
+              KMButton(
+                label: 'Apply',
+                size: KMButtonSize.small,
+                variant: KMButtonVariant.secondary,
+                onPressed: _applyPromoCode,
+              ),
+            ],
+          ),
+          if (_appliedCouponCode != null) ...[
+            const SizedBox(height: AppSpacing.xs),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text('Coupon Applied ($_appliedCouponCode):', style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.primary)),
+                Text(discountStr, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.primary, fontWeight: FontWeight.bold)),
+              ],
+            ),
+          ],
           const SizedBox(height: AppSpacing.sm),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
