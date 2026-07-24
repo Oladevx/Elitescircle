@@ -13,6 +13,7 @@ import 'package:kingdom_mentor_app/features/auth/screens/verify_email_screen.dar
 import 'package:kingdom_mentor_app/features/dev/screens/style_guide_screen.dart';
 import 'package:kingdom_mentor_app/features/profiles/screens/mentor_profile_editor_screen.dart';
 import 'package:kingdom_mentor_app/features/profiles/screens/student_profile_screen.dart';
+import 'package:kingdom_mentor_app/features/programs/screens/mentor_programs_list_screen.dart';
 import 'package:kingdom_mentor_app/shared/layouts/admin_shell.dart';
 import 'package:kingdom_mentor_app/shared/layouts/mentor_shell.dart';
 import 'package:kingdom_mentor_app/shared/layouts/pending_verification_shell.dart';
@@ -190,11 +191,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: RouteNames.mentorPrograms,
-            builder: (context, state) => const PlaceholderFeatureScreen(
-              featureName: 'Program Management',
-              loopReference: 'Loop 10 (Programs CRUD)',
-              icon: Icons.auto_stories_rounded,
-            ),
+            builder: (context, state) => const MentorProgramsListScreen(),
           ),
           GoRoute(
             path: RouteNames.mentorCohorts,
