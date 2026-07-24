@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:kingdom_mentor_app/core/router/route_names.dart';
+import 'package:kingdom_mentor_app/features/admin/screens/admin_payouts_screen.dart';
 import 'package:kingdom_mentor_app/features/admin/screens/admin_user_management_screen.dart';
 import 'package:kingdom_mentor_app/features/admin/screens/admin_verification_queue_screen.dart';
 import 'package:kingdom_mentor_app/features/auth/screens/forgot_password_screen.dart';
@@ -13,6 +14,7 @@ import 'package:kingdom_mentor_app/features/auth/screens/verify_email_screen.dar
 import 'package:kingdom_mentor_app/features/dev/screens/style_guide_screen.dart';
 import 'package:kingdom_mentor_app/features/enrollments/screens/mentor_roster_screen.dart';
 import 'package:kingdom_mentor_app/features/enrollments/screens/student_my_programs_screen.dart';
+import 'package:kingdom_mentor_app/features/payouts/screens/mentor_payouts_screen.dart';
 import 'package:kingdom_mentor_app/features/profiles/screens/mentor_profile_editor_screen.dart';
 import 'package:kingdom_mentor_app/features/profiles/screens/student_profile_screen.dart';
 import 'package:kingdom_mentor_app/features/programs/screens/mentor_programs_list_screen.dart';
@@ -261,11 +263,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: RouteNames.mentorPayouts,
-            builder: (context, state) => const PlaceholderFeatureScreen(
-              featureName: 'Payouts & Earnings',
-              loopReference: 'Loop 15 (Payouts)',
-              icon: Icons.payments_rounded,
-            ),
+            builder: (context, state) => const MentorPayoutsScreen(),
           ),
           GoRoute(
             path: RouteNames.mentorAnalytics,
@@ -312,11 +310,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: RouteNames.adminPayments,
-            builder: (context, state) => const PlaceholderFeatureScreen(
-              featureName: 'Payment Transactions & Reconciliation',
-              loopReference: 'Loop 14 (Payment Reconciliation)',
-              icon: Icons.account_balance_rounded,
-            ),
+            builder: (context, state) => const AdminPayoutsScreen(),
           ),
           GoRoute(
             path: RouteNames.adminCommunity,

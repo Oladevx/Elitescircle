@@ -11,6 +11,7 @@ import {
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
 import { AdminService } from './admin.service';
 import { RejectVerificationDto, SuspendUserDto } from './dto/admin-action.dto';
+import { TriggerPayoutDto } from './dto/trigger-payout.dto';
 import { SupabaseJwtGuard } from '../auth/guards/supabase-jwt.guard';
 import { RolesGuard } from './guards/roles.guard';
 import { Roles } from './decorators/roles.decorator';
@@ -65,5 +66,19 @@ export class AdminController {
   @ApiOperation({ summary: 'Reinstate suspended user account' })
   async reinstateUser(@Req() req: any, @Param('id') userId: string) {
     return this.adminService.reinstateUser(req.user.sub, userId);
+  }
+
+  // ── Payout Endpoints (Loop 15) ──────────────────────────────────────────
+
+  @Get('payouts/balances')
+  @ApiOperation({ summary: 'List mentor payable balances, gross revenue, and platform fee breakdown' })
+  async getMentorPayableBalances() {
+    return this.adminService.getMentorPayableBalances();
+  }
+
+  @Post('payouts/trigger')
+  @ApiOperation({ summary: 'Manually trigger payout for a mentor' })
+  async triggerMentorPayout(@Req() req: any, @Body() dto: TriggerPayoutDto) {
+    return this.adminService.triggerMentorPayout(req.user.sub, dto);
   }
 }

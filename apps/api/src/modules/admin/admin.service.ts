@@ -7,6 +7,7 @@ import {
 import { ConfigService } from '@nestjs/config';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { RejectVerificationDto, SuspendUserDto } from './dto/admin-action.dto';
+import { TriggerPayoutDto } from './dto/trigger-payout.dto';
 
 @Injectable()
 export class AdminService {
@@ -171,5 +172,84 @@ export class AdminService {
 
     this.logger.log(`Admin ${adminId} reinstated user ${userId}`);
     return { success: true };
+  }
+
+  // ── Payouts & Mentor Split Methods (Loop 15) ────────────────────────────
+
+  async getMentorPayableBalances(): Promise<any[]> {
+    const { data: mentors, error: mentorError } = await this.supabase
+      .from('mentor_profiles')
+      .select('user_id, ministry_name, profiles(display_name, email)');
+
+    if (mentorError || !mentors) {
+      throw new BadRequestException(`Failed to fetch mentor balances: ${mentorError?.message}`);
+    }
+
+    const balances = [];
+    for (const mentor of mentors) {
+      const profile = Array.isArray(mentor.profiles) ? mentor.profiles[0] : mentor.profiles;
+      const { data: balanceData } = await this.supabase.rpc('get_mentor_payable_balance', {
+        p_mentor_id: mentor.user_id,
+      });
+
+      balances.push({
+        mentorId: mentor.user_id,
+        mentorName: profile?.display_name || 'Mentor',
+        email: profile?.email,
+        ministryName: mentor.ministry_name,
+        grossCents: balanceData?.grossCents || 0,
+        feesCents: balanceData?.feesCents || 0,
+        mentorEarnedCents: balanceData?.mentorEarnedCents || 0,
+        payoutsPaidCents: balanceData?.payoutsPaidCents || 0,
+        netBalanceCents: balanceData?.netBalanceCents || 0,
+      });
+    }
+
+    return balances;
+  }
+
+  async triggerMentorPayout(
+    adminId: string,
+    dto: TriggerPayoutDto,
+  ): Promise<{ success: boolean; data: any }> {
+    if (dto.amountCents <= 0) {
+      throw new BadRequestException('Payout amount must be greater than zero.');
+    }
+
+    const { data: payout, error } = await this.supabase
+      .from('payouts')
+      .insert({
+        mentor_id: dto.mentorId,
+        amount_cents: dto.amountCents,
+        currency: dto.currency || 'USD',
+        status: 'paid',
+        payout_method: dto.payoutMethod || 'manual',
+        reference_id: dto.referenceId || `po_ref_${Date.now()}`,
+        processed_by: adminId,
+        metadata: { notes: dto.notes || 'Admin manual payout trigger' },
+      })
+      .select()
+      .single();
+
+    if (error) {
+      throw new BadRequestException(`Failed to trigger payout: ${error.message}`);
+    }
+
+    // Record in audit logs
+    await this.supabase.from('audit_logs').insert({
+      actor_id: adminId,
+      action: 'TRIGGER_MENTOR_PAYOUT',
+      target_type: 'payouts',
+      target_id: payout.id,
+      metadata: {
+        mentorId: dto.mentorId,
+        amountCents: dto.amountCents,
+        currency: dto.currency || 'USD',
+        referenceId: payout.reference_id,
+      },
+    });
+
+    this.logger.log(`Admin ${adminId} triggered payout of ${dto.amountCents} cents for mentor ${dto.mentorId}`);
+    return { success: true, data: payout };
   }
 }
