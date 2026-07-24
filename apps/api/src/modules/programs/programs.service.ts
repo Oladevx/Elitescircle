@@ -9,6 +9,7 @@ import {
 import { ConfigService } from '@nestjs/config';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { CreateProgramDto, UpdateProgramDto, ProgramTypeEnum } from './dto/create-program.dto';
+import { CreateCohortScheduleDto, UpdateCohortScheduleDto } from './dto/create-cohort-schedule.dto';
 
 @Injectable()
 export class ProgramsService {
@@ -246,5 +247,140 @@ export class ProgramsService {
     }
 
     return data;
+  }
+
+  // ── Cohort Scheduling Methods (Loop 11) ─────────────────────────────────
+
+  async createCohortSchedule(
+    mentorId: string,
+    programId: string,
+    dto: CreateCohortScheduleDto,
+  ): Promise<any> {
+    const { data: program } = await this.supabase
+      .from('programs')
+      .select('mentor_id')
+      .eq('id', programId)
+      .single();
+
+    if (!program || program.mentor_id !== mentorId) {
+      throw new ForbiddenException('Permission denied.');
+    }
+
+    // Compute end_date by adding durationWeeks to startDate
+    const start = new Date(dto.startDate);
+    const end = new Date(start);
+    end.setDate(end.getDate() + dto.durationWeeks * 7);
+    const endDateStr = end.toISOString().split('T')[0];
+
+    const { data, error } = await this.supabase
+      .from('cohort_schedules')
+      .insert({
+        program_id: programId,
+        cohort_name: dto.cohortName,
+        start_date: dto.startDate,
+        end_date: endDateStr,
+        meeting_day_of_week: dto.meetingDayOfWeek,
+        meeting_start_time: dto.meetingStartTime,
+        meeting_end_time: dto.meetingEndTime,
+        timezone: dto.timezone,
+        max_capacity: dto.maxCapacity,
+      })
+      .select()
+      .single();
+
+    if (error) {
+      throw new BadRequestException(`Failed to create cohort schedule: ${error.message}`);
+    }
+
+    this.logger.log(`Mentor ${mentorId} created cohort schedule ${data.id} for program ${programId}`);
+    return data;
+  }
+
+  async updateCohortSchedule(
+    mentorId: string,
+    cohortId: string,
+    dto: UpdateCohortScheduleDto,
+  ): Promise<any> {
+    const { data: schedule } = await this.supabase
+      .from('cohort_schedules')
+      .select('*, programs(mentor_id)')
+      .eq('id', cohortId)
+      .single();
+
+    if (!schedule || schedule.programs?.mentor_id !== mentorId) {
+      throw new ForbiddenException('Permission denied.');
+    }
+
+    const updateData: any = {};
+    if (dto.cohortName !== undefined) updateData.cohort_name = dto.cohortName;
+    if (dto.meetingStartTime !== undefined) updateData.meeting_start_time = dto.meetingStartTime;
+    if (dto.meetingEndTime !== undefined) updateData.meeting_end_time = dto.meetingEndTime;
+    if (dto.meetingDayOfWeek !== undefined) updateData.meeting_day_of_week = dto.meetingDayOfWeek;
+    if (dto.timezone !== undefined) updateData.timezone = dto.timezone;
+
+    const { data, error } = await this.supabase
+      .from('cohort_schedules')
+      .update(updateData)
+      .eq('id', cohortId)
+      .select()
+      .single();
+
+    if (error) {
+      throw new BadRequestException(`Failed to update cohort schedule: ${error.message}`);
+    }
+
+    // Check if active enrollments exist -> emit COHORT_SCHEDULE_CHANGED domain event
+    const { data: activeEnrollments } = await this.supabase
+      .from('enrollments')
+      .select('student_id')
+      .eq('program_id', schedule.program_id)
+      .eq('status', 'active');
+
+    if (activeEnrollments && activeEnrollments.length > 0) {
+      const studentIds = activeEnrollments.map((e) => e.student_id);
+
+      await this.supabase.from('domain_events').insert({
+        event_type: 'COHORT_SCHEDULE_CHANGED',
+        aggregate_type: 'cohort_schedules',
+        aggregate_id: cohortId,
+        payload: {
+          programId: schedule.program_id,
+          cohortName: data.cohort_name,
+          oldSchedule: {
+            dayOfWeek: schedule.meeting_day_of_week,
+            startTime: schedule.meeting_start_time,
+            endTime: schedule.meeting_end_time,
+            timezone: schedule.timezone,
+          },
+          newSchedule: {
+            dayOfWeek: data.meeting_day_of_week,
+            startTime: data.meeting_start_time,
+            endTime: data.meeting_end_time,
+            timezone: data.timezone,
+          },
+          affectedStudentIds: studentIds,
+        },
+      });
+
+      this.logger.log(
+        `Emitted COHORT_SCHEDULE_CHANGED event for cohort ${cohortId} notifying ${studentIds.length} students.`,
+      );
+    }
+
+    return data;
+  }
+
+  async getCohortSchedules(programId: string): Promise<any[]> {
+    const { data, error } = await this.supabase
+      .from('cohort_schedules')
+      .select('*')
+      .eq('program_id', programId)
+      .order('start_date', { ascending: true });
+
+    if (error) {
+      throw new BadRequestException(`Failed to fetch cohort schedules: ${error.message}`);
+    }
+
+    return data || [];
   }
 }
