@@ -199,6 +199,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       fullWidth: true,
                     ),
                     const SizedBox(height: AppSpacing.lg),
+                    ECButton(
+                      label: 'Continue with Google',
+                      icon: Icons.g_mobiledata_rounded,
+                      variant: ECButtonVariant.ghost,
+                      fullWidth: true,
+                      onPressed: () {
+                        ref.read(authStateNotifierProvider.notifier).signInWithGoogle();
+                      },
+                    ),
+                    const SizedBox(height: AppSpacing.lg),
                     const ECDivider(label: 'Quick Demo Test Logins'),
                     const SizedBox(height: AppSpacing.sm),
                     Wrap(

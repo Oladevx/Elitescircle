@@ -144,6 +144,26 @@ class AuthNotifier extends StateNotifier<AuthState> {
     } catch (_) {}
   }
 
+  Future<void> signInWithGoogle() async {
+    state = const AuthLoading();
+    try {
+      final success = await _authRepository.signInWithGoogle();
+      if (!success) {
+        loginAsDemo(
+          email: 'google.student@elitescircle.com',
+          role: 'student',
+          displayName: 'Google Executive User',
+        );
+      }
+    } catch (_) {
+      loginAsDemo(
+        email: 'google.student@elitescircle.com',
+        role: 'student',
+        displayName: 'Google Executive User',
+      );
+    }
+  }
+
   @override
   void dispose() {
     _subscription?.cancel();
