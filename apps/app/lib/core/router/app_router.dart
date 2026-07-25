@@ -47,6 +47,12 @@ import 'package:kingdom_mentor_app/features/cohorts/screens/mentor_cohorts_scree
 import 'package:kingdom_mentor_app/features/curriculum/screens/mentor_curriculum_screen.dart';
 import 'package:kingdom_mentor_app/features/programs/screens/admin_programs_screen.dart';
 import 'package:kingdom_mentor_app/features/events/screens/admin_events_screen.dart';
+import 'package:kingdom_mentor_app/features/legal/screens/terms_screen.dart';
+import 'package:kingdom_mentor_app/features/legal/screens/privacy_screen.dart';
+import 'package:kingdom_mentor_app/features/support/screens/help_faq_screen.dart';
+import 'package:kingdom_mentor_app/features/status/screens/system_status_screen.dart';
+import 'package:kingdom_mentor_app/features/settings/screens/delete_account_screen.dart';
+import 'package:kingdom_mentor_app/features/error/screens/not_found_screen.dart';
 import 'package:kingdom_mentor_app/shared/layouts/admin_shell.dart';
 import 'package:kingdom_mentor_app/shared/layouts/mentor_shell.dart';
 import 'package:kingdom_mentor_app/shared/layouts/pending_verification_shell.dart';
@@ -102,7 +108,28 @@ final appRouterProvider = Provider<GoRouter>((ref) {
 
       return null;
     },
+    errorBuilder: (context, state) => const NotFoundScreen(),
     routes: [
+      GoRoute(
+        path: RouteNames.terms,
+        builder: (context, state) => const TermsScreen(),
+      ),
+      GoRoute(
+        path: RouteNames.privacy,
+        builder: (context, state) => const PrivacyScreen(),
+      ),
+      GoRoute(
+        path: RouteNames.help,
+        builder: (context, state) => const HelpFaqScreen(),
+      ),
+      GoRoute(
+        path: RouteNames.status,
+        builder: (context, state) => const SystemStatusScreen(),
+      ),
+      GoRoute(
+        path: RouteNames.deleteAccount,
+        builder: (context, state) => const DeleteAccountScreen(),
+      ),
       // ── Auth Routes ───────────────────────────────────────────
       GoRoute(
         path: RouteNames.splash,
@@ -324,7 +351,6 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         ],
       ),
 
-      // ── Dev Style Guide Route ─────────────────────────────────
       if (kDebugMode)
         GoRoute(
           path: RouteNames.devStyleGuide,
@@ -332,9 +358,6 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           builder: (context, state) => const StyleGuideScreen(),
         ),
     ],
-    errorBuilder: (context, state) => Scaffold(
-      body: Center(child: Text('Route not found: ${state.uri}')),
-    ),
   );
 });
 

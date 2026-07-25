@@ -53,6 +53,13 @@ abstract class RouteNames {
   static const String adminNotifications = '/admin/notifications';
   static const String adminSettings = '/admin/settings';
 
+  // ── Legal & Public ────────────────────────────────────────
+  static const String terms = '/terms';
+  static const String privacy = '/privacy';
+  static const String help = '/help';
+  static const String status = '/status';
+  static const String deleteAccount = '/settings/delete-account';
+
   // ── Dev ───────────────────────────────────────────────────
   static const String devStyleGuide = '/dev/style-guide';
 }
