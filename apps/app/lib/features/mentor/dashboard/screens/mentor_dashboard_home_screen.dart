@@ -7,7 +7,9 @@ class MentorDashboardHomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDesktop = MediaQuery.of(context).size.width > 900;
+    final screenWidth = MediaQuery.of(context).size.width;
+    final isDesktop = screenWidth > 900;
+    final isTablet = screenWidth > 600 && screenWidth <= 900;
 
     return Scaffold(
       appBar: AppBar(
@@ -21,39 +23,66 @@ class MentorDashboardHomeScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Welcome Back, Dr. Sarah Vance',
-                          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                                fontWeight: FontWeight.bold,
-                              ),
+                // Responsive Header Layout
+                if (isDesktop) ...[
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Welcome Back, Dr. Sarah Vance',
+                              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                            ),
+                            const SizedBox(height: 4),
+                            const Text('Here is your mentorship impact and upcoming session schedule for today.'),
+                          ],
                         ),
-                        const SizedBox(height: 4),
-                        const Text('Here is your mentorship impact and upcoming session schedule for today.'),
-                      ],
-                    ),
-                    ECButton(
-                      label: 'Create New Program',
-                      icon: Icons.add,
-                      onPressed: () {},
-                    ),
-                  ],
-                ),
+                      ),
+                      const SizedBox(width: AppSpacing.md),
+                      ECButton(
+                        label: 'Create New Program',
+                        icon: Icons.add,
+                        onPressed: () {},
+                      ),
+                    ],
+                  ),
+                ] else ...[
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Welcome Back, Dr. Sarah Vance',
+                        style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                              fontWeight: FontWeight.bold,
+                            ),
+                      ),
+                      const SizedBox(height: 4),
+                      const Text('Here is your mentorship impact and upcoming session schedule for today.'),
+                      const SizedBox(height: AppSpacing.md),
+                      ECButton(
+                        label: 'Create New Program',
+                        icon: Icons.add,
+                        fullWidth: true,
+                        onPressed: () {},
+                      ),
+                    ],
+                  ),
+                ],
                 const SizedBox(height: AppSpacing.xl),
 
-                // Metrics Grid
+                // Responsive Metrics Grid
                 GridView.count(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
-                  crossAxisCount: isDesktop ? 4 : 2,
+                  crossAxisCount: isDesktop ? 4 : (isTablet ? 2 : 1),
                   crossAxisSpacing: AppSpacing.md,
                   mainAxisSpacing: AppSpacing.md,
-                  childAspectRatio: isDesktop ? 1.8 : 1.4,
+                  childAspectRatio: isDesktop ? 1.8 : (isTablet ? 1.8 : 2.5),
                   children: [
                     _buildMetricCard(context, 'Net Revenue', '\$14,850', Icons.payments_rounded, Colors.green),
                     _buildMetricCard(context, 'Active Students', '48 Students', Icons.groups_rounded, Colors.blue),
@@ -87,21 +116,31 @@ class MentorDashboardHomeScreen extends StatelessWidget {
                         leading: const CircleAvatar(backgroundColor: Colors.purple, child: Icon(Icons.video_camera_front, color: Colors.white)),
                         title: const Text('Kingdom Executive Leadership Cohort Q&A', style: TextStyle(fontWeight: FontWeight.bold)),
                         subtitle: const Text('Today at 4:00 PM • 14 Enrolled Students'),
-                        trailing: ECButton(
-                          label: 'Start Live Jitsi Session',
-                          size: ECButtonSize.small,
-                          onPressed: () {},
-                        ),
+                        trailing: isDesktop
+                            ? ECButton(
+                                label: 'Start Live Jitsi Session',
+                                size: ECButtonSize.small,
+                                onPressed: () {},
+                              )
+                            : IconButton(
+                                icon: const Icon(Icons.video_camera_front_rounded, color: Colors.purple),
+                                onPressed: () {},
+                              ),
                       ),
                       const Divider(height: 1),
                       ListTile(
                         leading: const CircleAvatar(backgroundColor: Colors.blue, child: Icon(Icons.person, color: Colors.white)),
                         title: const Text('1-on-1 Strategy Session with David K.', style: TextStyle(fontWeight: FontWeight.bold)),
                         subtitle: const Text('Tomorrow at 10:00 AM • 1-on-1 Booking'),
-                        trailing: OutlinedButton(
-                          onPressed: () {},
-                          child: const Text('View Booking'),
-                        ),
+                        trailing: isDesktop
+                            ? OutlinedButton(
+                                onPressed: () {},
+                                child: const Text('View Booking'),
+                              )
+                            : IconButton(
+                                icon: const Icon(Icons.chevron_right_rounded),
+                                onPressed: () {},
+                              ),
                       ),
                     ],
                   ),

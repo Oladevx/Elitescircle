@@ -24,15 +24,15 @@ class StudentShell extends ConsumerWidget {
   ];
 
   static const _allDestinations = [
-    (RouteNames.studentHome, 'Home', Icons.home_outlined),
-    (RouteNames.studentMentors, 'Find Mentors', Icons.people_outline),
-    (RouteNames.studentPrograms, 'My Programs', Icons.school_outlined),
-    (RouteNames.studentPrayerRoom, 'Prayer Room', Icons.volunteer_activism_outlined),
-    (RouteNames.studentBookings, 'My Consultations', Icons.calendar_month_outlined),
-    (RouteNames.studentStore, 'Digital Store', Icons.storefront_outlined),
-    (RouteNames.studentEvents, 'Events', Icons.event_outlined),
-    (RouteNames.studentNotifications, 'Notifications', Icons.notifications_outlined),
-    (RouteNames.studentProfile, 'My Profile', Icons.person_outline),
+    (RouteNames.studentHome, 'Home', Icons.home_outlined, Icons.home_rounded),
+    (RouteNames.studentMentors, 'Find Mentors', Icons.people_outline, Icons.people_rounded),
+    (RouteNames.studentPrograms, 'My Programs', Icons.school_outlined, Icons.school_rounded),
+    (RouteNames.studentPrayerRoom, 'Prayer Room', Icons.volunteer_activism_outlined, Icons.volunteer_activism_rounded),
+    (RouteNames.studentBookings, 'My Consultations', Icons.calendar_month_outlined, Icons.calendar_month_rounded),
+    (RouteNames.studentStore, 'Digital Store', Icons.storefront_outlined, Icons.storefront_rounded),
+    (RouteNames.studentEvents, 'Events', Icons.event_outlined, Icons.event_rounded),
+    (RouteNames.studentNotifications, 'Notifications', Icons.notifications_outlined, Icons.notifications_rounded),
+    (RouteNames.studentProfile, 'My Profile', Icons.person_outline, Icons.person_rounded),
   ];
 
   int _calculateSelectedIndex(BuildContext context) {
@@ -41,20 +41,15 @@ class StudentShell extends ConsumerWidget {
     return index < 0 ? 0 : index;
   }
 
-  int _calculateDesktopIndex(BuildContext context) {
-    final location = GoRouterState.of(context).matchedLocation;
-    final index = _allDestinations.indexWhere((d) => location.startsWith(d.$1));
-    return index < 0 ? 0 : index;
-  }
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final user = ref.watch(currentUserProvider);
+    final location = GoRouterState.of(context).matchedLocation;
 
     return ResponsiveLayout(
       mobile: Scaffold(
-        body: child,
+        body: SafeArea(child: child),
         bottomNavigationBar: NavigationBar(
           selectedIndex: _calculateSelectedIndex(context),
           onDestinationSelected: (index) {
@@ -74,84 +69,99 @@ class StudentShell extends ConsumerWidget {
       desktop: Scaffold(
         body: Row(
           children: [
-            LayoutBuilder(
-              builder: (context, constraints) {
-                return SingleChildScrollView(
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(minHeight: constraints.maxHeight),
-                    child: IntrinsicHeight(
-                      child: NavigationRail(
-                        selectedIndex: _calculateDesktopIndex(context),
-                        onDestinationSelected: (index) {
-                          context.go(_allDestinations[index].$1);
-                        },
-                        extended: true,
-                        minExtendedWidth: 200,
-                        leading: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
-                          child: Row(
-                            children: [
-                              Icon(Icons.church_rounded, color: theme.colorScheme.primary, size: 28),
-                              const SizedBox(width: AppSpacing.sm),
-                              Text(
-                                'ElitesCircle',
-                                style: theme.textTheme.titleMedium?.copyWith(
-                                  color: theme.colorScheme.primary,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                            ],
+            Container(
+              width: 240,
+              color: theme.colorScheme.surfaceContainerLow,
+              child: Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.all(AppSpacing.lg),
+                    child: Row(
+                      children: [
+                        Icon(Icons.church_rounded, color: theme.colorScheme.primary, size: 28),
+                        const SizedBox(width: AppSpacing.sm),
+                        Text(
+                          'ElitesCircle',
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            color: theme.colorScheme.primary,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
-                        trailing: Padding(
-                          padding: const EdgeInsets.all(AppSpacing.md),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              const Divider(),
-                              Row(
-                                children: [
-                                  CircleAvatar(
-                                    radius: 14,
-                                    backgroundColor: theme.colorScheme.primaryContainer,
-                                    child: Text(
-                                      user?.email?.substring(0, 1).toUpperCase() ?? 'S',
-                                      style: const TextStyle(fontSize: 12),
-                                    ),
-                                  ),
-                                  const SizedBox(width: AppSpacing.xs),
-                                  Expanded(
-                                    child: Text(
-                                      user?.email ?? 'Student',
-                                      overflow: TextOverflow.ellipsis,
-                                      style: theme.textTheme.bodySmall?.copyWith(fontSize: 11),
-                                    ),
-                                  ),
-                                  IconButton(
-                                    icon: const Icon(Icons.logout_rounded, size: 16),
-                                    onPressed: () => ref.read(authStateNotifierProvider.notifier).signOut(),
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ),
-                        destinations: _allDestinations
-                            .map(
-                              (d) => NavigationRailDestination(
-                                icon: Icon(d.$3),
-                                label: Text(d.$2),
-                              ),
-                            )
-                            .toList(),
-                      ),
+                      ],
                     ),
                   ),
-                );
-              },
+                  const Divider(height: 1),
+
+                  Expanded(
+                    child: ListView.builder(
+                      padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+                      itemCount: _allDestinations.length,
+                      itemBuilder: (context, index) {
+                        final item = _allDestinations[index];
+                        final isSelected = location.startsWith(item.$1);
+
+                        return Container(
+                          margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                          decoration: BoxDecoration(
+                            color: isSelected ? theme.colorScheme.primaryContainer : Colors.transparent,
+                            borderRadius: BorderRadius.circular(AppRadius.sm),
+                          ),
+                          child: ListTile(
+                            dense: true,
+                            leading: Icon(
+                              isSelected ? item.$4 : item.$3,
+                              color: isSelected ? theme.colorScheme.onPrimaryContainer : theme.colorScheme.onSurfaceVariant,
+                              size: 20,
+                            ),
+                            title: Text(
+                              item.$2,
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                                color: isSelected ? theme.colorScheme.onPrimaryContainer : theme.colorScheme.onSurface,
+                              ),
+                            ),
+                            onTap: () => context.go(item.$1),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+
+                  const Divider(height: 1),
+                  Padding(
+                    padding: const EdgeInsets.all(AppSpacing.md),
+                    child: Row(
+                      children: [
+                        CircleAvatar(
+                          radius: 16,
+                          backgroundColor: theme.colorScheme.primaryContainer,
+                          child: Text(
+                            user?.email?.substring(0, 1).toUpperCase() ?? 'S',
+                            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                          ),
+                        ),
+                        const SizedBox(width: AppSpacing.sm),
+                        Expanded(
+                          child: Text(
+                            user?.email ?? 'Student',
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.bodySmall?.copyWith(fontSize: 11),
+                          ),
+                        ),
+                        IconButton(
+                          icon: const Icon(Icons.logout_rounded, size: 18),
+                          tooltip: 'Sign Out',
+                          onPressed: () => ref.read(authStateNotifierProvider.notifier).signOut(),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
             const VerticalDivider(width: 1, thickness: 1),
-            Expanded(child: child),
+            Expanded(child: SafeArea(child: child)),
           ],
         ),
       ),
