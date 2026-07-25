@@ -81,21 +81,6 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       final auth = ref.read(authStateNotifierProvider);
       final loc = state.matchedLocation;
 
-      // Dynamic SEO Title Updater for Browser Tabs & Search Engines
-      String title = 'ElitesCircle — Kingdom Leadership Platform';
-      if (loc == '/landing') title = 'ElitesCircle — Sovereign Marketplace Governance';
-      else if (loc == '/landing/about') title = 'ElitesCircle — About & Pastoral Governance';
-      else if (loc == '/landing/pricing') title = 'ElitesCircle — Membership & Pricing';
-      else if (loc == '/landing/mentors') title = 'ElitesCircle — Verified Faculty Directory';
-      else if (loc == '/landing/contact') title = 'ElitesCircle — Executive Support Concierge';
-      else if (loc.startsWith('/student')) title = 'ElitesCircle — Student Portal';
-      else if (loc.startsWith('/mentor')) title = 'ElitesCircle — Mentor Console';
-      else if (loc.startsWith('/admin')) title = 'ElitesCircle — Admin Command Center';
-
-      SystemChrome.setApplicationSwitcherDescription(
-        ApplicationSwitcherDescription(label: title, primaryColor: 0xFF7C3AED),
-      );
-
       final isPublicLanding = loc.startsWith('/landing');
 
       final isAuthRoute = loc == RouteNames.login ||

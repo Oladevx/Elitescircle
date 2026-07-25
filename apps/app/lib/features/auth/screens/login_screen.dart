@@ -187,7 +187,15 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
                                   ),
                                   child: ClipRRect(
                                     borderRadius: BorderRadius.circular(20),
-                                    child: Image.asset('assets/images/logo.png', width: 72, height: 72, fit: BoxFit.cover),
+                                    child: Image.asset(
+                                      'assets/images/logo.png',
+                                      width: 72, height: 72,
+                                      fit: BoxFit.cover,
+                                      errorBuilder: (_, __, ___) => Container(
+                                        color: const Color(0xFF7C3AED),
+                                        child: const Icon(Icons.shield_rounded, color: Colors.white, size: 36),
+                                      ),
+                                    ),
                                   ),
                                 ),
                                 const SizedBox(height: 16),
