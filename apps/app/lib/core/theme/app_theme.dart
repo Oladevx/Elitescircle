@@ -89,66 +89,63 @@ abstract class AppTheme {
 
     final textTheme = TextTheme(
       displayLarge: GoogleFonts.plusJakartaSans(
-        fontSize: 48, fontWeight: FontWeight.w800, letterSpacing: -1.0,
+        fontSize: 48, fontWeight: FontWeight.w800, letterSpacing: -1.2, height: 1.1,
         color: isLight ? onBackgroundLight : onBackgroundDark,
       ),
       displayMedium: GoogleFonts.plusJakartaSans(
-        fontSize: 36, fontWeight: FontWeight.w700, letterSpacing: -0.8,
+        fontSize: 36, fontWeight: FontWeight.w700, letterSpacing: -0.9, height: 1.15,
         color: isLight ? onBackgroundLight : onBackgroundDark,
       ),
       displaySmall: GoogleFonts.plusJakartaSans(
-        fontSize: 30, fontWeight: FontWeight.w700, letterSpacing: -0.6,
+        fontSize: 30, fontWeight: FontWeight.w700, letterSpacing: -0.7, height: 1.2,
         color: isLight ? onBackgroundLight : onBackgroundDark,
       ),
       headlineLarge: GoogleFonts.plusJakartaSans(
-        fontSize: 28, fontWeight: FontWeight.w700, letterSpacing: -0.5,
+        fontSize: 26, fontWeight: FontWeight.w700, letterSpacing: -0.5, height: 1.25,
         color: isLight ? onBackgroundLight : onBackgroundDark,
       ),
       headlineMedium: GoogleFonts.plusJakartaSans(
-        fontSize: 22, fontWeight: FontWeight.w600, letterSpacing: -0.3,
+        fontSize: 22, fontWeight: FontWeight.w700, letterSpacing: -0.4, height: 1.3,
         color: isLight ? onBackgroundLight : onBackgroundDark,
       ),
       headlineSmall: GoogleFonts.plusJakartaSans(
-        fontSize: 18, fontWeight: FontWeight.w600, letterSpacing: -0.2,
+        fontSize: 18, fontWeight: FontWeight.w600, letterSpacing: -0.3, height: 1.35,
         color: isLight ? onBackgroundLight : onBackgroundDark,
       ),
-      titleLarge: GoogleFonts.inter(
-        fontSize: 18, fontWeight: FontWeight.w600,
+      titleLarge: GoogleFonts.plusJakartaSans(
+        fontSize: 18, fontWeight: FontWeight.w700, letterSpacing: -0.2, height: 1.35,
         color: isLight ? onBackgroundLight : onBackgroundDark,
       ),
-      titleMedium: GoogleFonts.inter(
-        fontSize: 16, fontWeight: FontWeight.w500,
+      titleMedium: GoogleFonts.plusJakartaSans(
+        fontSize: 16, fontWeight: FontWeight.w600, letterSpacing: -0.1, height: 1.4,
         color: isLight ? onBackgroundLight : onBackgroundDark,
       ),
-      titleSmall: GoogleFonts.inter(
-        fontSize: 14, fontWeight: FontWeight.w500,
+      titleSmall: GoogleFonts.plusJakartaSans(
+        fontSize: 14, fontWeight: FontWeight.w600, letterSpacing: 0.0, height: 1.4,
         color: isLight ? onSurfaceLight : onSurfaceDark,
       ),
       bodyLarge: GoogleFonts.inter(
-        fontSize: 16, fontWeight: FontWeight.w400,
+        fontSize: 16, fontWeight: FontWeight.w400, letterSpacing: 0.0, height: 1.5,
         color: isLight ? onBackgroundLight : onBackgroundDark,
       ),
       bodyMedium: GoogleFonts.inter(
-        fontSize: 14, fontWeight: FontWeight.w400,
-        color: isLight ? onSurfaceLight : onSurfaceDark,
+        fontSize: 14, fontWeight: FontWeight.w400, letterSpacing: 0.0, height: 1.5,
+        color: isLight ? const Color(0xFF475569) : const Color(0xFF94A3B8),
       ),
       bodySmall: GoogleFonts.inter(
-        fontSize: 12, fontWeight: FontWeight.w400,
-        color: isLight ? onSurfaceLight : onSurfaceDark,
+        fontSize: 12, fontWeight: FontWeight.w400, letterSpacing: 0.1, height: 1.45,
+        color: isLight ? const Color(0xFF64748B) : const Color(0xFF64748B),
       ),
       labelLarge: GoogleFonts.inter(
-        fontSize: 14, fontWeight: FontWeight.w500,
-        letterSpacing: 0.1,
+        fontSize: 14, fontWeight: FontWeight.w600, letterSpacing: 0.2, height: 1.2,
         color: isLight ? onBackgroundLight : onBackgroundDark,
       ),
       labelMedium: GoogleFonts.inter(
-        fontSize: 12, fontWeight: FontWeight.w500,
-        letterSpacing: 0.5,
+        fontSize: 12, fontWeight: FontWeight.w600, letterSpacing: 0.4, height: 1.2,
         color: isLight ? onSurfaceLight : onSurfaceDark,
       ),
       labelSmall: GoogleFonts.inter(
-        fontSize: 11, fontWeight: FontWeight.w500,
-        letterSpacing: 0.5,
+        fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 0.8, height: 1.2,
         color: isLight ? onSurfaceLight : onSurfaceDark,
       ),
     );
