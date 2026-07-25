@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:elites_circle_app/core/theme/app_theme.dart';
-import 'package:elites_circle_app/shared/widgets/ec_glass_card.dart';
 
 class NavDestinationItem {
   const NavDestinationItem({
@@ -19,7 +19,7 @@ class NavDestinationItem {
   final String? sectionHeader;
 }
 
-/// Linear-Style 2026 Sleek Desktop Navigation Sidebar Component
+/// Premium 2026 desktop navigation sidebar — Royal Purple + Kingdom Gold.
 class AppNavigationSidebar extends StatelessWidget {
   const AppNavigationSidebar({
     required this.destinations,
@@ -41,138 +41,92 @@ class AppNavigationSidebar extends StatelessWidget {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final location = GoRouterState.of(context).matchedLocation;
+    final primary = isDark ? AppTheme.primaryDark : AppTheme.primaryLight;
+    final sidebarBorder = isDark ? AppTheme.dividerDark : AppTheme.dividerLight;
+    final initial = userEmail.isNotEmpty ? userEmail[0].toUpperCase() : 'U';
 
     return Container(
-      width: 260,
-      decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF0D0E14) : const Color(0xFFF1F5F9),
-        border: Border(
-          right: BorderSide(
-            color: isDark ? const Color(0xFF1E202E) : const Color(0xFFE2E8F0),
-            width: 1,
-          ),
-        ),
-      ),
+      width: 240,
+      color: isDark ? const Color(0xFF0A0714) : const Color(0xFFFAF8FF),
       child: Column(
         children: [
-          // ── Brand Header ─────────────────────────────────────
-          Padding(
-            padding: const EdgeInsets.all(AppSpacing.lg),
+          // ── Brand Header ─────────────────────────────────────────
+          Container(
+            height: 56,
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            decoration: BoxDecoration(
+              border: Border(bottom: BorderSide(color: sidebarBorder, width: 0.5)),
+            ),
             child: Row(
               children: [
                 Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: theme.colorScheme.primary.withValues(alpha: 0.12),
-                    borderRadius: BorderRadius.circular(AppRadius.sm),
-                  ),
-                  child: Icon(Icons.workspace_premium_rounded, color: theme.colorScheme.primary, size: 22),
+                  width: 28, height: 28,
+                  decoration: BoxDecoration(gradient: AppGradients.royalPurple, borderRadius: BorderRadius.circular(7)),
+                  child: const Icon(Icons.brightness_high_rounded, color: Colors.white, size: 15),
                 ),
-                const SizedBox(width: AppSpacing.sm),
+                const SizedBox(width: 8),
                 Expanded(
                   child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        portalTitle,
-                        style: theme.textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: -0.3,
-                        ),
-                      ),
-                      Text(
-                        portalBadge,
-                        style: theme.textTheme.labelSmall?.copyWith(
-                          color: theme.colorScheme.primary,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 10,
-                        ),
-                      ),
+                      Text(portalTitle, style: GoogleFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w700, letterSpacing: -0.3, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                     ],
                   ),
+                ),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                  decoration: BoxDecoration(gradient: AppGradients.electricPurple, borderRadius: BorderRadius.circular(AppRadius.full)),
+                  child: Text(portalBadge, style: GoogleFonts.inter(fontSize: 9, fontWeight: FontWeight.w600, color: Colors.white, letterSpacing: 0.3)),
                 ),
               ],
             ),
           ),
-          const Divider(height: 1),
 
-          // ── Navigation Items List ─────────────────────────────
+          // ── Nav Items ────────────────────────────────────────────
           Expanded(
             child: ListView.builder(
-              padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm, horizontal: AppSpacing.md),
+              padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
               itemCount: destinations.length,
               itemBuilder: (context, index) {
                 final item = destinations[index];
                 final isSelected = location.startsWith(item.route);
-
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    if (item.sectionHeader != null) ...[
+                    if (item.sectionHeader != null)
                       Padding(
-                        padding: const EdgeInsets.only(left: 12, top: 16, bottom: 6),
-                        child: Text(
-                          item.sectionHeader!.toUpperCase(),
-                          style: theme.textTheme.labelSmall?.copyWith(
-                            color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.6),
-                            fontWeight: FontWeight.bold,
-                            letterSpacing: 0.8,
-                          ),
+                        padding: const EdgeInsets.fromLTRB(10, 14, 10, 4),
+                        child: Text(item.sectionHeader!.toUpperCase(),
+                          style: GoogleFonts.inter(fontSize: 9, fontWeight: FontWeight.w600, letterSpacing: 0.9,
+                            color: primary.withValues(alpha: 0.7)),
                         ),
                       ),
-                    ],
-                    Container(
-                      margin: const EdgeInsets.symmetric(vertical: 2),
-                      child: Material(
-                        color: Colors.transparent,
-                        child: InkWell(
-                          borderRadius: BorderRadius.circular(AppRadius.sm),
-                          onTap: () => context.go(item.route),
-                          hoverColor: theme.colorScheme.primary.withValues(alpha: 0.06),
-                          child: AnimatedContainer(
-                            duration: const Duration(milliseconds: 150),
-                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                            decoration: BoxDecoration(
-                              color: isSelected
-                                  ? theme.colorScheme.primary.withValues(alpha: isDark ? 0.16 : 0.10)
-                                  : Colors.transparent,
-                              borderRadius: BorderRadius.circular(AppRadius.sm),
-                              border: isSelected
-                                  ? Border.all(color: theme.colorScheme.primary.withValues(alpha: 0.3), width: 1)
-                                  : null,
-                            ),
-                            child: Row(
-                              children: [
-                                Icon(
-                                  isSelected ? item.selectedIcon : item.icon,
-                                  size: 18,
-                                  color: isSelected
-                                      ? theme.colorScheme.primary
-                                      : theme.colorScheme.onSurfaceVariant,
+                    AnimatedContainer(
+                      duration: const Duration(milliseconds: 150),
+                      margin: const EdgeInsets.only(bottom: 1),
+                      decoration: BoxDecoration(
+                        color: isSelected ? primary.withValues(alpha: isDark ? 0.15 : 0.08) : Colors.transparent,
+                        borderRadius: BorderRadius.circular(AppRadius.md),
+                      ),
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(AppRadius.md),
+                        hoverColor: primary.withValues(alpha: 0.06),
+                        onTap: () => context.go(item.route),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                          child: Row(
+                            children: [
+                              Icon(isSelected ? item.selectedIcon : item.icon, size: 17,
+                                color: isSelected ? primary : (isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: Text(item.label, style: GoogleFonts.inter(fontSize: 13,
+                                  fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
+                                  color: isSelected ? (isDark ? Colors.white : AppTheme.onBackgroundLight) : (isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                                 ),
-                                const SizedBox(width: AppSpacing.md),
-                                Expanded(
-                                  child: Text(
-                                    item.label,
-                                    style: theme.textTheme.bodyMedium?.copyWith(
-                                      color: isSelected
-                                          ? theme.colorScheme.primary
-                                          : theme.colorScheme.onSurface,
-                                      fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-                                    ),
-                                  ),
-                                ),
-                                if (isSelected)
-                                  Container(
-                                    width: 6,
-                                    height: 6,
-                                    decoration: BoxDecoration(
-                                      color: theme.colorScheme.primary,
-                                      shape: BoxShape.circle,
-                                    ),
-                                  ),
-                              ],
-                            ),
+                              ),
+                            ],
                           ),
                         ),
                       ),
@@ -183,47 +137,37 @@ class AppNavigationSidebar extends StatelessWidget {
             ),
           ),
 
-          // ── Footer Profile & Sign Out Card ───────────────────
-          const Divider(height: 1),
-          Padding(
-            padding: const EdgeInsets.all(AppSpacing.md),
-            child: ECGlassCard(
-              padding: const EdgeInsets.all(AppSpacing.sm),
-              child: Row(
-                children: [
-                  CircleAvatar(
-                    radius: 16,
-                    backgroundColor: theme.colorScheme.primary,
-                    child: Text(
-                      userEmail.isNotEmpty ? userEmail[0].toUpperCase() : 'U',
-                      style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12),
-                    ),
-                  ),
-                  const SizedBox(width: AppSpacing.sm),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          userEmail,
-                          style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold),
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                        Text(
-                          'Online',
-                          style: theme.textTheme.labelSmall?.copyWith(color: const Color(0xFF10B981), fontSize: 10),
-                        ),
-                      ],
-                    ),
-                  ),
-                  IconButton(
-                    icon: const Icon(Icons.logout_rounded, size: 18),
-                    tooltip: 'Sign Out',
-                    onPressed: onSignOut,
-                  ),
-                ],
-              ),
+          // ── Footer ───────────────────────────────────────────────
+          Container(
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(border: Border(top: BorderSide(color: sidebarBorder, width: 0.5))),
+            child: Row(
+              children: [
+                Container(
+                  width: 30, height: 30,
+                  decoration: BoxDecoration(gradient: AppGradients.electricPurple, borderRadius: BorderRadius.circular(AppRadius.sm)),
+                  child: Center(child: Text(initial, style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w700, color: Colors.white))),
+                ),
+                const SizedBox(width: 8),
+                Expanded(child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(userEmail, overflow: TextOverflow.ellipsis, style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w500, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                    const SizedBox(height: 1),
+                    Row(children: [
+                      Container(width: 6, height: 6, decoration: const BoxDecoration(color: Color(0xFF34D399), shape: BoxShape.circle)),
+                      const SizedBox(width: 4),
+                      Text('Online', style: GoogleFonts.inter(fontSize: 10, color: const Color(0xFF34D399), fontWeight: FontWeight.w500)),
+                    ]),
+                  ],
+                )),
+                IconButton(
+                  icon: Icon(Icons.logout_rounded, size: 16, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight),
+                  tooltip: 'Sign Out', onPressed: onSignOut,
+                  constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+                  padding: EdgeInsets.zero,
+                ),
+              ],
             ),
           ),
         ],

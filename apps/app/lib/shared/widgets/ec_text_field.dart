@@ -13,6 +13,7 @@ class ECTextField extends StatefulWidget {
     this.keyboardType,
     this.textInputAction,
     this.onChanged,
+    this.onFieldSubmitted,
     this.validator,
     this.prefixIcon,
     this.suffixIcon,
@@ -31,6 +32,7 @@ class ECTextField extends StatefulWidget {
   final TextInputType? keyboardType;
   final TextInputAction? textInputAction;
   final ValueChanged<String>? onChanged;
+  final ValueChanged<String>? onFieldSubmitted;
   final FormFieldValidator<String>? validator;
   final Widget? prefixIcon;
   final Widget? suffixIcon;
@@ -107,6 +109,7 @@ class _ECTextFieldState extends State<ECTextField> {
           keyboardType: widget.keyboardType,
           textInputAction: widget.textInputAction,
           onChanged: widget.onChanged,
+          onFieldSubmitted: widget.onFieldSubmitted,
           validator: widget.validator,
           maxLines: widget.obscureText ? 1 : widget.maxLines,
           enabled: widget.enabled,
