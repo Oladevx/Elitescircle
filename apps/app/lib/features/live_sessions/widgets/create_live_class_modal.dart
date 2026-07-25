@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:elites_circle_app/core/theme/app_theme.dart';
 import 'package:elites_circle_app/shared/widgets/ec_badge.dart';
 import 'package:elites_circle_app/shared/widgets/ec_button.dart';
-import 'package:elites_circle_app/shared/widgets/ec_glass_card.dart';
 import 'package:elites_circle_app/shared/widgets/ec_snackbar.dart';
 import 'package:elites_circle_app/shared/widgets/ec_text_field.dart';
 
-/// 2026 White-Labeled Mentor "Create Live Class" Dialog
+/// 2026 White-Labeled Mentor "Create Live Class" Modal — Royal Purple & Kingdom Gold.
 class CreateLiveClassModal extends StatefulWidget {
   const CreateLiveClassModal({super.key});
 
@@ -51,15 +51,16 @@ class _CreateLiveClassModalState extends State<CreateLiveClassModal> {
     }
 
     setState(() => _isSubmitting = true);
-    await Future.delayed(const Duration(milliseconds: 1200));
+    await Future.delayed(const Duration(milliseconds: 900));
 
     if (mounted) {
       setState(() => _isSubmitting = false);
       Navigator.of(context).pop();
-
       ECSnackbar.show(
         context,
-        message: '⚡ Executive Live Studio Launched! Inviting enrolled students in $_selectedCohort...',
+        message: _isInstantLaunch
+            ? 'Live Jitsi Room Launched! Broadcasting notification to $_selectedCohort.'
+            : 'Live Session Scheduled for $_selectedCohort.',
         type: ECSnackbarType.success,
       );
     }
@@ -68,135 +69,135 @@ class _CreateLiveClassModalState extends State<CreateLiveClassModal> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    const emeraldColor = Color(0xFF10B981);
+    final isDark = theme.brightness == Brightness.dark;
+    final primary = isDark ? AppTheme.primaryDark : AppTheme.primaryLight;
 
     return Dialog(
       backgroundColor: Colors.transparent,
-      insetPadding: const EdgeInsets.all(AppSpacing.md),
+      insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
       child: Container(
-        constraints: const BoxConstraints(maxWidth: 520),
-        child: ECGlassCard(
-          padding: const EdgeInsets.all(AppSpacing.xl),
+        constraints: const BoxConstraints(maxWidth: 480),
+        decoration: BoxDecoration(
+          color: isDark ? const Color(0xFF120E22) : Colors.white,
+          borderRadius: BorderRadius.circular(AppRadius.xl),
+          border: Border.all(color: isDark ? AppTheme.dividerDark : AppTheme.dividerLight),
+          boxShadow: [
+            BoxShadow(color: Colors.black.withValues(alpha: 0.4), blurRadius: 40, offset: const Offset(0, 16)),
+          ],
+        ),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
           child: Column(
             mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // ── Header ──────────────────────────────────────────
+              // Header
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Row(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.all(8),
-                        decoration: BoxDecoration(
-                          color: emeraldColor.withValues(alpha: 0.12),
-                          borderRadius: BorderRadius.circular(AppRadius.sm),
-                        ),
-                        child: const Icon(Icons.video_call_rounded, color: emeraldColor, size: 22),
-                      ),
-                      const SizedBox(width: AppSpacing.sm),
-                      Text(
-                        'Create Live Class',
-                        style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
-                      ),
-                    ],
+                  Container(
+                    width: 40, height: 40,
+                    decoration: BoxDecoration(gradient: AppGradients.royalPurple, borderRadius: BorderRadius.circular(AppRadius.md)),
+                    child: const Icon(Icons.video_call_rounded, color: Colors.white, size: 22),
                   ),
-                  const ECBadge(label: 'MENTOR STUDIO', variant: ECBadgeVariant.success),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('Create Live Session', style: GoogleFonts.plusJakartaSans(fontSize: 18, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                        Text('Instant HD video room powered by Jitsi', style: GoogleFonts.inter(fontSize: 12, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                      ],
+                    ),
+                  ),
+                  IconButton(
+                    icon: Icon(Icons.close_rounded, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight),
+                    onPressed: () => Navigator.of(context).pop(),
+                  ),
                 ],
               ),
-              const SizedBox(height: AppSpacing.lg),
+              const SizedBox(height: 20),
 
-              // ── Inputs ──────────────────────────────────────────
+              // Title
               ECTextField(
                 controller: _titleController,
-                label: 'Class / Session Title',
-                hint: 'e.g. Kingdom Marketplace Strategy Q&A',
+                label: 'Session Title',
+                hint: 'e.g. Kingdom Economics & Wealth Strategy',
               ),
-              const SizedBox(height: AppSpacing.md),
+              const SizedBox(height: 14),
 
-              Text('Target Cohort / Student Group:', style: theme.textTheme.labelMedium?.copyWith(fontWeight: FontWeight.bold)),
-              const SizedBox(height: AppSpacing.xs),
+              // Description
+              ECTextField(
+                controller: _descriptionController,
+                label: 'Session Description / Agenda',
+                hint: 'Brief summary of what will be discussed...',
+                maxLines: 2,
+              ),
+              const SizedBox(height: 14),
+
+              // Cohort Selector
+              Text('Target Cohort', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+              const SizedBox(height: 6),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 decoration: BoxDecoration(
-                  color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.4),
-                  borderRadius: BorderRadius.circular(AppRadius.sm),
-                  border: Border.all(color: theme.colorScheme.outline.withValues(alpha: 0.3)),
+                  color: isDark ? AppTheme.surfaceDark : AppTheme.surfaceLight,
+                  borderRadius: BorderRadius.circular(AppRadius.md),
+                  border: Border.all(color: isDark ? AppTheme.dividerDark : AppTheme.dividerLight),
                 ),
                 child: DropdownButtonHideUnderline(
                   child: DropdownButton<String>(
                     value: _selectedCohort,
                     isExpanded: true,
-                    items: _availableCohorts.map((cohort) {
-                      return DropdownMenuItem<String>(
-                        value: cohort,
-                        child: Text(cohort, style: const TextStyle(fontSize: 14)),
-                      );
-                    }).toList(),
+                    dropdownColor: isDark ? const Color(0xFF1A1430) : Colors.white,
+                    style: GoogleFonts.inter(fontSize: 13, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
+                    items: _availableCohorts.map((c) => DropdownMenuItem(value: c, child: Text(c))).toList(),
                     onChanged: (val) {
                       if (val != null) setState(() => _selectedCohort = val);
                     },
                   ),
                 ),
               ),
-              const SizedBox(height: AppSpacing.md),
+              const SizedBox(height: 16),
 
-              ECTextField(
-                controller: _descriptionController,
-                label: 'Session Agenda & Notes',
-                maxLines: 2,
-                hint: 'What will students learn in this session?',
-              ),
-              const SizedBox(height: AppSpacing.md),
-
-              // ── Launch Option Toggle ────────────────────────────
-              Row(
-                children: [
-                  Switch(
-                    value: _isInstantLaunch,
-                    activeColor: emeraldColor,
-                    onChanged: (val) => setState(() => _isInstantLaunch = val),
-                  ),
-                  const SizedBox(width: 8),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        _isInstantLaunch ? 'Launch Broadcast Immediately' : 'Schedule for Later',
-                        style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+              // Launch mode toggle
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: primary.withValues(alpha: isDark ? 0.12 : 0.06),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
+                  border: Border.all(color: primary.withValues(alpha: 0.2)),
+                ),
+                child: Row(
+                  children: [
+                    Icon(Icons.bolt_rounded, color: primary, size: 20),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('Instant Launch Mode', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                          Text('Open Jitsi room immediately upon creation', style: GoogleFonts.inter(fontSize: 11, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                        ],
                       ),
-                      Text(
-                        _isInstantLaunch ? 'Opens HD video studio and alerts students now' : 'Adds to cohort calendar and sends email reminders',
-                        style: theme.textTheme.bodySmall?.copyWith(fontSize: 11, color: Colors.grey[600]),
-                      ),
-                    ],
-                  ),
-                ],
+                    ),
+                    Switch(
+                      value: _isInstantLaunch,
+                      activeColor: primary,
+                      onChanged: (v) => setState(() => _isInstantLaunch = v),
+                    ),
+                  ],
+                ),
               ),
-              const SizedBox(height: AppSpacing.xl),
+              const SizedBox(height: 24),
 
-              // ── Action Buttons ──────────────────────────────────
-              Row(
-                children: [
-                  Expanded(
-                    child: ECButton(
-                      label: 'Cancel',
-                      variant: ECButtonVariant.ghost,
-                      onPressed: () => Navigator.pop(context),
-                    ),
-                  ),
-                  const SizedBox(width: AppSpacing.md),
-                  Expanded(
-                    flex: 2,
-                    child: ECButton(
-                      label: _isInstantLaunch ? 'Host & Launch Studio' : 'Schedule Class',
-                      icon: Icons.podcasts_rounded,
-                      isLoading: _isSubmitting,
-                      onPressed: _createAndLaunchClass,
-                    ),
-                  ),
-                ],
+              // Submit button
+              ECButton(
+                label: _isInstantLaunch ? 'Launch Room Now' : 'Schedule Session',
+                icon: _isInstantLaunch ? Icons.play_arrow_rounded : Icons.calendar_month_rounded,
+                isLoading: _isSubmitting,
+                onPressed: _createAndLaunchClass,
+                fullWidth: true,
+                size: ECButtonSize.large,
               ),
             ],
           ),

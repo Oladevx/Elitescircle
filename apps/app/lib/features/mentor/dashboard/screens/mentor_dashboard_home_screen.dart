@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:elites_circle_app/core/router/route_names.dart';
 import 'package:elites_circle_app/core/theme/app_theme.dart';
 import 'package:elites_circle_app/features/live_sessions/widgets/create_live_class_modal.dart';
+import 'package:elites_circle_app/shared/widgets/ec_animated_counter.dart';
 import 'package:elites_circle_app/shared/widgets/ec_badge.dart';
 import 'package:elites_circle_app/shared/widgets/ec_button.dart';
-import 'package:elites_circle_app/shared/widgets/ec_glass_card.dart';
 
-/// World-Class 2026 SaaS Mentor Dashboard (Raycast / Stripe / Linear Aesthetic)
+/// Premium 2026 SaaS Mentor Dashboard (Raycast / Stripe / Linear Aesthetic)
+/// Designed for high performance, smooth animations, and responsive layouts.
 class MentorDashboardHomeScreen extends StatefulWidget {
   const MentorDashboardHomeScreen({super.key});
 
@@ -15,596 +17,428 @@ class MentorDashboardHomeScreen extends StatefulWidget {
   State<MentorDashboardHomeScreen> createState() => _MentorDashboardHomeScreenState();
 }
 
-class _MentorDashboardHomeScreenState extends State<MentorDashboardHomeScreen> {
-  bool _showEmptyState = false;
+class _MentorDashboardHomeScreenState extends State<MentorDashboardHomeScreen>
+    with TickerProviderStateMixin {
+  late final AnimationController _staggerCtrl;
+  late final List<Animation<double>> _itemFades;
 
   final List<Map<String, dynamic>> _activities = [
     {
       'id': 'act_1',
       'studentName': 'Sarah Jenkins',
-      'avatarUrl': 'https://i.pravatar.cc/150?img=32',
       'action': 'submitted Module 2 Assignment: Covenant Leadership',
       'timestamp': '12m ago',
       'type': 'submission',
+      'initial': 'S',
     },
     {
       'id': 'act_2',
       'studentName': 'David K. O\'Connor',
-      'avatarUrl': 'https://i.pravatar.cc/150?img=12',
       'action': 'booked a 1-on-1 Executive Strategy Session',
       'timestamp': '45m ago',
       'type': 'booking',
+      'initial': 'D',
     },
     {
       'id': 'act_3',
       'studentName': 'Rachel Vance',
-      'avatarUrl': 'https://i.pravatar.cc/150?img=47',
       'action': 'asked a question in Kingdom Economics Cohort',
       'timestamp': '2h ago',
       'type': 'question',
+      'initial': 'R',
     },
   ];
+
+  final List<Map<String, dynamic>> _upcomingSessions = [
+    {
+      'id': 'sess_1',
+      'title': 'Kingdom Economics & Wealth Transfer #04',
+      'time': 'Today, 4:00 PM EST',
+      'cohort': 'Cohort Alpha (24 enrolled)',
+      'isLiveNow': false,
+    },
+    {
+      'id': 'sess_2',
+      'title': 'Executive Prayer & Prophetic Alignment',
+      'time': 'Tomorrow, 7:00 AM EST',
+      'cohort': 'Cohort Beta (18 enrolled)',
+      'isLiveNow': false,
+    },
+  ];
+
+  @override
+  void initState() {
+    super.initState();
+    _staggerCtrl = AnimationController(vsync: this, duration: const Duration(milliseconds: 700));
+    _itemFades = List.generate(6, (i) => Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(parent: _staggerCtrl, curve: Interval(i * 0.1, 0.5 + i * 0.1, curve: Curves.easeOut)),
+    ));
+    WidgetsBinding.instance.addPostFrameCallback((_) => _staggerCtrl.forward());
+  }
+
+  @override
+  void dispose() {
+    _staggerCtrl.dispose();
+    super.dispose();
+  }
+
+  Widget _fadeItem(int index, Widget child) => FadeTransition(
+    opacity: _itemFades[index.clamp(0, _itemFades.length - 1)],
+    child: child,
+  );
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
+    final primary = isDark ? AppTheme.primaryDark : AppTheme.primaryLight;
     final screenWidth = MediaQuery.of(context).size.width;
     final isDesktop = screenWidth > 900;
-    final isTablet = screenWidth > 600 && screenWidth <= 900;
+    final bottomPad = MediaQuery.of(context).padding.bottom;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Row(
-          children: [
-            const Text('Mentor Executive Console'),
-            const SizedBox(width: AppSpacing.sm),
-            const ECBadge(
-              label: 'VERIFIED MENTOR',
-              variant: ECBadgeVariant.warning,
-            ),
-          ],
-        ),
-        actions: [
-          IconButton(
-            icon: Icon(
-              _showEmptyState ? Icons.dashboard_rounded : Icons.filter_none_rounded,
-              size: 20,
-            ),
-            tooltip: _showEmptyState ? 'View Active Dashboard' : 'Simulate Empty State',
-            onPressed: () {
-              setState(() {
-                _showEmptyState = !_showEmptyState;
-              });
-            },
-          ),
-          IconButton(
-            icon: const Icon(Icons.notifications_none_rounded),
-            onPressed: () => context.go('/mentor/notifications'),
-            tooltip: 'Notifications',
-          ),
-          const SizedBox(width: AppSpacing.sm),
-        ],
-      ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => context.go(RouteNames.mentorPrograms),
-        backgroundColor: theme.colorScheme.primary,
-        icon: const Icon(Icons.add_rounded, color: Colors.white),
-        label: const Text('New Program', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-      ),
-      body: Center(
-        child: Container(
-          constraints: const BoxConstraints(maxWidth: 1240),
-          padding: const EdgeInsets.all(AppSpacing.lg),
-          child: _showEmptyState
-              ? _buildEmptyState(context, theme)
-              : SingleChildScrollView(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // ── 1. Hero & Welcome Section ───────────────────────
-                      _buildHeroSection(context, theme, isDesktop, isDark),
-                      const SizedBox(height: AppSpacing.xl),
-
-                      // ── 2. KPI Metrics Grid (Raycast/Stripe Style) ─────
-                      _buildMetricsGrid(context, theme, isDesktop, isTablet),
-                      const SizedBox(height: AppSpacing.xl),
-
-                      // ── 3. Primary Operations Layout Split ──────────────
-                      if (isDesktop)
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Expanded(
-                              flex: 2,
-                              child: Column(
-                                children: [
-                                  _buildUpcomingSessionsCard(context, theme, isDark),
-                                  const SizedBox(height: AppSpacing.xl),
-                                  _buildActivityFeedCard(context, theme, isDark),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(width: AppSpacing.xl),
-                            Expanded(
-                              flex: 1,
-                              child: Column(
-                                children: [
-                                  _buildQuickActionsCard(context, theme, isDark),
-                                  const SizedBox(height: AppSpacing.xl),
-                                  _buildPayoutsSummaryCard(context, theme, isDark),
-                                ],
-                              ),
-                            ),
-                          ],
-                        )
-                      else ...[
-                        _buildUpcomingSessionsCard(context, theme, isDark),
-                        const SizedBox(height: AppSpacing.xl),
-                        _buildActivityFeedCard(context, theme, isDark),
-                        const SizedBox(height: AppSpacing.xl),
-                        _buildQuickActionsCard(context, theme, isDark),
-                        const SizedBox(height: AppSpacing.xl),
-                        _buildPayoutsSummaryCard(context, theme, isDark),
-                      ],
-                    ],
-                  ),
-                ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildHeroSection(BuildContext context, ThemeData theme, bool isDesktop, bool isDark) {
-    const emeraldColor = Color(0xFF10B981);
-    return ECGlassCard(
-      padding: const EdgeInsets.all(AppSpacing.xl),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Container(
-                width: 12,
-                height: 12,
-                decoration: const BoxDecoration(
-                  color: emeraldColor,
-                  shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                      color: emeraldColor,
-                      blurRadius: 8,
-                      spreadRadius: 2,
-                    ),
+    return CustomScrollView(
+      physics: const BouncingScrollPhysics(),
+      slivers: [
+        // ── 1. Hero & Welcome Section ────────────────────────────────────────
+        SliverToBoxAdapter(
+          child: _fadeItem(0, Padding(
+            padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
+            child: Container(
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    const Color(0xFF7C3AED).withValues(alpha: isDark ? 0.25 : 0.08),
+                    const Color(0xFF5B21B6).withValues(alpha: isDark ? 0.12 : 0.03),
                   ],
                 ),
+                borderRadius: BorderRadius.circular(AppRadius.xl),
+                border: Border.all(color: primary.withValues(alpha: 0.25), width: 1),
+                boxShadow: [
+                  BoxShadow(color: Colors.black.withValues(alpha: isDark ? 0.3 : 0.05), blurRadius: 20, offset: const Offset(0, 8)),
+                ],
               ),
-              const SizedBox(width: AppSpacing.sm),
-              Text(
-                'LIVE ONLINE • COHORT ACTIVE',
-                style: theme.textTheme.labelSmall?.copyWith(
-                  color: emeraldColor,
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: 0.8,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.md),
-          if (isDesktop)
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Good afternoon, Dr. Emmanuel Vance',
-                        style: theme.textTheme.displaySmall?.copyWith(
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                      const SizedBox(height: AppSpacing.xs),
-                      Text(
-                        'You have 1 live session scheduled today and 3 pending student assignment reviews.',
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: AppSpacing.lg),
-                Row(
-                  children: [
-                    ECButton(
-                      label: 'Create Live Class',
-                      icon: Icons.video_call_rounded,
-                      onPressed: () => CreateLiveClassModal.show(context),
-                    ),
-                    const SizedBox(width: AppSpacing.sm),
-                    ECButton(
-                      label: 'Create Cohort',
-                      icon: Icons.add_rounded,
-                      variant: ECButtonVariant.secondary,
-                      onPressed: () => context.go(RouteNames.mentorCohorts),
-                    ),
-                  ],
-                ),
-              ],
-            )
-          else ...[
-            Text(
-              'Good afternoon, Dr. Emmanuel Vance',
-              style: theme.textTheme.headlineMedium?.copyWith(
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-            const SizedBox(height: AppSpacing.xs),
-            Text(
-              'You have 1 live session scheduled today and 3 pending reviews.',
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            ),
-            const SizedBox(height: AppSpacing.lg),
-            Wrap(
-              spacing: AppSpacing.sm,
-              runSpacing: AppSpacing.sm,
-              children: [
-                ECButton(
-                  label: 'Start Live Jitsi',
-                  icon: Icons.video_call_rounded,
-                  onPressed: () => context.go(RouteNames.mentorLiveSessions),
-                ),
-                ECButton(
-                  label: 'Create Cohort',
-                  icon: Icons.add_rounded,
-                  variant: ECButtonVariant.secondary,
-                  onPressed: () => context.go(RouteNames.mentorCohorts),
-                ),
-              ],
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-
-  Widget _buildMetricsGrid(BuildContext context, ThemeData theme, bool isDesktop, bool isTablet) {
-    const emeraldColor = Color(0xFF10B981);
-    return GridView.count(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      crossAxisCount: isDesktop ? 4 : (isTablet ? 2 : 1),
-      crossAxisSpacing: AppSpacing.md,
-      mainAxisSpacing: AppSpacing.md,
-      childAspectRatio: isDesktop ? 1.7 : (isTablet ? 1.7 : 2.2),
-      children: [
-        _buildMetricTile(
-          context,
-          theme,
-          title: 'Gross Revenue',
-          value: '\$14,850.00',
-          trend: '+18.4% vs last mo',
-          trendPositive: true,
-          icon: Icons.payments_rounded,
-          accentColor: Colors.amber,
-        ),
-        _buildMetricTile(
-          context,
-          theme,
-          title: 'Active Students',
-          value: '48 Students',
-          trend: '+6 new this week',
-          trendPositive: true,
-          icon: Icons.groups_rounded,
-          accentColor: Colors.blue,
-        ),
-        _buildMetricTile(
-          context,
-          theme,
-          title: 'Average Rating',
-          value: '4.95 ⭐',
-          trend: '48 Verified Reviews',
-          trendPositive: true,
-          icon: Icons.star_rounded,
-          accentColor: Colors.purple,
-        ),
-        _buildMetricTile(
-          context,
-          theme,
-          title: 'Completion Rate',
-          value: '94.2%',
-          trend: '+3.1% completion',
-          trendPositive: true,
-          icon: Icons.task_alt_rounded,
-          accentColor: emeraldColor,
-        ),
-      ],
-    );
-  }
-
-  Widget _buildMetricTile(
-    BuildContext context,
-    ThemeData theme, {
-    required String title,
-    required String value,
-    required String trend,
-    required bool trendPositive,
-    required IconData icon,
-    required Color accentColor,
-  }) {
-    const emeraldColor = Color(0xFF10B981);
-    return ECGlassCard(
-      padding: const EdgeInsets.all(AppSpacing.lg),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                title,
-                style: theme.textTheme.labelMedium?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: accentColor.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(AppRadius.sm),
-                ),
-                child: Icon(icon, size: 18, color: accentColor),
-              ),
-            ],
-          ),
-          Text(
-            value,
-            style: theme.textTheme.headlineLarge?.copyWith(
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-          Row(
-            children: [
-              Icon(
-                trendPositive ? Icons.arrow_upward_rounded : Icons.arrow_downward_rounded,
-                size: 14,
-                color: trendPositive ? emeraldColor : Colors.red,
-              ),
-              const SizedBox(width: 4),
-              Text(
-                trend,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: trendPositive ? emeraldColor : Colors.red,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildUpcomingSessionsCard(BuildContext context, ThemeData theme, bool isDark) {
-    return ECGlassCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Icon(Icons.video_camera_front_rounded, color: Colors.purple),
-                  const SizedBox(width: AppSpacing.sm),
-                  Text(
-                    'Upcoming Live Sessions',
-                    style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+                  Row(
+                    children: [
+                      Container(
+                        width: 10, height: 10,
+                        decoration: const BoxDecoration(
+                          color: Color(0xFF34D399),
+                          shape: BoxShape.circle,
+                          boxShadow: [BoxShadow(color: Color(0xFF34D399), blurRadius: 6, spreadRadius: 1)],
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Text('LIVE ONLINE • MENTOR CONSOLE ACTIVE',
+                        style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF34D399), letterSpacing: 0.8)),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Text('Good afternoon, Dr. Emmanuel Vance',
+                    style: GoogleFonts.plusJakartaSans(fontSize: isDesktop ? 22 : 18, fontWeight: FontWeight.w800, letterSpacing: -0.5,
+                      color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                  const SizedBox(height: 4),
+                  Text('You have 1 live session scheduled today and 3 pending student reviews.',
+                    style: GoogleFonts.inter(fontSize: 13, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                  const SizedBox(height: 16),
+                  Wrap(
+                    spacing: 10,
+                    runSpacing: 10,
+                    children: [
+                      ECButton(
+                        label: 'Create Live Class',
+                        icon: Icons.video_call_rounded,
+                        size: ECButtonSize.small,
+                        onPressed: () => CreateLiveClassModal.show(context),
+                      ),
+                      ECButton(
+                        label: 'Create Cohort',
+                        icon: Icons.add_rounded,
+                        variant: ECButtonVariant.secondary,
+                        size: ECButtonSize.small,
+                        onPressed: () => context.go(RouteNames.mentorCohorts),
+                      ),
+                    ],
                   ),
                 ],
               ),
-              TextButton(
-                onPressed: () => context.go(RouteNames.mentorLiveSessions),
-                child: const Text('View All Schedule'),
+            ),
+          )),
+        ),
+
+        // ── 2. KPI Metrics Grid ──────────────────────────────────────────────
+        SliverToBoxAdapter(
+          child: _fadeItem(1, Padding(
+            padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
+            child: _MentorKpiRow(isDark: isDark, primary: primary),
+          )),
+        ),
+
+        // ── 3. Upcoming Sessions & Feed Grid ─────────────────────────────────
+        SliverToBoxAdapter(
+          child: _fadeItem(2, Padding(
+            padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text('Upcoming Live Sessions',
+                      style: GoogleFonts.plusJakartaSans(fontSize: 16, fontWeight: FontWeight.w700,
+                        color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                    TextButton(
+                      onPressed: () => context.go(RouteNames.mentorLiveSessions),
+                      style: TextButton.styleFrom(
+                        foregroundColor: primary,
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                        textStyle: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w500),
+                      ),
+                      child: const Text('Manage Rooms →'),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                ..._upcomingSessions.map((sess) => Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: Container(
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      color: isDark ? AppTheme.surfaceDark : AppTheme.surfaceLight,
+                      borderRadius: BorderRadius.circular(AppRadius.lg),
+                      border: Border.all(color: isDark ? AppTheme.dividerDark : AppTheme.dividerLight),
+                    ),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 40, height: 40,
+                          decoration: BoxDecoration(
+                            color: primary.withValues(alpha: 0.12),
+                            borderRadius: BorderRadius.circular(AppRadius.md),
+                          ),
+                          child: Icon(Icons.video_camera_front_rounded, size: 20, color: primary),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(sess['title'] as String, style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600,
+                                color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
+                                maxLines: 1, overflow: TextOverflow.ellipsis),
+                              Text('${sess['time']} • ${sess['cohort']}', style: GoogleFonts.inter(fontSize: 11,
+                                color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight),
+                                maxLines: 1, overflow: TextOverflow.ellipsis),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        ECButton(
+                          label: 'Launch',
+                          size: ECButtonSize.small,
+                          onPressed: () => context.go(RouteNames.mentorLiveSessions),
+                        ),
+                      ],
+                    ),
+                  ),
+                )),
+              ],
+            ),
+          )),
+        ),
+
+        // ── 4. Student Submissions & Activity ────────────────────────────────
+        SliverToBoxAdapter(
+          child: _fadeItem(3, Padding(
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('Recent Activity Feed',
+                  style: GoogleFonts.plusJakartaSans(fontSize: 16, fontWeight: FontWeight.w700,
+                    color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                const SizedBox(height: 8),
+                ..._activities.map((act) => Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Container(
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: isDark ? AppTheme.surfaceDark : AppTheme.surfaceLight,
+                      borderRadius: BorderRadius.circular(AppRadius.lg),
+                      border: Border.all(color: isDark ? AppTheme.dividerDark : AppTheme.dividerLight),
+                    ),
+                    child: Row(
+                      children: [
+                        CircleAvatar(
+                          radius: 16,
+                          backgroundColor: primary.withValues(alpha: 0.2),
+                          child: Text(act['initial'] as String,
+                            style: GoogleFonts.plusJakartaSans(fontSize: 12, fontWeight: FontWeight.w700, color: primary)),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              RichText(
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                text: TextSpan(
+                                  style: GoogleFonts.inter(fontSize: 12, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
+                                  children: [
+                                    TextSpan(text: '${act['studentName']} ', style: const TextStyle(fontWeight: FontWeight.w700)),
+                                    TextSpan(text: act['action'] as String),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Text(act['timestamp'] as String, style: GoogleFonts.inter(fontSize: 10,
+                          color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                      ],
+                    ),
+                  ),
+                )),
+              ],
+            ),
+          )),
+        ),
+
+        // ── 5. Financial & Quick Actions Summary ──────────────────────────────
+        SliverToBoxAdapter(
+          child: _fadeItem(4, Padding(
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+            child: Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(colors: [
+                  const Color(0xFFB45309).withValues(alpha: isDark ? 0.15 : 0.06),
+                  const Color(0xFFD97706).withValues(alpha: isDark ? 0.08 : 0.03),
+                ]),
+                borderRadius: BorderRadius.circular(AppRadius.lg),
+                border: Border.all(color: const Color(0xFFD97706).withValues(alpha: 0.3)),
               ),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.md),
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: const CircleAvatar(
-              backgroundColor: Colors.purple,
-              child: Icon(Icons.videocam_rounded, color: Colors.white, size: 20),
+              child: Row(
+                children: [
+                  Container(
+                    width: 36, height: 36,
+                    decoration: BoxDecoration(gradient: AppGradients.kingdomGold, borderRadius: BorderRadius.circular(AppRadius.sm)),
+                    child: const Icon(Icons.payments_rounded, color: Colors.white, size: 20),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('Monthly Payout Readiness', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600,
+                          color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                        Text('Next transfer scheduled for Aug 1st • \$14,850.00 Net',
+                          style: GoogleFonts.inter(fontSize: 11, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight),
+                          maxLines: 1, overflow: TextOverflow.ellipsis),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  ECButton(
+                    label: 'Payouts',
+                    variant: ECButtonVariant.gold,
+                    size: ECButtonSize.small,
+                    onPressed: () => context.go(RouteNames.mentorPayouts),
+                  ),
+                ],
+              ),
             ),
-            title: const Text('Kingdom Executive Leadership Cohort Q&A', style: TextStyle(fontWeight: FontWeight.bold)),
-            subtitle: const Text('Today at 4:00 PM EST • 14 Enrolled Students'),
-            trailing: ECButton(
-              label: 'Join Room',
-              size: ECButtonSize.small,
-              onPressed: () => context.go(RouteNames.mentorLiveSessions),
-            ),
-          ),
-          const Divider(height: 24),
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: const CircleAvatar(
-              backgroundColor: Colors.blue,
-              child: Icon(Icons.person_rounded, color: Colors.white, size: 20),
-            ),
-            title: const Text('1-on-1 Executive Coaching with David K.', style: TextStyle(fontWeight: FontWeight.bold)),
-            subtitle: const Text('Tomorrow at 10:00 AM EST • 1-on-1 Session'),
-            trailing: OutlinedButton(
-              onPressed: () => context.go(RouteNames.mentorBooking),
-              child: const Text('Details'),
-            ),
-          ),
-        ],
-      ),
+          )),
+        ),
+
+        SliverToBoxAdapter(child: SizedBox(height: 80 + bottomPad)),
+      ],
     );
   }
+}
 
-  Widget _buildActivityFeedCard(BuildContext context, ThemeData theme, bool isDark) {
-    return ECGlassCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                'Recent Student Activity Feed',
-                style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+class _MentorKpiRow extends StatelessWidget {
+  const _MentorKpiRow({required this.isDark, required this.primary});
+  final bool isDark;
+  final Color primary;
+
+  @override
+  Widget build(BuildContext context) {
+    final items = [
+      (14850, '\$14,850', 'Gross Revenue', Icons.payments_outlined, AppTheme.secondaryDark, true),
+      (48, '48', 'Active Students', Icons.groups_outlined, primary, false),
+      (3, '3', 'Programs Live', Icons.auto_stories_outlined, const Color(0xFF34D399), false),
+      (12, '12h', 'Hours Streamed', Icons.timer_outlined, const Color(0xFF8B5CF6), false),
+    ];
+
+    return LayoutBuilder(
+      builder: (_, constraints) {
+        final itemW = (constraints.maxWidth - 12) / 2;
+        return Wrap(
+          spacing: 12,
+          runSpacing: 12,
+          children: items.map((item) => SizedBox(
+            width: itemW,
+            child: Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: isDark ? AppTheme.surfaceDark : AppTheme.surfaceLight,
+                borderRadius: BorderRadius.circular(AppRadius.lg),
+                border: Border.all(color: isDark ? AppTheme.dividerDark : AppTheme.dividerLight, width: 1),
               ),
-              const ECBadge(label: 'REALTIME', variant: ECBadgeVariant.primary),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.md),
-          ListView.separated(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: _activities.length,
-            separatorBuilder: (_, __) => const Divider(height: 16),
-            itemBuilder: (context, index) {
-              final act = _activities[index];
-              return ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: CircleAvatar(
-                  backgroundImage: NetworkImage(act['avatarUrl']),
-                ),
-                title: RichText(
-                  text: TextSpan(
-                    style: theme.textTheme.bodyMedium,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      TextSpan(text: act['studentName'], style: const TextStyle(fontWeight: FontWeight.bold)),
-                      TextSpan(text: ' ${act['action']}'),
+                      Container(
+                        width: 32, height: 32,
+                        decoration: BoxDecoration(
+                          color: item.$5.withValues(alpha: 0.12),
+                          borderRadius: BorderRadius.circular(AppRadius.sm),
+                        ),
+                        child: Icon(item.$4, size: 16, color: item.$5),
+                      ),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFF34D399).withValues(alpha: 0.12),
+                          borderRadius: BorderRadius.circular(AppRadius.full),
+                        ),
+                        child: Text('+18.4%', style: GoogleFonts.inter(fontSize: 9, fontWeight: FontWeight.w700, color: const Color(0xFF34D399))),
+                      ),
                     ],
                   ),
-                ),
-                subtitle: Text(act['timestamp'], style: theme.textTheme.bodySmall?.copyWith(color: Colors.grey[600])),
-              );
-            },
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildQuickActionsCard(BuildContext context, ThemeData theme, bool isDark) {
-    return ECGlassCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            'Quick Actions',
-            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
-          ),
-          const SizedBox(height: AppSpacing.md),
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.library_add_rounded, color: Colors.purple),
-            title: const Text('Add Curriculum Module'),
-            trailing: const Icon(Icons.chevron_right_rounded),
-            onTap: () => context.go('/mentor/curriculum'),
-          ),
-          const Divider(height: 1),
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.groups_rounded, color: Colors.blue),
-            title: const Text('Manage Cohort Students'),
-            trailing: const Icon(Icons.chevron_right_rounded),
-            onTap: () => context.go(RouteNames.mentorStudents),
-          ),
-          const Divider(height: 1),
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.account_balance_wallet_rounded, color: Colors.amber),
-            title: const Text('Withdraw Payout Balance'),
-            trailing: const Icon(Icons.chevron_right_rounded),
-            onTap: () => context.go(RouteNames.mentorPayouts),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildPayoutsSummaryCard(BuildContext context, ThemeData theme, bool isDark) {
-    const emeraldColor = Color(0xFF10B981);
-    return ECGlassCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            'Available Payout Balance',
-            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          Text(
-            '\$4,320.00',
-            style: theme.textTheme.headlineMedium?.copyWith(
-              fontWeight: FontWeight.w800,
-              color: emeraldColor,
-            ),
-          ),
-          const SizedBox(height: AppSpacing.xs),
-          Text(
-            '10% Platform net fee already deducted. Automated Stripe payout scheduled for Friday.',
-            style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
-          ),
-          const SizedBox(height: AppSpacing.md),
-          ECButton(
-            label: 'Instant Payout',
-            fullWidth: true,
-            onPressed: () => context.go(RouteNames.mentorPayouts),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildEmptyState(BuildContext context, ThemeData theme) {
-    return Center(
-      child: ECGlassCard(
-        padding: const EdgeInsets.all(AppSpacing.xxl),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Container(
-              padding: const EdgeInsets.all(24),
-              decoration: BoxDecoration(
-                color: theme.colorScheme.primary.withValues(alpha: 0.1),
-                shape: BoxShape.circle,
+                  const SizedBox(height: 10),
+                  if (item.$6)
+                    Text('\$14,850', style: GoogleFonts.plusJakartaSans(
+                      fontSize: 22, fontWeight: FontWeight.w800, letterSpacing: -0.5,
+                      color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight,
+                    ))
+                  else
+                    ECAnimatedCounter(
+                      value: item.$1,
+                      style: GoogleFonts.plusJakartaSans(
+                        fontSize: 22, fontWeight: FontWeight.w800, letterSpacing: -0.5,
+                        color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight,
+                      ),
+                    ),
+                  const SizedBox(height: 2),
+                  Text(item.$3, style: GoogleFonts.inter(fontSize: 11,
+                    color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight),
+                    maxLines: 1, overflow: TextOverflow.ellipsis),
+                ],
               ),
-              child: Icon(Icons.rocket_launch_rounded, size: 64, color: theme.colorScheme.primary),
             ),
-            const SizedBox(height: AppSpacing.lg),
-            Text(
-              'Welcome to Your Mentor Console!',
-              style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            Text(
-              'You have zero active cohorts or published programs. Create your first mentorship program to launch your journey on ElitesCircle.',
-              style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: AppSpacing.xl),
-            ECButton(
-              label: 'Launch First Mentorship Program',
-              icon: Icons.add_rounded,
-              onPressed: () => context.go(RouteNames.mentorPrograms),
-            ),
-          ],
-        ),
-      ),
+          )).toList(),
+        );
+      },
     );
   }
 }
