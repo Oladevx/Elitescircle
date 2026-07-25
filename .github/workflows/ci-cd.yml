@@ -26,7 +26,7 @@ jobs:
       - name: 📦 Install & Build NestJS API
         run: |
           cd apps/api
-          npm install
+          npm install --legacy-peer-deps --no-audit
           npm run build
 
   flutter-app-build:
@@ -40,10 +40,9 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
-          cache: true
 
       - name: 📦 Install Flutter Dependencies & Build Web
         run: |
           cd apps/app
           flutter pub get
-          flutter build web --release --no-pub
+          flutter build web --release
