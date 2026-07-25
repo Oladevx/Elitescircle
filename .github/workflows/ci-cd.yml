@@ -11,32 +11,39 @@ on:
     branches: [ main ]
 
 jobs:
-  build-and-verify:
-    name: 🧪 Build NestJS API & Flutter Web
+  nestjs-api-build:
+    name: 🧪 NestJS API Build
     runs-on: ubuntu-latest
-
     steps:
-      - name: 📥 Checkout Code
+      - name: 📥 Checkout Repository
         uses: actions/checkout@v4
 
       - name: 🟢 Setup Node.js 20
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: '20'
 
-      - name: 📦 Build NestJS Backend API
+      - name: 📦 Install & Build NestJS API
         run: |
           cd apps/api
-          npm install --no-audit
+          npm install
           npm run build
+
+  flutter-app-build:
+    name: 🚀 Flutter Web Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: 📥 Checkout Repository
+        uses: actions/checkout@v4
 
       - name: 💙 Setup Flutter SDK
         uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
+          cache: true
 
-      - name: 🚀 Build Flutter Web Release
+      - name: 📦 Install Flutter Dependencies & Build Web
         run: |
           cd apps/app
           flutter pub get
-          flutter build web --release
+          flutter build web --release --no-pub
