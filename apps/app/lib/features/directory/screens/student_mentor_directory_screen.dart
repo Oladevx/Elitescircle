@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
+import 'package:kingdom_mentor_app/features/enrollments/widgets/paystack_checkout_modal.dart';
 import 'package:kingdom_mentor_app/shared/widgets/ec_button.dart';
 import 'package:kingdom_mentor_app/shared/widgets/ec_text_field.dart';
 
@@ -191,11 +192,15 @@ class _StudentMentorDirectoryScreenState extends State<StudentMentorDirectoryScr
                                   style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
                                 ),
                                 ECButton(
-                                  label: 'Book Session',
+                                  label: 'Enroll via Paystack',
                                   size: ECButtonSize.small,
                                   onPressed: () {
-                                    ScaffoldMessenger.of(context).showSnackBar(
-                                      SnackBar(content: Text('Booking session with ${m['name']}...')),
+                                    PaystackCheckoutModal.show(
+                                      context,
+                                      programTitle: 'Mentorship Program with ${m['name']}',
+                                      mentorName: m['name'] as String,
+                                      amountFormatted: '\$${m['hourlyRate']}.00',
+                                      amountCents: ((m['hourlyRate'] as int) * 100),
                                     );
                                   },
                                 ),
