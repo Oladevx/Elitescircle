@@ -145,7 +145,16 @@ class StudentShell extends ConsumerWidget {
                     padding: const EdgeInsets.all(AppSpacing.lg),
                     child: Row(
                       children: [
-                        Icon(Icons.church_rounded, color: theme.colorScheme.primary, size: 28),
+                        ClipRRect(
+  borderRadius: BorderRadius.circular(6),
+  child: Image.asset(
+    'assets/images/logo.png',
+    width: 28,
+    height: 28,
+    fit: BoxFit.cover,
+    errorBuilder: (context, error, stackTrace) => Icon(Icons.church_rounded, color: theme.colorScheme.primary, size: 28),
+  ),
+),
                         const SizedBox(width: AppSpacing.sm),
                         Text(
                           'ElitesCircle',

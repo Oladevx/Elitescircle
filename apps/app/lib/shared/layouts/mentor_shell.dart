@@ -150,7 +150,16 @@ class MentorShell extends ConsumerWidget {
                     padding: const EdgeInsets.all(AppSpacing.lg),
                     child: Row(
                       children: [
-                        Icon(Icons.workspace_premium_rounded, color: theme.colorScheme.secondary, size: 28),
+                        ClipRRect(
+  borderRadius: BorderRadius.circular(6),
+  child: Image.asset(
+    'assets/images/logo.png',
+    width: 28,
+    height: 28,
+    fit: BoxFit.cover,
+    errorBuilder: (context, error, stackTrace) => Icon(Icons.workspace_premium_rounded, color: theme.colorScheme.secondary, size: 28),
+  ),
+),
                         const SizedBox(width: AppSpacing.sm),
                         Text(
                           'Mentor Portal',
