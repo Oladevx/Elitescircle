@@ -117,6 +117,80 @@ class _LandingTopNav extends StatelessWidget implements PreferredSizeWidget {
   @override
   Size get preferredSize => const Size.fromHeight(64);
 
+  void _showMobileMenu(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: isDark ? const Color(0xFF120E22) : Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (context) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: Image.asset('assets/images/logo.png', width: 32, height: 32, fit: BoxFit.cover),
+                ),
+                const SizedBox(width: 10),
+                Text('ElitesCircle', style: GoogleFonts.plusJakartaSans(fontSize: 18, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                const Spacer(),
+                IconButton(
+                  icon: Icon(Icons.close_rounded, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
+                  onPressed: () => Navigator.pop(context),
+                ),
+              ],
+            ),
+            const SizedBox(height: 20),
+            ListTile(
+              leading: Icon(Icons.school_outlined, color: primary),
+              title: Text('Executive Programs', style: GoogleFonts.inter(fontWeight: FontWeight.w600, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+              onTap: () { Navigator.pop(context); context.push(RouteNames.studentPrograms); },
+            ),
+            ListTile(
+              leading: Icon(Icons.verified_user_outlined, color: primary),
+              title: Text('Faculty Directory', style: GoogleFonts.inter(fontWeight: FontWeight.w600, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+              onTap: () { Navigator.pop(context); context.push('/landing/mentors'); },
+            ),
+            ListTile(
+              leading: Icon(Icons.workspace_premium_outlined, color: primary),
+              title: Text('Membership & Pricing', style: GoogleFonts.inter(fontWeight: FontWeight.w600, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+              onTap: () { Navigator.pop(context); context.push('/landing/pricing'); },
+            ),
+            ListTile(
+              leading: Icon(Icons.info_outline_rounded, color: primary),
+              title: Text('About & Governance', style: GoogleFonts.inter(fontWeight: FontWeight.w600, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+              onTap: () { Navigator.pop(context); context.push('/landing/about'); },
+            ),
+            const Divider(height: 24),
+            Row(
+              children: [
+                Expanded(
+                  child: ECButton(
+                    label: 'Sign In',
+                    variant: ECButtonVariant.ghost,
+                    onPressed: () { Navigator.pop(context); context.push(RouteNames.login); },
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: ECButton(
+                    label: 'Get Started',
+                    onPressed: () { Navigator.pop(context); context.push(RouteNames.signup); },
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final topPad = MediaQuery.of(context).padding.top;
@@ -126,7 +200,7 @@ class _LandingTopNav extends StatelessWidget implements PreferredSizeWidget {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           height: 64 + topPad,
-          padding: EdgeInsets.only(top: topPad, left: 24, right: 24),
+          padding: EdgeInsets.only(top: topPad, left: isMobile ? 12 : 24, right: isMobile ? 12 : 24),
           decoration: BoxDecoration(
             color: isScrolled
                 ? (isDark ? const Color(0xFF07060D).withValues(alpha: 0.9) : Colors.white.withValues(alpha: 0.9))
@@ -135,13 +209,20 @@ class _LandingTopNav extends StatelessWidget implements PreferredSizeWidget {
           ),
           child: Row(
             children: [
-              // Logo
               ClipRRect(
                 borderRadius: BorderRadius.circular(8),
-                child: Image.asset('assets/images/logo.png', width: 32, height: 32, fit: BoxFit.cover),
+                child: Image.asset('assets/images/logo.png', width: 28, height: 28, fit: BoxFit.cover),
               ),
-              const SizedBox(width: 10),
-              Text('ElitesCircle', style: GoogleFonts.plusJakartaSans(fontSize: 18, fontWeight: FontWeight.w800, letterSpacing: -0.5, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+              const SizedBox(width: 8),
+              Text(
+                'ElitesCircle',
+                style: GoogleFonts.plusJakartaSans(
+                  fontSize: isMobile ? 16 : 18,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: -0.5,
+                  color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight,
+                ),
+              ),
               const Spacer(),
 
               if (!isMobile) ...[
@@ -150,20 +231,30 @@ class _LandingTopNav extends StatelessWidget implements PreferredSizeWidget {
                 _NavTextButton(label: 'Pricing', onTap: () => context.push('/landing/pricing')),
                 _NavTextButton(label: 'About', onTap: () => context.push('/landing/about')),
                 const SizedBox(width: 16),
+                ECButton(
+                  label: 'Sign In',
+                  variant: ECButtonVariant.ghost,
+                  size: ECButtonSize.small,
+                  onPressed: () => context.push(RouteNames.login),
+                ),
+                const SizedBox(width: 8),
+                ECButton(
+                  label: 'Get Started',
+                  size: ECButtonSize.small,
+                  onPressed: () => context.push(RouteNames.signup),
+                ),
+              ] else ...[
+                ECButton(
+                  label: 'Get Started',
+                  size: ECButtonSize.small,
+                  onPressed: () => context.push(RouteNames.signup),
+                ),
+                const SizedBox(width: 4),
+                IconButton(
+                  icon: Icon(Icons.menu_rounded, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
+                  onPressed: () => _showMobileMenu(context),
+                ),
               ],
-
-              ECButton(
-                label: 'Sign In',
-                variant: ECButtonVariant.ghost,
-                size: ECButtonSize.small,
-                onPressed: () => context.push(RouteNames.login),
-              ),
-              const SizedBox(width: 8),
-              ECButton(
-                label: 'Get Started',
-                size: ECButtonSize.small,
-                onPressed: () => context.push(RouteNames.signup),
-              ),
             ],
           ),
         ),
