@@ -1,5 +1,5 @@
 -- ============================================================
--- KingdomMentor Migration 00030: Quizzes & Auto-Grading Schema
+-- ElitesCircle Migration 00030: Quizzes & Auto-Grading Schema
 -- Adds quizzes, quiz_attempts, autosave answers JSONB, and RLS policies.
 -- ============================================================
 

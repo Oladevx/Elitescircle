@@ -1,5 +1,5 @@
 -- ============================================================
--- KingdomMentor Migration 00032: Certificates Schema
+-- ElitesCircle Migration 00032: Certificates Schema
 -- Adds certificates table, unique verify_code index, and public verification RLS.
 -- ============================================================
 

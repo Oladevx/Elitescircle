@@ -36,7 +36,7 @@ export class StudentDashboardService {
 
     if (enrollments && enrollments.length > 0) {
       for (const e of enrollments) {
-        const program = e.programs;
+        const program: any = e.programs;
         if (!program) continue;
 
         // Calculate progress percentage via get_program_completion_percentage (Loop 22)
@@ -82,7 +82,7 @@ export class StudentDashboardService {
         title: 'Weekly Live Mentorship Q&A',
         mentorName: 'Dr. Emmanuel Vance',
         scheduledAt: new Date(Date.now() + 2 * 86400 * 1000).toISOString(),
-        meetingUrl: 'https://zoom.us/j/kingdommentor_demo',
+        meetingUrl: 'https://zoom.us/j/elitescircle_demo',
         isPlaceholder: true,
       },
     ];
@@ -100,7 +100,7 @@ export class StudentDashboardService {
     this.logger.log(`Compiled dashboard data for student ${studentId} (${enrolledPrograms.length} programs)`);
 
     return {
-      profile: profile || { id: studentId, display_name: 'Kingdom Student' },
+      profile: profile || { id: studentId, display_name: 'Elites Student' },
       overallAverageProgress,
       enrolledPrograms,
       certificates: certificates || [],

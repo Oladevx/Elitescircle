@@ -24,7 +24,7 @@ class _MentorQuizBuilderModalState extends State<MentorQuizBuilderModal> {
   final List<Map<String, dynamic>> _questions = [
     {
       'id': 'q1',
-      'prompt': 'What is the primary biblical foundation for Kingdom Mentorship?',
+      'prompt': 'What is the primary biblical foundation for Elites Circleship?',
       'options': [
         'Transactional business coaching',
         'Spiritual formation & 2 Timothy 2:2 covenant discipleship',

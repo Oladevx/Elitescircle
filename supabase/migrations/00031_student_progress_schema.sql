@@ -1,5 +1,5 @@
 -- ============================================================
--- KingdomMentor Migration 00031: Student Progress Schema
+-- ElitesCircle Migration 00031: Student Progress Schema
 -- Tracks per-lesson completion, watch percentage, and program progress.
 -- ============================================================
 

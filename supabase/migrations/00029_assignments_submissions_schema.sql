@@ -1,5 +1,5 @@
 -- ============================================================
--- KingdomMentor Migration 00029: Assignments & Submissions Schema
+-- ElitesCircle Migration 00029: Assignments & Submissions Schema
 -- Adds assignments, versioned student submissions, grading, and RLS policies.
 -- ============================================================
 

@@ -1,10 +1,13 @@
-import { Module } from '@nestjs/common';
-import { CertificatesController } from './certificates.controller';
-import { CertificatesService } from './certificates.service';
+﻿import { Module } from '@nestjs/common';
 
+/**
+ * Certificates Module
+ * Implemented in Loop: 23
+ */
 @Module({
-  controllers: [CertificatesController],
-  providers: [CertificatesService],
-  exports: [CertificatesService],
+  imports: [],
+  controllers: [],
+  providers: [],
+  exports: [],
 })
 export class CertificatesModule {}

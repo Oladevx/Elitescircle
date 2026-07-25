@@ -1,0 +1,369 @@
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+/// ElitesCircle design system — single source of truth for all visual tokens.
+/// NO ad-hoc colors or spacing anywhere in the app after this file exists.
+abstract class AppTheme {
+  // ── Color Palette ─────────────────────────────────────────
+  static const Color primaryLight = Color(0xFF4A1D96);
+  static const Color primaryDark = Color(0xFF7C3AED);
+  static const Color primaryVariantLight = Color(0xFF6D28D9);
+  static const Color primaryVariantDark = Color(0xFF8B5CF6);
+  static const Color secondaryLight = Color(0xFFD97706);
+  static const Color secondaryDark = Color(0xFFF59E0B);
+  static const Color backgroundLight = Color(0xFFFAFAF9);
+  static const Color backgroundDark = Color(0xFF0F0F11);
+  static const Color surfaceLight = Color(0xFFFFFFFF);
+  static const Color surfaceDark = Color(0xFF1C1C1F);
+  static const Color surfaceVariantLight = Color(0xFFF3F4F6);
+  static const Color surfaceVariantDark = Color(0xFF2A2A2F);
+  static const Color onPrimary = Color(0xFFFFFFFF);
+  static const Color onBackgroundLight = Color(0xFF111827);
+  static const Color onBackgroundDark = Color(0xFFF9FAFB);
+  static const Color onSurfaceLight = Color(0xFF374151);
+  static const Color onSurfaceDark = Color(0xFFE5E7EB);
+  static const Color errorLight = Color(0xFFDC2626);
+  static const Color errorDark = Color(0xFFEF4444);
+  static const Color successLight = Color(0xFF16A34A);
+  static const Color successDark = Color(0xFF22C55E);
+  static const Color warningLight = Color(0xFFD97706);
+  static const Color warningDark = Color(0xFFF59E0B);
+  static const Color dividerLight = Color(0xFFE5E7EB);
+  static const Color dividerDark = Color(0xFF2D2D35);
+
+  // ── Spacing ───────────────────────────────────────────────
+  static const double spaceXS = 4;
+  static const double spaceSM = 8;
+  static const double spaceMD = 16;
+  static const double spaceLG = 24;
+  static const double spaceXL = 32;
+  static const double spaceXXL = 48;
+  static const double spaceXXXL = 64;
+
+  // ── Border Radius ─────────────────────────────────────────
+  static const double radiusSM = 6;
+  static const double radiusMD = 12;
+  static const double radiusLG = 16;
+  static const double radiusXL = 24;
+  static const double radiusFull = 999;
+
+  // ── Breakpoints ───────────────────────────────────────────
+  static const double breakpointMobile = 480;
+  static const double breakpointTablet = 768;
+  static const double breakpointDesktop = 1024;
+
+  // ── Minimum tap target (WCAG) ─────────────────────────────
+  static const double minTapTarget = 44;
+
+  // ── Themes ────────────────────────────────────────────────
+  static ThemeData get light => _buildTheme(brightness: Brightness.light);
+  static ThemeData get dark => _buildTheme(brightness: Brightness.dark);
+
+  static ThemeData _buildTheme({required Brightness brightness}) {
+    final isLight = brightness == Brightness.light;
+
+    final colorScheme = ColorScheme(
+      brightness: brightness,
+      primary: isLight ? primaryLight : primaryDark,
+      onPrimary: onPrimary,
+      primaryContainer: isLight ? primaryVariantLight : primaryVariantDark,
+      onPrimaryContainer: onPrimary,
+      secondary: isLight ? secondaryLight : secondaryDark,
+      onSecondary: onPrimary,
+      secondaryContainer: isLight ? const Color(0xFFFEF3C7) : const Color(0xFF78350F),
+      onSecondaryContainer: isLight ? const Color(0xFF78350F) : const Color(0xFFFEF3C7),
+      surface: isLight ? surfaceLight : surfaceDark,
+      onSurface: isLight ? onSurfaceLight : onSurfaceDark,
+      surfaceContainerHighest: isLight ? surfaceVariantLight : surfaceVariantDark,
+      onSurfaceVariant: isLight ? onSurfaceLight : onSurfaceDark,
+      error: isLight ? errorLight : errorDark,
+      onError: onPrimary,
+      outline: isLight ? dividerLight : dividerDark,
+      outlineVariant: isLight ? const Color(0xFFD1D5DB) : const Color(0xFF3F3F47),
+      shadow: Colors.black.withValues(alpha: 0.1),
+      scrim: Colors.black.withValues(alpha: 0.5),
+      inverseSurface: isLight ? surfaceDark : surfaceLight,
+      onInverseSurface: isLight ? onBackgroundDark : onBackgroundLight,
+      inversePrimary: isLight ? primaryDark : primaryLight,
+    );
+
+    final textTheme = TextTheme(
+      displayLarge: GoogleFonts.playfairDisplay(
+        fontSize: 48, fontWeight: FontWeight.w700,
+        color: isLight ? onBackgroundLight : onBackgroundDark,
+      ),
+      displayMedium: GoogleFonts.playfairDisplay(
+        fontSize: 36, fontWeight: FontWeight.w600,
+        color: isLight ? onBackgroundLight : onBackgroundDark,
+      ),
+      displaySmall: GoogleFonts.playfairDisplay(
+        fontSize: 30, fontWeight: FontWeight.w600,
+        color: isLight ? onBackgroundLight : onBackgroundDark,
+      ),
+      headlineLarge: GoogleFonts.inter(
+        fontSize: 28, fontWeight: FontWeight.w700,
+        color: isLight ? onBackgroundLight : onBackgroundDark,
+      ),
+      headlineMedium: GoogleFonts.inter(
+        fontSize: 22, fontWeight: FontWeight.w600,
+        color: isLight ? onBackgroundLight : onBackgroundDark,
+      ),
+      headlineSmall: GoogleFonts.inter(
+        fontSize: 18, fontWeight: FontWeight.w600,
+        color: isLight ? onBackgroundLight : onBackgroundDark,
+      ),
+      titleLarge: GoogleFonts.inter(
+        fontSize: 18, fontWeight: FontWeight.w600,
+        color: isLight ? onBackgroundLight : onBackgroundDark,
+      ),
+      titleMedium: GoogleFonts.inter(
+        fontSize: 16, fontWeight: FontWeight.w500,
+        color: isLight ? onBackgroundLight : onBackgroundDark,
+      ),
+      titleSmall: GoogleFonts.inter(
+        fontSize: 14, fontWeight: FontWeight.w500,
+        color: isLight ? onSurfaceLight : onSurfaceDark,
+      ),
+      bodyLarge: GoogleFonts.inter(
+        fontSize: 16, fontWeight: FontWeight.w400,
+        color: isLight ? onBackgroundLight : onBackgroundDark,
+      ),
+      bodyMedium: GoogleFonts.inter(
+        fontSize: 14, fontWeight: FontWeight.w400,
+        color: isLight ? onSurfaceLight : onSurfaceDark,
+      ),
+      bodySmall: GoogleFonts.inter(
+        fontSize: 12, fontWeight: FontWeight.w400,
+        color: isLight ? onSurfaceLight : onSurfaceDark,
+      ),
+      labelLarge: GoogleFonts.inter(
+        fontSize: 14, fontWeight: FontWeight.w500,
+        letterSpacing: 0.1,
+        color: isLight ? onBackgroundLight : onBackgroundDark,
+      ),
+      labelMedium: GoogleFonts.inter(
+        fontSize: 12, fontWeight: FontWeight.w500,
+        letterSpacing: 0.5,
+        color: isLight ? onSurfaceLight : onSurfaceDark,
+      ),
+      labelSmall: GoogleFonts.inter(
+        fontSize: 11, fontWeight: FontWeight.w500,
+        letterSpacing: 0.5,
+        color: isLight ? onSurfaceLight : onSurfaceDark,
+      ),
+    );
+
+    final primary = isLight ? primaryLight : primaryDark;
+    final onSurface = isLight ? onSurfaceLight : onSurfaceDark;
+    final surface = isLight ? surfaceLight : surfaceDark;
+    final surfaceVariant = isLight ? surfaceVariantLight : surfaceVariantDark;
+    final divider = isLight ? dividerLight : dividerDark;
+    final error = isLight ? errorLight : errorDark;
+    final onBg = isLight ? onBackgroundLight : onBackgroundDark;
+
+    return ThemeData(
+      useMaterial3: true,
+      brightness: brightness,
+      colorScheme: colorScheme,
+      textTheme: textTheme,
+      scaffoldBackgroundColor: isLight ? backgroundLight : backgroundDark,
+      dividerColor: divider,
+
+      appBarTheme: AppBarTheme(
+        backgroundColor: surface,
+        foregroundColor: onBg,
+        elevation: 0,
+        scrolledUnderElevation: 1,
+        centerTitle: false,
+        titleTextStyle: GoogleFonts.inter(
+          fontSize: 18, fontWeight: FontWeight.w600, color: onBg,
+        ),
+      ),
+
+      cardTheme: CardThemeData(
+        color: surface,
+        elevation: isLight ? 1 : 0,
+        shadowColor: Colors.black.withValues(alpha: 0.08),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(radiusMD),
+          side: isLight ? BorderSide.none : BorderSide(color: divider),
+        ),
+        margin: EdgeInsets.zero,
+      ),
+
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: surfaceVariant,
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(radiusMD),
+          borderSide: BorderSide(color: divider),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(radiusMD),
+          borderSide: BorderSide(color: divider),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(radiusMD),
+          borderSide: BorderSide(color: primary, width: 2),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(radiusMD),
+          borderSide: BorderSide(color: error),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(radiusMD),
+          borderSide: BorderSide(color: error, width: 2),
+        ),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: spaceMD, vertical: spaceMD,
+        ),
+        labelStyle: GoogleFonts.inter(fontSize: 14, color: onSurface),
+        hintStyle: GoogleFonts.inter(
+          fontSize: 14,
+          color: onSurface.withValues(alpha: 0.5),
+        ),
+      ),
+
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: primary,
+          foregroundColor: onPrimary,
+          disabledBackgroundColor: primary.withValues(alpha: 0.4),
+          elevation: 0,
+          padding: const EdgeInsets.symmetric(
+            horizontal: spaceLG, vertical: spaceMD,
+          ),
+          minimumSize: const Size(minTapTarget, minTapTarget),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(radiusMD),
+          ),
+          textStyle: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600),
+        ),
+      ),
+
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: primary,
+          side: BorderSide(color: primary, width: 1.5),
+          padding: const EdgeInsets.symmetric(
+            horizontal: spaceLG, vertical: spaceMD,
+          ),
+          minimumSize: const Size(minTapTarget, minTapTarget),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(radiusMD),
+          ),
+          textStyle: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600),
+        ),
+      ),
+
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: primary,
+          padding: const EdgeInsets.symmetric(
+            horizontal: spaceMD, vertical: spaceSM,
+          ),
+          minimumSize: const Size(minTapTarget, minTapTarget),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(radiusMD),
+          ),
+          textStyle: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w500),
+        ),
+      ),
+
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: surface,
+        indicatorColor: primary.withValues(alpha: 0.12),
+        iconTheme: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return IconThemeData(color: primary, size: 24);
+          }
+          return IconThemeData(color: onSurface, size: 24);
+        }),
+        labelTextStyle: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return GoogleFonts.inter(
+              fontSize: 12, fontWeight: FontWeight.w600, color: primary,
+            );
+          }
+          return GoogleFonts.inter(
+            fontSize: 12, fontWeight: FontWeight.w400, color: onSurface,
+          );
+        }),
+        elevation: 3,
+        shadowColor: Colors.black.withValues(alpha: 0.08),
+      ),
+
+      navigationRailTheme: NavigationRailThemeData(
+        backgroundColor: surface,
+        selectedIconTheme: IconThemeData(color: primary, size: 24),
+        unselectedIconTheme: IconThemeData(color: onSurface, size: 24),
+        selectedLabelTextStyle: GoogleFonts.inter(
+          fontSize: 12, fontWeight: FontWeight.w600, color: primary,
+        ),
+        unselectedLabelTextStyle: GoogleFonts.inter(
+          fontSize: 12, fontWeight: FontWeight.w400, color: onSurface,
+        ),
+        indicatorColor: primary.withValues(alpha: 0.12),
+      ),
+
+      dividerTheme: DividerThemeData(color: divider, thickness: 1, space: 1),
+
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(radiusMD),
+        ),
+        contentTextStyle: GoogleFonts.inter(fontSize: 14),
+      ),
+
+      chipTheme: ChipThemeData(
+        backgroundColor: surfaceVariant,
+        selectedColor: primary.withValues(alpha: 0.15),
+        labelStyle: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w500),
+        padding: const EdgeInsets.symmetric(horizontal: spaceSM, vertical: 4),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(radiusFull),
+        ),
+        side: BorderSide(color: divider),
+      ),
+    );
+  }
+}
+
+/// Consistent spacing constants — use these everywhere, never raw doubles.
+abstract class AppSpacing {
+  static const double xs = 4;
+  static const double sm = 8;
+  static const double md = 16;
+  static const double lg = 24;
+  static const double xl = 32;
+  static const double xxl = 48;
+  static const double xxxl = 64;
+}
+
+/// Responsive breakpoint helpers.
+abstract class AppBreakpoints {
+  static const double mobile = 480;
+  static const double tablet = 768;
+  static const double desktop = 1024;
+
+  static bool isMobile(BuildContext context) =>
+      MediaQuery.sizeOf(context).width < tablet;
+
+  static bool isTablet(BuildContext context) {
+    final width = MediaQuery.sizeOf(context).width;
+    return width >= mobile && width < desktop;
+  }
+
+  static bool isDesktop(BuildContext context) =>
+      MediaQuery.sizeOf(context).width >= desktop;
+}
+
+/// Border radius tokens.
+abstract class AppRadius {
+  static const double sm = 6;
+  static const double md = 12;
+  static const double lg = 16;
+  static const double xl = 24;
+  static const double full = 999;
+}

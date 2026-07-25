@@ -1,0 +1,365 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
+import 'package:kingdom_mentor_app/features/booking/models/availability_slot.dart';
+import 'package:kingdom_mentor_app/features/booking/models/consultation_booking.dart';
+import 'package:kingdom_mentor_app/features/booking/repositories/booking_repository.dart';
+import 'package:kingdom_mentor_app/shared/widgets/ec_button.dart';
+import 'package:kingdom_mentor_app/shared/widgets/ec_snackbar.dart';
+
+final availableSlotsProvider =
+    FutureProvider.family<List<AvailabilitySlot>, String>((ref, mentorId) async {
+  final repo = BookingRepository();
+  return repo.fetchMentorSlots(mentorId);
+});
+
+final studentBookingsProvider = FutureProvider<List<ConsultationBooking>>((ref) async {
+  final repo = BookingRepository();
+  return repo.fetchStudentBookings();
+});
+
+class StudentBookingScreen extends ConsumerStatefulWidget {
+  const StudentBookingScreen({
+    this.mentorId = 'mentor-1',
+    this.mentorName = 'Dr. Sarah Vance',
+    super.key,
+  });
+
+  final String mentorId;
+  final String mentorName;
+
+  @override
+  ConsumerState<StudentBookingScreen> createState() => _StudentBookingScreenState();
+}
+
+class _StudentBookingScreenState extends ConsumerState<StudentBookingScreen> {
+  AvailabilitySlot? _selectedSlot;
+  bool _isBooking = false;
+
+  Future<void> _confirmBooking() async {
+    if (_selectedSlot == null) {
+      ECSnackbar.show(context, message: 'Please select an available consultation slot.');
+      return;
+    }
+
+    setState(() => _isBooking = true);
+
+    try {
+      final repo = BookingRepository();
+      final now = DateTime.now();
+      final start = DateTime(now.year, now.month, now.day + 2, 10, 0);
+      final end = start.add(Duration(minutes: _selectedSlot!.slotDurationMinutes));
+
+      await repo.bookSlot(
+        slotId: _selectedSlot!.id,
+        startTime: start,
+        endTime: end,
+      );
+
+      ref.invalidate(studentBookingsProvider);
+      ref.invalidate(availableSlotsProvider(widget.mentorId));
+
+      if (mounted) {
+        ECSnackbar.show(
+          context,
+          message: '🎉 Consultation slot booked! Confirmation email and calendar invite sent.',
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        ECSnackbar.show(
+          context,
+          message: e.toString().replaceAll('Exception: ', ''),
+          type: ECSnackbarType.error,
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isBooking = false);
+    }
+  }
+
+  Future<void> _cancelBooking(ConsultationBooking booking) async {
+    final isFree = booking.isEligibleForFreeCancellation;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Cancel Consultation'),
+        content: Text(
+          isFree
+              ? 'Free cancellation (>=24h before session). You are eligible for a full refund/reschedule.'
+              : '⚠️ Late cancellation (<24h before session). Non-refundable under policy rules. Proceed?',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Keep Booking'),
+          ),
+          ECButton(
+            label: 'Cancel Booking',
+            variant: ECButtonVariant.danger,
+            onPressed: () => Navigator.pop(context, true),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed == true) {
+      final repo = BookingRepository();
+      await repo.cancelBooking(booking.id);
+      ref.invalidate(studentBookingsProvider);
+      if (mounted) {
+        ECSnackbar.show(
+          context,
+          message: isFree
+              ? 'Booking cancelled with full refund eligibility.'
+              : 'Booking cancelled under late cancellation policy.',
+        );
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final slotsAsync = ref.watch(availableSlotsProvider(widget.mentorId));
+    final bookingsAsync = ref.watch(studentBookingsProvider);
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Book 1-on-1 Consultation'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.refresh),
+            onPressed: () {
+              ref.invalidate(availableSlotsProvider(widget.mentorId));
+              ref.invalidate(studentBookingsProvider);
+            },
+          ),
+        ],
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(AppSpacing.lg),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Mentor Header Card
+            Card(
+              elevation: 0,
+              color: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(AppRadius.md),
+                side: BorderSide(
+                  color: Theme.of(context).colorScheme.outlineVariant.withValues(alpha: 0.5),
+                ),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(AppSpacing.lg),
+                child: Row(
+                  children: [
+                    CircleAvatar(
+                      radius: 24,
+                      backgroundColor: Theme.of(context).colorScheme.primaryContainer,
+                      child: Text(
+                        widget.mentorName[0].toUpperCase(),
+                        style: TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                          color: Theme.of(context).colorScheme.primary,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: AppSpacing.md),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            widget.mentorName,
+                            style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                          ),
+                          const SizedBox(height: 2),
+                          const Text('Executive Leadership & Kingdom Strategy Consultation'),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: AppSpacing.xl),
+
+            Text(
+              'Select Bookable Slot',
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+            ),
+            const SizedBox(height: AppSpacing.xs),
+            const Text('All times displayed with explicit timezone conversion.'),
+            const SizedBox(height: AppSpacing.md),
+
+            slotsAsync.when(
+              data: (slots) {
+                if (slots.isEmpty) {
+                  return const Padding(
+                    padding: EdgeInsets.all(AppSpacing.lg),
+                    child: Text('No bookable slots available for this mentor.'),
+                  );
+                }
+
+                return ListView.separated(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: slots.length,
+                  separatorBuilder: (context, index) => const SizedBox(height: AppSpacing.sm),
+                  itemBuilder: (context, index) {
+                    final s = slots[index];
+                    final isSelected = _selectedSlot?.id == s.id;
+
+                    return Card(
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(AppRadius.sm),
+                        side: BorderSide(
+                          color: isSelected
+                              ? Theme.of(context).colorScheme.primary
+                              : Theme.of(context).colorScheme.outlineVariant.withValues(alpha: 0.3),
+                          width: isSelected ? 2 : 1,
+                        ),
+                      ),
+                      child: RadioListTile<AvailabilitySlot>(
+                        value: s,
+                        groupValue: _selectedSlot,
+                        activeColor: Theme.of(context).colorScheme.primary,
+                        title: Text('${s.dayName}s: ${s.startTime} - ${s.endTime}'),
+                        subtitle: Text('Timezone: ${s.timezone}'),
+                        onChanged: (val) {
+                          setState(() => _selectedSlot = val);
+                        },
+                      ),
+                    );
+                  },
+                );
+              },
+              loading: () => const Center(child: CircularProgressIndicator()),
+              error: (err, stack) => Text('Error loading slots: $err'),
+            ),
+            const SizedBox(height: AppSpacing.lg),
+
+            ECButton(
+              label: 'Hold & Confirm Booking',
+              isLoading: _isBooking,
+              onPressed: _selectedSlot != null ? _confirmBooking : null,
+            ),
+            const SizedBox(height: AppSpacing.xxl),
+
+            // Active Bookings Section
+            Text(
+              'My Upcoming Consultations',
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+            ),
+            const SizedBox(height: AppSpacing.md),
+
+            bookingsAsync.when(
+              data: (bookings) {
+                final activeBookings = bookings.where((b) => b.status == 'confirmed').toList();
+
+                if (activeBookings.isEmpty) {
+                  return const Padding(
+                    padding: EdgeInsets.all(AppSpacing.lg),
+                    child: Text('No upcoming consultation bookings.'),
+                  );
+                }
+
+                return ListView.separated(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: activeBookings.length,
+                  separatorBuilder: (context, index) => const SizedBox(height: AppSpacing.sm),
+                  itemBuilder: (context, index) {
+                    final b = activeBookings[index];
+                    final isFree = b.isEligibleForFreeCancellation;
+
+                    return Card(
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(AppRadius.md),
+                        side: BorderSide(
+                          color: Theme.of(context).colorScheme.outlineVariant.withValues(alpha: 0.5),
+                        ),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.all(AppSpacing.lg),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                const Icon(Icons.calendar_today_rounded, size: 20, color: Colors.purple),
+                                const SizedBox(width: AppSpacing.sm),
+                                Text(
+                                  b.mentorName,
+                                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                ),
+                                const Spacer(),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                  decoration: BoxDecoration(
+                                    color: Colors.green.shade100,
+                                    borderRadius: BorderRadius.circular(6),
+                                  ),
+                                  child: Text(
+                                    'CONFIRMED',
+                                    style: TextStyle(
+                                      color: Colors.green.shade900,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 10,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: AppSpacing.sm),
+                            Text('Session: ${b.startTime.month}/${b.startTime.day} at ${b.startTime.hour}:${b.startTime.minute.toString().padLeft(2, '0')}'),
+                            const SizedBox(height: AppSpacing.xs),
+                            Text(
+                              isFree
+                                  ? '✅ Free cancellation available (>=24h window)'
+                                  : '⚠️ Late cancellation window (<24h window)',
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: isFree ? Colors.green.shade800 : Colors.amber.shade900,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            const SizedBox(height: AppSpacing.md),
+
+                            Align(
+                              alignment: Alignment.centerRight,
+                              child: TextButton.icon(
+                                onPressed: () => _cancelBooking(b),
+                                icon: const Icon(Icons.cancel_outlined, size: 16, color: Colors.red),
+                                label: const Text('Cancel Session', style: TextStyle(color: Colors.red)),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  },
+                );
+              },
+              loading: () => const Center(child: CircularProgressIndicator()),
+              error: (err, stack) => Text('Error loading bookings: $err'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

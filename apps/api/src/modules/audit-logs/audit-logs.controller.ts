@@ -1,0 +1,37 @@
+import {
+  Body,
+  Controller,
+  Get,
+  Post,
+  Query,
+  Request,
+} from '@nestjs/common';
+import { AuditLogsService } from './audit-logs.service';
+import { GetAuditLogsDto } from './dto/get-audit-logs.dto';
+
+@Controller('audit-logs')
+export class AuditLogsController {
+  constructor(private readonly auditLogsService: AuditLogsService) {}
+
+  @Get()
+  async getAuditLogs(
+    @Request() req: any,
+    @Query() dto: GetAuditLogsDto,
+  ) {
+    const userId = req.user?.id || 'admin-1';
+    const userRole = req.user?.role || 'admin';
+    return this.auditLogsService.getAuditLogs(userId, userRole, dto);
+  }
+
+  @Post('test-entry')
+  async createTestAuditEntry(@Body() body: any) {
+    return this.auditLogsService.logAction(
+      body.actorId || 'admin-1',
+      body.actorRole || 'admin',
+      body.action || 'TEST_SENSITIVE_ACTION',
+      body.targetType || 'system',
+      body.targetId || 'sys-1',
+      body.metadata || { test: true },
+    );
+  }
+}

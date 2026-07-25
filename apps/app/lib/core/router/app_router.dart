@@ -1,0 +1,357 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:kingdom_mentor_app/core/router/route_names.dart';
+import 'package:kingdom_mentor_app/features/admin/screens/admin_payouts_screen.dart';
+import 'package:kingdom_mentor_app/features/admin/screens/admin_user_management_screen.dart';
+import 'package:kingdom_mentor_app/features/admin/screens/admin_verification_queue_screen.dart';
+import 'package:kingdom_mentor_app/features/auth/screens/forgot_password_screen.dart';
+import 'package:kingdom_mentor_app/features/auth/screens/login_screen.dart';
+import 'package:kingdom_mentor_app/features/auth/screens/signup_screen.dart';
+import 'package:kingdom_mentor_app/features/auth/screens/splash_screen.dart';
+import 'package:kingdom_mentor_app/features/auth/screens/verify_email_screen.dart';
+import 'package:kingdom_mentor_app/features/booking/screens/mentor_availability_screen.dart';
+import 'package:kingdom_mentor_app/features/booking/screens/student_booking_screen.dart';
+import 'package:kingdom_mentor_app/features/live_sessions/screens/jitsi_meeting_screen.dart';
+import 'package:kingdom_mentor_app/features/digital_store/screens/digital_store_catalog_screen.dart';
+import 'package:kingdom_mentor_app/features/events/screens/events_list_screen.dart';
+import 'package:kingdom_mentor_app/features/notifications/screens/notifications_screen.dart';
+import 'package:kingdom_mentor_app/features/notification_preferences/screens/notification_preferences_screen.dart';
+import 'package:kingdom_mentor_app/features/mentor_analytics/screens/mentor_analytics_dashboard_screen.dart';
+import 'package:kingdom_mentor_app/features/admin_analytics/screens/admin_analytics_dashboard_screen.dart';
+import 'package:kingdom_mentor_app/features/audit_logs/screens/admin_audit_logs_screen.dart';
+import 'package:kingdom_mentor_app/features/ai_assistant/screens/ai_disciple_assistant_screen.dart';
+import 'package:kingdom_mentor_app/features/ai_study_companion/screens/ai_study_companion_screen.dart';
+import 'package:kingdom_mentor_app/features/ai_prayer_sermon/screens/ai_prayer_sermon_screen.dart';
+import 'package:kingdom_mentor_app/features/security/screens/admin_security_dashboard_screen.dart';
+import 'package:kingdom_mentor_app/features/performance/screens/admin_performance_dashboard_screen.dart';
+import 'package:kingdom_mentor_app/features/accessibility/screens/admin_accessibility_dashboard_screen.dart';
+import 'package:kingdom_mentor_app/features/production_readiness/screens/admin_production_readiness_screen.dart';
+import 'package:kingdom_mentor_app/features/session_recording/screens/recording_playback_screen.dart';
+import 'package:kingdom_mentor_app/features/community/screens/community_feed_screen.dart';
+import 'package:kingdom_mentor_app/features/prayer_room/screens/prayer_room_screen.dart';
+import 'package:kingdom_mentor_app/features/moderation/screens/admin_report_queue_screen.dart';
+import 'package:kingdom_mentor_app/features/coupons/screens/mentor_coupons_screen.dart';
+import 'package:kingdom_mentor_app/features/dev/screens/style_guide_screen.dart';
+import 'package:kingdom_mentor_app/features/enrollments/screens/mentor_roster_screen.dart';
+import 'package:kingdom_mentor_app/features/enrollments/screens/student_my_programs_screen.dart';
+import 'package:kingdom_mentor_app/features/payouts/screens/mentor_payouts_screen.dart';
+import 'package:kingdom_mentor_app/features/profiles/screens/mentor_profile_editor_screen.dart';
+import 'package:kingdom_mentor_app/features/profiles/screens/student_profile_screen.dart';
+import 'package:kingdom_mentor_app/features/programs/screens/mentor_programs_list_screen.dart';
+import 'package:kingdom_mentor_app/features/student/dashboard/screens/student_dashboard_home_screen.dart';
+import 'package:kingdom_mentor_app/features/directory/screens/student_mentor_directory_screen.dart';
+import 'package:kingdom_mentor_app/features/mentor/dashboard/screens/mentor_dashboard_home_screen.dart';
+import 'package:kingdom_mentor_app/features/cohorts/screens/mentor_cohorts_screen.dart';
+import 'package:kingdom_mentor_app/features/curriculum/screens/mentor_curriculum_screen.dart';
+import 'package:kingdom_mentor_app/features/programs/screens/admin_programs_screen.dart';
+import 'package:kingdom_mentor_app/features/events/screens/admin_events_screen.dart';
+import 'package:kingdom_mentor_app/shared/layouts/admin_shell.dart';
+import 'package:kingdom_mentor_app/shared/layouts/mentor_shell.dart';
+import 'package:kingdom_mentor_app/shared/layouts/pending_verification_shell.dart';
+import 'package:kingdom_mentor_app/shared/layouts/student_shell.dart';
+import 'package:kingdom_mentor_app/shared/widgets/placeholder_feature_screen.dart';
+import 'package:kingdom_mentor_app/state/auth/auth_providers.dart';
+import 'package:kingdom_mentor_app/state/auth/auth_state.dart';
+
+final GlobalKey<NavigatorState> _rootNavigatorKey =
+    GlobalKey<NavigatorState>(debugLabel: 'root');
+
+/// App router provider — complete route tree for all roles and modules.
+final appRouterProvider = Provider<GoRouter>((ref) {
+  return GoRouter(
+    navigatorKey: _rootNavigatorKey,
+    initialLocation: RouteNames.splash,
+    debugLogDiagnostics: kDebugMode,
+    refreshListenable: _RiverpodRefreshListenable(ref),
+    redirect: (context, state) {
+      final auth = ref.read(authStateNotifierProvider);
+      final loc = state.matchedLocation;
+
+      final isAuthRoute = loc == RouteNames.login ||
+          loc == RouteNames.signup ||
+          loc == RouteNames.forgotPassword;
+
+      if (auth is AuthInitial || auth is AuthLoading) {
+        return loc == RouteNames.splash ? null : RouteNames.splash;
+      }
+
+      if (auth is Unauthenticated || auth is AuthError) {
+        if (isAuthRoute || loc == RouteNames.devStyleGuide) return null;
+        return RouteNames.login;
+      }
+
+      if (auth is Authenticated) {
+        if (!auth.isEmailVerified) {
+          return loc == RouteNames.verifyEmail ? null : RouteNames.verifyEmail;
+        }
+
+        if (loc == RouteNames.verifyEmail || isAuthRoute || loc == RouteNames.splash) {
+          switch (auth.role) {
+            case 'mentor':
+              return RouteNames.mentorDashboard;
+            case 'admin':
+              return RouteNames.adminDashboard;
+            case 'student':
+            default:
+              return RouteNames.studentHome;
+          }
+        }
+      }
+
+      return null;
+    },
+    routes: [
+      // ── Auth Routes ───────────────────────────────────────────
+      GoRoute(
+        path: RouteNames.splash,
+        name: 'splash',
+        builder: (context, state) => const SplashScreen(),
+      ),
+      GoRoute(
+        path: RouteNames.login,
+        name: 'login',
+        builder: (context, state) => const LoginScreen(),
+      ),
+      GoRoute(
+        path: RouteNames.signup,
+        name: 'signup',
+        builder: (context, state) => const SignupScreen(),
+      ),
+      GoRoute(
+        path: RouteNames.verifyEmail,
+        name: 'verify-email',
+        builder: (context, state) => const VerifyEmailScreen(),
+      ),
+      GoRoute(
+        path: RouteNames.forgotPassword,
+        name: 'forgot-password',
+        builder: (context, state) => const ForgotPasswordScreen(),
+      ),
+      GoRoute(
+        path: RouteNames.pending,
+        name: 'pending',
+        builder: (context, state) => const PendingVerificationShell(),
+      ),
+
+      // ── Student Shell Route Tree ──────────────────────────────
+      ShellRoute(
+        builder: (context, state, child) => StudentShell(child: child),
+        routes: [
+          GoRoute(
+            path: RouteNames.studentHome,
+            builder: (context, state) => const StudentDashboardHomeScreen(),
+          ),
+          GoRoute(
+            path: RouteNames.studentMentors,
+            builder: (context, state) => const StudentMentorDirectoryScreen(),
+          ),
+          GoRoute(
+            path: RouteNames.studentPrograms,
+            builder: (context, state) => const StudentMyProgramsScreen(),
+          ),
+          GoRoute(
+            path: RouteNames.studentCommunity,
+            builder: (context, state) => const CommunityFeedScreen(),
+          ),
+          GoRoute(
+            path: RouteNames.studentPrayerRoom,
+            builder: (context, state) => const PrayerRoomScreen(),
+          ),
+          GoRoute(
+            path: RouteNames.studentBookings,
+            builder: (context, state) => const StudentBookingScreen(),
+          ),
+          GoRoute(
+            path: '/student/recordings',
+            builder: (context, state) => const RecordingPlaybackScreen(),
+          ),
+          GoRoute(
+            path: RouteNames.studentStore,
+            builder: (context, state) => const DigitalStoreCatalogScreen(),
+          ),
+          GoRoute(
+            path: RouteNames.studentEvents,
+            builder: (context, state) => const EventsListScreen(),
+          ),
+          GoRoute(
+            path: RouteNames.studentNotifications,
+            builder: (context, state) => const NotificationsScreen(),
+          ),
+          GoRoute(
+            path: '/student/notifications/preferences',
+            builder: (context, state) => const NotificationPreferencesScreen(),
+          ),
+          GoRoute(
+            path: '/student/ai-assistant',
+            builder: (context, state) => const AiDiscipleAssistantScreen(),
+          ),
+          GoRoute(
+            path: '/student/ai-study',
+            builder: (context, state) => const AiStudyCompanionScreen(),
+          ),
+          GoRoute(
+            path: '/student/ai-prayer',
+            builder: (context, state) => const AiPrayerSermonScreen(),
+          ),
+          GoRoute(
+            path: RouteNames.studentProfile,
+            builder: (context, state) => const StudentProfileScreen(),
+          ),
+        ],
+      ),
+
+      // ── Mentor Shell Route Tree ───────────────────────────────
+      ShellRoute(
+        builder: (context, state, child) => MentorShell(child: child),
+        routes: [
+          GoRoute(
+            path: RouteNames.mentorDashboard,
+            builder: (context, state) => const MentorDashboardHomeScreen(),
+          ),
+          GoRoute(
+            path: RouteNames.mentorPrograms,
+            builder: (context, state) => const MentorProgramsListScreen(),
+          ),
+          GoRoute(
+            path: RouteNames.mentorCohorts,
+            builder: (context, state) => const MentorCohortsScreen(),
+          ),
+          GoRoute(
+            path: RouteNames.mentorStudents,
+            builder: (context, state) => const MentorRosterScreen(),
+          ),
+          GoRoute(
+            path: RouteNames.mentorLearning,
+            builder: (context, state) => const MentorCurriculumScreen(),
+          ),
+          GoRoute(
+            path: RouteNames.mentorCommunity,
+            builder: (context, state) => const CommunityFeedScreen(),
+          ),
+          GoRoute(
+            path: RouteNames.mentorBooking,
+            builder: (context, state) => const MentorAvailabilityScreen(),
+          ),
+          GoRoute(
+            path: RouteNames.mentorLiveSessions,
+            builder: (context, state) => const JitsiMeetingScreen(),
+          ),
+          GoRoute(
+            path: RouteNames.mentorPrayerRoom,
+            builder: (context, state) => const PrayerRoomScreen(),
+          ),
+          GoRoute(
+            path: RouteNames.mentorStore,
+            builder: (context, state) => const DigitalStoreCatalogScreen(),
+          ),
+          GoRoute(
+            path: RouteNames.mentorEvents,
+            builder: (context, state) => const EventsListScreen(),
+          ),
+          GoRoute(
+            path: RouteNames.mentorPayouts,
+            builder: (context, state) => const MentorPayoutsScreen(),
+          ),
+          GoRoute(
+            path: RouteNames.mentorAnalytics,
+            builder: (context, state) => const MentorAnalyticsDashboardScreen(),
+          ),
+          GoRoute(
+            path: RouteNames.mentorProfile,
+            builder: (context, state) => const MentorProfileEditorScreen(),
+          ),
+        ],
+      ),
+
+      // ── Admin Shell Route Tree ────────────────────────────────
+      ShellRoute(
+        builder: (context, state, child) => AdminShell(child: child),
+        routes: [
+          GoRoute(
+            path: RouteNames.adminDashboard,
+            builder: (context, state) => const AdminAnalyticsDashboardScreen(),
+          ),
+          GoRoute(
+            path: RouteNames.adminVerification,
+            builder: (context, state) => const AdminVerificationQueueScreen(),
+          ),
+          GoRoute(
+            path: RouteNames.adminUsers,
+            builder: (context, state) => const AdminUserManagementScreen(),
+          ),
+          GoRoute(
+            path: RouteNames.adminPrograms,
+            builder: (context, state) => const AdminProgramsScreen(),
+          ),
+          GoRoute(
+            path: RouteNames.adminPayments,
+            builder: (context, state) => const AdminPayoutsScreen(),
+          ),
+          GoRoute(
+            path: RouteNames.adminCommunity,
+            builder: (context, state) => const AdminReportQueueScreen(),
+          ),
+          GoRoute(
+            path: RouteNames.adminEvents,
+            builder: (context, state) => const AdminEventsScreen(),
+          ),
+          GoRoute(
+            path: RouteNames.adminAnalytics,
+            builder: (context, state) => const AdminAnalyticsDashboardScreen(),
+          ),
+          GoRoute(
+            path: RouteNames.adminAuditLog,
+            builder: (context, state) => const AdminAuditLogsScreen(),
+          ),
+          GoRoute(
+            path: RouteNames.adminSettings,
+            builder: (context, state) => const AdminSecurityDashboardScreen(),
+          ),
+          GoRoute(
+            path: '/admin/performance',
+            builder: (context, state) => const AdminPerformanceDashboardScreen(),
+          ),
+          GoRoute(
+            path: '/admin/accessibility',
+            builder: (context, state) => const AdminAccessibilityDashboardScreen(),
+          ),
+          GoRoute(
+            path: '/admin/production-readiness',
+            builder: (context, state) => const AdminProductionReadinessScreen(),
+          ),
+        ],
+      ),
+
+      // ── Dev Style Guide Route ─────────────────────────────────
+      if (kDebugMode)
+        GoRoute(
+          path: RouteNames.devStyleGuide,
+          name: 'dev-style-guide',
+          builder: (context, state) => const StyleGuideScreen(),
+        ),
+    ],
+    errorBuilder: (context, state) => Scaffold(
+      body: Center(child: Text('Route not found: ${state.uri}')),
+    ),
+  );
+});
+
+class _RiverpodRefreshListenable extends ChangeNotifier {
+  _RiverpodRefreshListenable(this._ref) {
+    _subscription = _ref.listen<AuthState>(
+      authStateNotifierProvider,
+      (previous, next) => notifyListeners(),
+    );
+  }
+
+  final Ref _ref;
+  late final ProviderSubscription<AuthState> _subscription;
+
+  @override
+  void dispose() {
+    _subscription.close();
+    super.dispose();
+  }
+}

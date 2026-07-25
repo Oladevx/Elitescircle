@@ -1,0 +1,64 @@
+import { NestFactory } from '@nestjs/core';
+import { ValidationPipe } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
+import helmet from 'helmet';
+import * as compression from 'compression';
+import { AppModule } from './app.module';
+
+async function bootstrap() {
+  const app = await NestFactory.create(AppModule, {
+    logger: ['error', 'warn', 'log', 'debug'],
+  });
+
+  const configService = app.get(ConfigService);
+  const port = configService.get<number>('NESTJS_PORT', 3001);
+  const nodeEnv = configService.get<string>('NODE_ENV', 'development');
+
+  // ── Security ──────────────────────────────────────────────
+  app.use(helmet());
+  app.use(compression());
+
+  // ── CORS ──────────────────────────────────────────────────
+  const allowedOrigins = configService
+    .get<string>('CORS_ALLOWED_ORIGINS', 'http://localhost:3000')
+    .split(',');
+
+  app.enableCors({
+    origin: allowedOrigins,
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  });
+
+  // ── Global Pipes ──────────────────────────────────────────
+  app.useGlobalPipes(
+    new ValidationPipe({
+      whitelist: true,         // Strip unknown properties
+      forbidNonWhitelisted: true,
+      transform: true,         // Auto-transform payloads to DTO classes
+      transformOptions: {
+        enableImplicitConversion: true,
+      },
+    }),
+  );
+
+  // ── Global Prefix ─────────────────────────────────────────
+  app.setGlobalPrefix('api/v1', { exclude: ['/health'] });
+
+  // ── Swagger (dev only) ────────────────────────────────────
+  if (nodeEnv !== 'production') {
+    const config = new DocumentBuilder()
+      .setTitle('ElitesCircle API')
+      .setDescription('ElitesCircle backend API documentation')
+      .setVersion('1.0')
+      .addBearerAuth()
+      .build();
+    const document = SwaggerModule.createDocument(app, config);
+    SwaggerModule.setup('api/docs', app, document);
+  }
+
+  await app.listen(port);
+  console.log(`🚀 ElitesCircle API running on port ${port} [${nodeEnv}]`);
+}
+
+bootstrap();

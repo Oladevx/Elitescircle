@@ -1,5 +1,5 @@
 -- ============================================================
--- KingdomMentor Migration 00028: Media Assets Schema (Cloudflare R2 Direct Uploads)
+-- ElitesCircle Migration 00028: Media Assets Schema (Cloudflare R2 Direct Uploads)
 -- Tracks file upload metadata, R2 storage keys, upload status, and access control.
 -- ============================================================
 

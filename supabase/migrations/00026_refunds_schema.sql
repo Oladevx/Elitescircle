@@ -1,5 +1,5 @@
 -- ============================================================
--- KingdomMentor Migration 00026: Refunds & Access Revocation Schema
+-- ElitesCircle Migration 00026: Refunds & Access Revocation Schema
 -- Adds process_refund_atomic stored procedure for single-transaction revocation and audit logging.
 -- ============================================================
 

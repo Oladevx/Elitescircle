@@ -23,7 +23,7 @@ export class MediaStorageService {
       '',
     );
     this.supabase = createClient(supabaseUrl, serviceRoleKey);
-    this.bucketName = this.configService.get<string>('R2_BUCKET_NAME', 'kingdommentor-media');
+    this.bucketName = this.configService.get<string>('R2_BUCKET_NAME', 'elitescircle-media');
   }
 
   async generatePresignedUploadUrl(

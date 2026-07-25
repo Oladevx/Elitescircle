@@ -1,0 +1,47 @@
+class CommunityReport {
+  final String id;
+  final String targetType; // 'discussion' or 'comment'
+  final String targetId;
+  final String reporterId;
+  final String reporterName;
+  final String reason;
+  final String status; // 'pending', 'resolved', 'dismissed'
+  final String? targetSnippet;
+  final DateTime createdAt;
+  final DateTime? resolvedAt;
+  final String? resolutionNotes;
+
+  CommunityReport({
+    required this.id,
+    required this.targetType,
+    required this.targetId,
+    required this.reporterId,
+    required this.reporterName,
+    required this.reason,
+    required this.status,
+    this.targetSnippet,
+    required this.createdAt,
+    this.resolvedAt,
+    this.resolutionNotes,
+  });
+
+  factory CommunityReport.fromJson(Map<String, dynamic> json) {
+    return CommunityReport(
+      id: json['id'] as String,
+      targetType: json['target_type'] ?? json['targetType'] ?? 'discussion',
+      targetId: json['target_id'] ?? json['targetId'] ?? '',
+      reporterId: json['reporter_id'] ?? json['reporterId'] ?? '',
+      reporterName: json['reporter_name'] ?? json['reporterName'] ?? 'Community Member',
+      reason: json['reason'] as String? ?? '',
+      status: json['status'] as String? ?? 'pending',
+      targetSnippet: json['target_snippet'] ?? json['targetSnippet'],
+      createdAt: json['created_at'] != null
+          ? DateTime.parse(json['created_at'] as String)
+          : DateTime.now(),
+      resolvedAt: json['resolved_at'] != null
+          ? DateTime.parse(json['resolved_at'] as String)
+          : null,
+      resolutionNotes: json['resolution_notes'] ?? json['resolutionNotes'],
+    );
+  }
+}

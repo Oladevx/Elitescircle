@@ -57,16 +57,16 @@ export class CertificatesService {
     const { data: program } = await this.supabase.from('programs').select('title, mentor_id').eq('id', programId).single();
     const { data: mentor } = await this.supabase.from('profiles').select('display_name').eq('id', program?.mentor_id).single();
 
-    const studentName = student?.display_name || 'Kingdom Student';
+    const studentName = student?.display_name || 'Elites Student';
     const programTitle = program?.title || 'Mentorship Program';
-    const mentorName = mentor?.display_name || 'Kingdom Mentor';
+    const mentorName = mentor?.display_name || 'Elites Circle';
 
     // 4. Generate unique 12-character verify code (e.g. KM-2026-A1B2C3)
     const randomHex = Math.random().toString(36).substring(2, 8).toUpperCase();
     const verifyCode = `KM-${new Date().getFullYear()}-${randomHex}`;
 
     const r2AccountId = this.configService.get<string>('R2_ACCOUNT_ID', 'r2-demo-account');
-    const bucketName = this.configService.get<string>('R2_BUCKET_NAME', 'kingdommentor-media');
+    const bucketName = this.configService.get<string>('R2_BUCKET_NAME', 'elitescircle-media');
     const pdfUrl = `https://${r2AccountId}.r2.cloudflarestorage.com/${bucketName}/certificates/${verifyCode}.pdf`;
 
     // 5. Create immutable certificate record

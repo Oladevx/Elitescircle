@@ -28,7 +28,7 @@ class _StudentCertificateModalState extends State<StudentCertificateModal> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final verifyUrl = 'https://kingdommentor.academy/verify/${widget.verifyCode}';
+    final verifyUrl = 'https://elitescircle.academy/verify/${widget.verifyCode}';
 
     return Container(
       padding: const EdgeInsets.all(24.0),

@@ -1,5 +1,5 @@
 -- ============================================================
--- KingdomMentor Migration 00027: Curriculum Modules & Lessons Schema
+-- ElitesCircle Migration 00027: Curriculum Modules & Lessons Schema
 -- Adds modules and lessons tables, contiguous reordering, and safe deletion.
 -- ============================================================
 
