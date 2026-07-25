@@ -88,28 +88,28 @@ abstract class AppTheme {
     );
 
     final textTheme = TextTheme(
-      displayLarge: GoogleFonts.playfairDisplay(
-        fontSize: 48, fontWeight: FontWeight.w700,
+      displayLarge: GoogleFonts.plusJakartaSans(
+        fontSize: 48, fontWeight: FontWeight.w800, letterSpacing: -1.0,
         color: isLight ? onBackgroundLight : onBackgroundDark,
       ),
-      displayMedium: GoogleFonts.playfairDisplay(
-        fontSize: 36, fontWeight: FontWeight.w600,
+      displayMedium: GoogleFonts.plusJakartaSans(
+        fontSize: 36, fontWeight: FontWeight.w700, letterSpacing: -0.8,
         color: isLight ? onBackgroundLight : onBackgroundDark,
       ),
-      displaySmall: GoogleFonts.playfairDisplay(
-        fontSize: 30, fontWeight: FontWeight.w600,
+      displaySmall: GoogleFonts.plusJakartaSans(
+        fontSize: 30, fontWeight: FontWeight.w700, letterSpacing: -0.6,
         color: isLight ? onBackgroundLight : onBackgroundDark,
       ),
-      headlineLarge: GoogleFonts.inter(
-        fontSize: 28, fontWeight: FontWeight.w700,
+      headlineLarge: GoogleFonts.plusJakartaSans(
+        fontSize: 28, fontWeight: FontWeight.w700, letterSpacing: -0.5,
         color: isLight ? onBackgroundLight : onBackgroundDark,
       ),
-      headlineMedium: GoogleFonts.inter(
-        fontSize: 22, fontWeight: FontWeight.w600,
+      headlineMedium: GoogleFonts.plusJakartaSans(
+        fontSize: 22, fontWeight: FontWeight.w600, letterSpacing: -0.3,
         color: isLight ? onBackgroundLight : onBackgroundDark,
       ),
-      headlineSmall: GoogleFonts.inter(
-        fontSize: 18, fontWeight: FontWeight.w600,
+      headlineSmall: GoogleFonts.plusJakartaSans(
+        fontSize: 18, fontWeight: FontWeight.w600, letterSpacing: -0.2,
         color: isLight ? onBackgroundLight : onBackgroundDark,
       ),
       titleLarge: GoogleFonts.inter(
