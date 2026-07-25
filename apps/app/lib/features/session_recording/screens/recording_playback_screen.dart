@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
-import 'package:kingdom_mentor_app/features/live_sessions/models/live_session.dart';
-import 'package:kingdom_mentor_app/features/live_sessions/repositories/live_sessions_repository.dart';
-import 'package:kingdom_mentor_app/features/session_recording/repositories/session_recording_repository.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_button.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_snackbar.dart';
+import 'package:elites_circle_app/core/theme/app_theme.dart';
+import 'package:elites_circle_app/features/live_sessions/models/live_session.dart';
+import 'package:elites_circle_app/features/live_sessions/repositories/live_sessions_repository.dart';
+import 'package:elites_circle_app/features/session_recording/repositories/session_recording_repository.dart';
+import 'package:elites_circle_app/shared/widgets/ec_button.dart';
+import 'package:elites_circle_app/shared/widgets/ec_snackbar.dart';
 
 final sessionRecordingsListProvider = FutureProvider<List<LiveSession>>((ref) async {
   final repo = LiveSessionsRepository();

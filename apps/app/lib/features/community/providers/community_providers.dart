@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kingdom_mentor_app/features/community/models/community_comment.dart';
-import 'package:kingdom_mentor_app/features/community/models/discussion_post.dart';
-import 'package:kingdom_mentor_app/features/community/repositories/community_repository.dart';
+import 'package:elites_circle_app/features/community/models/community_comment.dart';
+import 'package:elites_circle_app/features/community/models/discussion_post.dart';
+import 'package:elites_circle_app/features/community/repositories/community_repository.dart';
 
 final communityRepositoryProvider = Provider<CommunityRepository>((ref) {
   return CommunityRepository();

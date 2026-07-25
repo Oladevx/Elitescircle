@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_badge.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_button.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_card.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_modal.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_snackbar.dart';
+import 'package:elites_circle_app/core/theme/app_theme.dart';
+import 'package:elites_circle_app/shared/widgets/ec_badge.dart';
+import 'package:elites_circle_app/shared/widgets/ec_button.dart';
+import 'package:elites_circle_app/shared/widgets/ec_card.dart';
+import 'package:elites_circle_app/shared/widgets/ec_modal.dart';
+import 'package:elites_circle_app/shared/widgets/ec_snackbar.dart';
 
 /// Admin Payouts & Mentor Payable Balances Screen (Loop 15)
 class AdminPayoutsScreen extends StatefulWidget {

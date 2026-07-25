@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
-import 'package:kingdom_mentor_app/features/audit_logs/models/audit_log_entry.dart';
-import 'package:kingdom_mentor_app/features/audit_logs/repositories/audit_logs_repository.dart';
+import 'package:elites_circle_app/core/theme/app_theme.dart';
+import 'package:elites_circle_app/features/audit_logs/models/audit_log_entry.dart';
+import 'package:elites_circle_app/features/audit_logs/repositories/audit_logs_repository.dart';
 
 final selectedAuditFilterProvider = StateProvider<String>((ref) => 'ALL');
 

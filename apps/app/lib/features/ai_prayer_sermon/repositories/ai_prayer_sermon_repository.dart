@@ -1,4 +1,4 @@
-import 'package:kingdom_mentor_app/features/ai_prayer_sermon/models/prayer_suggestion.dart';
+import 'package:elites_circle_app/features/ai_prayer_sermon/models/prayer_suggestion.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class AiPrayerSermonRepository {

@@ -1,4 +1,4 @@
-import 'package:kingdom_mentor_app/features/moderation/models/community_report.dart';
+import 'package:elites_circle_app/features/moderation/models/community_report.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class ModerationRepository {

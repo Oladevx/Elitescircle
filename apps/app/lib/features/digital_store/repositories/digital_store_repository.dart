@@ -1,4 +1,4 @@
-import 'package:kingdom_mentor_app/features/digital_store/models/digital_product.dart';
+import 'package:elites_circle_app/features/digital_store/models/digital_product.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class DigitalStoreRepository {

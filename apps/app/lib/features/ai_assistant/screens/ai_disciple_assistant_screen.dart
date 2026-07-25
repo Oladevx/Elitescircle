@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
-import 'package:kingdom_mentor_app/features/ai_assistant/models/ai_response.dart';
-import 'package:kingdom_mentor_app/features/ai_assistant/repositories/ai_assistant_repository.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_button.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_snackbar.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_text_field.dart';
+import 'package:elites_circle_app/core/theme/app_theme.dart';
+import 'package:elites_circle_app/features/ai_assistant/models/ai_response.dart';
+import 'package:elites_circle_app/features/ai_assistant/repositories/ai_assistant_repository.dart';
+import 'package:elites_circle_app/shared/widgets/ec_button.dart';
+import 'package:elites_circle_app/shared/widgets/ec_snackbar.dart';
+import 'package:elites_circle_app/shared/widgets/ec_text_field.dart';
 
 class AiDiscipleAssistantScreen extends StatefulWidget {
   const AiDiscipleAssistantScreen({super.key});

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
-import 'package:kingdom_mentor_app/features/performance/models/performance_benchmark.dart';
-import 'package:kingdom_mentor_app/features/performance/repositories/performance_repository.dart';
+import 'package:elites_circle_app/core/theme/app_theme.dart';
+import 'package:elites_circle_app/features/performance/models/performance_benchmark.dart';
+import 'package:elites_circle_app/features/performance/repositories/performance_repository.dart';
 
 final performanceSummaryProvider = FutureProvider<PerformanceSummary>((ref) async {
   final repo = PerformanceRepository();

@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:elites_circle_app/core/theme/app_theme.dart';
 
-/// Reusable form text input matching ElitesCircle design tokens.
+/// 2026 SaaS Form Input Field matching ElitesCircle design tokens.
 class ECTextField extends StatefulWidget {
   const ECTextField({
     this.controller,
@@ -15,6 +16,7 @@ class ECTextField extends StatefulWidget {
     this.validator,
     this.prefixIcon,
     this.suffixIcon,
+    this.shortcutHint,
     this.maxLines = 1,
     this.enabled = true,
     this.autofocus = false,
@@ -32,6 +34,7 @@ class ECTextField extends StatefulWidget {
   final FormFieldValidator<String>? validator;
   final Widget? prefixIcon;
   final Widget? suffixIcon;
+  final String? shortcutHint;
   final int? maxLines;
   final bool enabled;
   final bool autofocus;
@@ -52,9 +55,28 @@ class _ECTextFieldState extends State<ECTextField> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
 
     var suffix = widget.suffixIcon;
-    if (widget.obscureText && suffix == null) {
+    if (widget.shortcutHint != null && suffix == null) {
+      suffix = Container(
+        margin: const EdgeInsets.only(right: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+        decoration: BoxDecoration(
+          color: isDark ? const Color(0xFF1C1D24) : const Color(0xFFE2E8F0),
+          borderRadius: BorderRadius.circular(4),
+          border: Border.all(color: isDark ? const Color(0x2FFFFFFF) : const Color(0x1F000000)),
+        ),
+        child: Text(
+          widget.shortcutHint!,
+          style: GoogleFonts.jetBrainsMono(
+            fontSize: 11,
+            fontWeight: FontWeight.w600,
+            color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight,
+          ),
+        ),
+      );
+    } else if (widget.obscureText && suffix == null) {
       suffix = IconButton(
         icon: Icon(
           _obscured ? Icons.visibility_outlined : Icons.visibility_off_outlined,
@@ -74,9 +96,10 @@ class _ECTextFieldState extends State<ECTextField> {
             widget.label!,
             style: theme.textTheme.labelLarge?.copyWith(
               fontWeight: FontWeight.w600,
+              fontSize: 13,
             ),
           ),
-          const SizedBox(height: AppSpacing.xs),
+          SizedBox(height: AppSpacing.xs + 2),
         ],
         TextFormField(
           controller: widget.controller,
@@ -88,12 +111,16 @@ class _ECTextFieldState extends State<ECTextField> {
           maxLines: widget.obscureText ? 1 : widget.maxLines,
           enabled: widget.enabled,
           autofocus: widget.autofocus,
-          style: theme.textTheme.bodyMedium,
+          style: theme.textTheme.bodyMedium?.copyWith(
+            color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight,
+          ),
           decoration: InputDecoration(
             hintText: widget.hint,
             errorText: widget.errorText,
             prefixIcon: widget.prefixIcon,
-            suffixIcon: suffix,
+            suffixIcon: suffix != null
+                ? UnconstrainedBox(child: suffix)
+                : null,
           ),
         ),
       ],

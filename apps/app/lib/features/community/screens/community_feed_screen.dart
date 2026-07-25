@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
-import 'package:kingdom_mentor_app/features/community/models/discussion_post.dart';
-import 'package:kingdom_mentor_app/features/community/providers/community_providers.dart';
-import 'package:kingdom_mentor_app/features/community/screens/post_detail_screen.dart';
-import 'package:kingdom_mentor_app/features/community/widgets/create_post_modal.dart';
-import 'package:kingdom_mentor_app/features/moderation/repositories/moderation_repository.dart';
-import 'package:kingdom_mentor_app/features/moderation/widgets/report_dialog.dart';
-import 'package:kingdom_mentor_app/state/auth/auth_providers.dart';
-import 'package:kingdom_mentor_app/state/auth/auth_state.dart';
+import 'package:elites_circle_app/core/theme/app_theme.dart';
+import 'package:elites_circle_app/features/community/models/discussion_post.dart';
+import 'package:elites_circle_app/features/community/providers/community_providers.dart';
+import 'package:elites_circle_app/features/community/screens/post_detail_screen.dart';
+import 'package:elites_circle_app/features/community/widgets/create_post_modal.dart';
+import 'package:elites_circle_app/features/moderation/repositories/moderation_repository.dart';
+import 'package:elites_circle_app/features/moderation/widgets/report_dialog.dart';
+import 'package:elites_circle_app/state/auth/auth_providers.dart';
+import 'package:elites_circle_app/state/auth/auth_state.dart';
 
 class CommunityFeedScreen extends ConsumerStatefulWidget {
   const CommunityFeedScreen({

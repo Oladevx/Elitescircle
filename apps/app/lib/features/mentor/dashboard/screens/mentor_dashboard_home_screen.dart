@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:kingdom_mentor_app/core/router/route_names.dart';
-import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
-import 'package:kingdom_mentor_app/features/live_sessions/widgets/create_live_class_modal.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_badge.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_button.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_glass_card.dart';
+import 'package:elites_circle_app/core/router/route_names.dart';
+import 'package:elites_circle_app/core/theme/app_theme.dart';
+import 'package:elites_circle_app/features/live_sessions/widgets/create_live_class_modal.dart';
+import 'package:elites_circle_app/shared/widgets/ec_badge.dart';
+import 'package:elites_circle_app/shared/widgets/ec_button.dart';
+import 'package:elites_circle_app/shared/widgets/ec_glass_card.dart';
 
 /// World-Class 2026 SaaS Mentor Dashboard (Raycast / Stripe / Linear Aesthetic)
 class MentorDashboardHomeScreen extends StatefulWidget {

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
-import 'package:kingdom_mentor_app/features/mentor_analytics/models/mentor_analytics_summary.dart';
-import 'package:kingdom_mentor_app/features/mentor_analytics/repositories/mentor_analytics_repository.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_button.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_snackbar.dart';
+import 'package:elites_circle_app/core/theme/app_theme.dart';
+import 'package:elites_circle_app/features/mentor_analytics/models/mentor_analytics_summary.dart';
+import 'package:elites_circle_app/features/mentor_analytics/repositories/mentor_analytics_repository.dart';
+import 'package:elites_circle_app/shared/widgets/ec_button.dart';
+import 'package:elites_circle_app/shared/widgets/ec_snackbar.dart';
 
 final mentorAnalyticsProvider = FutureProvider<MentorAnalyticsSummary>((ref) async {
   final repo = MentorAnalyticsRepository();

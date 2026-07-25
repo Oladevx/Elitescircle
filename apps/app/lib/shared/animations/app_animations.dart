@@ -6,8 +6,8 @@ abstract class AppAnimations {
   static const Duration standard = Duration(milliseconds: 250);
   static const Duration slow = Duration(milliseconds: 400);
 
-  static const Curve curveSpring = CurveTween(curve: Curves.fastOutSlowIn).curve;
-  static const Curve curveEaseOut = CurveTween(curve: Curves.easeOutCubic).curve;
+  static final Curve curveSpring = const CurveTween(curve: Curves.fastOutSlowIn).curve;
+  static final Curve curveEaseOut = const CurveTween(curve: Curves.easeOutCubic).curve;
 }
 
 /// Entrance animation for cards, list tiles, and hero containers

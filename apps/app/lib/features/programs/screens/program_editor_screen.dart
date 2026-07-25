@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_button.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_snackbar.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_text_field.dart';
+import 'package:elites_circle_app/core/theme/app_theme.dart';
+import 'package:elites_circle_app/shared/widgets/ec_button.dart';
+import 'package:elites_circle_app/shared/widgets/ec_snackbar.dart';
+import 'package:elites_circle_app/shared/widgets/ec_text_field.dart';
 
 /// Program Editor Screen (Loop 10)
 class ProgramEditorScreen extends StatefulWidget {

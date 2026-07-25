@@ -1,4 +1,4 @@
-import 'package:kingdom_mentor_app/features/mentor_analytics/models/mentor_analytics_summary.dart';
+import 'package:elites_circle_app/features/mentor_analytics/models/mentor_analytics_summary.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class MentorAnalyticsRepository {

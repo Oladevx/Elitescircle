@@ -1,4 +1,4 @@
-import 'package:kingdom_mentor_app/features/live_sessions/models/live_session.dart';
+import 'package:elites_circle_app/features/live_sessions/models/live_session.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class LiveSessionsRepository {

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_badge.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_button.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_card.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_empty_state.dart';
+import 'package:elites_circle_app/core/theme/app_theme.dart';
+import 'package:elites_circle_app/shared/widgets/ec_badge.dart';
+import 'package:elites_circle_app/shared/widgets/ec_button.dart';
+import 'package:elites_circle_app/shared/widgets/ec_card.dart';
+import 'package:elites_circle_app/shared/widgets/ec_empty_state.dart';
 
 /// Student My Enrolled Programs Screen (Loop 12)
 class StudentMyProgramsScreen extends StatefulWidget {

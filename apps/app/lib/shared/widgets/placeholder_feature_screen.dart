@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_empty_state.dart';
+import 'package:elites_circle_app/shared/widgets/ec_empty_state.dart';
 
 /// Reusable placeholder screen for module routes before feature implementation.
 class PlaceholderFeatureScreen extends StatelessWidget {

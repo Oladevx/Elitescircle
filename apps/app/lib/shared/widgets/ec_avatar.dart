@@ -1,6 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
+import 'package:elites_circle_app/core/theme/app_theme.dart';
 
 enum ECAvatarSize { small, medium, large, xLarge }
 

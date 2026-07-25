@@ -1,4 +1,4 @@
-import 'package:kingdom_mentor_app/features/admin_analytics/models/platform_analytics_summary.dart';
+import 'package:elites_circle_app/features/admin_analytics/models/platform_analytics_summary.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class AdminAnalyticsRepository {

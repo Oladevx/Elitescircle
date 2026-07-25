@@ -1,5 +1,5 @@
-import 'package:kingdom_mentor_app/features/events/models/event_item.dart';
-import 'package:kingdom_mentor_app/features/events/models/event_ticket.dart';
+import 'package:elites_circle_app/features/events/models/event_item.dart';
+import 'package:elites_circle_app/features/events/models/event_ticket.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class EventsRepository {

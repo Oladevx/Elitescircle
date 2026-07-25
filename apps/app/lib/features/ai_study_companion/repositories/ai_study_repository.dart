@@ -1,4 +1,4 @@
-import 'package:kingdom_mentor_app/features/ai_study_companion/models/study_materials.dart';
+import 'package:elites_circle_app/features/ai_study_companion/models/study_materials.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class AiStudyRepository {

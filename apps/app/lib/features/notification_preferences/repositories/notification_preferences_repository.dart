@@ -1,4 +1,4 @@
-import 'package:kingdom_mentor_app/features/notification_preferences/models/notification_preference_item.dart';
+import 'package:elites_circle_app/features/notification_preferences/models/notification_preference_item.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class NotificationPreferencesRepository {

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
-import 'package:kingdom_mentor_app/features/notifications/models/app_notification.dart';
-import 'package:kingdom_mentor_app/features/notifications/repositories/notifications_repository.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_snackbar.dart';
+import 'package:elites_circle_app/core/theme/app_theme.dart';
+import 'package:elites_circle_app/features/notifications/models/app_notification.dart';
+import 'package:elites_circle_app/features/notifications/repositories/notifications_repository.dart';
+import 'package:elites_circle_app/shared/widgets/ec_snackbar.dart';
 
 final userNotificationsProvider = FutureProvider<List<AppNotification>>((ref) async {
   final repo = NotificationsRepository();

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
-import 'package:kingdom_mentor_app/features/security/models/security_health_status.dart';
-import 'package:kingdom_mentor_app/features/security/repositories/security_repository.dart';
+import 'package:elites_circle_app/core/theme/app_theme.dart';
+import 'package:elites_circle_app/features/security/models/security_health_status.dart';
+import 'package:elites_circle_app/features/security/repositories/security_repository.dart';
 
 final securityHealthProvider = FutureProvider<SecurityHealthStatus>((ref) async {
   final repo = SecurityRepository();

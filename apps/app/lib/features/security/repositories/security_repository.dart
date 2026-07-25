@@ -1,4 +1,4 @@
-import 'package:kingdom_mentor_app/features/security/models/security_health_status.dart';
+import 'package:elites_circle_app/features/security/models/security_health_status.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class SecurityRepository {

@@ -4,32 +4,37 @@ import 'package:google_fonts/google_fonts.dart';
 /// ElitesCircle design system — single source of truth for all visual tokens.
 /// NO ad-hoc colors or spacing anywhere in the app after this file exists.
 abstract class AppTheme {
-  // ── Color Palette ─────────────────────────────────────────
-  static const Color primaryLight = Color(0xFF4A1D96);
-  static const Color primaryDark = Color(0xFF7C3AED);
-  static const Color primaryVariantLight = Color(0xFF6D28D9);
-  static const Color primaryVariantDark = Color(0xFF8B5CF6);
-  static const Color secondaryLight = Color(0xFFD97706);
-  static const Color secondaryDark = Color(0xFFF59E0B);
-  static const Color backgroundLight = Color(0xFFFAFAF9);
-  static const Color backgroundDark = Color(0xFF0F0F11);
+  // ── 2026 SaaS Color Palette (Linear / Stripe / Raycast Benchmarks) ──────
+  static const Color primaryLight = Color(0xFF4F46E5); // Indigo 600
+  static const Color primaryDark = Color(0xFF6366F1); // Indigo 500
+  static const Color primaryVariantLight = Color(0xFF4338CA);
+  static const Color primaryVariantDark = Color(0xFF818CF8);
+  static const Color secondaryLight = Color(0xFFD97706); // Amber 600
+  static const Color secondaryDark = Color(0xFFF59E0B); // Amber 500
+  static const Color backgroundLight = Color(0xFFF8FAFC); // Slate 50
+  static const Color backgroundDark = Color(0xFF08090A); // Obsidian Deep Base
   static const Color surfaceLight = Color(0xFFFFFFFF);
-  static const Color surfaceDark = Color(0xFF1C1C1F);
-  static const Color surfaceVariantLight = Color(0xFFF3F4F6);
-  static const Color surfaceVariantDark = Color(0xFF2A2A2F);
+  static const Color surfaceDark = Color(0xFF0D0E12); // Obsidian Surface
+  static const Color surfaceVariantLight = Color(0xFFF1F5F9);
+  static const Color surfaceVariantDark = Color(0xFF14151B); // Obsidian Elevated
+  static const Color surfaceElevatedDark = Color(0xFF1C1D24); // Obsidian Popover/Modal
   static const Color onPrimary = Color(0xFFFFFFFF);
-  static const Color onBackgroundLight = Color(0xFF111827);
-  static const Color onBackgroundDark = Color(0xFFF9FAFB);
-  static const Color onSurfaceLight = Color(0xFF374151);
-  static const Color onSurfaceDark = Color(0xFFE5E7EB);
-  static const Color errorLight = Color(0xFFDC2626);
-  static const Color errorDark = Color(0xFFEF4444);
-  static const Color successLight = Color(0xFF16A34A);
-  static const Color successDark = Color(0xFF22C55E);
+  static const Color onBackgroundLight = Color(0xFF0F172A); // Slate 900
+  static const Color onBackgroundDark = Color(0xFFF8FAFC); // Slate 50
+  static const Color onSurfaceLight = Color(0xFF334155); // Slate 700
+  static const Color onSurfaceDark = Color(0xFFCBD5E1); // Slate 300
+  static const Color errorLight = Color(0xFFE11D48); // Rose 600
+  static const Color errorDark = Color(0xFFF43F5E); // Rose 500
+  static const Color successLight = Color(0xFF059669); // Emerald 600
+  static const Color successDark = Color(0xFF10B981); // Emerald 500
   static const Color warningLight = Color(0xFFD97706);
   static const Color warningDark = Color(0xFFF59E0B);
-  static const Color dividerLight = Color(0xFFE5E7EB);
-  static const Color dividerDark = Color(0xFF2D2D35);
+  static const Color dividerLight = Color(0xFFE2E8F0);
+  static const Color dividerDark = Color(0xFF1E2028); // Hairline dark border
+
+  // Glass & Ambient Effects
+  static const Color glassBorderLight = Color(0x1F000000); // 12% black
+  static const Color glassBorderDark = Color(0x1FFFFFFF);  // 12% white translucent
 
   // ── Spacing ───────────────────────────────────────────────
   static const double spaceXS = 4;
@@ -41,9 +46,9 @@ abstract class AppTheme {
   static const double spaceXXXL = 64;
 
   // ── Border Radius ─────────────────────────────────────────
-  static const double radiusSM = 6;
-  static const double radiusMD = 12;
-  static const double radiusLG = 16;
+  static const double radiusSM = 8;
+  static const double radiusMD = 14;
+  static const double radiusLG = 18;
   static const double radiusXL = 24;
   static const double radiusFull = 999;
 

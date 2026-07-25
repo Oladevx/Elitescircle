@@ -1,4 +1,4 @@
-import 'package:kingdom_mentor_app/features/performance/models/performance_benchmark.dart';
+import 'package:elites_circle_app/features/performance/models/performance_benchmark.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class PerformanceRepository {

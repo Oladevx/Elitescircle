@@ -1,5 +1,5 @@
-import 'package:kingdom_mentor_app/features/booking/models/availability_slot.dart';
-import 'package:kingdom_mentor_app/features/booking/models/consultation_booking.dart';
+import 'package:elites_circle_app/features/booking/models/availability_slot.dart';
+import 'package:elites_circle_app/features/booking/models/consultation_booking.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class BookingRepository {

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kingdom_mentor_app/core/router/app_router.dart';
-import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
+import 'package:elites_circle_app/core/router/app_router.dart';
+import 'package:elites_circle_app/core/theme/app_theme.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 const String kDefaultSupabaseUrl = 'https://zniczbbjktgvxshymfsu.supabase.co';

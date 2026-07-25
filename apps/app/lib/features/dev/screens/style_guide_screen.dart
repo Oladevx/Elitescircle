@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_avatar.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_badge.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_button.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_card.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_chip.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_divider.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_empty_state.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_loading_state.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_modal.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_snackbar.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_text_field.dart';
+import 'package:elites_circle_app/core/theme/app_theme.dart';
+import 'package:elites_circle_app/shared/widgets/ec_avatar.dart';
+import 'package:elites_circle_app/shared/widgets/ec_badge.dart';
+import 'package:elites_circle_app/shared/widgets/ec_button.dart';
+import 'package:elites_circle_app/shared/widgets/ec_card.dart';
+import 'package:elites_circle_app/shared/widgets/ec_chip.dart';
+import 'package:elites_circle_app/shared/widgets/ec_divider.dart';
+import 'package:elites_circle_app/shared/widgets/ec_empty_state.dart';
+import 'package:elites_circle_app/shared/widgets/ec_loading_state.dart';
+import 'package:elites_circle_app/shared/widgets/ec_modal.dart';
+import 'package:elites_circle_app/shared/widgets/ec_snackbar.dart';
+import 'package:elites_circle_app/shared/widgets/ec_text_field.dart';
 
 /// Dev-only style guide screen rendering every design system component primitive.
 class StyleGuideScreen extends StatefulWidget {

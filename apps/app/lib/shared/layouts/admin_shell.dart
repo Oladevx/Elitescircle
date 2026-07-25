@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:kingdom_mentor_app/core/router/route_names.dart';
-import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
-import 'package:kingdom_mentor_app/shared/layouts/responsive_layout.dart';
-import 'package:kingdom_mentor_app/state/auth/auth_providers.dart';
+import 'package:elites_circle_app/core/router/route_names.dart';
+import 'package:elites_circle_app/core/theme/app_theme.dart';
+import 'package:elites_circle_app/shared/layouts/responsive_layout.dart';
+import 'package:elites_circle_app/state/auth/auth_providers.dart';
 
 /// Navigation shell for Admin users with Drawer access on mobile.
 class AdminShell extends ConsumerWidget {

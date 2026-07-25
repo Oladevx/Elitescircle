@@ -1,5 +1,5 @@
-import 'package:kingdom_mentor_app/features/prayer_room/models/prayer_request.dart';
-import 'package:kingdom_mentor_app/features/prayer_room/models/prayer_response.dart';
+import 'package:elites_circle_app/features/prayer_room/models/prayer_request.dart';
+import 'package:elites_circle_app/features/prayer_room/models/prayer_response.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class PrayerRoomRepository {

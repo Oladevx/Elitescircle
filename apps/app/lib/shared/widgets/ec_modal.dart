@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
+import 'package:elites_circle_app/core/theme/app_theme.dart';
 
 /// Modal helper — presents a responsive bottom sheet on mobile and centered dialog on desktop.
 abstract class ECModal {

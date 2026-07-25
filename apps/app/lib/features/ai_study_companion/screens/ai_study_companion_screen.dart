@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
-import 'package:kingdom_mentor_app/features/ai_study_companion/models/study_materials.dart';
-import 'package:kingdom_mentor_app/features/ai_study_companion/repositories/ai_study_repository.dart';
+import 'package:elites_circle_app/core/theme/app_theme.dart';
+import 'package:elites_circle_app/features/ai_study_companion/models/study_materials.dart';
+import 'package:elites_circle_app/features/ai_study_companion/repositories/ai_study_repository.dart';
 
 final studyMaterialsProvider =
     FutureProvider.family<StudyMaterials, String>((ref, lessonId) async {

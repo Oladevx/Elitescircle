@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:kingdom_mentor_app/core/router/route_names.dart';
-import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
-import 'package:kingdom_mentor_app/shared/layouts/responsive_layout.dart';
-import 'package:kingdom_mentor_app/shared/navigation/app_navigation_sidebar.dart';
-import 'package:kingdom_mentor_app/state/auth/auth_providers.dart';
+import 'package:elites_circle_app/core/router/route_names.dart';
+import 'package:elites_circle_app/core/theme/app_theme.dart';
+import 'package:elites_circle_app/shared/layouts/responsive_layout.dart';
+import 'package:elites_circle_app/shared/navigation/app_navigation_sidebar.dart';
+import 'package:elites_circle_app/state/auth/auth_providers.dart';
 
 /// Redesigned 2026 Navigation Shell for Mentor Users
 class MentorShell extends ConsumerWidget {

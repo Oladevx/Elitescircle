@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
-import 'package:kingdom_mentor_app/core/utils/timezone_utils.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_badge.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_card.dart';
+import 'package:elites_circle_app/core/theme/app_theme.dart';
+import 'package:elites_circle_app/core/utils/timezone_utils.dart';
+import 'package:elites_circle_app/shared/widgets/ec_badge.dart';
+import 'package:elites_circle_app/shared/widgets/ec_card.dart';
 
 /// Cohort Schedule Card (Loop 11)
 /// Displays cohort meeting schedule converted to the viewer's local timezone.

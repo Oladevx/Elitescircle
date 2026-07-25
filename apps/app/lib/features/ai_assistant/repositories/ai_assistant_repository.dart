@@ -1,4 +1,4 @@
-import 'package:kingdom_mentor_app/features/ai_assistant/models/ai_response.dart';
+import 'package:elites_circle_app/features/ai_assistant/models/ai_response.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class AiAssistantRepository {

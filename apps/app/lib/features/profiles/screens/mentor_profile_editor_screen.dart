@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_badge.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_button.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_card.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_modal.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_snackbar.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_text_field.dart';
+import 'package:elites_circle_app/core/theme/app_theme.dart';
+import 'package:elites_circle_app/shared/widgets/ec_badge.dart';
+import 'package:elites_circle_app/shared/widgets/ec_button.dart';
+import 'package:elites_circle_app/shared/widgets/ec_card.dart';
+import 'package:elites_circle_app/shared/widgets/ec_modal.dart';
+import 'package:elites_circle_app/shared/widgets/ec_snackbar.dart';
+import 'package:elites_circle_app/shared/widgets/ec_text_field.dart';
 
 /// Mentor Profile Editor Screen (Loop 6)
 class MentorProfileEditorScreen extends ConsumerStatefulWidget {

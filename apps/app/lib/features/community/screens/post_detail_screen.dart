@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
-import 'package:kingdom_mentor_app/features/community/models/discussion_post.dart';
-import 'package:kingdom_mentor_app/features/community/providers/community_providers.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_button.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_snackbar.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_text_field.dart';
-import 'package:kingdom_mentor_app/state/auth/auth_providers.dart';
-import 'package:kingdom_mentor_app/state/auth/auth_state.dart';
+import 'package:elites_circle_app/core/theme/app_theme.dart';
+import 'package:elites_circle_app/features/community/models/discussion_post.dart';
+import 'package:elites_circle_app/features/community/providers/community_providers.dart';
+import 'package:elites_circle_app/shared/widgets/ec_button.dart';
+import 'package:elites_circle_app/shared/widgets/ec_snackbar.dart';
+import 'package:elites_circle_app/shared/widgets/ec_text_field.dart';
+import 'package:elites_circle_app/state/auth/auth_providers.dart';
+import 'package:elites_circle_app/state/auth/auth_state.dart';
 
 class PostDetailScreen extends ConsumerStatefulWidget {
   const PostDetailScreen({

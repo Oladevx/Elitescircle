@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_badge.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_button.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_glass_card.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_snackbar.dart';
+import 'package:elites_circle_app/core/theme/app_theme.dart';
+import 'package:elites_circle_app/shared/widgets/ec_badge.dart';
+import 'package:elites_circle_app/shared/widgets/ec_button.dart';
+import 'package:elites_circle_app/shared/widgets/ec_glass_card.dart';
+import 'package:elites_circle_app/shared/widgets/ec_snackbar.dart';
 
 /// 2026 Paystack Live Checkout Modal Dialog
 class PaystackCheckoutModal extends StatefulWidget {

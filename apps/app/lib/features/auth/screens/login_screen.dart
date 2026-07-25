@@ -3,14 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' hide AuthState;
 import 'package:go_router/go_router.dart';
-import 'package:kingdom_mentor_app/core/router/route_names.dart';
-import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_button.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_divider.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_snackbar.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_text_field.dart';
-import 'package:kingdom_mentor_app/state/auth/auth_providers.dart';
-import 'package:kingdom_mentor_app/state/auth/auth_state.dart';
+import 'package:elites_circle_app/core/router/route_names.dart';
+import 'package:elites_circle_app/core/theme/app_theme.dart';
+import 'package:elites_circle_app/shared/widgets/ec_button.dart';
+import 'package:elites_circle_app/shared/widgets/ec_divider.dart';
+import 'package:elites_circle_app/shared/widgets/ec_snackbar.dart';
+import 'package:elites_circle_app/shared/widgets/ec_text_field.dart';
+import 'package:elites_circle_app/state/auth/auth_providers.dart';
+import 'package:elites_circle_app/state/auth/auth_state.dart';
 
 /// User Login Screen
 class LoginScreen extends ConsumerStatefulWidget {

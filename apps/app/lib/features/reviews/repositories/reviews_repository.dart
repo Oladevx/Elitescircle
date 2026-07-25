@@ -1,4 +1,4 @@
-import 'package:kingdom_mentor_app/features/reviews/models/program_review.dart';
+import 'package:elites_circle_app/features/reviews/models/program_review.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class ReviewsRepository {

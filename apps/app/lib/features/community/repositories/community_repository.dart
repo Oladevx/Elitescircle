@@ -1,6 +1,6 @@
 import 'dart:async';
-import 'package:kingdom_mentor_app/features/community/models/community_comment.dart';
-import 'package:kingdom_mentor_app/features/community/models/discussion_post.dart';
+import 'package:elites_circle_app/features/community/models/community_comment.dart';
+import 'package:elites_circle_app/features/community/models/discussion_post.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class CommunityRepository {

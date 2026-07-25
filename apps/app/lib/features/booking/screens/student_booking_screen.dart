@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
-import 'package:kingdom_mentor_app/features/booking/models/availability_slot.dart';
-import 'package:kingdom_mentor_app/features/booking/models/consultation_booking.dart';
-import 'package:kingdom_mentor_app/features/booking/repositories/booking_repository.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_button.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_snackbar.dart';
+import 'package:elites_circle_app/core/theme/app_theme.dart';
+import 'package:elites_circle_app/features/booking/models/availability_slot.dart';
+import 'package:elites_circle_app/features/booking/models/consultation_booking.dart';
+import 'package:elites_circle_app/features/booking/repositories/booking_repository.dart';
+import 'package:elites_circle_app/shared/widgets/ec_button.dart';
+import 'package:elites_circle_app/shared/widgets/ec_snackbar.dart';
 
 final availableSlotsProvider =
     FutureProvider.family<List<AvailabilitySlot>, String>((ref, mentorId) async {

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
+import 'package:elites_circle_app/core/theme/app_theme.dart';
 
 /// Labeled divider (e.g. "or continue with") matching ElitesCircle design tokens.
 class ECDivider extends StatelessWidget {

@@ -1,6 +1,6 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
-import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
+import 'package:elites_circle_app/core/theme/app_theme.dart';
 
 /// ECGlassCard — 2026 Glassmorphic Container with Backdrop Blur and Subtle Glow Border
 class ECGlassCard extends StatelessWidget {

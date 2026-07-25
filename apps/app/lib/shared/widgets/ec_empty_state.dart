@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_button.dart';
+import 'package:elites_circle_app/core/theme/app_theme.dart';
+import 'package:elites_circle_app/shared/widgets/ec_button.dart';
 
 /// Reusable Empty State widget matching ElitesCircle design tokens.
 class ECEmptyState extends StatelessWidget {

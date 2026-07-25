@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_avatar.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_badge.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_card.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_empty_state.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_text_field.dart';
+import 'package:elites_circle_app/core/theme/app_theme.dart';
+import 'package:elites_circle_app/shared/widgets/ec_avatar.dart';
+import 'package:elites_circle_app/shared/widgets/ec_badge.dart';
+import 'package:elites_circle_app/shared/widgets/ec_card.dart';
+import 'package:elites_circle_app/shared/widgets/ec_empty_state.dart';
+import 'package:elites_circle_app/shared/widgets/ec_text_field.dart';
 
 /// Mentor Program Roster Screen (Loop 12)
 class MentorRosterScreen extends StatefulWidget {

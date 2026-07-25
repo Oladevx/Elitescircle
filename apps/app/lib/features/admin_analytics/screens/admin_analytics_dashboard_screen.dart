@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
-import 'package:kingdom_mentor_app/features/admin_analytics/models/platform_analytics_summary.dart';
-import 'package:kingdom_mentor_app/features/admin_analytics/repositories/admin_analytics_repository.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_button.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_snackbar.dart';
+import 'package:elites_circle_app/core/theme/app_theme.dart';
+import 'package:elites_circle_app/features/admin_analytics/models/platform_analytics_summary.dart';
+import 'package:elites_circle_app/features/admin_analytics/repositories/admin_analytics_repository.dart';
+import 'package:elites_circle_app/shared/widgets/ec_button.dart';
+import 'package:elites_circle_app/shared/widgets/ec_snackbar.dart';
 
 final platformAnalyticsProvider = FutureProvider<PlatformAnalyticsSummary>((ref) async {
   final repo = AdminAnalyticsRepository();

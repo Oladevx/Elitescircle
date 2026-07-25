@@ -1,7 +1,7 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
-import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_button.dart';
+import 'package:elites_circle_app/core/theme/app_theme.dart';
+import 'package:elites_circle_app/shared/widgets/ec_button.dart';
 
 /// Elevated 2026 SaaS Card Component (Stripe / Raycast Standard)
 class ECCard extends StatelessWidget {
@@ -52,12 +52,12 @@ class ECCard extends StatelessWidget {
     const emeraldColor = Color(0xFF10B981);
 
     final cardBorder = isDark
-        ? const Color(0xFF1E202E)
-        : const Color(0xFFE2E8F0);
+        ? AppTheme.dividerDark
+        : AppTheme.dividerLight;
 
     final cardBg = isDark
-        ? const Color(0xFF12131A)
-        : Colors.white;
+        ? AppTheme.surfaceVariantDark
+        : AppTheme.surfaceLight;
 
     Widget bodyContent;
 

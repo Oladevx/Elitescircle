@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
-import 'package:kingdom_mentor_app/features/digital_store/models/digital_product.dart';
-import 'package:kingdom_mentor_app/features/digital_store/repositories/digital_store_repository.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_button.dart';
-import 'package:kingdom_mentor_app/shared/widgets/ec_snackbar.dart';
+import 'package:elites_circle_app/core/theme/app_theme.dart';
+import 'package:elites_circle_app/features/digital_store/models/digital_product.dart';
+import 'package:elites_circle_app/features/digital_store/repositories/digital_store_repository.dart';
+import 'package:elites_circle_app/shared/widgets/ec_button.dart';
+import 'package:elites_circle_app/shared/widgets/ec_snackbar.dart';
 
 final storeCatalogProvider = FutureProvider<List<DigitalProduct>>((ref) async {
   final repo = DigitalStoreRepository();
