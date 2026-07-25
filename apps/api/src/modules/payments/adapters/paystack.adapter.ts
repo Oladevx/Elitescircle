@@ -1,7 +1,6 @@
-import { Injectable, Logger, BadRequestException } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import * as crypto from 'crypto';
-import axios from 'axios';
 import {
   PaymentProvider,
   CreateIntentOptions,
@@ -23,35 +22,30 @@ export class PaystackPaymentAdapter implements PaymentProvider {
     this.logger.log(`[Paystack API] Initializing transaction for payment ${options.paymentId} (${options.amountCents} ${options.currency})`);
 
     const reference = `km_ps_${options.paymentId}_${Date.now()}`;
-    const amountInSubunits = options.amountCents; // Paystack expects kobo/cents integer subunits
 
     try {
       if (this.secretKey && !this.secretKey.includes('mock')) {
-        const response = await axios.post(
-          'https://api.paystack.co/transaction/initialize',
-          {
-            email: options.customerEmail || 'student@elitescircle.com',
-            amount: amountInSubunits,
+        const response = await fetch('https://api.paystack.co/transaction/initialize', {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${this.secretKey}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            email: options.userEmail || 'student@elitescircle.com',
+            amount: options.amountCents,
             currency: options.currency || 'NGN',
             reference: reference,
-            callback_url: 'https://elitescircle.web.app/#/student/checkout-success',
-            metadata: {
-              paymentId: options.paymentId,
-              programId: options.programId,
-              platformFeeCents: options.platformFeeCents,
-            },
-          },
-          {
-            headers: {
-              Authorization: `Bearer ${this.secretKey}`,
-              'Content-Type': 'application/json',
-            },
-          },
-        );
+            callback_url: options.callbackUrl || 'https://elitescircle.web.app/#/student/checkout-success',
+            metadata: options.metadata || { paymentId: options.paymentId },
+          }),
+        });
 
-        if (response.data && response.data.status && response.data.data) {
-          const authUrl = response.data.data.authorization_url;
-          const accessCode = response.data.data.access_code;
+        const resData: any = await response.json();
+
+        if (resData && resData.status && resData.data) {
+          const authUrl = resData.data.authorization_url;
+          const accessCode = resData.data.access_code;
           this.logger.log(`[Paystack API] Success! Authorization URL generated: ${authUrl}`);
 
           return {
@@ -66,7 +60,6 @@ export class PaystackPaymentAdapter implements PaymentProvider {
       this.logger.warn(`[Paystack API Warning] REST initialization fallback: ${error?.message || error}`);
     }
 
-    // Fallback URL generation if network is unreachable or offline
     const checkoutUrl = `https://checkout.paystack.com/${reference}`;
     return {
       providerTxId: reference,
