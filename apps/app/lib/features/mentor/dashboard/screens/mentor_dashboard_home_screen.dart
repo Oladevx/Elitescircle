@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:kingdom_mentor_app/core/router/route_names.dart';
 import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
 import 'package:kingdom_mentor_app/shared/widgets/ec_button.dart';
 
@@ -47,7 +49,7 @@ class MentorDashboardHomeScreen extends StatelessWidget {
                       ECButton(
                         label: 'Create New Program',
                         icon: Icons.add,
-                        onPressed: () {},
+                        onPressed: () => context.go(RouteNames.mentorPrograms),
                       ),
                     ],
                   ),
@@ -68,7 +70,7 @@ class MentorDashboardHomeScreen extends StatelessWidget {
                         label: 'Create New Program',
                         icon: Icons.add,
                         fullWidth: true,
-                        onPressed: () {},
+                        onPressed: () => context.go(RouteNames.mentorPrograms),
                       ),
                     ],
                   ),
@@ -120,11 +122,11 @@ class MentorDashboardHomeScreen extends StatelessWidget {
                             ? ECButton(
                                 label: 'Start Live Jitsi Session',
                                 size: ECButtonSize.small,
-                                onPressed: () {},
+                                onPressed: () => context.go(RouteNames.mentorLiveSessions),
                               )
                             : IconButton(
                                 icon: const Icon(Icons.video_camera_front_rounded, color: Colors.purple),
-                                onPressed: () {},
+                                onPressed: () => context.go(RouteNames.mentorLiveSessions),
                               ),
                       ),
                       const Divider(height: 1),
@@ -134,12 +136,12 @@ class MentorDashboardHomeScreen extends StatelessWidget {
                         subtitle: const Text('Tomorrow at 10:00 AM • 1-on-1 Booking'),
                         trailing: isDesktop
                             ? OutlinedButton(
-                                onPressed: () {},
+                                onPressed: () => context.go(RouteNames.mentorBooking),
                                 child: const Text('View Booking'),
                               )
                             : IconButton(
                                 icon: const Icon(Icons.chevron_right_rounded),
-                                onPressed: () {},
+                                onPressed: () => context.go(RouteNames.mentorBooking),
                               ),
                       ),
                     ],

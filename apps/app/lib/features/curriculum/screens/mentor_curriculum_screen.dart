@@ -37,7 +37,11 @@ class MentorCurriculumScreen extends StatelessWidget {
                   ECButton(
                     label: 'Add Module',
                     icon: Icons.add,
-                    onPressed: () {},
+                    onPressed: () {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('Opening module creation dialog...')),
+                      );
+                    },
                   ),
                 ],
               ),
@@ -62,14 +66,28 @@ class MentorCurriculumScreen extends StatelessWidget {
                         leading: const Icon(Icons.play_circle_fill, color: Colors.purple),
                         title: const Text('Lesson 1.1: Kingdom vs Secular Leadership'),
                         subtitle: const Text('Video Lecture (24 mins) • Published'),
-                        trailing: OutlinedButton(onPressed: () {}, child: const Text('Edit')),
+                        trailing: OutlinedButton(
+                          onPressed: () {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(content: Text('Editing Lesson 1.1...')),
+                            );
+                          },
+                          child: const Text('Edit'),
+                        ),
                       ),
                       const Divider(height: 1),
                       ListTile(
                         leading: const Icon(Icons.picture_as_pdf, color: Colors.red),
                         title: const Text('Lesson 1.2: 10% Tithing & Financial Stewardship Guide'),
                         subtitle: const Text('PDF Resource • Published'),
-                        trailing: OutlinedButton(onPressed: () {}, child: const Text('Edit')),
+                        trailing: OutlinedButton(
+                          onPressed: () {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(content: Text('Editing Lesson 1.2...')),
+                            );
+                          },
+                          child: const Text('Edit'),
+                        ),
                       ),
                     ],
                   ),

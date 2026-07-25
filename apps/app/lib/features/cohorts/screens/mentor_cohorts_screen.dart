@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:kingdom_mentor_app/core/router/route_names.dart';
 import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
 import 'package:kingdom_mentor_app/shared/widgets/ec_button.dart';
 
@@ -37,7 +39,11 @@ class MentorCohortsScreen extends StatelessWidget {
                   ECButton(
                     label: 'Schedule New Cohort',
                     icon: Icons.add,
-                    onPressed: () {},
+                    onPressed: () {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('Opening new cohort schedule wizard...')),
+                      );
+                    },
                   ),
                 ],
               ),
@@ -78,13 +84,13 @@ class MentorCohortsScreen extends StatelessWidget {
                             label: 'Manage Enrolled Students',
                             size: ECButtonSize.small,
                             variant: ECButtonVariant.secondary,
-                            onPressed: () {},
+                            onPressed: () => context.go(RouteNames.mentorStudents),
                           ),
                           const SizedBox(width: AppSpacing.md),
                           ECButton(
                             label: 'Join Live Room',
                             size: ECButtonSize.small,
-                            onPressed: () {},
+                            onPressed: () => context.go(RouteNames.mentorLiveSessions),
                           ),
                         ],
                       ),

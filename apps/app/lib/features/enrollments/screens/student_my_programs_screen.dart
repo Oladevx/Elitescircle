@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
 import 'package:kingdom_mentor_app/shared/widgets/ec_badge.dart';
 import 'package:kingdom_mentor_app/shared/widgets/ec_button.dart';
@@ -102,7 +103,7 @@ class _StudentMyProgramsScreenState extends State<StudentMyProgramsScreen> {
                             ECButton(
                               label: 'Go to Classroom',
                               size: ECButtonSize.small,
-                              onPressed: () {},
+                              onPressed: () => context.go('/student/ai-study'),
                             ),
                           ],
                         ),

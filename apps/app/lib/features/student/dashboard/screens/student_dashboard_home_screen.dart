@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:kingdom_mentor_app/core/router/route_names.dart';
 
 /// Student Dashboard Home Screen (Loop 24)
 /// Unified home screen surfacing active enrollments, completion progress, certificates, placeholders, and empty state.
@@ -49,7 +51,7 @@ class _StudentDashboardHomeScreenState extends State<StudentDashboardHomeScreen>
         actions: [
           IconButton(
             icon: const Icon(Icons.notifications_none_rounded),
-            onPressed: () {},
+            onPressed: () => context.go(RouteNames.studentNotifications),
             tooltip: 'Notifications',
           ),
         ],
@@ -83,7 +85,7 @@ class _StudentDashboardHomeScreenState extends State<StudentDashboardHomeScreen>
                     ),
                     const SizedBox(height: 24),
                     ElevatedButton.icon(
-                      onPressed: () {},
+                      onPressed: () => context.go(RouteNames.studentMentors),
                       icon: const Icon(Icons.explore_rounded),
                       label: const Text('Browse Program Directory'),
                       style: ElevatedButton.styleFrom(
@@ -248,7 +250,7 @@ class _StudentDashboardHomeScreenState extends State<StudentDashboardHomeScreen>
                                 ),
                               ),
                               ElevatedButton(
-                                onPressed: () {},
+                                onPressed: () => context.go(RouteNames.studentBookings),
                                 style: ElevatedButton.styleFrom(backgroundColor: Colors.purple, foregroundColor: Colors.white),
                                 child: const Text('Join Call'),
                               ),
