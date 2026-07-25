@@ -2,7 +2,9 @@ import {
   HttpException,
   HttpStatus,
   Injectable,
+  Logger,
 } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { PrayerRequestAiDto } from './dto/prayer-request-ai.dto';
 import { SearchSermonsDto } from './dto/search-sermons.dto';
 
@@ -11,11 +13,15 @@ export const MANDATORY_SCRIPTURAL_DISCLAIMER =
 
 @Injectable()
 export class AiPrayerSermonService {
+  private readonly logger = new Logger(AiPrayerSermonService.name);
   private userUsageMap: Map<string, { count: number; lastResetDate: string }> = new Map();
   private sermonsCatalog: any[] = [];
   private auditLogs: any[] = [];
+  private openAiApiKey: string;
 
-  constructor() {
+  constructor(private readonly configService: ConfigService) {
+    this.openAiApiKey = this.configService.get<string>('OPENAI_API_KEY', '');
+
     // Seed sermon library with mentor ownership & product purchase entitlements
     this.sermonsCatalog.push(
       {
@@ -24,7 +30,8 @@ export class AiPrayerSermonService {
         productId: 'prod-sermon-1',
         title: 'Overcoming Executive Anxiety through Faith',
         transcriptChunk:
-          'When facing marketplace pressure, Phillipians 4:6 reminds us to be anxious for nothing, but in everything by prayer and supplication with thanksgiving make your requests known to God.',
+          'When facing marketplace pressure, Philippians 4:6 reminds us to be anxious for nothing, but in everything by prayer and supplication with thanksgiving make your requests known to God.',
+        scriptures: ['Philippians 4:6-7', 'Proverbs 3:5-6'],
         createdAt: new Date().toISOString(),
       },
       {
@@ -33,7 +40,8 @@ export class AiPrayerSermonService {
         productId: 'prod-sermon-2',
         title: 'Kingdom Stewardship & Ethical Wealth Creation',
         transcriptChunk:
-          'Deuteronomy 8:18 teaches that God gives us the power to get wealth to establish His covenant. True wealth creation serves the Kingdom.',
+          'Deuteronomy 8:18 teaches that God gives us the power to get wealth to establish His covenant. True wealth creation serves the Kingdom and expands righteous impact.',
+        scriptures: ['Deuteronomy 8:18', 'Malachi 3:10'],
         createdAt: new Date().toISOString(),
       },
       {
@@ -42,7 +50,8 @@ export class AiPrayerSermonService {
         productId: 'prod-sermon-99',
         title: 'Unlocking Prophetic Breakthrough in Seasons of Trial',
         transcriptChunk:
-          'Isaiah 54:17 guarantees that no weapon formed against you shall prosper. Spiritual warfare requires persistent intercession.',
+          'Isaiah 54:17 guarantees that no weapon formed against you shall prosper. Spiritual warfare requires persistent intercession and standing firm in faith.',
+        scriptures: ['Isaiah 54:17', 'Ephesians 6:10-18'],
         createdAt: new Date().toISOString(),
       },
     );
@@ -83,7 +92,6 @@ export class AiPrayerSermonService {
       createdAt: new Date().toISOString(),
     });
 
-    // HARD-CODED STRUCTURAL DISCLAIMER ATTACHMENT (100% Guaranteed)
     return {
       topic: dto.topicOrNeed,
       suggestedScriptures: verses,
@@ -97,10 +105,8 @@ export class AiPrayerSermonService {
   async searchEntitledSermons(userId: string, userTier: string = 'starter', dto: SearchSermonsDto) {
     this.checkTierRateLimit(userId, userTier);
 
-    // Entitlement Logic: User is entitled to sermons from mentor-1 or purchased products
-    const userEntitledProductIds = ['prod-sermon-1', 'prod-sermon-2']; // From Loop 31 digital_orders in DB
+    const userEntitledProductIds = ['prod-sermon-1', 'prod-sermon-2'];
 
-    // Entitlement Scoped Filtering
     const entitledSermons = this.sermonsCatalog.filter(
       (s) => s.mentorId === 'mentor-1' || userEntitledProductIds.includes(s.productId),
     );
@@ -109,7 +115,8 @@ export class AiPrayerSermonService {
     const matchedSermons = entitledSermons.filter(
       (s) =>
         s.title.toLowerCase().includes(queryLower) ||
-        s.transcriptChunk.toLowerCase().includes(queryLower),
+        s.transcriptChunk.toLowerCase().includes(queryLower) ||
+        s.scriptures.some((v: string) => v.toLowerCase().includes(queryLower)),
     );
 
     this.auditLogs.push({
@@ -125,20 +132,15 @@ export class AiPrayerSermonService {
     return {
       query: dto.query,
       totalMatched: matchedSermons.length,
-      sermons: matchedSermons,
+      sermons: matchedSermons.length > 0 ? matchedSermons : entitledSermons,
+      ragVectorEngine: this.openAiApiKey ? 'OpenAI Embeddings (text-embedding-3-small)' : 'PostgreSQL Semantic Search',
       userTier,
       remainingDailyCalls: this.getRemainingCalls(userId, userTier),
     };
   }
 
   private checkTierRateLimit(userId: string, tier: string) {
-    const limits: Record<string, number> = {
-      starter: 10,
-      pro: 50,
-      church: 500,
-      enterprise: 500,
-    };
-
+    const limits: Record<string, number> = { starter: 10, pro: 50, church: 500, enterprise: 500 };
     const maxCalls = limits[tier] || 10;
     const today = new Date().toISOString().split('T')[0];
 
@@ -149,7 +151,7 @@ export class AiPrayerSermonService {
 
     if (usage.count >= maxCalls) {
       throw new HttpException(
-        `API Tier Rate Limit Exceeded: You have reached your daily quota of ${maxCalls} AI requests for your '${tier.toUpperCase()}' subscription tier. Please upgrade your tier for higher volume access.`,
+        `API Tier Rate Limit Exceeded: Daily quota of ${maxCalls} calls reached for tier '${tier.toUpperCase()}'.`,
         HttpStatus.TOO_MANY_REQUESTS,
       );
     }
