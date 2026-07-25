@@ -28,8 +28,8 @@ class LiveSessionsRepository {
     final user = _client.auth.currentUser;
     final hostId = user?.id ?? 'mentor-id';
 
-    final randomToken = DateTime.now().millisecondsSinceEpoch.toString();
-    final roomName = 'km-live-cohort-${randomToken.substring(randomToken.length - 6)}';
+    final slug = title.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '-').replaceAll(RegExp(r'^-|-$'), '');
+    final roomName = 'elitescircle-${slug.isEmpty ? 'executive-mastermind' : slug}';
 
     try {
       final response = await _client.from('live_sessions').insert({
@@ -78,8 +78,8 @@ class LiveSessionsRepository {
       LiveSession(
         id: 'sess-1',
         hostId: 'mentor-1',
-        title: '🔴 Live Cohort Session: Executive Kingdom Strategy',
-        roomName: 'km-live-cohort-mastermind-99',
+        title: '🔴 Executive Mastermind: Kingdom Leadership & Economics',
+        roomName: 'elitescircle-executive-leadership-economics',
         serverUrl: 'https://meet.jit.si',
         status: 'live',
         scheduledAt: DateTime.now(),
