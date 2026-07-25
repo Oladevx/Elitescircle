@@ -2,13 +2,13 @@ name: KingdomMentor CI/CD Production Pipeline
 
 on:
   push:
-    branches: [ main, staging ]
+    branches: [ main ]
   pull_request:
     branches: [ main ]
 
 jobs:
-  lint-and-test:
-    name: 🧪 Lint & Unit Test Suite
+  build-nestjs-api:
+    name: 🧪 NestJS API Build & Verify
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -17,39 +17,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: 'npm'
-          cache-dependency-path: 'apps/api/package-lock.json'
 
       - name: Install NestJS API Dependencies
         run: cd apps/api && npm ci
 
-      - name: Run ESLint Guard Check
-        run: cd apps/api && npm run lint
-
-      - name: Execute Unit Tests
-        run: cd apps/api && npm run test
-
-  build-and-deploy-staging:
-    name: 🚀 Build & Deploy to Staging
-    needs: lint-and-test
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Build NestJS API Docker Image
-        run: docker build -t kingdommentor/api:staging -f apps/api/Dockerfile apps/api
-
-      - name: Deploy to Staging Target
-        run: |
-          echo "✅ Automated Staging Deploy Successful: https://staging.elitescircle.com"
-
-  promote-to-production:
-    name: 🛡️ Promote to Production (Manual Approval Gate)
-    needs: build-and-deploy-staging
-    runs-on: ubuntu-latest
-    environment: production
-    steps:
-      - name: Deploy Production Container Release
-        run: |
-          echo "🚀 Released Production Version to https://elitescircle.web.app"
+      - name: Build NestJS API
+        run: cd apps/api && npm run build

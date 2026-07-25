@@ -9,9 +9,6 @@ on:
   push:
     branches:
       - main
-  pull_request:
-    branches:
-      - main
 
 jobs:
   build_and_deploy:
@@ -26,8 +23,6 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
-          flutter-version: '3.24.x'
-          cache: true
 
       - name: 📦 Get Dependencies
         run: |
@@ -37,7 +32,7 @@ jobs:
       - name: 🛠️ Build Flutter Web Release
         run: |
           cd apps/app
-          flutter build web --release --no-wasm-dry-run
+          flutter build web --release
 
       - name: 🚀 Deploy to Firebase Hosting
         uses: FirebaseExtended/action-hosting-deploy@v0
