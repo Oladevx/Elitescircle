@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
 import 'package:kingdom_mentor_app/features/live_sessions/models/live_session.dart';
 import 'package:kingdom_mentor_app/features/live_sessions/repositories/live_sessions_repository.dart';
+import 'package:kingdom_mentor_app/features/live_sessions/widgets/create_live_class_modal.dart';
 import 'package:kingdom_mentor_app/shared/widgets/ec_button.dart';
 import 'package:kingdom_mentor_app/shared/widgets/ec_snackbar.dart';
 import 'package:kingdom_mentor_app/shared/widgets/ec_text_field.dart';
@@ -89,8 +90,18 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('In-App Live Video Sessions'),
+        title: const Text('ElitesCircle Executive Live Studio'),
         actions: [
+          if (isMentorOrAdmin)
+            Padding(
+              padding: const EdgeInsets.only(right: 8.0),
+              child: ECButton(
+                label: 'Create Live Class',
+                icon: Icons.add_rounded,
+                size: ECButtonSize.small,
+                onPressed: () => CreateLiveClassModal.show(context),
+              ),
+            ),
           IconButton(
             icon: const Icon(Icons.refresh),
             onPressed: () => ref.invalidate(activeLiveSessionsProvider),

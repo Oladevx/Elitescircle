@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:kingdom_mentor_app/core/router/route_names.dart';
 import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
+import 'package:kingdom_mentor_app/features/live_sessions/widgets/create_live_class_modal.dart';
 import 'package:kingdom_mentor_app/shared/widgets/ec_badge.dart';
 import 'package:kingdom_mentor_app/shared/widgets/ec_button.dart';
 import 'package:kingdom_mentor_app/shared/widgets/ec_glass_card.dart';
@@ -219,9 +220,9 @@ class _MentorDashboardHomeScreenState extends State<MentorDashboardHomeScreen> {
                 Row(
                   children: [
                     ECButton(
-                      label: 'Start Live Jitsi',
+                      label: 'Create Live Class',
                       icon: Icons.video_call_rounded,
-                      onPressed: () => context.go(RouteNames.mentorLiveSessions),
+                      onPressed: () => CreateLiveClassModal.show(context),
                     ),
                     const SizedBox(width: AppSpacing.sm),
                     ECButton(
