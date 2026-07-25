@@ -323,15 +323,9 @@ class _ECAppBar extends StatelessWidget implements PreferredSizeWidget {
                 onPressed: () => Scaffold.of(ctx).openDrawer(),
               )),
               // Logo + Brand
-              Container(
-                width: 28,
-                height: 28,
-                decoration: BoxDecoration(
-                  gradient: AppGradients.royalPurple,
-                  borderRadius: BorderRadius.circular(7),
-                ),
-                child: const Icon(Icons.brightness_high_rounded,
-                    color: Colors.white, size: 16),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(7),
+                child: Image.asset('assets/images/logo.png', width: 28, height: 28, fit: BoxFit.cover),
               ),
               const SizedBox(width: 8),
               Text(
@@ -616,15 +610,9 @@ class _DesktopShell extends StatelessWidget {
                   ),
                   child: Row(
                     children: [
-                      Container(
-                        width: 28,
-                        height: 28,
-                        decoration: BoxDecoration(
-                          gradient: AppGradients.royalPurple,
-                          borderRadius: BorderRadius.circular(7),
-                        ),
-                        child: const Icon(Icons.brightness_high_rounded,
-                            color: Colors.white, size: 15),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(7),
+                        child: Image.asset('assets/images/logo.png', width: 28, height: 28, fit: BoxFit.cover),
                       ),
                       const SizedBox(width: 8),
                       Text(

@@ -59,10 +59,9 @@ class AppNavigationSidebar extends StatelessWidget {
             ),
             child: Row(
               children: [
-                Container(
-                  width: 28, height: 28,
-                  decoration: BoxDecoration(gradient: AppGradients.royalPurple, borderRadius: BorderRadius.circular(7)),
-                  child: const Icon(Icons.brightness_high_rounded, color: Colors.white, size: 15),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(7),
+                  child: Image.asset('assets/images/logo.png', width: 28, height: 28, fit: BoxFit.cover),
                 ),
                 const SizedBox(width: 8),
                 Expanded(

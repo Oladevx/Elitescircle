@@ -182,11 +182,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
                                 Container(
                                   width: 72, height: 72,
                                   decoration: BoxDecoration(
-                                    gradient: AppGradients.royalPurple,
                                     borderRadius: BorderRadius.circular(20),
                                     boxShadow: AppShadows.purpleGlow(opacity: 0.5),
                                   ),
-                                  child: const Icon(Icons.brightness_high_rounded, color: Colors.white, size: 36),
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(20),
+                                    child: Image.asset('assets/images/logo.png', width: 72, height: 72, fit: BoxFit.cover),
+                                  ),
                                 ),
                                 const SizedBox(height: 16),
                                 Text('ElitesCircle', style: GoogleFonts.plusJakartaSans(fontSize: 28, fontWeight: FontWeight.w800, letterSpacing: -0.8, color: Colors.white)),
