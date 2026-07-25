@@ -6,7 +6,7 @@ import 'package:elites_circle_app/shared/widgets/ec_button.dart';
 import 'package:elites_circle_app/shared/widgets/ec_snackbar.dart';
 import 'package:elites_circle_app/shared/widgets/ec_text_field.dart';
 
-/// 2026 White-Labeled Mentor "Create Live Class" Modal — Royal Purple & Kingdom Gold.
+/// 2026 White-Labeled Mentor "Create Live Class" Modal — Supports Jitsi, Google Meet & Zoom.
 class CreateLiveClassModal extends StatefulWidget {
   const CreateLiveClassModal({super.key});
 
@@ -25,9 +25,18 @@ class CreateLiveClassModal extends StatefulWidget {
 class _CreateLiveClassModalState extends State<CreateLiveClassModal> {
   final _titleController = TextEditingController(text: 'Executive Leadership & Marketplace Anointing');
   final _descriptionController = TextEditingController(text: 'Live interactive Q&A and breakout strategy session for Cohort A.');
+  final _customUrlController = TextEditingController();
+  
   String _selectedCohort = 'Executive Mastermind 2026';
+  String _selectedProvider = '⚡ Jitsi Meet (Default - Zero Setup)';
   bool _isInstantLaunch = true;
   bool _isSubmitting = false;
+
+  final List<String> _providers = [
+    '⚡ Jitsi Meet (Default - Zero Setup)',
+    'Google Meet',
+    'Zoom Meetings',
+  ];
 
   final List<String> _availableCohorts = [
     'Executive Mastermind 2026',
@@ -40,6 +49,7 @@ class _CreateLiveClassModalState extends State<CreateLiveClassModal> {
   void dispose() {
     _titleController.dispose();
     _descriptionController.dispose();
+    _customUrlController.dispose();
     super.dispose();
   }
 
@@ -47,6 +57,11 @@ class _CreateLiveClassModalState extends State<CreateLiveClassModal> {
     final title = _titleController.text.trim();
     if (title.isEmpty) {
       ECSnackbar.show(context, message: 'Please enter a valid session title', type: ECSnackbarType.error);
+      return;
+    }
+
+    if (!_selectedProvider.contains('Jitsi Meet') && _customUrlController.text.trim().isEmpty) {
+      ECSnackbar.show(context, message: 'Please enter your $_selectedProvider link', type: ECSnackbarType.error);
       return;
     }
 
@@ -58,9 +73,7 @@ class _CreateLiveClassModalState extends State<CreateLiveClassModal> {
       Navigator.of(context).pop();
       ECSnackbar.show(
         context,
-        message: _isInstantLaunch
-            ? 'Live Jitsi Room Launched! Broadcasting notification to $_selectedCohort.'
-            : 'Live Session Scheduled for $_selectedCohort.',
+        message: '$_selectedProvider Session Created! Notification sent to $_selectedCohort.',
         type: ECSnackbarType.success,
       );
     }
@@ -76,7 +89,7 @@ class _CreateLiveClassModalState extends State<CreateLiveClassModal> {
       backgroundColor: Colors.transparent,
       insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
       child: Container(
-        constraints: const BoxConstraints(maxWidth: 480),
+        constraints: const BoxConstraints(maxWidth: 500),
         decoration: BoxDecoration(
           color: isDark ? const Color(0xFF120E22) : Colors.white,
           borderRadius: BorderRadius.circular(AppRadius.xl),
@@ -104,8 +117,8 @@ class _CreateLiveClassModalState extends State<CreateLiveClassModal> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Create Live Session', style: GoogleFonts.plusJakartaSans(fontSize: 18, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
-                        Text('Instant HD video room powered by Jitsi', style: GoogleFonts.inter(fontSize: 12, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                        Text('Create Live Class', style: GoogleFonts.plusJakartaSans(fontSize: 18, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                        Text('Choose Jitsi, Google Meet, or Zoom', style: GoogleFonts.inter(fontSize: 12, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                       ],
                     ),
                   ),
@@ -124,6 +137,41 @@ class _CreateLiveClassModalState extends State<CreateLiveClassModal> {
                 hint: 'e.g. Kingdom Economics & Wealth Strategy',
               ),
               const SizedBox(height: 14),
+
+              // Video Platform Provider Selector
+              Text('Video Call Provider', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+              const SizedBox(height: 6),
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: _providers.map((p) {
+                    final isSelected = p == _selectedProvider;
+                    return Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: ChoiceChip(
+                        label: Text(p, style: GoogleFonts.inter(fontSize: 11, fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500)),
+                        selected: isSelected,
+                        selectedColor: primary,
+                        labelStyle: TextStyle(color: isSelected ? Colors.white : (isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                        onSelected: (_) => setState(() => _selectedProvider = p),
+                      ),
+                    );
+                  }).toList(),
+                ),
+              ),
+              const SizedBox(height: 14),
+
+              // Custom URL Field if Google Meet or Zoom selected
+              if (!_selectedProvider.contains('Jitsi Meet')) ...[
+                ECTextField(
+                  controller: _customUrlController,
+                  label: '$_selectedProvider Room Link',
+                  hint: _selectedProvider == 'Google Meet'
+                      ? 'https://meet.google.com/xyz-abc-123'
+                      : 'https://zoom.us/j/123456789',
+                ),
+                const SizedBox(height: 14),
+              ],
 
               // Description
               ECTextField(
@@ -159,7 +207,7 @@ class _CreateLiveClassModalState extends State<CreateLiveClassModal> {
               ),
               const SizedBox(height: 16),
 
-              // Launch mode toggle
+              // Instant launch toggle
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
@@ -176,7 +224,7 @@ class _CreateLiveClassModalState extends State<CreateLiveClassModal> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text('Instant Launch Mode', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
-                          Text('Open Jitsi room immediately upon creation', style: GoogleFonts.inter(fontSize: 11, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                          Text('Notify cohort members immediately', style: GoogleFonts.inter(fontSize: 11, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                         ],
                       ),
                     ),
@@ -192,7 +240,7 @@ class _CreateLiveClassModalState extends State<CreateLiveClassModal> {
 
               // Submit button
               ECButton(
-                label: _isInstantLaunch ? 'Launch Room Now' : 'Schedule Session',
+                label: _isInstantLaunch ? 'Launch Session Now' : 'Schedule Session',
                 icon: _isInstantLaunch ? Icons.play_arrow_rounded : Icons.calendar_month_rounded,
                 isLoading: _isSubmitting,
                 onPressed: _createAndLaunchClass,

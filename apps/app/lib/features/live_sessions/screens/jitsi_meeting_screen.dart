@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:elites_circle_app/core/theme/app_theme.dart';
 import 'package:elites_circle_app/features/live_sessions/models/live_session.dart';
@@ -84,6 +85,9 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final primary = isDark ? AppTheme.primaryDark : AppTheme.primaryLight;
     final sessionsAsync = ref.watch(activeLiveSessionsProvider);
     final authState = ref.watch(authStateNotifierProvider);
     final userRole = authState is Authenticated ? authState.role : 'student';
@@ -133,7 +137,37 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
                     color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
                   ),
             ),
-            const SizedBox(height: AppSpacing.lg),
+            // Mentor Moderator & Google Meet Helper Banner
+            Container(
+              width: double.infinity,
+              margin: const EdgeInsets.only(bottom: AppSpacing.md),
+              padding: const EdgeInsets.all(AppSpacing.md),
+              decoration: BoxDecoration(
+                color: primary.withValues(alpha: isDark ? 0.16 : 0.06),
+                borderRadius: BorderRadius.circular(AppRadius.lg),
+                border: Border.all(color: primary.withValues(alpha: 0.3)),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Icon(Icons.info_outline_rounded, color: primary, size: 20),
+                      const SizedBox(width: 8),
+                      Text('Mentor Moderator Instructions', style: GoogleFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    '1. Click "Launch HD Video Call" below.\n'
+                    '2. If prompted by Jitsi with "Asking to join meeting", click the blue "Log-in" button to authenticate as Moderator (Sign in with Google).\n'
+                    '3. Once authenticated, the room unlocks for all your students.\n'
+                    '4. Prefer Google Meet or Zoom? Use "Set Zoom/Meet Fallback" below to paste a direct Google Meet link!',
+                    style: GoogleFonts.inter(fontSize: 12, height: 1.5, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight),
+                  ),
+                ],
+              ),
+            ),
 
             // Active Meeting View
             if (_activeSession != null) ...[
@@ -201,7 +235,7 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
                             onPressed: () async {
                               final roomUrl = _activeSession!.hasEmergencyOverride
                                   ? (_activeSession!.overrideUrl ?? '')
-                                  : '${_activeSession!.serverUrl}/${_activeSession!.roomName}';
+                                  : '${_activeSession!.serverUrl}/${_activeSession!.roomName}#config.prejoinPageEnabled=false';
                               final uri = Uri.parse(roomUrl);
                               if (await canLaunchUrl(uri)) {
                                 await launchUrl(uri, mode: LaunchMode.externalApplication);
