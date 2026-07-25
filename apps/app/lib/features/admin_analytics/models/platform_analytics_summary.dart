@@ -24,14 +24,14 @@ class PlatformAnalyticsSummary {
   factory PlatformAnalyticsSummary.fromJson(Map<String, dynamic> json) {
     return PlatformAnalyticsSummary(
       rollupDate: json['rollup_date'] ?? json['rollupDate'] ?? DateTime.now().toIso8601String().split('T')[0],
-      totalUsers: json['total_users'] ?? json['totalUsers'] ?? 1420,
-      totalMentors: json['total_mentors'] ?? json['totalMentors'] ?? 115,
-      totalStudents: json['total_students'] ?? json['totalStudents'] ?? 1305,
-      platformGrossRevenueCents: json['platform_gross_revenue_cents'] ?? json['platformGrossRevenueCents'] ?? 16500000,
-      platformNetFeeCents: json['platform_net_fee_cents'] ?? json['platformNetFeeCents'] ?? 1650000,
-      verificationQueuePending: json['verification_queue_pending'] ?? json['verificationQueuePending'] ?? 4,
-      verificationThroughputApproved: json['verification_throughput_approved'] ?? json['verificationThroughputApproved'] ?? 111,
-      growthRatePercent: (json['growth_rate_percent'] ?? json['growthRatePercent'] ?? 18.4).toDouble(),
+      totalUsers: (json['total_users'] ?? json['totalUsers'] ?? 0) as int,
+      totalMentors: (json['total_mentors'] ?? json['totalMentors'] ?? 0) as int,
+      totalStudents: (json['total_students'] ?? json['totalStudents'] ?? 0) as int,
+      platformGrossRevenueCents: (json['platform_gross_revenue_cents'] ?? json['platformGrossRevenueCents'] ?? 0) as int,
+      platformNetFeeCents: (json['platform_net_fee_cents'] ?? json['platformNetFeeCents'] ?? 0) as int,
+      verificationQueuePending: (json['verification_queue_pending'] ?? json['verificationQueuePending'] ?? 0) as int,
+      verificationThroughputApproved: (json['verification_throughput_approved'] ?? json['verificationThroughputApproved'] ?? 0) as int,
+      growthRatePercent: (json['growth_rate_percent'] ?? json['growthRatePercent'] ?? 0.0).toDouble(),
     );
   }
 

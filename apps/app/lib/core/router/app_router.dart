@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:elites_circle_app/core/router/route_names.dart';
@@ -42,6 +43,11 @@ import 'package:elites_circle_app/features/profiles/screens/student_profile_scre
 import 'package:elites_circle_app/features/programs/screens/mentor_programs_list_screen.dart';
 import 'package:elites_circle_app/features/student/dashboard/screens/student_dashboard_home_screen.dart';
 import 'package:elites_circle_app/features/directory/screens/student_mentor_directory_screen.dart';
+import 'package:elites_circle_app/features/landing/screens/landing_home_screen.dart';
+import 'package:elites_circle_app/features/landing/screens/about_screen.dart';
+import 'package:elites_circle_app/features/landing/screens/contact_screen.dart';
+import 'package:elites_circle_app/features/landing/screens/public_pricing_screen.dart';
+import 'package:elites_circle_app/features/landing/screens/public_mentors_screen.dart';
 import 'package:elites_circle_app/features/mentor/dashboard/screens/mentor_dashboard_home_screen.dart';
 import 'package:elites_circle_app/features/cohorts/screens/mentor_cohorts_screen.dart';
 import 'package:elites_circle_app/features/curriculum/screens/mentor_curriculum_screen.dart';
@@ -75,6 +81,23 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       final auth = ref.read(authStateNotifierProvider);
       final loc = state.matchedLocation;
 
+      // Dynamic SEO Title Updater for Browser Tabs & Search Engines
+      String title = 'ElitesCircle — Kingdom Leadership Platform';
+      if (loc == '/landing') title = 'ElitesCircle — Sovereign Marketplace Governance';
+      else if (loc == '/landing/about') title = 'ElitesCircle — About & Pastoral Governance';
+      else if (loc == '/landing/pricing') title = 'ElitesCircle — Membership & Pricing';
+      else if (loc == '/landing/mentors') title = 'ElitesCircle — Verified Faculty Directory';
+      else if (loc == '/landing/contact') title = 'ElitesCircle — Executive Support Concierge';
+      else if (loc.startsWith('/student')) title = 'ElitesCircle — Student Portal';
+      else if (loc.startsWith('/mentor')) title = 'ElitesCircle — Mentor Console';
+      else if (loc.startsWith('/admin')) title = 'ElitesCircle — Admin Command Center';
+
+      SystemChrome.setApplicationSwitcherDescription(
+        ApplicationSwitcherDescription(label: title, primaryColor: 0xFF7C3AED),
+      );
+
+      final isPublicLanding = loc.startsWith('/landing');
+
       final isAuthRoute = loc == RouteNames.login ||
           loc == RouteNames.signup ||
           loc == RouteNames.forgotPassword;
@@ -84,8 +107,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       }
 
       if (auth is Unauthenticated || auth is AuthError) {
-        if (isAuthRoute || loc == RouteNames.devStyleGuide) return null;
-        return RouteNames.login;
+        if (isAuthRoute || isPublicLanding || loc == RouteNames.devStyleGuide) return null;
+        return '/landing';
       }
 
       if (auth is Authenticated) {
@@ -93,7 +116,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           return loc == RouteNames.verifyEmail ? null : RouteNames.verifyEmail;
         }
 
-        if (loc == RouteNames.verifyEmail || isAuthRoute || loc == RouteNames.splash) {
+        if (loc == RouteNames.verifyEmail || isAuthRoute || loc == RouteNames.splash || isPublicLanding) {
           switch (auth.role) {
             case 'mentor':
               return RouteNames.mentorDashboard;
@@ -130,6 +153,33 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: RouteNames.deleteAccount,
         builder: (context, state) => const DeleteAccountScreen(),
       ),
+      // ── Public Marketing & Landing Page Routes ─────────────
+      GoRoute(
+        path: '/landing',
+        name: 'landing',
+        builder: (context, state) => const LandingHomeScreen(),
+      ),
+      GoRoute(
+        path: '/landing/about',
+        name: 'landing-about',
+        builder: (context, state) => const AboutScreen(),
+      ),
+      GoRoute(
+        path: '/landing/pricing',
+        name: 'landing-pricing',
+        builder: (context, state) => const PublicPricingScreen(),
+      ),
+      GoRoute(
+        path: '/landing/mentors',
+        name: 'landing-mentors',
+        builder: (context, state) => const PublicMentorsScreen(),
+      ),
+      GoRoute(
+        path: '/landing/contact',
+        name: 'landing-contact',
+        builder: (context, state) => const ContactScreen(),
+      ),
+
       // ── Auth Routes ───────────────────────────────────────────
       GoRoute(
         path: RouteNames.splash,

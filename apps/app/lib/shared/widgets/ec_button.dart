@@ -216,26 +216,31 @@ class _ECButtonState extends State<ECButton>
       }
     }
 
-    return ScaleTransition(
-      scale: _scale,
-      child: GestureDetector(
-        onTapDown: _onTapDown,
-        onTapUp: _onTapUp,
-        onTapCancel: _onTapCancel,
-        onTap: isInteractive ? widget.onPressed : null,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 150),
-          height: height,
-          width: widget.fullWidth ? double.infinity : null,
-          padding: EdgeInsets.symmetric(horizontal: hPad),
-          decoration: decoration,
-          constraints: BoxConstraints(minWidth: height),
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(borderRadius),
-              boxShadow: shadows,
+    return Semantics(
+      label: widget.label,
+      button: true,
+      enabled: isInteractive,
+      child: ScaleTransition(
+        scale: _scale,
+        child: GestureDetector(
+          onTapDown: _onTapDown,
+          onTapUp: _onTapUp,
+          onTapCancel: _onTapCancel,
+          onTap: isInteractive ? widget.onPressed : null,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 150),
+            height: height,
+            width: widget.fullWidth ? double.infinity : null,
+            padding: EdgeInsets.symmetric(horizontal: hPad),
+            decoration: decoration,
+            constraints: BoxConstraints(minWidth: height),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(borderRadius),
+                boxShadow: shadows,
+              ),
+              child: Center(child: content),
             ),
-            child: Center(child: content),
           ),
         ),
       ),

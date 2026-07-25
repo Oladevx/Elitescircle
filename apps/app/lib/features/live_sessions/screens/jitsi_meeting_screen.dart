@@ -9,6 +9,7 @@ import 'package:elites_circle_app/shared/widgets/ec_snackbar.dart';
 import 'package:elites_circle_app/shared/widgets/ec_text_field.dart';
 import 'package:elites_circle_app/state/auth/auth_providers.dart';
 import 'package:elites_circle_app/state/auth/auth_state.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 final activeLiveSessionsProvider = FutureProvider<List<LiveSession>>((ref) async {
   final repo = LiveSessionsRepository();
@@ -193,12 +194,26 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
                             style: const TextStyle(color: Colors.white60, fontSize: 13),
                           ),
                           const SizedBox(height: AppSpacing.lg),
-                          ElevatedButton.icon(
-                            onPressed: () {
-                              ECSnackbar.show(context, message: 'Joined Jitsi Video Stream!');
+                          ECButton(
+                            label: 'Launch HD Video Call',
+                            icon: Icons.video_call_rounded,
+                            size: ECButtonSize.large,
+                            onPressed: () async {
+                              final roomUrl = _activeSession!.hasEmergencyOverride
+                                  ? (_activeSession!.overrideUrl ?? '')
+                                  : '${_activeSession!.serverUrl}/${_activeSession!.roomName}';
+                              final uri = Uri.parse(roomUrl);
+                              if (await canLaunchUrl(uri)) {
+                                await launchUrl(uri, mode: LaunchMode.externalApplication);
+                                if (mounted) {
+                                  ECSnackbar.show(context, message: 'Connected to Live HD Jitsi Session!');
+                                }
+                              } else {
+                                if (mounted) {
+                                  ECSnackbar.show(context, message: 'Could not launch video room: $roomUrl', type: ECSnackbarType.error);
+                                }
+                              }
                             },
-                            icon: const Icon(Icons.play_arrow_rounded),
-                            label: const Text('Enter Jitsi Stream'),
                           ),
                         ],
                       ),
@@ -377,12 +392,20 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
                             ),
                             const SizedBox(height: AppSpacing.md),
 
-                            ECButton(
-                              label: s.isLive ? 'Join Live Jitsi Video' : 'Enter Meeting Room',
-                              onPressed: () {
-                                setState(() => _activeSession = s);
-                              },
-                            ),
+                             ECButton(
+                               label: s.isLive ? 'Join Live Jitsi Video' : 'Enter Meeting Room',
+                               icon: Icons.video_call_rounded,
+                               onPressed: () async {
+                                 setState(() => _activeSession = s);
+                                  final roomUrl = s.hasEmergencyOverride
+                                      ? (s.overrideUrl ?? '')
+                                      : '${s.serverUrl}/${s.roomName}';
+                                  final uri = Uri.parse(roomUrl);
+                                 if (await canLaunchUrl(uri)) {
+                                   await launchUrl(uri, mode: LaunchMode.externalApplication);
+                                 }
+                               },
+                             ),
                           ],
                         ),
                       ),
