@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:elites_circle_app/core/theme/app_theme.dart';
 import 'package:elites_circle_app/features/ai_study_companion/models/study_materials.dart';
 import 'package:elites_circle_app/features/ai_study_companion/repositories/ai_study_repository.dart';
 
-final studyMaterialsProvider =
-    FutureProvider.family<StudyMaterials, String>((ref, lessonId) async {
+final studyMaterialsProvider = FutureProvider.family<StudyMaterials, String>((ref, lessonId) async {
   final repo = AiStudyRepository();
   return repo.fetchStudyMaterials(lessonId);
 });
 
+/// Premium 2026 AI Study Companion Screen — Raycast / Claude Aesthetic.
 class AiStudyCompanionScreen extends ConsumerStatefulWidget {
   const AiStudyCompanionScreen({this.lessonId = 'les-101', super.key});
 
@@ -39,17 +40,34 @@ class _AiStudyCompanionScreenState extends ConsumerState<AiStudyCompanionScreen>
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final primary = isDark ? AppTheme.primaryDark : AppTheme.primaryLight;
     final materialsAsync = ref.watch(studyMaterialsProvider(widget.lessonId));
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('AI Study Companion'),
+        title: Row(
+          children: [
+            Container(
+              width: 28, height: 28,
+              decoration: BoxDecoration(gradient: AppGradients.electricPurple, borderRadius: BorderRadius.circular(7)),
+              child: const Icon(Icons.auto_awesome_rounded, color: Colors.white, size: 15),
+            ),
+            const SizedBox(width: 10),
+            Text('AI Study Companion', style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700, fontSize: 16)),
+          ],
+        ),
         bottom: TabBar(
           controller: _tabController,
+          indicatorColor: primary,
+          labelColor: primary,
+          unselectedLabelColor: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight,
+          labelStyle: GoogleFonts.inter(fontWeight: FontWeight.w600, fontSize: 12),
           tabs: const [
-            Tab(text: 'Summary', icon: Icon(Icons.summarize_rounded)),
-            Tab(text: 'Flashcards', icon: Icon(Icons.style_rounded)),
-            Tab(text: 'Quiz Check', icon: Icon(Icons.quiz_rounded)),
+            Tab(text: 'Summary', icon: Icon(Icons.summarize_rounded, size: 18)),
+            Tab(text: 'Flashcards', icon: Icon(Icons.style_rounded, size: 18)),
+            Tab(text: 'Quiz Check', icon: Icon(Icons.quiz_rounded, size: 18)),
           ],
         ),
       ),
@@ -60,57 +78,48 @@ class _AiStudyCompanionScreenState extends ConsumerState<AiStudyCompanionScreen>
             children: [
               // Tab 1: Executive Summary
               SingleChildScrollView(
-                padding: const EdgeInsets.all(AppSpacing.lg),
+                padding: const EdgeInsets.all(20),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
                       children: [
-                        const Icon(Icons.bolt_rounded, color: Colors.amber, size: 28),
-                        const SizedBox(width: AppSpacing.sm),
-                        Text(
-                          'Pre-Generated Lesson Takeaways',
-                          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                                fontWeight: FontWeight.bold,
-                              ),
-                        ),
+                        Icon(Icons.bolt_rounded, color: AppTheme.secondaryDark, size: 22),
+                        const SizedBox(width: 8),
+                        Text('Pre-Generated Key Takeaways',
+                          style: GoogleFonts.plusJakartaSans(fontSize: 18, fontWeight: FontWeight.w800,
+                            color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                       ],
                     ),
-                    const SizedBox(height: AppSpacing.xs),
+                    const SizedBox(height: 6),
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                       decoration: BoxDecoration(
-                        color: Colors.green.shade50,
-                        borderRadius: BorderRadius.circular(6),
-                        border: Border.all(color: Colors.green.shade200),
+                        color: const Color(0xFF34D399).withValues(alpha: 0.12),
+                        borderRadius: BorderRadius.circular(AppRadius.full),
                       ),
-                      child: const Row(
+                      child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(Icons.cached_rounded, size: 14, color: Colors.green),
-                          SizedBox(width: 4),
-                          Text(
-                            'Cached at Publish Time (Zero Latency)',
-                            style: TextStyle(fontSize: 11, color: Colors.green, fontWeight: FontWeight.bold),
-                          ),
+                          const Icon(Icons.cached_rounded, size: 12, color: Color(0xFF34D399)),
+                          const SizedBox(width: 4),
+                          Text('Cached at Publish Time (Zero Latency)',
+                            style: GoogleFonts.inter(fontSize: 10, color: const Color(0xFF34D399), fontWeight: FontWeight.w600)),
                         ],
                       ),
                     ),
-                    const SizedBox(height: AppSpacing.lg),
-                    Card(
-                      elevation: 0,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(AppRadius.md),
-                        side: BorderSide(
-                          color: Theme.of(context).colorScheme.outlineVariant.withValues(alpha: 0.5),
-                        ),
+                    const SizedBox(height: 16),
+                    Container(
+                      padding: const EdgeInsets.all(20),
+                      decoration: BoxDecoration(
+                        color: isDark ? AppTheme.surfaceDark : AppTheme.surfaceLight,
+                        borderRadius: BorderRadius.circular(AppRadius.lg),
+                        border: Border.all(color: isDark ? AppTheme.dividerDark : AppTheme.dividerLight),
                       ),
-                      child: Padding(
-                        padding: const EdgeInsets.all(AppSpacing.lg),
-                        child: SelectableText(
-                          materials.summaryText,
-                          style: const TextStyle(height: 1.6, fontSize: 15),
-                        ),
+                      child: SelectableText(
+                        materials.summaryText,
+                        style: GoogleFonts.inter(height: 1.6, fontSize: 14,
+                          color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
                       ),
                     ),
                   ],
@@ -119,72 +128,60 @@ class _AiStudyCompanionScreenState extends ConsumerState<AiStudyCompanionScreen>
 
               // Tab 2: Interactive Flashcards
               SingleChildScrollView(
-                padding: const EdgeInsets.all(AppSpacing.lg),
+                padding: const EdgeInsets.all(20),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      'Interactive Concept Flashcards (${materials.flashcards.length} Cards)',
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
-                    ),
-                    const SizedBox(height: AppSpacing.xs),
-                    const Text('Tap any card to flip between Question and Answer.'),
-                    const SizedBox(height: AppSpacing.lg),
+                    Text('Interactive Concept Cards (${materials.flashcards.length})',
+                      style: GoogleFonts.plusJakartaSans(fontSize: 18, fontWeight: FontWeight.w800,
+                        color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                    const SizedBox(height: 4),
+                    Text('Tap any card to flip between Question and Answer.',
+                      style: GoogleFonts.inter(fontSize: 12, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                    const SizedBox(height: 16),
 
                     ListView.separated(
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       itemCount: materials.flashcards.length,
-                      separatorBuilder: (context, index) => const SizedBox(height: AppSpacing.md),
+                      separatorBuilder: (context, index) => const SizedBox(height: 12),
                       itemBuilder: (context, index) {
                         final fc = materials.flashcards[index];
                         final isFlipped = _flippedCards[fc.id] ?? false;
 
-                        return InkWell(
+                        return GestureDetector(
                           onTap: () => setState(() => _flippedCards[fc.id] = !isFlipped),
-                          borderRadius: BorderRadius.circular(AppRadius.md),
-                          child: Card(
-                            elevation: 0,
-                            color: isFlipped
-                                ? Colors.purple.shade50
-                                : Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(AppRadius.md),
-                              side: BorderSide(
-                                color: isFlipped ? Colors.purple : Theme.of(context).colorScheme.outlineVariant,
-                              ),
+                          child: AnimatedContainer(
+                            duration: const Duration(milliseconds: 200),
+                            padding: const EdgeInsets.all(18),
+                            decoration: BoxDecoration(
+                              color: isFlipped
+                                  ? primary.withValues(alpha: isDark ? 0.18 : 0.08)
+                                  : (isDark ? AppTheme.surfaceDark : AppTheme.surfaceLight),
+                              borderRadius: BorderRadius.circular(AppRadius.lg),
+                              border: Border.all(color: isFlipped ? primary : (isDark ? AppTheme.dividerDark : AppTheme.dividerLight), width: isFlipped ? 1.5 : 1),
                             ),
-                            child: Padding(
-                              padding: const EdgeInsets.all(AppSpacing.xl),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Text(
-                                        isFlipped ? '💡 ANSWER' : '❓ QUESTION (CARD #${index + 1})',
-                                        style: TextStyle(
-                                          fontSize: 11,
-                                          fontWeight: FontWeight.bold,
-                                          color: isFlipped ? Colors.purple : Colors.grey,
-                                        ),
-                                      ),
-                                      const Icon(Icons.flip_rounded, size: 18, color: Colors.grey),
-                                    ],
-                                  ),
-                                  const SizedBox(height: AppSpacing.md),
-                                  Text(
-                                    isFlipped ? fc.back : fc.front,
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: isFlipped ? FontWeight.normal : FontWeight.bold,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(
+                                      isFlipped ? '💡 ANSWER' : '❓ QUESTION #${index + 1}',
+                                      style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700,
+                                        color: isFlipped ? primary : (isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight), letterSpacing: 0.8),
                                     ),
-                                  ),
-                                ],
-                              ),
+                                    Icon(Icons.flip_rounded, size: 16, color: isFlipped ? primary : (isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                                  ],
+                                ),
+                                const SizedBox(height: 10),
+                                Text(
+                                  isFlipped ? fc.back : fc.front,
+                                  style: GoogleFonts.plusJakartaSans(fontSize: 15, fontWeight: isFlipped ? FontWeight.w500 : FontWeight.w700,
+                                    color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
+                                ),
+                              ],
                             ),
                           ),
                         );
@@ -196,108 +193,80 @@ class _AiStudyCompanionScreenState extends ConsumerState<AiStudyCompanionScreen>
 
               // Tab 3: Interactive Knowledge Check Quiz
               SingleChildScrollView(
-                padding: const EdgeInsets.all(AppSpacing.lg),
+                padding: const EdgeInsets.all(20),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      'Knowledge Verification Quiz',
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
-                    ),
-                    const SizedBox(height: AppSpacing.xs),
-                    const Text('Test your mastery of lesson concepts with instant feedback.'),
-                    const SizedBox(height: AppSpacing.lg),
+                    Text('Knowledge Verification Quiz',
+                      style: GoogleFonts.plusJakartaSans(fontSize: 18, fontWeight: FontWeight.w800,
+                        color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                    const SizedBox(height: 4),
+                    Text('Test your mastery of lesson concepts with instant feedback.',
+                      style: GoogleFonts.inter(fontSize: 12, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                    const SizedBox(height: 16),
 
                     ListView.separated(
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       itemCount: materials.quizQuestions.length,
-                      separatorBuilder: (context, index) => const SizedBox(height: AppSpacing.lg),
+                      separatorBuilder: (context, index) => const SizedBox(height: 16),
                       itemBuilder: (context, index) {
                         final qq = materials.quizQuestions[index];
                         final selectedIndex = _selectedAnswers[qq.id];
 
-                        return Card(
-                          elevation: 0,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(AppRadius.md),
-                            side: BorderSide(
-                              color: Theme.of(context).colorScheme.outlineVariant.withValues(alpha: 0.5),
-                            ),
+                        return Container(
+                          padding: const EdgeInsets.all(16),
+                          decoration: BoxDecoration(
+                            color: isDark ? AppTheme.surfaceDark : AppTheme.surfaceLight,
+                            borderRadius: BorderRadius.circular(AppRadius.lg),
+                            border: Border.all(color: isDark ? AppTheme.dividerDark : AppTheme.dividerLight),
                           ),
-                          child: Padding(
-                            padding: const EdgeInsets.all(AppSpacing.lg),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'Question ${index + 1}: ${qq.question}',
-                                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
-                                ),
-                                const SizedBox(height: AppSpacing.md),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text('Q${index + 1}: ${qq.question}',
+                                style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700, fontSize: 14,
+                                  color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                              const SizedBox(height: 12),
 
-                                ...List.generate(qq.options.length, (optIdx) {
-                                  final optionText = qq.options[optIdx];
-                                  final isSelected = selectedIndex == optIdx;
-                                  final isCorrect = optIdx == qq.correctIndex;
+                              ...List.generate(qq.options.length, (optIdx) {
+                                final optionText = qq.options[optIdx];
+                                final isSelected = selectedIndex == optIdx;
+                                final isCorrect = optIdx == qq.correctIndex;
 
-                                  Color optColor = Theme.of(context).colorScheme.surface;
-                                  if (selectedIndex != null) {
-                                    if (isSelected && isCorrect) optColor = Colors.green.shade100;
-                                    if (isSelected && !isCorrect) optColor = Colors.red.shade100;
-                                    if (!isSelected && isCorrect) optColor = Colors.green.shade50;
-                                  }
+                                Color bg = isDark ? const Color(0xFF16112A) : const Color(0xFFF8FAFC);
+                                Color borderColor = isDark ? AppTheme.dividerDark : AppTheme.dividerLight;
 
-                                  return Container(
-                                    margin: const EdgeInsets.only(bottom: AppSpacing.sm),
-                                    child: RadioListTile<int>(
-                                      value: optIdx,
-                                      groupValue: selectedIndex,
-                                      tileColor: optColor,
-                                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.sm)),
-                                      title: Text(optionText),
-                                      onChanged: (val) {
-                                        if (val != null) {
-                                          setState(() => _selectedAnswers[qq.id] = val);
-                                        }
-                                      },
-                                    ),
-                                  );
-                                }),
+                                if (selectedIndex != null) {
+                                  if (isSelected && isCorrect) { bg = const Color(0xFF34D399).withValues(alpha: 0.18); borderColor = const Color(0xFF34D399); }
+                                  if (isSelected && !isCorrect) { bg = const Color(0xFFEF4444).withValues(alpha: 0.18); borderColor = const Color(0xFFEF4444); }
+                                  if (!isSelected && isCorrect) { bg = const Color(0xFF34D399).withValues(alpha: 0.1); borderColor = const Color(0xFF34D399); }
+                                }
 
-                                if (selectedIndex != null) ...[
-                                  const SizedBox(height: AppSpacing.md),
-                                  Container(
-                                    padding: const EdgeInsets.all(AppSpacing.md),
+                                return GestureDetector(
+                                  onTap: () => setState(() => _selectedAnswers[qq.id] = optIdx),
+                                  child: Container(
+                                    margin: const EdgeInsets.only(bottom: 8),
+                                    padding: const EdgeInsets.all(12),
                                     decoration: BoxDecoration(
-                                      color: selectedIndex == qq.correctIndex
-                                          ? Colors.green.shade50
-                                          : Colors.red.shade50,
-                                      borderRadius: BorderRadius.circular(AppRadius.sm),
+                                      color: bg,
+                                      borderRadius: BorderRadius.circular(AppRadius.md),
+                                      border: Border.all(color: borderColor),
                                     ),
                                     child: Row(
                                       children: [
-                                        Icon(
-                                          selectedIndex == qq.correctIndex
-                                              ? Icons.check_circle_rounded
-                                              : Icons.cancel_rounded,
-                                          color: selectedIndex == qq.correctIndex ? Colors.green : Colors.red,
-                                        ),
-                                        const SizedBox(width: AppSpacing.sm),
-                                        Expanded(
-                                          child: Text(
-                                            qq.explanation,
-                                            style: const TextStyle(fontSize: 12),
-                                          ),
-                                        ),
+                                        Expanded(child: Text(optionText, style: GoogleFonts.inter(fontSize: 13,
+                                          color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight))),
+                                        if (selectedIndex != null && isCorrect)
+                                          const Icon(Icons.check_circle_rounded, color: Color(0xFF34D399), size: 18),
+                                        if (selectedIndex != null && isSelected && !isCorrect)
+                                          const Icon(Icons.cancel_rounded, color: Color(0xFFEF4444), size: 18),
                                       ],
                                     ),
                                   ),
-                                ],
-                              ],
-                            ),
+                                );
+                              }),
+                            ],
                           ),
                         );
                       },
@@ -309,7 +278,7 @@ class _AiStudyCompanionScreenState extends ConsumerState<AiStudyCompanionScreen>
           );
         },
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (err, stack) => Text('Error loading study materials: $err'),
+        error: (err, stack) => Center(child: Text('Error: $err')),
       ),
     );
   }
