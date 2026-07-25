@@ -38,5 +38,6 @@ jobs:
       - name: 🚀 Build Flutter Web
         run: |
           cd apps/app
+          touch .env
           flutter pub get
           flutter build web --release --no-tree-shake-icons
