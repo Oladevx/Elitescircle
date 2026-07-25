@@ -6,7 +6,7 @@ import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
 import 'package:kingdom_mentor_app/shared/layouts/responsive_layout.dart';
 import 'package:kingdom_mentor_app/state/auth/auth_providers.dart';
 
-/// Navigation shell for Admin users.
+/// Navigation shell for Admin users with Drawer access on mobile.
 class AdminShell extends ConsumerWidget {
   const AdminShell({
     required this.child,
@@ -50,6 +50,73 @@ class AdminShell extends ConsumerWidget {
 
     return ResponsiveLayout(
       mobile: Scaffold(
+        appBar: AppBar(
+          title: Row(
+            children: [
+              Icon(Icons.admin_panel_settings_rounded, color: theme.colorScheme.error, size: 24),
+              const SizedBox(width: 8),
+              const Text('Admin Console', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+            ],
+          ),
+          actions: [
+            IconButton(
+              icon: const Icon(Icons.logout_rounded),
+              tooltip: 'Sign Out',
+              onPressed: () => ref.read(authStateNotifierProvider.notifier).signOut(),
+            ),
+          ],
+        ),
+        drawer: Drawer(
+          child: Column(
+            children: [
+              DrawerHeader(
+                decoration: BoxDecoration(color: theme.colorScheme.errorContainer),
+                child: Row(
+                  children: [
+                    CircleAvatar(
+                      radius: 24,
+                      backgroundColor: theme.colorScheme.error,
+                      child: Text(
+                        user?.email?.substring(0, 1).toUpperCase() ?? 'A',
+                        style: TextStyle(color: theme.colorScheme.onError, fontWeight: FontWeight.bold, fontSize: 18),
+                      ),
+                    ),
+                    const SizedBox(width: AppSpacing.md),
+                    Expanded(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('Admin Console', style: TextStyle(fontWeight: FontWeight.bold, color: theme.colorScheme.onErrorContainer)),
+                          Text(user?.email ?? 'Admin', style: TextStyle(fontSize: 12, color: theme.colorScheme.onErrorContainer.withValues(alpha: 0.8)), overflow: TextOverflow.ellipsis),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: ListView.builder(
+                  itemCount: _allDestinations.length,
+                  itemBuilder: (context, index) {
+                    final item = _allDestinations[index];
+                    final isSelected = location.startsWith(item.$1);
+
+                    return ListTile(
+                      leading: Icon(isSelected ? item.$4 : item.$3, color: isSelected ? theme.colorScheme.error : null),
+                      title: Text(item.$2, style: TextStyle(fontWeight: isSelected ? FontWeight.bold : FontWeight.normal)),
+                      selected: isSelected,
+                      onTap: () {
+                        Navigator.of(context).pop();
+                        context.go(item.$1);
+                      },
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
+        ),
         body: SafeArea(child: child),
         bottomNavigationBar: NavigationBar(
           selectedIndex: _calculateSelectedIndex(context),

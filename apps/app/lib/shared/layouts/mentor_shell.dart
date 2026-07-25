@@ -6,7 +6,7 @@ import 'package:kingdom_mentor_app/core/theme/app_theme.dart';
 import 'package:kingdom_mentor_app/shared/layouts/responsive_layout.dart';
 import 'package:kingdom_mentor_app/state/auth/auth_providers.dart';
 
-/// Custom responsive Navigation shell for Mentor users.
+/// Navigation shell for Mentor users with Drawer access to all routes on mobile.
 class MentorShell extends ConsumerWidget {
   const MentorShell({
     required this.child,
@@ -54,6 +54,73 @@ class MentorShell extends ConsumerWidget {
 
     return ResponsiveLayout(
       mobile: Scaffold(
+        appBar: AppBar(
+          title: Row(
+            children: [
+              Icon(Icons.workspace_premium_rounded, color: theme.colorScheme.secondary, size: 24),
+              const SizedBox(width: 8),
+              const Text('Mentor Portal', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+            ],
+          ),
+          actions: [
+            IconButton(
+              icon: const Icon(Icons.logout_rounded),
+              tooltip: 'Sign Out',
+              onPressed: () => ref.read(authStateNotifierProvider.notifier).signOut(),
+            ),
+          ],
+        ),
+        drawer: Drawer(
+          child: Column(
+            children: [
+              DrawerHeader(
+                decoration: BoxDecoration(color: theme.colorScheme.secondaryContainer),
+                child: Row(
+                  children: [
+                    CircleAvatar(
+                      radius: 24,
+                      backgroundColor: theme.colorScheme.secondary,
+                      child: Text(
+                        user?.email?.substring(0, 1).toUpperCase() ?? 'M',
+                        style: TextStyle(color: theme.colorScheme.onSecondary, fontWeight: FontWeight.bold, fontSize: 18),
+                      ),
+                    ),
+                    const SizedBox(width: AppSpacing.md),
+                    Expanded(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('Mentor Portal', style: TextStyle(fontWeight: FontWeight.bold, color: theme.colorScheme.onSecondaryContainer)),
+                          Text(user?.email ?? 'Mentor', style: TextStyle(fontSize: 12, color: theme.colorScheme.onSecondaryContainer.withValues(alpha: 0.8)), overflow: TextOverflow.ellipsis),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: ListView.builder(
+                  itemCount: _allDestinations.length,
+                  itemBuilder: (context, index) {
+                    final item = _allDestinations[index];
+                    final isSelected = location.startsWith(item.$1);
+
+                    return ListTile(
+                      leading: Icon(isSelected ? item.$4 : item.$3, color: isSelected ? theme.colorScheme.secondary : null),
+                      title: Text(item.$2, style: TextStyle(fontWeight: isSelected ? FontWeight.bold : FontWeight.normal)),
+                      selected: isSelected,
+                      onTap: () {
+                        Navigator.of(context).pop(); // Close drawer
+                        context.go(item.$1);
+                      },
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
+        ),
         body: SafeArea(child: child),
         bottomNavigationBar: NavigationBar(
           selectedIndex: _calculateSelectedIndex(context),
@@ -74,13 +141,11 @@ class MentorShell extends ConsumerWidget {
       desktop: Scaffold(
         body: Row(
           children: [
-            // Custom Bounded Scrollable Sidebar
             Container(
               width: 240,
               color: theme.colorScheme.surfaceContainerLow,
               child: Column(
                 children: [
-                  // Sidebar Header
                   Padding(
                     padding: const EdgeInsets.all(AppSpacing.lg),
                     child: Row(
@@ -99,7 +164,6 @@ class MentorShell extends ConsumerWidget {
                   ),
                   const Divider(height: 1),
 
-                  // Scrollable Destinations List
                   Expanded(
                     child: ListView.builder(
                       padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
@@ -136,7 +200,6 @@ class MentorShell extends ConsumerWidget {
                     ),
                   ),
 
-                  // User Profile & Sign Out Footer
                   const Divider(height: 1),
                   Padding(
                     padding: const EdgeInsets.all(AppSpacing.md),
