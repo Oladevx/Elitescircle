@@ -36,6 +36,50 @@
   <title>ElitesCircle — Sovereign Marketplace Governance</title>
   <link rel="manifest" href="manifest.json">
 
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #07060D;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    #loading-screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      width: 100vw;
+      background: radial-gradient(circle at center, #1A1430 0%, #07060D 100%);
+      color: #FFFFFF;
+    }
+    .loading-logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      box-shadow: 0 0 30px rgba(124, 58, 237, 0.5);
+      animation: pulse 2s infinite ease-in-out;
+    }
+    .loading-title {
+      margin-top: 16px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #FFFFFF;
+    }
+    .loading-sub {
+      margin-top: 4px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.5);
+      letter-spacing: 0.5px;
+    }
+    @keyframes pulse {
+      0% { transform: scale(0.96); opacity: 0.8; }
+      50% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(0.96); opacity: 0.8; }
+    }
+  </style>
+
   <!-- Service Worker Cache Management Script -->
   <script>
     if ('serviceWorker' in navigator) {
@@ -48,8 +92,15 @@
   </script>
 </head>
 <body>
-  <!-- Prerendered Semantic HTML Structure for AI Crawlers (ChatGPT, Claude, Perplexity, Googlebot) -->
-  <main id="app-seo-root">
+  <!-- Executive Splash Loading Screen for Human Visitors -->
+  <div id="loading-screen">
+    <img src="favicon.png" alt="ElitesCircle Logo" class="loading-logo" />
+    <div class="loading-title">ElitesCircle</div>
+    <div class="loading-sub">Sovereign Marketplace Governance Platform</div>
+  </div>
+
+  <!-- Off-screen Accessible HTML Structure for AI Bots (ChatGPT, Claude, Perplexity, Googlebot) -->
+  <main id="app-seo-root" style="position: absolute; left: -9999px; top: -9999px; width: 1px; height: 1px; overflow: hidden;">
     <header>
       <h1>ElitesCircle — Sovereign Marketplace Governance Platform</h1>
       <p>Equipping Executive Leaders, Senior Pastors, and Marketplace Ministers for High-Impact Global Governance.</p>
