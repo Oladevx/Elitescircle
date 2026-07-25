@@ -1,0 +1,42 @@
+# ============================================================
+# KingdomMentor Unified Production CI/CD Pipeline
+# ============================================================
+
+name: Production CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-verify:
+    name: 🧪 Build NestJS API & Flutter Web
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 📥 Checkout Code
+        uses: actions/checkout@v4
+
+      - name: 🟢 Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 📦 Build NestJS Backend API
+        run: |
+          cd apps/api
+          npm install --no-audit
+          npm run build
+
+      - name: 💙 Setup Flutter SDK
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+
+      - name: 🚀 Build Flutter Web Release
+        run: |
+          cd apps/app
+          flutter pub get
+          flutter build web --release
