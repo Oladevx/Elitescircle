@@ -1,5 +1,5 @@
 # ============================================================
-# KingdomMentor Unified Production CI/CD Pipeline
+# KingdomMentor Production CI/CD & Deploy Workflow
 # ============================================================
 
 name: Production CI/CD Pipeline
@@ -11,7 +11,7 @@ on:
     branches: [ main ]
 
 jobs:
-  nestjs-api-build:
+  build-nestjs-api:
     name: 🧪 NestJS API Build
     runs-on: ubuntu-latest
     steps:
@@ -29,7 +29,7 @@ jobs:
           npm install --legacy-peer-deps --no-audit
           npm run build
 
-  flutter-app-build:
+  build-flutter-web:
     name: 🚀 Flutter Web Build
     runs-on: ubuntu-latest
     steps:
@@ -39,6 +39,7 @@ jobs:
       - name: 💙 Setup Flutter SDK
         uses: subosito/flutter-action@v2
         with:
+          flutter-version: '3.27.0'
           channel: 'stable'
 
       - name: 📦 Install Flutter Dependencies & Build Web
