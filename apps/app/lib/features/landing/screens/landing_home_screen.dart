@@ -437,40 +437,80 @@ class _HeroStudioMockupState extends State<_HeroStudioMockup> {
         children: [
           // Studio header bar
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             decoration: BoxDecoration(
               border: Border(bottom: BorderSide(color: widget.isDark ? AppTheme.dividerDark : AppTheme.dividerLight)),
             ),
-            child: Row(
-              children: [
-                Row(children: const [
-                  CircleAvatar(radius: 5, backgroundColor: Color(0xFFEF4444)),
-                  SizedBox(width: 6),
-                  CircleAvatar(radius: 5, backgroundColor: Color(0xFFF59E0B)),
-                  SizedBox(width: 6),
-                  CircleAvatar(radius: 5, backgroundColor: Color(0xFF10B981)),
-                ]),
-                const SizedBox(width: 16),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                  decoration: BoxDecoration(color: widget.isDark ? const Color(0xFF1A1430) : const Color(0xFFF1F5F9), borderRadius: BorderRadius.circular(4)),
-                  child: Text('elitescircle.com/studio/mastermind-live', style: GoogleFonts.jetBrainsMono(fontSize: 11, color: widget.isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
-                ),
-                const Spacer(),
-                Row(
-                  children: [
-                    _MockupTabPill(label: 'Live Studio', isSelected: _activeTab == 0, onTap: () => setState(() => _activeTab = 0)),
-                    const SizedBox(width: 6),
-                    _MockupTabPill(label: 'KPI Telemetry', isSelected: _activeTab == 1, onTap: () => setState(() => _activeTab = 1)),
-                  ],
-                ),
-              ],
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final isCompact = constraints.maxWidth < 500;
+                return isCompact
+                    ? Column(
+                        children: [
+                          Row(
+                            children: [
+                              Row(children: const [
+                                CircleAvatar(radius: 4, backgroundColor: Color(0xFFEF4444)),
+                                SizedBox(width: 5),
+                                CircleAvatar(radius: 4, backgroundColor: Color(0xFFF59E0B)),
+                                SizedBox(width: 5),
+                                CircleAvatar(radius: 4, backgroundColor: Color(0xFF10B981)),
+                              ]),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                                  decoration: BoxDecoration(color: widget.isDark ? const Color(0xFF1A1430) : const Color(0xFFF1F5F9), borderRadius: BorderRadius.circular(4)),
+                                  child: Text('elitescircle.com/studio',
+                                    style: GoogleFonts.jetBrainsMono(fontSize: 10, color: widget.isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight),
+                                    maxLines: 1, overflow: TextOverflow.ellipsis),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 8),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              _MockupTabPill(label: 'Live Studio', isSelected: _activeTab == 0, onTap: () => setState(() => _activeTab = 0)),
+                              const SizedBox(width: 6),
+                              _MockupTabPill(label: 'KPI Telemetry', isSelected: _activeTab == 1, onTap: () => setState(() => _activeTab = 1)),
+                            ],
+                          ),
+                        ],
+                      )
+                    : Row(
+                        children: [
+                          Row(children: const [
+                            CircleAvatar(radius: 5, backgroundColor: Color(0xFFEF4444)),
+                            SizedBox(width: 6),
+                            CircleAvatar(radius: 5, backgroundColor: Color(0xFFF59E0B)),
+                            SizedBox(width: 6),
+                            CircleAvatar(radius: 5, backgroundColor: Color(0xFF10B981)),
+                          ]),
+                          const SizedBox(width: 16),
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                            decoration: BoxDecoration(color: widget.isDark ? const Color(0xFF1A1430) : const Color(0xFFF1F5F9), borderRadius: BorderRadius.circular(4)),
+                            child: Text('elitescircle.com/studio/mastermind-live', style: GoogleFonts.jetBrainsMono(fontSize: 11, color: widget.isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                          ),
+                          const Spacer(),
+                          Row(
+                            children: [
+                              _MockupTabPill(label: 'Live Studio', isSelected: _activeTab == 0, onTap: () => setState(() => _activeTab = 0)),
+                              const SizedBox(width: 6),
+                              _MockupTabPill(label: 'KPI Telemetry', isSelected: _activeTab == 1, onTap: () => setState(() => _activeTab = 1)),
+                            ],
+                          ),
+                        ],
+                      );
+              },
             ),
           ),
 
           // Studio content preview
           Padding(
-            padding: const EdgeInsets.all(24),
+            padding: const EdgeInsets.all(16),
             child: _activeTab == 0 ? _buildStudioView() : _buildTelemetryView(),
           ),
         ],
@@ -480,13 +520,18 @@ class _HeroStudioMockupState extends State<_HeroStudioMockup> {
 
   Widget _buildStudioView() {
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
+        Wrap(
+          spacing: 8,
+          runSpacing: 6,
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
               decoration: BoxDecoration(color: const Color(0xFFDC2626), borderRadius: BorderRadius.circular(4)),
               child: Row(
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   Container(width: 6, height: 6, decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle)),
                   const SizedBox(width: 5),
@@ -494,7 +539,6 @@ class _HeroStudioMockupState extends State<_HeroStudioMockup> {
                 ],
               ),
             ),
-            const SizedBox(width: 10),
             Text('Executive Mastermind #04 • 42 Peers Active', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: widget.isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
           ],
         ),
