@@ -18,43 +18,43 @@ class _PublicMentorsScreenState extends State<PublicMentorsScreen> {
   final List<String> _categories = [
     'All Faculty',
     'Senior Pastors',
-    'Marketplace Executives',
-    'Kingdom Economists',
-    'Theological Scholars',
+    'Kingdom Business Leaders',
+    'Stewardship Advisors',
+    'Pastoral Coaches',
   ];
 
   final List<Map<String, dynamic>> _mentors = [
     {
       'name': 'Dr. Emmanuel Vance',
-      'role': 'Senior Pastor & Executive Chair',
-      'domain': 'Marketplace Governance & Pastoral Strategy',
-      'cohorts': '24 Mastermind Cohorts',
+      'role': 'Senior Pastor & Leadership Mentor',
+      'domain': 'Pastoral Care & Strategic Governance',
+      'cohorts': '24 Active Mastermind Cohorts',
       'initial': 'E',
       'category': 'Senior Pastors',
     },
     {
       'name': 'Pastor Hannah Wright',
-      'role': 'Dean of Kingdom Economics',
-      'domain': 'Covenant Stewardship & Enterprise Growth',
-      'cohorts': '18 Mastermind Cohorts',
+      'role': 'Kingdom Economics & Wealth Advisor',
+      'domain': 'Biblical Stewardship & Enterprise Growth',
+      'cohorts': '18 Active Mastermind Cohorts',
       'initial': 'H',
-      'category': 'Kingdom Economists',
+      'category': 'Stewardship Advisors',
     },
     {
       'name': 'Dr. Sarah Vance',
-      'role': 'Executive Ethics Scholar',
-      'domain': 'Corporate Governance & Discipleship',
-      'cohorts': '32 Mastermind Cohorts',
+      'role': 'Pastoral Wellness & Team Coach',
+      'domain': 'Leadership Resilience & Team Dynamics',
+      'cohorts': '32 Active Mastermind Cohorts',
       'initial': 'S',
-      'category': 'Theological Scholars',
+      'category': 'Pastoral Coaches',
     },
     {
       'name': 'David K. O\'Connor',
-      'role': 'Founder & Tech Executive',
-      'domain': 'Enterprise Scaling & Sovereign Tech',
-      'cohorts': '14 Mastermind Cohorts',
+      'role': 'Kingdom Business Founder & Tech Leader',
+      'domain': 'Ethical Enterprise Scaling & Tech Strategy',
+      'cohorts': '14 Active Mastermind Cohorts',
       'initial': 'D',
-      'category': 'Marketplace Executives',
+      'category': 'Kingdom Business Leaders',
     },
   ];
 
@@ -71,7 +71,7 @@ class _PublicMentorsScreenState extends State<PublicMentorsScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Vetted Faculty Directory', style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700, fontSize: 16)),
+        title: Text('Spiritual & Business Faculty', style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700, fontSize: 16)),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
@@ -81,9 +81,9 @@ class _PublicMentorsScreenState extends State<PublicMentorsScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Learn from Verified Christian Leaders', style: GoogleFonts.plusJakartaSans(fontSize: isDesktop ? 32 : 24, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                Text('Walk with Verified Spiritual & Business Mentors', style: GoogleFonts.plusJakartaSans(fontSize: isDesktop ? 32 : 22, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                 const SizedBox(height: 6),
-                Text('Every faculty mentor undergoes multi-stage pastoral and professional background verification.', style: GoogleFonts.inter(fontSize: 13, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                Text('Every mentor is a proven leader committed to walking with you in wisdom, integrity, and faith.', style: GoogleFonts.inter(fontSize: 13, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                 const SizedBox(height: 24),
 
                 // Category Filter Pills

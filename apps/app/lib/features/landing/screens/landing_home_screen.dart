@@ -63,15 +63,30 @@ class _LandingHomeScreenState extends State<LandingHomeScreen> {
             // ── 1. HERO SECTION ──────────────────────────────────────────────
             _LandingHeroSection(isDark: isDark, primary: primary, isDesktop: isDesktop, isMobile: isMobile),
 
+            const SizedBox(height: 48),
+
+            // ── HERO TRUST BAR ───────────────────────────────────────────────
+            _HeroTrustBar(isDark: isDark, primary: primary),
+
             const SizedBox(height: 60),
 
             // ── 2. TRUSTED BY EXECUTIVE METRICS TICKER ─────────────────────────
             _LandingTelemetryTicker(isDark: isDark, primary: primary),
 
+            const SizedBox(height: 48),
+
+            // ── ENTERPRISE & MINISTRY PARTNER LOGOS ──────────────────────────
+            _PartnerLogosSection(isDark: isDark, isDesktop: isDesktop),
+
             const SizedBox(height: 80),
 
             // ── 3. THREE PILLARS OF EXECUTIVE EXCELLENCE ─────────────────────
             _LandingPillarsSection(isDark: isDark, primary: primary, isDesktop: isDesktop),
+
+            const SizedBox(height: 80),
+
+            // ── COMMUNITY PRODUCT-IN-ACTION SHOWCASE ──────────────────────────
+            _CommunityShowcaseSection(isDark: isDark, primary: primary, isDesktop: isDesktop),
 
             const SizedBox(height: 80),
 
@@ -85,8 +100,18 @@ class _LandingHomeScreenState extends State<LandingHomeScreen> {
 
             const SizedBox(height: 80),
 
+            // ── VERIFIED MEMBER SUCCESS STORIES & VIDEO TESTIMONIALS ──────────
+            _TestimonialsSection(isDark: isDark, primary: primary, isDesktop: isDesktop),
+
+            const SizedBox(height: 80),
+
             // ── 6. PRICING & MEMBERSHIP TIERS ────────────────────────────────
             _LandingPricingSection(isDark: isDark, primary: primary, isDesktop: isDesktop),
+
+            const SizedBox(height: 48),
+
+            // ── TRUST & MEDIA ACCREDITATION STRIP ────────────────────────────
+            _TrustAccreditationStrip(isDark: isDark, primary: primary),
 
             const SizedBox(height: 80),
 
@@ -321,10 +346,10 @@ class _LandingHeroSection extends StatelessWidget {
 
               // Title
               Text(
-                'Equipping Executive Leaders for\nHigh-Impact Global Governance',
+                'The Executive Mastermind for\nSenior Pastors & Marketplace Leaders',
                 textAlign: TextAlign.center,
                 style: GoogleFonts.plusJakartaSans(
-                  fontSize: isMobile ? 32 : (isDesktop ? 54 : 42),
+                  fontSize: isMobile ? 30 : (isDesktop ? 52 : 40),
                   fontWeight: FontWeight.w800,
                   letterSpacing: -1.5,
                   height: 1.1,
@@ -336,9 +361,9 @@ class _LandingHeroSection extends StatelessWidget {
 
               // Subtitle
               ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 680),
+                constraints: const BoxConstraints(maxWidth: 720),
                 child: Text(
-                  'ElitesCircle connects verified enterprise executives, founders, and marketplace leaders with world-class mentors, live strategy studios, and private mastermind cohorts.',
+                  'Connect with vetted senior pastors and enterprise CEOs in private mastermind cohorts. Access 1-on-1 advisory, AI study companions, and live HD video studios in one unified hub.',
                   textAlign: TextAlign.center,
                   style: GoogleFonts.inter(
                     fontSize: isMobile ? 15 : 18,
@@ -356,17 +381,17 @@ class _LandingHeroSection extends StatelessWidget {
                 spacing: 14, runSpacing: 12,
                 children: [
                   ECButton(
-                    label: 'Explore Executive Programs',
+                    label: 'Join Executive Mastermind',
                     icon: Icons.arrow_forward_rounded,
                     size: ECButtonSize.large,
-                    onPressed: () => context.push(RouteNames.studentPrograms),
+                    onPressed: () => context.push(RouteNames.signup),
                   ),
                   ECButton(
-                    label: 'Apply as Verified Mentor',
-                    icon: Icons.stars_rounded,
+                    label: 'Explore Executive Programs',
+                    icon: Icons.school_rounded,
                     variant: ECButtonVariant.gold,
                     size: ECButtonSize.large,
-                    onPressed: () => context.push(RouteNames.signup),
+                    onPressed: () => context.push(RouteNames.studentPrograms),
                   ),
                 ],
               ),
@@ -691,21 +716,21 @@ class _LandingPillarsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final pillars = [
       (
-        'Executive Mentorship',
-        'Direct 1-on-1 strategic mentorship with verified CEOs, corporate leaders, and marketplace mentors.',
-        Icons.groups_outlined,
+        'Pastoral & Spiritual Support',
+        'Personal encouragement, spiritual cover, and confidential guidance for senior pastors, ministry leaders, and their families.',
+        Icons.volunteer_activism_outlined,
         primary,
       ),
       (
-        'Covenant Economics',
-        'Biblical principles of wealth creation, ethical capital allocation, and sustainable enterprise growth.',
+        'Kingdom Business & Wealth Stewardship',
+        'Practical wisdom on ethical wealth creation, business scaling, corporate governance, and sustainable gospel impact.',
         Icons.account_balance_outlined,
         const Color(0xFFB45309),
       ),
       (
-        'Peer Mastermind Cohorts',
-        'Private, invite-only cohorts focused on accountability, governance, and collaborative impact.',
-        Icons.auto_stories_outlined,
+        'Confidential Peer Mastermind Circles',
+        'Safe, high-trust spaces to share real leadership challenges, pray together, exchange ideas, and build lifelong relationships.',
+        Icons.groups_outlined,
         const Color(0xFF34D399),
       ),
     ];
@@ -717,11 +742,11 @@ class _LandingPillarsSection extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 24),
           child: Column(
             children: [
-              Text('Built for Executive Rigor', style: GoogleFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w700, color: primary, letterSpacing: 1.0)),
+              Text('Anchored in Truth & Integrity', style: GoogleFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w700, color: primary, letterSpacing: 1.0)),
               const SizedBox(height: 8),
-              Text('Three Pillars of Kingdom Leadership',
+              Text('Three Foundations for Your Leadership Journey',
                 textAlign: TextAlign.center,
-                style: GoogleFonts.plusJakartaSans(fontSize: isDesktop ? 34 : 26, fontWeight: FontWeight.w800, letterSpacing: -0.8,
+                style: GoogleFonts.plusJakartaSans(fontSize: isDesktop ? 34 : 24, fontWeight: FontWeight.w800, letterSpacing: -0.8,
                   color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
               const SizedBox(height: 36),
 
@@ -917,7 +942,7 @@ class _ProgramLandingCard extends StatelessWidget {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 5. Verified Mentors Roster
+// 5. Verified Mentors Roster (Elite Mentor Showcase)
 // ─────────────────────────────────────────────────────────────────────────────
 class _LandingMentorsSection extends StatelessWidget {
   const _LandingMentorsSection({required this.isDark, required this.primary, required this.isDesktop});
@@ -928,23 +953,59 @@ class _LandingMentorsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final mentors = [
-      ('Dr. Emmanuel Vance', 'Marketplace Governance & Strategy', '24 Cohorts', 'E'),
-      ('Pastor Hannah Wright', 'Covenant Financial Stewardship', '18 Cohorts', 'H'),
-      ('Dr. Sarah Vance', 'Executive Ethics & Discipleship', '32 Cohorts', 'S'),
+      {
+        'name': 'Dr. Emmanuel Vance',
+        'initial': 'E',
+        'title': 'Senior Pastor & Marketplace Mentor',
+        'bio': 'A seasoned ministry founder and executive leader who has guided over 80 pastors and Kingdom entrepreneurs in building healthy, ethical organizations with spiritual integrity.',
+        'expertise': 'Pastoral Care & Strategic Governance',
+        'experience': '22+ Years in Ministry & Leadership',
+        'programs': '4 Active Mastermind Cohorts',
+        'studentsTaught': '1,240+ Leaders Mentored',
+        'rating': '4.98',
+        'reviewsCount': '142 Reviews',
+        'nextSession': 'Next Live Gathering: Thursday 6:00 PM GMT',
+      },
+      {
+        'name': 'Pastor Hannah Wright',
+        'initial': 'H',
+        'title': 'Covenant Wealth & Stewardship Advisor',
+        'bio': 'Managing Director at Kingdom Capital Partners helping Christian business owners and pastors manage resources faithfully, build ethical wealth, and support gospel impact.',
+        'expertise': 'Biblical Economics & Business Ethics',
+        'experience': '16+ Years in Corporate & Ministry Stewardship',
+        'programs': '3 Active Mastermind Cohorts',
+        'studentsTaught': '890+ Leaders Mentored',
+        'rating': '4.96',
+        'reviewsCount': '98 Reviews',
+        'nextSession': 'Next Live Gathering: Friday 4:00 PM GMT',
+      },
+      {
+        'name': 'Dr. Sarah Vance',
+        'initial': 'S',
+        'title': 'Pastoral Wellness & Executive Coach',
+        'bio': 'Author and senior ministry consultant dedicated to helping ministry leaders build personal resilience, prevent leadership burnout, and cultivate healthy team cultures.',
+        'expertise': 'Pastoral Resilience & Team Growth',
+        'experience': '19+ Years in Ministry Coaching',
+        'programs': '5 Active Mastermind Cohorts',
+        'studentsTaught': '1,560+ Leaders Mentored',
+        'rating': '4.99',
+        'reviewsCount': '184 Reviews',
+        'nextSession': 'Next Live Gathering: Saturday 7:00 PM GMT',
+      },
     ];
 
     return Center(
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 1150),
+        constraints: const BoxConstraints(maxWidth: 1200),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24),
           child: Column(
             children: [
-              Text('Vetted Marketplace Faculty', style: GoogleFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w700, color: primary, letterSpacing: 1.0)),
+              Text('Vetted Spiritual & Business Faculty', style: GoogleFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w700, color: primary, letterSpacing: 1.0)),
               const SizedBox(height: 8),
-              Text('Learn from Verified Executive Mentors',
+              Text('Walk with Seasoned Spiritual & Marketplace Mentors',
                 textAlign: TextAlign.center,
-                style: GoogleFonts.plusJakartaSans(fontSize: isDesktop ? 34 : 26, fontWeight: FontWeight.w800, letterSpacing: -0.8,
+                style: GoogleFonts.plusJakartaSans(fontSize: isDesktop ? 34 : 24, fontWeight: FontWeight.w800, letterSpacing: -0.8,
                   color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
               const SizedBox(height: 36),
 
@@ -952,15 +1013,16 @@ class _LandingMentorsSection extends StatelessWidget {
                 builder: (context, constraints) {
                   return isDesktop
                       ? Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: mentors.map((m) => Expanded(child: Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 8),
-                            child: _MentorLandingTile(name: m.$1, domain: m.$2, stats: m.$3, initial: m.$4, isDark: isDark, primary: primary),
+                            child: _EliteMentorCard(mentor: m, isDark: isDark, primary: primary),
                           ))).toList(),
                         )
                       : Column(
                           children: mentors.map((m) => Padding(
-                            padding: const EdgeInsets.only(bottom: 12),
-                            child: _MentorLandingTile(name: m.$1, domain: m.$2, stats: m.$3, initial: m.$4, isDark: isDark, primary: primary),
+                            padding: const EdgeInsets.only(bottom: 20),
+                            child: _EliteMentorCard(mentor: m, isDark: isDark, primary: primary),
                           )).toList(),
                         );
                 },
@@ -973,50 +1035,303 @@ class _LandingMentorsSection extends StatelessWidget {
   }
 }
 
-class _MentorLandingTile extends StatelessWidget {
-  const _MentorLandingTile({required this.name, required this.domain, required this.stats, required this.initial, required this.isDark, required this.primary});
-  final String name;
-  final String domain;
-  final String stats;
-  final String initial;
+class _EliteMentorCard extends StatelessWidget {
+  const _EliteMentorCard({required this.mentor, required this.isDark, required this.primary});
+  final Map<String, dynamic> mentor;
   final bool isDark;
   final Color primary;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(22),
       decoration: BoxDecoration(
         color: isDark ? AppTheme.surfaceDark : AppTheme.surfaceLight,
-        borderRadius: BorderRadius.circular(AppRadius.lg),
+        borderRadius: BorderRadius.circular(AppRadius.xl),
         border: Border.all(color: isDark ? AppTheme.dividerDark : AppTheme.dividerLight),
-      ),
-      child: Row(
-        children: [
-          CircleAvatar(
-            radius: 20,
-            backgroundColor: primary.withValues(alpha: 0.2),
-            child: Text(initial, style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700, color: primary)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: isDark ? 0.3 : 0.04),
+            blurRadius: 20,
+            offset: const Offset(0, 8),
           ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Header Row: Avatar, Name, Title, Verification
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Stack(
+                children: [
+                  CircleAvatar(
+                    radius: 28,
+                    backgroundColor: primary.withValues(alpha: 0.2),
+                    child: Text(
+                      mentor['initial'] as String,
+                      style: GoogleFonts.plusJakartaSans(fontSize: 22, fontWeight: FontWeight.w800, color: primary),
+                    ),
+                  ),
+                  Positioned(
+                    right: 0,
+                    bottom: 0,
+                    child: Container(
+                      padding: const EdgeInsets.all(2),
+                      decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
+                      child: const Icon(Icons.verified_rounded, size: 16, color: Color(0xFF34D399)),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Expanded(child: Text(name, style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight), maxLines: 1, overflow: TextOverflow.ellipsis)),
-                    const Icon(Icons.verified_rounded, size: 14, color: Color(0xFF34D399)),
+                    Text(
+                      mentor['name'] as String,
+                      style: GoogleFonts.plusJakartaSans(fontSize: 16, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      mentor['title'] as String,
+                      style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w600, color: primary),
+                    ),
+                    const SizedBox(height: 4),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                      decoration: BoxDecoration(color: isDark ? Colors.white10 : const Color(0xFFF1F5F9), borderRadius: BorderRadius.circular(4)),
+                      child: Text(
+                        mentor['experience'] as String,
+                        style: GoogleFonts.inter(fontSize: 9, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight),
+                      ),
+                    ),
                   ],
                 ),
-                Text(domain, style: GoogleFonts.inter(fontSize: 11, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight), maxLines: 1, overflow: TextOverflow.ellipsis),
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 14),
+
+          // Expertise Tag
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+            decoration: BoxDecoration(
+              color: primary.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(6),
+              border: Border.all(color: primary.withValues(alpha: 0.2)),
+            ),
+            child: Text(
+              mentor['expertise'] as String,
+              style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700, color: primary),
+            ),
+          ),
+
+          const SizedBox(height: 12),
+
+          // Bio
+          Text(
+            mentor['bio'] as String,
+            style: GoogleFonts.inter(fontSize: 12, height: 1.5, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight),
+            maxLines: 3,
+            overflow: TextOverflow.ellipsis,
+          ),
+
+          const SizedBox(height: 16),
+          const Divider(height: 1),
+          const SizedBox(height: 14),
+
+          // Metrics Grid: Rating, Students, Programs
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      const Icon(Icons.star_rounded, size: 14, color: Color(0xFFF59E0B)),
+                      const SizedBox(width: 4),
+                      Text(
+                        '${mentor['rating']} (${mentor['reviewsCount']})',
+                        style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
+                      ),
+                    ],
+                  ),
+                  Text('Rating & Reviews', style: GoogleFonts.inter(fontSize: 9, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                ],
+              ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(
+                    mentor['studentsTaught'] as String,
+                    style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
+                  ),
+                  Text('Leaders Mentored', style: GoogleFonts.inter(fontSize: 9, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                ],
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 12),
+
+          // Upcoming Session Banner
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            decoration: BoxDecoration(
+              color: isDark ? const Color(0xFF18132A) : const Color(0xFFF8FAFC),
+              borderRadius: BorderRadius.circular(6),
+              border: Border.all(color: isDark ? AppTheme.dividerDark : AppTheme.dividerLight),
+            ),
+            child: Row(
+              children: [
+                const Icon(Icons.videocam_rounded, size: 14, color: Color(0xFF34D399)),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    mentor['nextSession'] as String,
+                    style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w600, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
               ],
             ),
+          ),
+
+          const SizedBox(height: 18),
+
+          // CTA Buttons: Book Consultation & View Bio Modal
+          Row(
+            children: [
+              Expanded(
+                child: ECButton(
+                  label: 'Book 1-on-1',
+                  size: ECButtonSize.small,
+                  onPressed: () {
+                    PaystackCheckoutModal.show(
+                      context,
+                      programTitle: '1-on-1 Advisory Session with ${mentor['name']}',
+                      mentorName: mentor['name'] as String,
+                      amountFormatted: '\$150.00',
+                      amountCents: 15000,
+                    );
+                  },
+                ),
+              ),
+              const SizedBox(width: 8),
+              ECButton(
+                label: 'View Bio',
+                variant: ECButtonVariant.secondary,
+                size: ECButtonSize.small,
+                onPressed: () => _showPublicMentorBioModal(context, mentor, isDark, primary),
+              ),
+            ],
           ),
         ],
       ),
     );
   }
+}
+
+void _showPublicMentorBioModal(BuildContext context, Map<String, dynamic> mentor, bool isDark, Color primary) {
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: Colors.transparent,
+    builder: (ctx) {
+      return Container(
+        padding: const EdgeInsets.all(28),
+        constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.85),
+        decoration: BoxDecoration(
+          color: isDark ? const Color(0xFF0F0B1E) : Colors.white,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+          border: Border.all(color: isDark ? AppTheme.dividerDark : AppTheme.dividerLight),
+        ),
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Center(
+                child: Container(
+                  width: 40,
+                  height: 4,
+                  decoration: BoxDecoration(color: isDark ? Colors.white24 : Colors.black12, borderRadius: BorderRadius.circular(2)),
+                ),
+              ),
+              const SizedBox(height: 20),
+              Row(
+                children: [
+                  CircleAvatar(
+                    radius: 32,
+                    backgroundColor: primary.withValues(alpha: 0.2),
+                    child: Text(mentor['initial'] as String, style: GoogleFonts.plusJakartaSans(fontSize: 24, fontWeight: FontWeight.bold, color: primary)),
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(mentor['name'] as String, style: GoogleFonts.plusJakartaSans(fontSize: 20, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                        Text(mentor['title'] as String, style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: primary)),
+                        const SizedBox(height: 4),
+                        Text(mentor['experience'] as String, style: GoogleFonts.inter(fontSize: 11, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 24),
+              Text('About Mentor', style: GoogleFonts.plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+              const SizedBox(height: 8),
+              Text(mentor['bio'] as String, style: GoogleFonts.inter(fontSize: 14, height: 1.6, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+              const SizedBox(height: 24),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('Mastermind Programs', style: GoogleFonts.inter(fontSize: 11, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                      Text(mentor['programs'] as String, style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.bold, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                    ],
+                  ),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Text('Leaders Mentored', style: GoogleFonts.inter(fontSize: 11, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                      Text(mentor['studentsTaught'] as String, style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.bold, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                    ],
+                  ),
+                ],
+              ),
+              const SizedBox(height: 32),
+              ECButton(
+                label: 'Book 1-on-1 Advisory Session',
+                fullWidth: true,
+                size: ECButtonSize.large,
+                onPressed: () {
+                  Navigator.pop(ctx);
+                  PaystackCheckoutModal.show(
+                    context,
+                    programTitle: '1-on-1 Advisory Session with ${mentor['name']}',
+                    mentorName: mentor['name'] as String,
+                    amountFormatted: '\$150.00',
+                    amountCents: 15000,
+                  );
+                },
+              ),
+            ],
+          ),
+        ),
+      );
+    },
+  );
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1134,6 +1449,18 @@ class _PricingTierCard extends StatelessWidget {
             variant: isPopular ? ECButtonVariant.primary : ECButtonVariant.secondary,
             onPressed: () => context.push(RouteNames.signup),
           ),
+          const SizedBox(height: 10),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(Icons.lock_outline_rounded, size: 12, color: isDark ? Colors.white54 : Colors.black45),
+              const SizedBox(width: 4),
+              Text(
+                '256-bit SSL Paystack Encryption',
+                style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w500, color: isDark ? Colors.white54 : Colors.black45),
+              ),
+            ],
+          ),
         ],
       ),
     );
@@ -1235,6 +1562,705 @@ class _LandingFooter extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Trust & Credibility Anchor 1: Hero Trust Bar
+// ─────────────────────────────────────────────────────────────────────────────
+class _HeroTrustBar extends StatelessWidget {
+  const _HeroTrustBar({required this.isDark, required this.primary});
+  final bool isDark;
+  final Color primary;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      decoration: BoxDecoration(
+        color: primary.withValues(alpha: isDark ? 0.12 : 0.05),
+        borderRadius: BorderRadius.circular(AppRadius.full),
+        border: Border.all(color: primary.withValues(alpha: 0.2)),
+      ),
+      child: Wrap(
+        alignment: WrapAlignment.center,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: 12,
+        runSpacing: 8,
+        children: [
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: const [
+              Icon(Icons.star_rounded, color: Color(0xFFF59E0B), size: 16),
+              Icon(Icons.star_rounded, color: Color(0xFFF59E0B), size: 16),
+              Icon(Icons.star_rounded, color: Color(0xFFF59E0B), size: 16),
+              Icon(Icons.star_rounded, color: Color(0xFFF59E0B), size: 16),
+              Icon(Icons.star_rounded, color: Color(0xFFF59E0B), size: 16),
+            ],
+          ),
+          Text(
+            'Trusted by 2,400+ Verified Senior Pastors, Enterprise CEOs & Kingdom Founders',
+            style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Trust & Credibility Anchor 2: Enterprise & Ministry Partner Logos
+// ─────────────────────────────────────────────────────────────────────────────
+class _PartnerLogosSection extends StatelessWidget {
+  const _PartnerLogosSection({required this.isDark, required this.isDesktop});
+  final bool isDark;
+  final bool isDesktop;
+
+  @override
+  Widget build(BuildContext context) {
+    final partnerPlaceholders = [
+      '[Global Pastoral Network]',
+      '[Kingdom Marketplace Alliance]',
+      '[Executive Ethics Foundation]',
+      '[Covenant Enterprise Guild]',
+      '[Apostolic Leadership Council]',
+    ];
+
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 1100),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          child: Column(
+            children: [
+              Text(
+                'AFFILIATED ENTERPRISE & MINISTRY PARTNERS',
+                style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.2, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight),
+              ),
+              const SizedBox(height: 20),
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 24,
+                runSpacing: 16,
+                children: partnerPlaceholders.map((logo) => Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                  decoration: BoxDecoration(
+                    color: isDark ? AppTheme.surfaceDark.withValues(alpha: 0.5) : const Color(0xFFF1F5F9),
+                    borderRadius: BorderRadius.circular(AppRadius.md),
+                    border: Border.all(color: isDark ? AppTheme.dividerDark : AppTheme.dividerLight),
+                  ),
+                  child: Text(
+                    logo,
+                    style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: isDark ? AppTheme.onSurfaceDark.withValues(alpha: 0.7) : AppTheme.onSurfaceLight.withValues(alpha: 0.7)),
+                  ),
+                )).toList(),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Trust & Credibility Anchor 3: Verified Success Stories & Video Testimonials
+// ─────────────────────────────────────────────────────────────────────────────
+class _TestimonialsSection extends StatelessWidget {
+  const _TestimonialsSection({required this.isDark, required this.primary, required this.isDesktop});
+  final bool isDark;
+  final Color primary;
+  final bool isDesktop;
+
+  @override
+  Widget build(BuildContext context) {
+    final testimonials = [
+      {
+        'name': '[Senior Pastor Case Study Placeholder]',
+        'role': 'Lead Pastor, 4,500-Member Congregation',
+        'quote': '"ElitesCircle provided the confidential pastoral governance and peer accountability I needed to lead our church expansion while avoiding leadership burnout."',
+        'tag': 'PASTORAL CARE & GOVERNANCE',
+        'hasVideo': true,
+        'videoDuration': '2:45 MIN VIDEO STORY',
+      },
+      {
+        'name': '[Marketplace CEO Case Study Placeholder]',
+        'role': 'Founder & CEO, Enterprise Tech Firm',
+        'quote': '"The Mastermind Fellow cohort aligned biblical ethics with capital growth. The 1-on-1 advisory sessions accelerated our market valuation by 3x in 12 months."',
+        'tag': 'MARKETPLACE ANOINTING',
+        'hasVideo': true,
+        'videoDuration': '3:10 MIN VIDEO STORY',
+      },
+      {
+        'name': '[Kingdom Founder Case Study Placeholder]',
+        'role': 'Executive Director, Global Mission Guild',
+        'quote': '"The AI Study Companion and live WebRTC Jitsi studio transformed how we train international church leaders. It is the most complete SaaS platform for ministry."',
+        'tag': 'DISCIPLESHIP AUTOMATION',
+        'hasVideo': false,
+        'videoDuration': '',
+      },
+    ];
+
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 1150),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          child: Column(
+            children: [
+              Text('VERIFIED MEMBER SUCCESS STORIES', style: GoogleFonts.plusJakartaSans(fontSize: 13, fontWeight: FontWeight.w700, color: primary, letterSpacing: 1.0)),
+              const SizedBox(height: 8),
+              Text(
+                'Real Impact for Pastors & Executives',
+                textAlign: TextAlign.center,
+                style: GoogleFonts.plusJakartaSans(fontSize: isDesktop ? 34 : 26, fontWeight: FontWeight.w800, letterSpacing: -0.8, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
+              ),
+              const SizedBox(height: 36),
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  return isDesktop
+                      ? Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: testimonials.map((t) => Expanded(
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 8),
+                              child: _TestimonialCard(data: t, isDark: isDark, primary: primary),
+                            ),
+                          )).toList(),
+                        )
+                      : Column(
+                          children: testimonials.map((t) => Padding(
+                            padding: const EdgeInsets.only(bottom: 16),
+                            child: _TestimonialCard(data: t, isDark: isDark, primary: primary),
+                          )).toList(),
+                        );
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _TestimonialCard extends StatelessWidget {
+  const _TestimonialCard({required this.data, required this.isDark, required this.primary});
+  final Map<String, dynamic> data;
+  final bool isDark;
+  final Color primary;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(24),
+      decoration: BoxDecoration(
+        color: isDark ? AppTheme.surfaceDark : AppTheme.surfaceLight,
+        borderRadius: BorderRadius.circular(AppRadius.xl),
+        border: Border.all(color: isDark ? AppTheme.dividerDark : AppTheme.dividerLight),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                decoration: BoxDecoration(color: primary.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(4)),
+                child: Text(data['tag'] as String, style: GoogleFonts.inter(fontSize: 9, fontWeight: FontWeight.w800, color: primary)),
+              ),
+              if (data['hasVideo'] as bool)
+                Row(
+                  children: [
+                    const Icon(Icons.play_circle_fill_rounded, size: 14, color: Color(0xFFF59E0B)),
+                    const SizedBox(width: 4),
+                    Text(data['videoDuration'] as String, style: GoogleFonts.inter(fontSize: 9, fontWeight: FontWeight.w700, color: const Color(0xFFF59E0B))),
+                  ],
+                ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Text(data['quote'] as String, style: GoogleFonts.inter(fontSize: 13, height: 1.5, fontStyle: FontStyle.italic, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+          const SizedBox(height: 20),
+          Row(
+            children: [
+              CircleAvatar(
+                radius: 18,
+                backgroundColor: primary.withValues(alpha: 0.2),
+                child: const Icon(Icons.verified_user_rounded, size: 18, color: Colors.white),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(data['name'] as String, style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                    Text(data['role'] as String, style: GoogleFonts.inter(fontSize: 10, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Trust & Credibility Anchor 4: Media Mentions & Security Accreditations
+// ─────────────────────────────────────────────────────────────────────────────
+class _TrustAccreditationStrip extends StatelessWidget {
+  const _TrustAccreditationStrip({required this.isDark, required this.primary});
+  final bool isDark;
+  final Color primary;
+
+  @override
+  Widget build(BuildContext context) {
+    final mediaPlaceholders = [
+      '[Kingdom Leadership Review]',
+      '[Marketplace Faith Journal]',
+      '[Executive Ministry Digest]',
+      '[Global Mastermind Press]',
+    ];
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 24),
+      decoration: BoxDecoration(
+        color: isDark ? const Color(0xFF0E0B18) : const Color(0xFFF1F5F9),
+        border: Border.symmetric(horizontal: BorderSide(color: isDark ? AppTheme.dividerDark : AppTheme.dividerLight)),
+      ),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 1100),
+          child: Column(
+            children: [
+              Text(
+                'RECOGNIZED IN LEADING PUBLICATIONS & MEDIA',
+                style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700, letterSpacing: 1.2, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight),
+              ),
+              const SizedBox(height: 16),
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 24,
+                runSpacing: 12,
+                children: mediaPlaceholders.map((media) => Text(
+                  media,
+                  style: GoogleFonts.plusJakartaSans(fontSize: 13, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onSurfaceDark.withValues(alpha: 0.8) : AppTheme.onSurfaceLight.withValues(alpha: 0.8)),
+                )).toList(),
+              ),
+              const SizedBox(height: 24),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(Icons.shield_outlined, size: 16, color: Color(0xFF34D399)),
+                  const SizedBox(width: 6),
+                  Text(
+                    '100% Confidential Masterminds • 256-bit SSL Paystack Encrypted Checkout • Money-Back Satisfaction Guarantee',
+                    style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w600, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Interactive Community Product-In-Action Showcase
+// ─────────────────────────────────────────────────────────────────────────────
+class _CommunityShowcaseSection extends StatefulWidget {
+  const _CommunityShowcaseSection({required this.isDark, required this.primary, required this.isDesktop});
+  final bool isDark;
+  final Color primary;
+  final bool isDesktop;
+
+  @override
+  State<_CommunityShowcaseSection> createState() => _CommunityShowcaseSectionState();
+}
+
+class _CommunityShowcaseSectionState extends State<_CommunityShowcaseSection> {
+  int _selectedTab = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 1200),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          child: Column(
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                decoration: BoxDecoration(color: widget.primary.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(4)),
+                child: Text('PRODUCT IN ACTION', style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w800, color: widget.primary, letterSpacing: 0.8)),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                'Experience the ElitesCircle Community Ecosystem',
+                textAlign: TextAlign.center,
+                style: GoogleFonts.plusJakartaSans(
+                  fontSize: widget.isDesktop ? 34 : 24,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: -0.8,
+                  color: widget.isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                'No generic social media noise. A confidential, high-trust digital sanctuary for Kingdom leaders.',
+                textAlign: TextAlign.center,
+                style: GoogleFonts.inter(fontSize: 14, color: widget.isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight),
+              ),
+              const SizedBox(height: 28),
+
+              // Interactive Tab Selector
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 10,
+                runSpacing: 10,
+                children: [
+                  _tabChip('🔥 Live Activity Feed', 0),
+                  _tabChip('💬 Mastermind Discussions', 1),
+                  _tabChip('🙏 Prayer Agreement Wall', 2),
+                  _tabChip('📹 Upcoming Live Studios', 3),
+                ],
+              ),
+
+              const SizedBox(height: 28),
+
+              // Main Live UI Preview Card
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(24),
+                decoration: BoxDecoration(
+                  color: widget.isDark ? const Color(0xFF0F0B1E) : Colors.white,
+                  borderRadius: BorderRadius.circular(AppRadius.xl),
+                  border: Border.all(color: widget.isDark ? AppTheme.dividerDark : AppTheme.dividerLight),
+                  boxShadow: [
+                    BoxShadow(
+                      color: widget.primary.withValues(alpha: widget.isDark ? 0.2 : 0.06),
+                      blurRadius: 30,
+                      offset: const Offset(0, 12),
+                    ),
+                  ],
+                ),
+                child: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 300),
+                  child: _buildActiveTabContent(),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _tabChip(String title, int index) {
+    final isSelected = _selectedTab == index;
+    return InkWell(
+      onTap: () => setState(() => _selectedTab = index),
+      borderRadius: BorderRadius.circular(AppRadius.full),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        decoration: BoxDecoration(
+          color: isSelected ? widget.primary : (widget.isDark ? AppTheme.surfaceDark : const Color(0xFFF1F5F9)),
+          borderRadius: BorderRadius.circular(AppRadius.full),
+          border: Border.all(color: isSelected ? widget.primary : (widget.isDark ? AppTheme.dividerDark : AppTheme.dividerLight)),
+        ),
+        child: Text(
+          title,
+          style: GoogleFonts.inter(
+            fontSize: 12,
+            fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+            color: isSelected ? Colors.white : (widget.isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildActiveTabContent() {
+    switch (_selectedTab) {
+      case 0:
+        return _buildActivityFeedUI();
+      case 1:
+        return _buildDiscussionsUI();
+      case 2:
+        return _buildPrayerWallUI();
+      case 3:
+        return _buildLiveCohortsUI();
+      default:
+        return _buildActivityFeedUI();
+    }
+  }
+
+  // UI Tab 0: Activity Feed
+  Widget _buildActivityFeedUI() {
+    final activities = [
+      {'user': 'Pastor David K.', 'role': 'Senior Pastor, Lagos', 'action': 'joined Covenant Economics Mastermind Cohort', 'time': '2 mins ago', 'icon': Icons.school_rounded, 'color': const Color(0xFF34D399)},
+      {'user': 'Dr. Emmanuel Vance', 'role': 'Faculty Lead', 'action': 'published new executive briefing: "Governance in Times of Shift"', 'time': '15 mins ago', 'icon': Icons.menu_book_rounded, 'color': widget.primary},
+      {'user': 'Grace M., CEO', 'role': 'Marketplace Fellow', 'action': 'requested prayer: "Wisdom for Board Governance Expansion"', 'time': '34 mins ago', 'icon': Icons.volunteer_activism_rounded, 'color': const Color(0xFFF59E0B)},
+      {'user': 'Elder Samuel O.', 'role': 'Executive Scholar', 'action': 'completed Module 4: "Prophetic Ethics & Capital Stewardship"', 'time': '1 hour ago', 'icon': Icons.verified_rounded, 'color': const Color(0xFF60A5FA)},
+    ];
+
+    return Column(
+      key: const ValueKey(0),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Row(
+              children: [
+                Container(width: 8, height: 8, decoration: const BoxDecoration(color: Color(0xFF34D399), shape: BoxShape.circle)),
+                const SizedBox(width: 8),
+                Text('LIVE COMMUNITY ACTIVITY FEED', style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w800, color: widget.primary, letterSpacing: 0.8)),
+              ],
+            ),
+            Text('Updating Real-Time', style: GoogleFonts.inter(fontSize: 10, color: widget.isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+          ],
+        ),
+        const SizedBox(height: 16),
+        ...activities.map((a) => Container(
+          margin: const EdgeInsets.only(bottom: 10),
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: widget.isDark ? AppTheme.surfaceDark : const Color(0xFFF8FAFC),
+            borderRadius: BorderRadius.circular(AppRadius.lg),
+            border: Border.all(color: widget.isDark ? AppTheme.dividerDark : AppTheme.dividerLight),
+          ),
+          child: Row(
+            children: [
+              CircleAvatar(
+                radius: 16,
+                backgroundColor: (a['color'] as Color).withValues(alpha: 0.2),
+                child: Icon(a['icon'] as IconData, size: 14, color: a['color'] as Color),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    RichText(
+                      text: TextSpan(
+                        style: GoogleFonts.inter(fontSize: 12, color: widget.isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
+                        children: [
+                          TextSpan(text: '${a['user']} ', style: const TextStyle(fontWeight: FontWeight.w700)),
+                          TextSpan(text: '${a['action']}'),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text('${a['role']} • ${a['time']}', style: GoogleFonts.inter(fontSize: 10, color: widget.isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        )),
+      ],
+    );
+  }
+
+  // UI Tab 1: Mastermind Discussions
+  Widget _buildDiscussionsUI() {
+    return Column(
+      key: const ValueKey(1),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text('PRIVATE MASTERMIND DISCUSSIONS', style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w800, color: widget.primary, letterSpacing: 0.8)),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+              decoration: BoxDecoration(color: const Color(0xFF34D399).withValues(alpha: 0.15), borderRadius: BorderRadius.circular(4)),
+              child: Text('CONFIDENTIAL ROOMS', style: GoogleFonts.inter(fontSize: 9, fontWeight: FontWeight.w800, color: const Color(0xFF34D399))),
+            ),
+          ],
+        ),
+        const SizedBox(height: 16),
+        Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: widget.isDark ? AppTheme.surfaceDark : const Color(0xFFF8FAFC),
+            borderRadius: BorderRadius.circular(AppRadius.lg),
+            border: Border.all(color: widget.isDark ? AppTheme.dividerDark : AppTheme.dividerLight),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  const CircleAvatar(radius: 14, backgroundColor: Color(0xFF7C3AED), child: Text('E', style: TextStyle(fontSize: 12, color: Colors.white, fontWeight: FontWeight.bold))),
+                  const SizedBox(width: 10),
+                  Text('Dr. Emmanuel Vance', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w700, color: widget.isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                  const SizedBox(width: 6),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                    decoration: BoxDecoration(color: widget.primary.withValues(alpha: 0.2), borderRadius: BorderRadius.circular(4)),
+                    child: Text('FACULTY LEAD', style: GoogleFonts.inter(fontSize: 8, fontWeight: FontWeight.w800, color: widget.primary)),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              Text(
+                'How are senior executives navigating board alignment when introducing covenant ethical frameworks? Let\'s discuss case studies from Q3.',
+                style: GoogleFonts.inter(fontSize: 13, height: 1.4, fontWeight: FontWeight.w600, color: widget.isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
+              ),
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  const Icon(Icons.chat_bubble_outline_rounded, size: 14, color: Color(0xFF60A5FA)),
+                  const SizedBox(width: 4),
+                  Text('28 Executive Replies', style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w600, color: const Color(0xFF60A5FA))),
+                  const SizedBox(width: 16),
+                  const Icon(Icons.thumb_up_alt_outlined, size: 14, color: Color(0xFFF59E0B)),
+                  const SizedBox(width: 4),
+                  Text('42 Insights Endorsed', style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w600, color: const Color(0xFFF59E0B))),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  // UI Tab 2: Prayer Wall
+  Widget _buildPrayerWallUI() {
+    return Column(
+      key: const ValueKey(2),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text('24/7 GLOBAL PRAYER AGREEMENT WALL', style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w800, color: widget.primary, letterSpacing: 0.8)),
+            Text('1,840 Prayers Lifted Today', style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFFF59E0B))),
+          ],
+        ),
+        const SizedBox(height: 16),
+        Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: widget.isDark ? AppTheme.surfaceDark : const Color(0xFFF8FAFC),
+            borderRadius: BorderRadius.circular(AppRadius.lg),
+            border: Border.all(color: widget.isDark ? AppTheme.dividerDark : AppTheme.dividerLight),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(
+                    children: [
+                      const CircleAvatar(radius: 14, backgroundColor: Color(0xFFF59E0B), child: Icon(Icons.shield_rounded, size: 14, color: Colors.white)),
+                      const SizedBox(width: 10),
+                      Text('Verified Executive Member', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w700, color: widget.isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                    ],
+                  ),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                    decoration: BoxDecoration(color: const Color(0xFF34D399).withValues(alpha: 0.15), borderRadius: BorderRadius.circular(4)),
+                    child: Text('ANONYMOUS PRAYER', style: GoogleFonts.inter(fontSize: 8, fontWeight: FontWeight.w800, color: const Color(0xFF34D399))),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              Text(
+                '"Standing in faith for divine wisdom during complex organizational restructuring. Asking for grace to shepherd 400+ employees with honor."',
+                style: GoogleFonts.inter(fontSize: 13, height: 1.4, fontStyle: FontStyle.italic, color: widget.isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
+              ),
+              const SizedBox(height: 14),
+              Row(
+                children: [
+                  ElevatedButton.icon(
+                    onPressed: () {},
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: widget.primary,
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                      textStyle: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w700),
+                    ),
+                    icon: const Icon(Icons.volunteer_activism_rounded, size: 14),
+                    label: const Text('I Stand in Agreement (142)'),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  // UI Tab 3: Live Cohorts & Studios
+  Widget _buildLiveCohortsUI() {
+    return Column(
+      key: const ValueKey(3),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text('UPCOMING LIVE STRATEGY STUDIOS', style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w800, color: widget.primary, letterSpacing: 0.8)),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+              decoration: BoxDecoration(color: widget.primary.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(4)),
+              child: Text('⚡ BUILT-IN JITSI WEBRTC', style: GoogleFonts.inter(fontSize: 9, fontWeight: FontWeight.w800, color: widget.primary)),
+            ),
+          ],
+        ),
+        const SizedBox(height: 16),
+        Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: widget.isDark ? AppTheme.surfaceDark : const Color(0xFFF8FAFC),
+            borderRadius: BorderRadius.circular(AppRadius.lg),
+            border: Border.all(color: widget.isDark ? AppTheme.dividerDark : AppTheme.dividerLight),
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 48,
+                height: 48,
+                decoration: BoxDecoration(color: widget.primary.withValues(alpha: 0.2), borderRadius: BorderRadius.circular(10)),
+                child: Icon(Icons.videocam_rounded, size: 24, color: widget.primary),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Executive Leadership & Economics Cohort', style: GoogleFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w800, color: widget.isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                    const SizedBox(height: 2),
+                    Text('Host: Dr. Emmanuel Vance • 48 Scholars Registered', style: GoogleFonts.inter(fontSize: 11, color: widget.isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              ECButton(
+                label: 'Join Room',
+                size: ECButtonSize.small,
+                onPressed: () => context.push(RouteNames.signup),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

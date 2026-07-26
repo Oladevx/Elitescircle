@@ -58,6 +58,9 @@ abstract class RouteNames {
   static const String privacy = '/privacy';
   static const String help = '/help';
   static const String status = '/status';
+  static const String publicMentorDetail = '/landing/mentors/:mentorId';
+  static const String publicVerifyCertificate = '/verify-certificate/:certId';
+  static const String publicRoadmap = '/roadmap';
   static const String deleteAccount = '/settings/delete-account';
 
   // ── Dev ───────────────────────────────────────────────────
