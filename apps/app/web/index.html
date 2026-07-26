@@ -138,6 +138,27 @@
     </section>
   </main>
 
+  <script>
+    // Ultra-Fast Splash Removal Hook
+    window.addEventListener('flutter-first-frame', function() {
+      var el = document.getElementById("loading-screen");
+      if (el) {
+        el.style.opacity = "0";
+        el.style.transition = "opacity 0.12s ease-out";
+        setTimeout(function() { el.remove(); }, 120);
+      }
+    });
+
+    // Fallback timer ensures splash vanishes in 0.8s max under all network conditions
+    setTimeout(function() {
+      var el = document.getElementById("loading-screen");
+      if (el) {
+        el.style.opacity = "0";
+        el.style.transition = "opacity 0.12s ease-out";
+        setTimeout(function() { el.remove(); }, 120);
+      }
+    }, 800);
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
