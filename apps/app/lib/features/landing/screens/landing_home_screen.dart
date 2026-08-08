@@ -68,59 +68,39 @@ class _LandingHomeScreenState extends State<LandingHomeScreen> {
             // ── HERO TRUST BAR ───────────────────────────────────────────────
             _HeroTrustBar(isDark: isDark, primary: primary),
 
-            const SizedBox(height: 60),
+            const SizedBox(height: 40),
 
-            // ── 2. TRUSTED BY EXECUTIVE METRICS TICKER ─────────────────────────
-            _LandingTelemetryTicker(isDark: isDark, primary: primary),
-
-            const SizedBox(height: 48),
-
-            // ── ENTERPRISE & MINISTRY PARTNER LOGOS ──────────────────────────
+            // ── 2. ENTERPRISE & MINISTRY PARTNER LOGOS ──────────────────────────
             _PartnerLogosSection(isDark: isDark, isDesktop: isDesktop),
 
-            const SizedBox(height: 80),
+            const SizedBox(height: 64),
 
-            // ── 3. THREE PILLARS OF EXECUTIVE EXCELLENCE ─────────────────────
-            _LandingPillarsSection(isDark: isDark, primary: primary, isDesktop: isDesktop),
-
-            const SizedBox(height: 80),
-
-            // ── COMMUNITY PRODUCT-IN-ACTION SHOWCASE ──────────────────────────
+            // ── 3. COMMUNITY PRODUCT-IN-ACTION SHOWCASE ──────────────────────────
             _CommunityShowcaseSection(isDark: isDark, primary: primary, isDesktop: isDesktop),
 
-            const SizedBox(height: 80),
+            const SizedBox(height: 64),
 
-            // ── 4. FEATURED MASTERMIND PROGRAMS (INTERACTIVE CAROUSEL) ───────
-            _LandingProgramsSection(isDark: isDark, primary: primary, isDesktop: isDesktop),
-
-            const SizedBox(height: 80),
-
-            // ── 5. VERIFIED MENTORS ROSTER ───────────────────────────────────
+            // ── 4. VERIFIED SPIRITUAL & BUSINESS FACULTY ───────────────────────
             _LandingMentorsSection(isDark: isDark, primary: primary, isDesktop: isDesktop),
 
-            const SizedBox(height: 80),
+            const SizedBox(height: 64),
 
-            // ── VERIFIED MEMBER SUCCESS STORIES & VIDEO TESTIMONIALS ──────────
+            // ── 5. VERIFIED MEMBER SUCCESS STORIES & TESTIMONIALS ─────────────
             _TestimonialsSection(isDark: isDark, primary: primary, isDesktop: isDesktop),
 
-            const SizedBox(height: 80),
+            const SizedBox(height: 64),
 
-            // ── 6. PRICING & MEMBERSHIP TIERS ────────────────────────────────
+            // ── 6. PRICING & MEMBERSHIP INVESTMENT ───────────────────────────
             _LandingPricingSection(isDark: isDark, primary: primary, isDesktop: isDesktop),
 
-            const SizedBox(height: 48),
+            const SizedBox(height: 64),
 
-            // ── TRUST & MEDIA ACCREDITATION STRIP ────────────────────────────
-            _TrustAccreditationStrip(isDark: isDark, primary: primary),
-
-            const SizedBox(height: 80),
-
-            // ── 7. FAQ ACCORDION ──────────────────────────────────────────────
+            // ── 7. FAQ ACCORDION & CLOSING ACTION ─────────────────────────────
             _LandingFaqSection(isDark: isDark, primary: primary),
 
-            const SizedBox(height: 80),
+            const SizedBox(height: 64),
 
-            // ── 8. FOOTER ─────────────────────────────────────────────────────
+            // ── FOOTER ────────────────────────────────────────────────────────
             _LandingFooter(isDark: isDark, primary: primary, isMobile: isMobile),
           ],
         ),
