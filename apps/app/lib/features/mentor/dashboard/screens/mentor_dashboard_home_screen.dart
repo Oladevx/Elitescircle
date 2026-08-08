@@ -34,7 +34,7 @@ class _MentorDashboardHomeScreenState extends State<MentorDashboardHomeScreen>
     {
       'id': 'act_2',
       'studentName': 'David K. O\'Connor',
-      'action': 'booked a 1-on-1 Executive Strategy Session',
+      'action': 'booked a 1-on-1 Mentorship Session',
       'timestamp': '45m ago',
       'type': 'booking',
       'initial': 'D',
@@ -42,7 +42,7 @@ class _MentorDashboardHomeScreenState extends State<MentorDashboardHomeScreen>
     {
       'id': 'act_3',
       'studentName': 'Rachel Vance',
-      'action': 'asked a question in Kingdom Economics Cohort',
+      'action': 'asked a question in Biblical Stewardship Cohort',
       'timestamp': '2h ago',
       'type': 'question',
       'initial': 'R',
@@ -52,14 +52,14 @@ class _MentorDashboardHomeScreenState extends State<MentorDashboardHomeScreen>
   final List<Map<String, dynamic>> _upcomingSessions = [
     {
       'id': 'sess_1',
-      'title': 'Kingdom Economics & Wealth Transfer #04',
+      'title': 'Biblical Stewardship & Generosity #04',
       'time': 'Today, 4:00 PM EST',
       'cohort': 'Cohort Alpha (24 enrolled)',
       'isLiveNow': false,
     },
     {
       'id': 'sess_2',
-      'title': 'Executive Prayer & Prophetic Alignment',
+      'title': 'Prayer & Spiritual Alignment',
       'time': 'Tomorrow, 7:00 AM EST',
       'cohort': 'Cohort Beta (18 enrolled)',
       'isLiveNow': false,

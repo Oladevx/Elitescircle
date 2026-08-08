@@ -384,8 +384,8 @@ class _ECDrawer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final initial = user?.email?.substring(0, 1).toUpperCase() ?? 'S';
-    final email = user?.email ?? 'Student';
+    final email = (user?.email as String?) ?? 'Student';
+    final initial = email.isEmpty ? 'S' : email.substring(0, 1).toUpperCase();
 
     return Drawer(
       backgroundColor: isDark ? const Color(0xFF0E0B18) : Colors.white,
@@ -583,8 +583,8 @@ class _DesktopShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final initial = user?.email?.substring(0, 1).toUpperCase() ?? 'S';
-    final email = user?.email ?? 'Student';
+    final email = (user?.email as String?) ?? 'Student';
+    final initial = email.isEmpty ? 'S' : email.substring(0, 1).toUpperCase();
 
     final sidebarBorder = isDark ? AppTheme.dividerDark : AppTheme.dividerLight;
     final sidebarBg = isDark ? const Color(0xFF0A0714) : const Color(0xFFFAF8FF);

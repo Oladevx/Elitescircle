@@ -81,7 +81,7 @@ class CommunityRepository {
         .filter('deleted_at', 'is', null)
         .order('created_at', ascending: false);
 
-    return (response as List).map((json) => DiscussionPost.fromJson(json)).toList();
+    return (response as List).map((json) => DiscussionPost.fromJson(json as Map<String, dynamic>)).toList();
   }
 
   Future<DiscussionPost> createDiscussion({
@@ -92,7 +92,7 @@ class CommunityRepository {
   }) async {
     final user = _client.auth.currentUser;
     final userId = user?.id ?? 'demo-user-id';
-    final userName = (user?.userMetadata?['display_name'] as String?) ?? 'Community Executive';
+    final userName = (user?.userMetadata?['display_name'] as String?) ?? 'Community Member';
 
     if (type == 'announcement' && userRole != 'mentor' && userRole != 'admin') {
       throw Exception('Unauthorized: Only mentors can publish announcements.');
@@ -128,7 +128,7 @@ class CommunityRepository {
           .eq('post_id', postId)
           .order('created_at', ascending: true);
 
-      return (response as List).map((json) => CommunityComment.fromJson(json)).toList();
+      return (response as List).map((json) => CommunityComment.fromJson(json as Map<String, dynamic>)).toList();
     } catch (_) {
       return [
         CommunityComment(
@@ -149,7 +149,7 @@ class CommunityRepository {
   }) async {
     final user = _client.auth.currentUser;
     final userId = user?.id ?? 'demo-user-id';
-    final userName = (user?.userMetadata?['display_name'] as String?) ?? 'Executive';
+    final userName = (user?.userMetadata?['display_name'] as String?) ?? 'Member';
 
     try {
       final response = await _client.from('comments').insert({
@@ -179,7 +179,7 @@ class CommunityRepository {
         authorId: 'mentor-1',
         authorName: 'Dr. Sarah Vance',
         type: 'announcement',
-        body: '📌 Welcome to the Q3 Executive Mastermind! Our first live session schedule is posted under Cohorts.',
+        body: '📌 Welcome to the Q3 Mentorship Circle! Our first live session schedule is posted under Cohorts.',
         commentCount: 4,
         createdAt: DateTime.now().subtract(const Duration(hours: 2)),
       ),

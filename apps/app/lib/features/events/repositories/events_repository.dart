@@ -11,7 +11,7 @@ class EventsRepository {
   Future<List<EventItem>> fetchEvents() async {
     try {
       final eventsRes = await _client.from('events').select('*, tiers:ticket_tiers(*)').order('start_time', ascending: true);
-      return (eventsRes as List).map((json) => EventItem.fromJson(json)).toList();
+      return (eventsRes as List).map((json) => EventItem.fromJson(json as Map<String, dynamic>)).toList();
     } catch (_) {
       return _getDemoEvents();
     }
@@ -23,7 +23,7 @@ class EventsRepository {
 
     try {
       final ticketsRes = await _client.from('tickets').select('*').eq('buyer_id', buyerId).order('created_at', ascending: false);
-      return (ticketsRes as List).map((json) => EventTicket.fromJson(json)).toList();
+      return (ticketsRes as List).map((json) => EventTicket.fromJson(json as Map<String, dynamic>)).toList();
     } catch (_) {
       return [_getDemoTickets().first];
     }
@@ -40,7 +40,7 @@ class EventsRepository {
         'p_buyer_id': buyerId,
       });
 
-      return EventTicket.fromJson(response);
+      return EventTicket.fromJson(response as Map<String, dynamic>);
     } catch (e) {
       if (e.toString().contains('TIER_CAPACITY_EXCEEDED')) {
         throw Exception('TIER_CAPACITY_EXCEEDED: This ticket tier is completely sold out.');
@@ -50,8 +50,8 @@ class EventsRepository {
         eventId: 'evt-101',
         tierId: tierId,
         buyerId: buyerId,
-        ticketCode: 'KM-EVT-EVT101-778899',
-        qrCodeData: 'KM_QR:KM-EVT-EVT101-778899',
+        ticketCode: 'EC-EVT-EVT101-778899',
+        qrCodeData: 'KM_QR:EC-EVT-EVT101-778899',
         status: 'issued',
         createdAt: DateTime.now(),
       );
@@ -80,8 +80,8 @@ class EventsRepository {
       EventItem(
         id: 'evt-101',
         organizerId: 'mentor-1',
-        title: 'Kingdom Executive Leadership Summit 2026',
-        description: 'Annual flagship conference for faith-driven C-suite executives, founders, and marketplace ministers.',
+        title: 'Christian Leadership Summit 2026',
+        description: 'Annual flagship conference for Christian leaders, pastors, and ministry founders.',
         location: 'Dallas Convention Center / Hybrid Stream',
         startTime: DateTime.now().add(const Duration(days: 14)),
         endTime: DateTime.now().add(const Duration(days: 16)),
@@ -90,7 +90,7 @@ class EventsRepository {
           EventTier(
             id: 'tier-vip-1',
             eventId: 'evt-101',
-            tierName: 'VIP Executive Pass',
+            tierName: 'Executive Pass',
             priceCents: 29900,
             totalCapacity: 50,
             ticketsSold: 49, // 1 remaining for boundary testing
@@ -115,8 +115,8 @@ class EventsRepository {
         eventId: 'evt-101',
         tierId: 'tier-vip-1',
         buyerId: 'demo-user-id',
-        ticketCode: 'KM-EVT-EVT101-VIP99',
-        qrCodeData: 'KM_QR:KM-EVT-EVT101-VIP99',
+        ticketCode: 'EC-EVT-EVT101-VIP99',
+        qrCodeData: 'EC_QR:EC-EVT-EVT101-VIP99',
         status: 'issued',
         createdAt: DateTime.now().subtract(const Duration(days: 2)),
       ),

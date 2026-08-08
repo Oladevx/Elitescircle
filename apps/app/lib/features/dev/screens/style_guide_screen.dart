@@ -166,7 +166,7 @@ class _StyleGuideScreenState extends State<StyleGuideScreen> {
             ),
             const SizedBox(height: AppSpacing.sm),
             ECCard(
-              title: 'Elites Circleship Cohort',
+              title: 'Discipleship Cohort',
               subtitle: '12-week intensive mentorship program',
               action: ECButton(
                 label: 'View',

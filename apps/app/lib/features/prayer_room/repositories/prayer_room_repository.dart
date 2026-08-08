@@ -16,7 +16,7 @@ class PrayerRoomRepository {
           .select('*')
           .order('created_at', ascending: false);
 
-      return (response as List).map((json) => PrayerRequest.fromJson(json)).toList();
+      return (response as List).map((json) => PrayerRequest.fromJson(json as Map<String, dynamic>)).toList();
     } catch (_) {
       return _getDemoPrayerRequests();
     }
@@ -43,7 +43,7 @@ class PrayerRoomRepository {
       return PrayerRequest(
         id: 'pr-${DateTime.now().millisecondsSinceEpoch}',
         authorId: isAnonymous ? null : userId,
-        authorName: isAnonymous ? 'Anonymous Believer' : 'Elites Executive',
+        authorName: isAnonymous ? 'Anonymous Believer' : 'ElitesCircle Member',
         isAnonymous: isAnonymous,
         title: title,
         body: body,
@@ -61,7 +61,7 @@ class PrayerRoomRepository {
           .eq('request_id', requestId)
           .order('created_at', ascending: true);
 
-      return (response as List).map((json) => PrayerResponse.fromJson(json)).toList();
+      return (response as List).map((json) => PrayerResponse.fromJson(json as Map<String, dynamic>)).toList();
     } catch (_) {
       return [
         PrayerResponse(
@@ -96,7 +96,7 @@ class PrayerRoomRepository {
         id: 'res-${DateTime.now().millisecondsSinceEpoch}',
         requestId: requestId,
         mentorId: mentorId,
-        mentorName: 'Executive Mentor',
+        mentorName: 'Mentor',
         body: body,
         createdAt: DateTime.now(),
       );

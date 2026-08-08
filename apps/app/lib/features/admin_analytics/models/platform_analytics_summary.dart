@@ -23,7 +23,7 @@ class PlatformAnalyticsSummary {
 
   factory PlatformAnalyticsSummary.fromJson(Map<String, dynamic> json) {
     return PlatformAnalyticsSummary(
-      rollupDate: json['rollup_date'] ?? json['rollupDate'] ?? DateTime.now().toIso8601String().split('T')[0],
+      rollupDate: (json['rollup_date'] ?? json['rollupDate'] ?? DateTime.now().toIso8601String().split('T')[0]) as String,
       totalUsers: (json['total_users'] ?? json['totalUsers'] ?? 0) as int,
       totalMentors: (json['total_mentors'] ?? json['totalMentors'] ?? 0) as int,
       totalStudents: (json['total_students'] ?? json['totalStudents'] ?? 0) as int,
@@ -31,7 +31,7 @@ class PlatformAnalyticsSummary {
       platformNetFeeCents: (json['platform_net_fee_cents'] ?? json['platformNetFeeCents'] ?? 0) as int,
       verificationQueuePending: (json['verification_queue_pending'] ?? json['verificationQueuePending'] ?? 0) as int,
       verificationThroughputApproved: (json['verification_throughput_approved'] ?? json['verificationThroughputApproved'] ?? 0) as int,
-      growthRatePercent: (json['growth_rate_percent'] ?? json['growthRatePercent'] ?? 0.0).toDouble(),
+      growthRatePercent: ((json['growth_rate_percent'] ?? json['growthRatePercent'] ?? 0.0) as num).toDouble(),
     );
   }
 

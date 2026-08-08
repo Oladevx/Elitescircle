@@ -5,8 +5,7 @@ import 'package:elites_circle_app/core/router/route_names.dart';
 import 'package:elites_circle_app/core/theme/app_theme.dart';
 import 'package:elites_circle_app/shared/widgets/ec_button.dart';
 
-/// World-Class Dedicated Pricing Page for ElitesCircle
-/// Features $9/mo Scholar Tier and $29/mo Mastermind Fellow Tier.
+/// Public pricing page for ElitesCircle — simple, honest membership tiers.
 class PublicPricingScreen extends StatefulWidget {
   const PublicPricingScreen({super.key});
 
@@ -43,7 +42,7 @@ class _PublicPricingScreenState extends State<PublicPricingScreen> {
                     borderRadius: BorderRadius.circular(AppRadius.full),
                     border: Border.all(color: primary.withValues(alpha: 0.3)),
                   ),
-                  child: Text('TRANSPARENT KINGDOM INVESTMENT',
+                  child: Text('SIMPLE, TRANSPARENT MEMBERSHIP',
                     style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700, color: primary, letterSpacing: 0.8)),
                 ),
                 const SizedBox(height: 16),
@@ -77,7 +76,7 @@ class _PublicPricingScreenState extends State<PublicPricingScreen> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       _TogglePill(label: 'Monthly Billing', isSelected: !_isAnnual, onTap: () => setState(() => _isAnnual = false)),
-                      _TogglePill(label: 'Annual Billing (Save 20%)', isSelected: _isAnnual, onTap: () => setState(() => _isAnnual = true)),
+                      _TogglePill(label: 'Annual Billing (2 Months Free)', isSelected: _isAnnual, onTap: () => setState(() => _isAnnual = true)),
                     ],
                   ),
                 ),
@@ -101,8 +100,8 @@ class _PublicPricingScreenState extends State<PublicPricingScreen> {
                                   isDark: isDark,
                                   primary: primary,
                                   features: const [
-                                    'Full access to 40+ Mastermind & Leadership Courses',
-                                    'Weekly Live Strategy Broadcasts & Q&As',
+                                    'Full access to Christian leadership & discipleship courses',
+                                    'Weekly Live Teaching Sessions & Q&As',
                                     'AI Study Companion (Summaries & Practice Quizzes)',
                                     '24/7 Global Prayer Wall & Intercessory Support',
                                     'Verified Course Completion Certificates',
@@ -145,8 +144,8 @@ class _PublicPricingScreenState extends State<PublicPricingScreen> {
                                 isDark: isDark,
                                 primary: primary,
                                 features: const [
-                                  'Full access to 40+ Mastermind & Leadership Courses',
-                                  'Weekly Live Strategy Broadcasts & Q&As',
+                                  'Full access to Christian leadership & discipleship courses',
+                                  'Weekly Live Teaching Sessions & Q&As',
                                   'AI Study Companion (Summaries & Practice Quizzes)',
                                   '24/7 Global Prayer Wall & Intercessory Support',
                                   'Verified Course Completion Certificates',

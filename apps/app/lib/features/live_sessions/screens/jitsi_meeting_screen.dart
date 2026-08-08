@@ -95,7 +95,7 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('ElitesCircle Executive Live Studio'),
+        title: const Text('ElitesCircle Live Studio'),
         actions: [
           if (isMentorOrAdmin)
             Padding(

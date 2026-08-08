@@ -10,7 +10,7 @@ import 'package:elites_circle_app/shared/widgets/ec_text_field.dart';
 class MentorRosterScreen extends StatefulWidget {
   const MentorRosterScreen({
     this.programId,
-    this.programTitle = 'Elites Leadership Cohort',
+    this.programTitle = 'Christian Leadership Cohort',
     super.key,
   });
 

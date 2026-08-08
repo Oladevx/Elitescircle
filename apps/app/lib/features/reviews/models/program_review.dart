@@ -22,13 +22,13 @@ class ProgramReview {
   factory ProgramReview.fromJson(Map<String, dynamic> json) {
     return ProgramReview(
       id: json['id'] as String,
-      programId: json['program_id'] ?? json['programId'] ?? '',
-      studentId: json['student_id'] ?? json['studentId'] ?? '',
-      mentorId: json['mentor_id'] ?? json['mentorId'] ?? '',
-      studentName: json['student_name'] ?? json['studentName'] ?? 'Enrolled Student',
+      programId: (json['program_id'] ?? json['programId'] ?? '') as String,
+      studentId: (json['student_id'] ?? json['studentId'] ?? '') as String,
+      mentorId: (json['mentor_id'] ?? json['mentorId'] ?? '') as String,
+      studentName: (json['student_name'] ?? json['studentName'] ?? 'Enrolled Student') as String,
       rating: json['rating'] as int? ?? 5,
       comment: json['comment'] as String? ?? '',
-      createdAt: json['created_at'] != null ? DateTime.parse(json['created_at']) : DateTime.now(),
+      createdAt: json['created_at'] != null ? DateTime.parse(json['created_at'] as String) : DateTime.now(),
     );
   }
 }

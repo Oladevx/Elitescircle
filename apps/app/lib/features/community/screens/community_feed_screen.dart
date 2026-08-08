@@ -51,7 +51,7 @@ class _CommunityFeedScreenState extends ConsumerState<CommunityFeedScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Executive Community Feed'),
+        title: const Text('Community Feed'),
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh),

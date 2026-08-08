@@ -62,10 +62,10 @@ class SermonSearchResult {
   factory SermonSearchResult.fromJson(Map<String, dynamic> json) {
     return SermonSearchResult(
       id: json['id'] as String? ?? '',
-      mentorId: json['mentorId'] ?? json['mentor_id'] ?? '',
-      productId: json['productId'] ?? json['product_id'] ?? '',
+      mentorId: (json['mentorId'] ?? json['mentor_id'] ?? '') as String,
+      productId: (json['productId'] ?? json['product_id'] ?? '') as String,
       title: json['title'] as String? ?? '',
-      transcriptChunk: json['transcriptChunk'] ?? json['transcript_chunk'] ?? '',
+      transcriptChunk: (json['transcriptChunk'] ?? json['transcript_chunk'] ?? '') as String,
     );
   }
 }

@@ -138,7 +138,7 @@ class _AiDiscipleAssistantScreenState extends State<AiDiscipleAssistantScreen> {
             ECTextField(
               controller: _questionController,
               label: 'Ask a question about your mentor\'s lessons',
-              hint: 'e.g., What are the core principles of Kingdom leadership & stewardship?',
+              hint: 'e.g., What are the core principles of Christian leadership & stewardship?',
             ),
             const SizedBox(height: AppSpacing.md),
 

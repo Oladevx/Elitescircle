@@ -30,17 +30,17 @@ class ConsultationBooking {
   factory ConsultationBooking.fromJson(Map<String, dynamic> json) {
     return ConsultationBooking(
       id: json['id'] as String,
-      slotId: json['slot_id'] ?? json['slotId'] ?? '',
-      mentorId: json['mentor_id'] ?? json['mentorId'] ?? '',
-      mentorName: json['mentor_name'] ?? json['mentorName'] ?? 'Dr. Sarah Vance',
-      studentId: json['student_id'] ?? json['studentId'] ?? '',
-      startTime: json['start_time'] != null ? DateTime.parse(json['start_time']) : DateTime.now(),
-      endTime: json['end_time'] != null ? DateTime.parse(json['end_time']) : DateTime.now().add(const Duration(hours: 1)),
+      slotId: (json['slot_id'] ?? json['slotId'] ?? '') as String,
+      mentorId: (json['mentor_id'] ?? json['mentorId'] ?? '') as String,
+      mentorName: (json['mentor_name'] ?? json['mentorName'] ?? 'Dr. Sarah Vance') as String,
+      studentId: (json['student_id'] ?? json['studentId'] ?? '') as String,
+      startTime: json['start_time'] != null ? DateTime.parse(json['start_time'] as String) : DateTime.now(),
+      endTime: json['end_time'] != null ? DateTime.parse(json['end_time'] as String) : DateTime.now().add(const Duration(hours: 1)),
       status: json['status'] as String? ?? 'confirmed',
-      cancellationWindowHours: json['cancellation_window_hours'] ?? json['cancellationWindowHours'] ?? 24,
-      createdAt: json['created_at'] != null ? DateTime.parse(json['created_at']) : DateTime.now(),
-      cancelledAt: json['cancelled_at'] != null ? DateTime.parse(json['cancelled_at']) : null,
-      isLateCancellation: json['is_late_cancellation'] ?? json['isLateCancellation'] ?? false,
+      cancellationWindowHours: (json['cancellation_window_hours'] ?? json['cancellationWindowHours'] ?? 24) as int,
+      createdAt: json['created_at'] != null ? DateTime.parse(json['created_at'] as String) : DateTime.now(),
+      cancelledAt: json['cancelled_at'] != null ? DateTime.parse(json['cancelled_at'] as String) : null,
+      isLateCancellation: (json['is_late_cancellation'] ?? json['isLateCancellation'] ?? false) as bool,
     );
   }
 

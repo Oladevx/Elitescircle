@@ -27,7 +27,7 @@ class _StudentDashboardHomeScreenState extends State<StudentDashboardHomeScreen>
   final List<Map<String, dynamic>> _enrolledPrograms = [
     {
       'id': 'prog_1',
-      'title': 'Executive Leadership & Discipleship',
+      'title': 'Christian Leadership & Discipleship',
       'mentorName': 'Dr. Emmanuel Vance',
       'completionPercentage': 80,
     },
@@ -43,7 +43,7 @@ class _StudentDashboardHomeScreenState extends State<StudentDashboardHomeScreen>
     {
       'id': 'cert_1',
       'verifyCode': 'EC-2026-8F92A1',
-      'programTitle': 'Foundations of ElitesCircle',
+      'programTitle': 'Foundations of Christian Leadership',
       'issuedAt': 'Jul 20, 2026',
     },
   ];

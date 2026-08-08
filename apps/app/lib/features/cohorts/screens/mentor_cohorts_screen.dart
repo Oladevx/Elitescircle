@@ -65,7 +65,7 @@ class MentorCohortsScreen extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Text('Kingdom Leadership Fall 2026 Cohort', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                          const Text('Christian Leadership Fall 2026 Cohort', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                             decoration: BoxDecoration(color: Colors.green.shade50, borderRadius: BorderRadius.circular(4)),

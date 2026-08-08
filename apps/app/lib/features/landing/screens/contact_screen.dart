@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:elites_circle_app/core/theme/app_theme.dart';
+import 'package:elites_circle_app/features/landing/repositories/contact_repository.dart';
 import 'package:elites_circle_app/shared/widgets/ec_button.dart';
 import 'package:elites_circle_app/shared/widgets/ec_snackbar.dart';
 import 'package:elites_circle_app/shared/widgets/ec_text_field.dart';
 
-/// Executive Concierge Contact Screen for ElitesCircle
+/// Contact screen for ElitesCircle.
 class ContactScreen extends StatefulWidget {
   const ContactScreen({super.key});
 
@@ -33,11 +34,20 @@ class _ContactScreenState extends State<ContactScreen> {
       return;
     }
     setState(() => _isSubmitting = true);
-    await Future.delayed(const Duration(milliseconds: 900));
-    if (mounted) {
+    try {
+      await ContactRepository().submitInquiry(
+        name: _nameCtrl.text.trim(),
+        email: _emailCtrl.text.trim(),
+        message: _msgCtrl.text.trim(),
+      );
+      if (!mounted) return;
       setState(() => _isSubmitting = false);
       _nameCtrl.clear(); _emailCtrl.clear(); _msgCtrl.clear();
-      ECSnackbar.show(context, message: 'Inquiry received. An executive concierge will respond within 2 hours.', type: ECSnackbarType.success);
+      ECSnackbar.show(context, message: 'Inquiry received. We will get back to you within 2 business days.', type: ECSnackbarType.success);
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _isSubmitting = false);
+      ECSnackbar.show(context, message: e.toString().replaceFirst('Exception: ', ''), type: ECSnackbarType.error);
     }
   }
 
@@ -49,7 +59,7 @@ class _ContactScreenState extends State<ContactScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Executive Support Concierge', style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700, fontSize: 16)),
+        title: Text('Contact Support', style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700, fontSize: 16)),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24),

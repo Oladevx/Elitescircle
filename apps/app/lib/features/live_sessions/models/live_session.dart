@@ -28,16 +28,16 @@ class LiveSession {
   factory LiveSession.fromJson(Map<String, dynamic> json) {
     return LiveSession(
       id: json['id'] as String,
-      mentorshipId: json['mentorship_id'] ?? json['mentorshipId'],
-      bookingId: json['booking_id'] ?? json['bookingId'],
-      hostId: json['host_id'] ?? json['hostId'] ?? '',
-      title: json['title'] as String? ?? 'Executive Cohort Live Session',
-      roomName: json['room_name'] ?? json['roomName'] ?? '',
-      serverUrl: json['server_url'] ?? json['serverUrl'] ?? 'https://meet.jit.si',
+      mentorshipId: (json['mentorship_id'] ?? json['mentorshipId']) as String?,
+      bookingId: (json['booking_id'] ?? json['bookingId']) as String?,
+      hostId: (json['host_id'] ?? json['hostId'] ?? '') as String,
+      title: json['title'] as String? ?? 'Cohort Live Session',
+      roomName: (json['room_name'] ?? json['roomName'] ?? '') as String,
+      serverUrl: (json['server_url'] ?? json['serverUrl'] ?? 'https://meet.jit.si') as String,
       status: json['status'] as String? ?? 'scheduled',
-      scheduledAt: json['scheduled_at'] != null ? DateTime.parse(json['scheduled_at']) : DateTime.now(),
-      overrideUrl: json['override_url'] ?? json['overrideUrl'],
-      createdAt: json['created_at'] != null ? DateTime.parse(json['created_at']) : DateTime.now(),
+      scheduledAt: json['scheduled_at'] != null ? DateTime.parse(json['scheduled_at'] as String) : DateTime.now(),
+      overrideUrl: (json['override_url'] ?? json['overrideUrl']) as String?,
+      createdAt: json['created_at'] != null ? DateTime.parse(json['created_at'] as String) : DateTime.now(),
     );
   }
 

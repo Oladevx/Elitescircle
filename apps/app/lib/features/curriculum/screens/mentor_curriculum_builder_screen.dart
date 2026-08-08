@@ -13,7 +13,7 @@ class _MentorCurriculumBuilderScreenState extends State<MentorCurriculumBuilderS
   final List<Map<String, dynamic>> _modules = [
     {
       'id': 'm1',
-      'title': 'Module 1: Foundations of Elites Circleship',
+      'title': 'Module 1: Foundations of Discipleship',
       'description': 'Core principles, biblical alignment, and setting expectations.',
       'orderIndex': 0,
       'isArchived': false,

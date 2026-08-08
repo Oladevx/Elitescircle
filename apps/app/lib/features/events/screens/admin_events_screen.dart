@@ -40,8 +40,8 @@ class AdminEventsScreen extends StatelessWidget {
                   children: [
                     ListTile(
                       leading: const Icon(Icons.event, color: Colors.purple),
-                      title: const Text('Kingdom Marketplace Summit 2026'),
-                      subtitle: const Text('Organizer: Dr. Sarah Vance • 142/200 Tickets Sold • GMV: \$14,200'),
+                      title: const Text('Kingdom Leadership Summit 2026'),
+                      subtitle: const Text('Organizer: Dr. Sarah Vance • 142/200 Tickets Sold • Revenue: \$14,200'),
                       trailing: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                         decoration: BoxDecoration(color: Colors.green.shade50, borderRadius: BorderRadius.circular(4)),

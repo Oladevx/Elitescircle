@@ -15,7 +15,7 @@ class LiveSessionsRepository {
           .neq('status', 'ended')
           .order('scheduled_at', ascending: true);
 
-      return (response as List).map((json) => LiveSession.fromJson(json)).toList();
+      return (response as List).map((json) => LiveSession.fromJson(json as Map<String, dynamic>)).toList();
     } catch (_) {
       return _getDemoSessions();
     }
@@ -29,7 +29,7 @@ class LiveSessionsRepository {
     final hostId = user?.id ?? 'mentor-id';
 
     final slug = title.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '-').replaceAll(RegExp(r'^-|-$'), '');
-    final roomName = 'elitescircle-${slug.isEmpty ? 'executive-mastermind' : slug}';
+    final roomName = 'elitescircle-${slug.isEmpty ? 'bible-study-circle' : slug}';
 
     try {
       final response = await _client.from('live_sessions').insert({
@@ -78,7 +78,7 @@ class LiveSessionsRepository {
       LiveSession(
         id: 'sess-1',
         hostId: 'mentor-1',
-        title: '🔴 Executive Mastermind: Kingdom Leadership & Economics',
+        title: '🔴 Live Session: Christian Leadership & Economics',
         roomName: 'elitescircle-executive-leadership-economics',
         serverUrl: 'https://meet.jit.si',
         status: 'live',

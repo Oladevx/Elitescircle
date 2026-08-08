@@ -28,16 +28,16 @@ class DigitalProduct {
   factory DigitalProduct.fromJson(Map<String, dynamic> json) {
     return DigitalProduct(
       id: json['id'] as String,
-      mentorId: json['mentor_id'] ?? json['mentorId'] ?? '',
+      mentorId: (json['mentor_id'] ?? json['mentorId'] ?? '') as String,
       title: json['title'] as String? ?? 'Standalone Digital Resource',
       description: json['description'] as String? ?? '',
-      productType: json['product_type'] ?? json['productType'] ?? 'book',
-      priceCents: json['price_cents'] ?? json['priceCents'] ?? 0,
+      productType: (json['product_type'] ?? json['productType'] ?? 'book') as String,
+      priceCents: (json['price_cents'] ?? json['priceCents'] ?? 0) as int,
       currency: json['currency'] as String? ?? 'USD',
-      r2FileKey: json['r2_file_key'] ?? json['r2FileKey'] ?? '',
-      thumbnailUrl: json['thumbnail_url'] ?? json['thumbnailUrl'],
-      isPublished: json['is_published'] ?? json['isPublished'] ?? true,
-      createdAt: json['created_at'] != null ? DateTime.parse(json['created_at']) : DateTime.now(),
+      r2FileKey: (json['r2_file_key'] ?? json['r2FileKey'] ?? '') as String,
+      thumbnailUrl: (json['thumbnail_url'] ?? json['thumbnailUrl']) as String?,
+      isPublished: (json['is_published'] ?? json['isPublished'] ?? true) as bool,
+      createdAt: json['created_at'] != null ? DateTime.parse(json['created_at'] as String) : DateTime.now(),
     );
   }
 

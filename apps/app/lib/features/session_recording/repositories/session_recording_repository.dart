@@ -23,7 +23,7 @@ class SessionRecordingRepository {
       // Fetch signed R2 URL (15-minute expiration)
       final expiresSeconds = 900;
       final expiresTimestamp = (DateTime.now().millisecondsSinceEpoch ~/ 1000) + expiresSeconds;
-      return 'https://r2.elitescircle.com/recordings/$sessionId/session.mp4?token=signed_exp_$expiresTimestamp&studentId=$userId';
+      return 'https://r2-demo-account.r2.cloudflarestorage.com/recordings/$sessionId/session.mp4?token=signed_exp_$expiresTimestamp&studentId=$userId';
     } catch (e) {
       throw Exception('Failed to generate signed recording URL: $e');
     }

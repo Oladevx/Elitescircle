@@ -32,7 +32,7 @@ export default async function ProgramPage({ params }: Props) {
     provider: {
       '@type': 'Organization',
       name: 'ElitesCircle',
-      sameAs: 'https://elitescircle.com',
+      sameAs: 'https://elitescircle.web.app',
     },
   };
 
@@ -73,7 +73,7 @@ export default async function ProgramPage({ params }: Props) {
             <p className="text-xs text-gray-500">Secure payment via Paystack / Stripe</p>
           </div>
           <a
-            href="https://app.elitescircle.com/student/my-programs"
+            href="https://elitescircle.web.app/student/my-programs"
             className="w-full sm:w-auto px-6 py-3 text-sm font-semibold text-white bg-primary hover:bg-primary-hover rounded-xl text-center transition-colors shadow-sm"
           >
             Apply & Enroll in App &rarr;

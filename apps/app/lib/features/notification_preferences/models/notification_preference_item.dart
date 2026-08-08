@@ -17,14 +17,14 @@ class NotificationPreferenceItem {
 
   factory NotificationPreferenceItem.fromJson(Map<String, dynamic> json) {
     final cat = json['category'] as String? ?? 'announcements';
-    final isMandatory = cat == 'transactional' || (json['is_mandatory'] ?? json['isMandatory'] ?? false);
+    final isMandatory = cat == 'transactional' || ((json['is_mandatory'] ?? json['isMandatory'] ?? false) as bool);
 
     return NotificationPreferenceItem(
       category: cat,
-      channelInApp: isMandatory ? true : (json['channel_in_app'] ?? json['channelInApp'] ?? true),
-      channelEmail: isMandatory ? true : (json['channel_email'] ?? json['channelEmail'] ?? true),
-      channelPush: json['channel_push'] ?? json['channelPush'] ?? true,
-      channelSms: json['channel_sms'] ?? json['channelSms'] ?? false,
+      channelInApp: isMandatory ? true : ((json['channel_in_app'] ?? json['channelInApp'] ?? true) as bool),
+      channelEmail: isMandatory ? true : ((json['channel_email'] ?? json['channelEmail'] ?? true) as bool),
+      channelPush: (json['channel_push'] ?? json['channelPush'] ?? true) as bool,
+      channelSms: (json['channel_sms'] ?? json['channelSms'] ?? false) as bool,
       isMandatory: isMandatory,
     );
   }

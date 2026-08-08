@@ -313,7 +313,7 @@ class _AdminAnalyticsDashboardScreenState
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     children: [
-                      _KpiTile(title: 'Gross Platform GMV', value: summary.formattedGrossRevenue, subtitle: 'Total volume processed', icon: Icons.payments_rounded, color: const Color(0xFF34D399), isDark: isDark),
+                      _KpiTile(title: 'Gross Platform Revenue', value: summary.formattedGrossRevenue, subtitle: 'Total volume processed', icon: Icons.payments_rounded, color: const Color(0xFF34D399), isDark: isDark),
                       _KpiTile(title: 'Net Cut (10%)', value: summary.formattedNetFee, subtitle: 'Platform fee earnings', icon: Icons.savings_rounded, color: const Color(0xFF8B5CF6), isDark: isDark),
                       _KpiTile(title: 'Total Users', value: summary.totalUsers.toString(), subtitle: '${summary.totalMentors} M / ${summary.totalStudents} S', icon: Icons.people_alt_rounded, color: const Color(0xFF60A5FA), isDark: isDark),
                       _KpiTile(title: 'KYC Queue', value: '${summary.verificationQueuePending} Pending', subtitle: '${summary.verificationThroughputApproved} Verified', icon: Icons.badge_rounded, color: const Color(0xFFF59E0B), isDark: isDark),

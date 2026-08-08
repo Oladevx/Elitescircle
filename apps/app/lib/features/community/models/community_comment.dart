@@ -20,10 +20,10 @@ class CommunityComment {
   factory CommunityComment.fromJson(Map<String, dynamic> json) {
     return CommunityComment(
       id: json['id'] as String,
-      postId: json['post_id'] ?? json['postId'] ?? '',
-      authorId: json['author_id'] ?? json['authorId'] ?? '',
-      authorName: json['author_name'] ?? json['authorName'] ?? 'Community Member',
-      authorAvatar: json['author_avatar'] ?? json['authorAvatar'],
+      postId: (json['post_id'] ?? json['postId'] ?? '') as String,
+      authorId: (json['author_id'] ?? json['authorId'] ?? '') as String,
+      authorName: (json['author_name'] ?? json['authorName'] ?? 'Community Member') as String,
+      authorAvatar: (json['author_avatar'] ?? json['authorAvatar']) as String?,
       body: json['body'] as String? ?? '',
       createdAt: json['created_at'] != null
           ? DateTime.parse(json['created_at'] as String)

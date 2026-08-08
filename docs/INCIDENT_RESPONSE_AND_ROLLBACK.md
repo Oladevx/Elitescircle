@@ -19,7 +19,7 @@ If a production release introduces a critical regression or break:
 ### Step 1: Trigger Emergency Production Rollback Command
 Run the 1-command container tag rollback:
 ```bash
-docker service update --image kingdommentor/api:v1.4.1 elitescircle-api
+docker service update --image elitescircle/api:v1.4.1 elitescircle-api
 ```
 
 ### Step 2: Fallback Firebase Web Hosting Rollback

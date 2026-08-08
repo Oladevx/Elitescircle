@@ -19,7 +19,7 @@ class _StudentMyProgramsScreenState extends State<StudentMyProgramsScreen> {
   final List<Map<String, dynamic>> _myPrograms = [
     {
       'id': 'p1',
-      'title': 'Elites Leadership & Ministry Foundations',
+      'title': 'Christian Leadership & Ministry Foundations',
       'mentorName': 'Pastor David Okon',
       'type': 'cohort',
       'status': 'active',

@@ -22,6 +22,7 @@ import { ProgramsModule } from './modules/programs/programs.module';
 import { EnrollmentsModule } from './modules/enrollments/enrollments.module';
 import { ModerationModule } from './modules/moderation/moderation.module';
 import { AiModule } from './modules/ai/ai.module';
+import { ContactModule } from './modules/contact/contact.module';
 
 @Module({
   imports: [
@@ -79,6 +80,7 @@ import { AiModule } from './modules/ai/ai.module';
     AdminModule,
     ModerationModule,
     AiModule,
+    ContactModule,
   ],
 })
 export class AppModule {}

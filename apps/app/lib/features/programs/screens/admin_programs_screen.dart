@@ -40,7 +40,7 @@ class AdminProgramsScreen extends StatelessWidget {
                   children: [
                     ListTile(
                       leading: const Icon(Icons.school, color: Colors.purple),
-                      title: const Text('Kingdom Executive Leadership Certificate'),
+                      title: const Text('Christian Leadership Certificate'),
                       subtitle: const Text('Mentor: Dr. Sarah Vance • Price: \$499 • 48 Students'),
                       trailing: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -51,7 +51,7 @@ class AdminProgramsScreen extends StatelessWidget {
                     const Divider(height: 1),
                     ListTile(
                       leading: const Icon(Icons.business_center, color: Colors.blue),
-                      title: const Text('Marketplace Ministry & Capital Stewardship'),
+                      title: const Text('Faithful Stewardship & Ministry'),
                       subtitle: const Text('Mentor: Pastor Marcus Vance • Price: \$299 • 32 Students'),
                       trailing: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),

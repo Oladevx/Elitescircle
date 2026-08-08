@@ -18,11 +18,11 @@ class EventTier {
   factory EventTier.fromJson(Map<String, dynamic> json) {
     return EventTier(
       id: json['id'] as String,
-      eventId: json['event_id'] ?? json['eventId'] ?? '',
-      tierName: json['tier_name'] ?? json['tierName'] ?? 'General Pass',
-      priceCents: json['price_cents'] ?? json['priceCents'] ?? 0,
-      totalCapacity: json['total_capacity'] ?? json['totalCapacity'] ?? 100,
-      ticketsSold: json['tickets_sold'] ?? json['ticketsSold'] ?? 0,
+      eventId: (json['event_id'] ?? json['eventId'] ?? '') as String,
+      tierName: (json['tier_name'] ?? json['tierName'] ?? 'General Pass') as String,
+      priceCents: (json['price_cents'] ?? json['priceCents'] ?? 0) as int,
+      totalCapacity: (json['total_capacity'] ?? json['totalCapacity'] ?? 100) as int,
+      ticketsSold: (json['tickets_sold'] ?? json['ticketsSold'] ?? 0) as int,
     );
   }
 
@@ -57,14 +57,14 @@ class EventItem {
   factory EventItem.fromJson(Map<String, dynamic> json) {
     return EventItem(
       id: json['id'] as String,
-      organizerId: json['organizer_id'] ?? json['organizerId'] ?? '',
-      title: json['title'] as String? ?? 'Kingdom Conference 2026',
+      organizerId: (json['organizer_id'] ?? json['organizerId'] ?? '') as String,
+      title: json['title'] as String? ?? 'Christian Conference 2026',
       description: json['description'] as String? ?? '',
       location: json['location'] as String? ?? 'Dallas, TX',
-      startTime: json['start_time'] != null ? DateTime.parse(json['start_time']) : DateTime.now(),
-      endTime: json['end_time'] != null ? DateTime.parse(json['end_time']) : DateTime.now().add(const Duration(days: 2)),
+      startTime: json['start_time'] != null ? DateTime.parse(json['start_time'] as String) : DateTime.now(),
+      endTime: json['end_time'] != null ? DateTime.parse(json['end_time'] as String) : DateTime.now().add(const Duration(days: 2)),
       status: json['status'] as String? ?? 'upcoming',
-      tiers: (json['tiers'] as List? ?? []).map((t) => EventTier.fromJson(t)).toList(),
+      tiers: (json['tiers'] as List? ?? []).map((t) => EventTier.fromJson(t as Map<String, dynamic>)).toList(),
     );
   }
 

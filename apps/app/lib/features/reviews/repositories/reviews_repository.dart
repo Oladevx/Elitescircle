@@ -15,7 +15,9 @@ class ReviewsRepository {
           .eq('program_id', programId)
           .order('created_at', ascending: false);
 
-      return (response as List).map((json) => ProgramReview.fromJson(json)).toList();
+      return (response as List)
+          .map((json) => ProgramReview.fromJson(json as Map<String, dynamic>))
+          .toList();
     } catch (_) {
       return _getDemoReviews(programId);
     }

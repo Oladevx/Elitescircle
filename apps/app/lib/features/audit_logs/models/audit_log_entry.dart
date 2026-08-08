@@ -24,14 +24,14 @@ class AuditLogEntry {
   factory AuditLogEntry.fromJson(Map<String, dynamic> json) {
     return AuditLogEntry(
       id: json['id'] as String,
-      actorId: json['actor_id'] ?? json['actorId'] ?? '',
-      actorRole: json['actor_role'] ?? json['actorRole'] ?? 'user',
+      actorId: (json['actor_id'] ?? json['actorId'] ?? '') as String,
+      actorRole: (json['actor_role'] ?? json['actorRole'] ?? 'user') as String,
       action: json['action'] as String? ?? 'SENSITIVE_ACTION',
-      targetType: json['target_type'] ?? json['targetType'] ?? 'system',
-      targetId: json['target_id'] ?? json['targetId'] ?? '',
+      targetType: (json['target_type'] ?? json['targetType'] ?? 'system') as String,
+      targetId: (json['target_id'] ?? json['targetId'] ?? '') as String,
       metadata: json['metadata'] as Map<String, dynamic>? ?? {},
-      ipAddress: json['ip_address'] ?? json['ipAddress'] ?? '127.0.0.1',
-      createdAt: json['created_at'] != null ? DateTime.parse(json['created_at']) : DateTime.now(),
+      ipAddress: (json['ip_address'] ?? json['ipAddress'] ?? '127.0.0.1') as String,
+      createdAt: json['created_at'] != null ? DateTime.parse(json['created_at'] as String) : DateTime.now(),
     );
   }
 }

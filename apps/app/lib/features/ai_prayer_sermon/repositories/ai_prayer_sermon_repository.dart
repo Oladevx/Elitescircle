@@ -36,7 +36,7 @@ class AiPrayerSermonRepository {
           .select('*')
           .ilike('transcript_chunk', '%$query%');
 
-      return (response as List).map((json) => SermonSearchResult.fromJson(json)).toList();
+      return (response as List).map((json) => SermonSearchResult.fromJson(json as Map<String, dynamic>)).toList();
     } catch (_) {
       return _getDemoSermonResults(query);
     }
@@ -72,17 +72,17 @@ class AiPrayerSermonRepository {
         id: 'sermon-101',
         mentorId: 'mentor-1',
         productId: 'prod-sermon-1',
-        title: 'Overcoming Executive Anxiety through Faith',
+        title: 'Overcoming Leadership Anxiety through Faith',
         transcriptChunk:
-            'When facing marketplace pressure, Phillipians 4:6 reminds us to be anxious for nothing, but in everything by prayer and supplication with thanksgiving make your requests known to God.',
+            'When facing workplace pressure, Philippians 4:6 reminds us to be anxious for nothing, but in everything by prayer and supplication with thanksgiving make your requests known to God.',
       ),
       SermonSearchResult(
         id: 'sermon-102',
         mentorId: 'mentor-1',
         productId: 'prod-sermon-2',
-        title: 'Kingdom Stewardship & Ethical Wealth Creation',
+        title: 'Faithful Stewardship & Generosity',
         transcriptChunk:
-            'Deuteronomy 8:18 teaches that God gives us the power to get wealth to establish His covenant. True wealth creation serves the Kingdom.',
+            'Deuteronomy 8:18 reminds us that God gives us the ability to produce wealth, and we honor Him by using it faithfully for our families, the church, and those in need.',
       ),
     ];
   }

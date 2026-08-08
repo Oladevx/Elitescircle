@@ -26,14 +26,14 @@ class PrayerRequest {
   factory PrayerRequest.fromJson(Map<String, dynamic> json) {
     return PrayerRequest(
       id: json['id'] as String,
-      authorId: json['author_id'] ?? json['authorId'],
-      authorName: json['author_name'] ?? json['authorName'] ?? 'Anonymous Believer',
-      authorAvatar: json['author_avatar'] ?? json['authorAvatar'],
-      isAnonymous: json['is_anonymous'] ?? json['isAnonymous'] ?? false,
+      authorId: (json['author_id'] ?? json['authorId']) as String?,
+      authorName: (json['author_name'] ?? json['authorName'] ?? 'Anonymous Believer') as String,
+      authorAvatar: (json['author_avatar'] ?? json['authorAvatar']) as String?,
+      isAnonymous: (json['is_anonymous'] ?? json['isAnonymous'] ?? false) as bool,
       title: json['title'] as String? ?? 'Prayer Intent',
       body: json['body'] as String? ?? '',
       status: json['status'] as String? ?? 'active',
-      responseCount: json['response_count'] ?? json['responseCount'] ?? 0,
+      responseCount: (json['response_count'] ?? json['responseCount'] ?? 0) as int,
       createdAt: json['created_at'] != null
           ? DateTime.parse(json['created_at'] as String)
           : DateTime.now(),

@@ -47,17 +47,17 @@ Sitemap: https://elitescircle.web.app/sitemap.xml`;
     const baseUrl = 'https://elitescircle.web.app';
     return {
       path: pagePath,
-      title: 'KingdomMentor — Faith-Based Executive Mentorship & Leadership Platform',
+      title: 'ElitesCircle — Christian Discipleship & Mentorship Platform',
       description:
-        'Transformational 1-on-1 and cohort mentorship connecting executive leaders, founders, and students with verified faith-based Kingdom mentors.',
+        'Verified 1-on-1 and cohort mentorship connecting senior pastors, founders, and leaders with trusted Kingdom mentors.',
       ogImage: `${baseUrl}/assets/og_banner.png`,
       jsonLd: {
         '@context': 'https://schema.org',
         '@type': 'EducationalOrganization',
-        name: 'KingdomMentor Platform',
+        name: 'ElitesCircle Platform',
         url: baseUrl,
         logo: `${baseUrl}/assets/logo.png`,
-        sameAs: ['https://twitter.com/kingdommentor', 'https://linkedin.com/company/kingdommentor'],
+        sameAs: ['https://twitter.com/elitescircle', 'https://linkedin.com/company/elitescircle'],
       },
       richResultsValidated: true,
       coreWebVitals: {

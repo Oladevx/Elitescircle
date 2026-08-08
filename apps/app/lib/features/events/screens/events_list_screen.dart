@@ -432,7 +432,7 @@ class _EventsListScreenState extends ConsumerState<EventsListScreen>
                   ECTextField(
                     controller: _checkinCodeController,
                     label: 'Ticket Code',
-                    hint: 'KM-EVT-EVT101-VIP99',
+                    hint: 'EC-EVT-EVT101-VIP99',
                   ),
                   const SizedBox(height: AppSpacing.md),
 

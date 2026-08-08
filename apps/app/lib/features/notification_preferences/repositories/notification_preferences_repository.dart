@@ -18,7 +18,7 @@ class NotificationPreferencesRepository {
           .eq('user_id', userId);
 
       if ((response as List).isEmpty) return _getDefaults();
-      return (response as List).map((json) => NotificationPreferenceItem.fromJson(json)).toList();
+      return (response as List).map((json) => NotificationPreferenceItem.fromJson(json as Map<String, dynamic>)).toList();
     } catch (_) {
       return _getDefaults();
     }

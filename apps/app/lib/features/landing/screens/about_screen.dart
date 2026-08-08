@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:elites_circle_app/core/router/route_names.dart';
 import 'package:elites_circle_app/core/theme/app_theme.dart';
-import 'package:elites_circle_app/shared/widgets/ec_badge.dart';
 import 'package:elites_circle_app/shared/widgets/ec_button.dart';
 
-/// World-Class Executive & Pastoral About Screen for ElitesCircle
-/// Designed specifically for Pastors, Christian Executives, and Marketplace Ministers.
+/// About screen for ElitesCircle — Christian discipleship & mentorship.
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key});
 
@@ -40,10 +40,10 @@ class AboutScreen extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('Where Faith Meets Strategic Execution',
+                          Text('Grow in Faith, Leadership & Service',
                             style: GoogleFonts.plusJakartaSans(fontSize: isDesktop ? 24 : 20, fontWeight: FontWeight.w800,
                               color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
-                          Text('Empowering Pastors, Christian Executives & Kingdom Founders Globally',
+                          Text('Equipping Christians, pastors & ministry leaders worldwide',
                             style: GoogleFonts.inter(fontSize: 13, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                         ],
                       ),
@@ -55,40 +55,40 @@ class AboutScreen extends StatelessWidget {
                 const SizedBox(height: 24),
 
                 // Core Mission for Christian Leaders
-                Text('Equipping Pastors & Marketplace Leaders', style: GoogleFonts.plusJakartaSans(fontSize: 20, fontWeight: FontWeight.w800, color: primary)),
+                Text('Discipleship for Faithful Leaders', style: GoogleFonts.plusJakartaSans(fontSize: 20, fontWeight: FontWeight.w800, color: primary)),
                 const SizedBox(height: 10),
                 Text(
-                  'ElitesCircle was created to bridge the gap between spiritual vision and high-performance execution. Pastors and Christian executives carry immense responsibilities—leading congregations, steering enterprise boards, navigating economic shifts, and guarding spiritual integrity.',
+                  'ElitesCircle exists to help Christians grow in faith, character, and competence. Pastors, ministry leaders, and everyday believers all face the same challenge—living faithfully in every area of life while serving others well.',
                   style: GoogleFonts.inter(fontSize: 14, height: 1.6, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  'We provide senior pastors, executive directors, marketplace ministers, and Kingdom founders with an elite advisory network, verified peer masterminds, live video strategy rooms, and intercessory support.',
+                  'We connect believers with verified mentors, structured discipleship programs, live teaching sessions, and intercessory prayer support—all in one trusted community.',
                   style: GoogleFonts.inter(fontSize: 14, height: 1.6, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
                 ),
                 const SizedBox(height: 32),
 
                 // 4 Strategic Pillars for Christian Leaders
-                Text('Four Pillars of Kingdom Leadership', style: GoogleFonts.plusJakartaSans(fontSize: 20, fontWeight: FontWeight.w800, color: primary)),
+                Text('Four Pillars of Christian Discipleship', style: GoogleFonts.plusJakartaSans(fontSize: 20, fontWeight: FontWeight.w800, color: primary)),
                 const SizedBox(height: 14),
 
                 _AboutPillarTile(
-                  title: '1. Pastoral & Executive Care',
-                  desc: 'A confidential, safe haven for senior pastors and C-suite leaders to receive strategic wisdom, mental clarity, and spiritual refreshment without public vulnerability.',
+                  title: '1. Pastoral & Personal Care',
+                  desc: 'A confidential, safe space for pastors and leaders to receive encouragement, wisdom, and spiritual refreshment without public vulnerability.',
                   icon: Icons.volunteer_activism_rounded,
                   color: primary,
                   isDark: isDark,
                 ),
                 _AboutPillarTile(
-                  title: '2. Marketplace Anointing & Economics',
-                  desc: 'Biblical stewardship, ethical wealth creation, enterprise governance, and kingdom capital allocation designed to fund community transformational projects.',
+                  title: '2. Faithful Stewardship & Everyday Wisdom',
+                  desc: 'Biblical stewardship, ethical work, and practical wisdom for serving God faithfully in business, ministry, and family life.',
                   icon: Icons.account_balance_rounded,
                   color: const Color(0xFFB45309),
                   isDark: isDark,
                 ),
                 _AboutPillarTile(
-                  title: '3. Verified Peer Mastermind Cohorts',
-                  desc: 'Exclusive, vetted mastermind circles connecting pastors with seasoned Christian CEOs and founders for collaborative advisory and strategic accountability.',
+                  title: '3. Verified Peer Mentorship Circles',
+                  desc: 'Vetted small-group circles connecting Christians with seasoned mentors for shared learning, prayer, and mutual accountability.',
                   icon: Icons.groups_rounded,
                   color: const Color(0xFF34D399),
                   isDark: isDark,
@@ -120,9 +120,9 @@ class AboutScreen extends StatelessWidget {
                       const SizedBox(height: 16),
                       Row(
                         children: [
-                          _CouncilAvatar(initial: 'E', name: 'Dr. Emmanuel Vance', role: 'Senior Pastor & Executive Chair', isDark: isDark, primary: primary),
+                          _CouncilAvatar(initial: 'E', name: 'Dr. Emmanuel Vance', role: 'Senior Pastor & Board Chair', isDark: isDark, primary: primary),
                           const SizedBox(width: 16),
-                          _CouncilAvatar(initial: 'H', name: 'Pastor Hannah Wright', role: 'Kingdom Economics Dean', isDark: isDark, primary: primary),
+                          _CouncilAvatar(initial: 'H', name: 'Pastor Hannah Wright', role: 'Stewardship & Teaching Dean', isDark: isDark, primary: primary),
                         ],
                       ),
                     ],
@@ -148,9 +148,9 @@ class AboutScreen extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('Join 2,400+ Christian Pastors & Leaders', style: GoogleFonts.plusJakartaSans(fontSize: 18, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                            Text('Join Our Growing Christian Community', style: GoogleFonts.plusJakartaSans(fontSize: 18, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                             const SizedBox(height: 4),
-                            Text('Access 40+ Masterminds starting at just \$9/month.', style: GoogleFonts.inter(fontSize: 13, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                            Text('Begin with an affordable membership from \$9/month.', style: GoogleFonts.inter(fontSize: 13, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                           ],
                         ),
                       ),
@@ -158,7 +158,7 @@ class AboutScreen extends StatelessWidget {
                       ECButton(
                         label: 'Get Started',
                         size: ECButtonSize.large,
-                        onPressed: () => Navigator.pop(context),
+                        onPressed: () => context.push(RouteNames.signup),
                       ),
                     ],
                   ),

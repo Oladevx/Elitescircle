@@ -18,7 +18,7 @@ class NotificationsRepository {
           .eq('user_id', userId)
           .order('created_at', ascending: false);
 
-      return (response as List).map((json) => AppNotification.fromJson(json)).toList();
+      return (response as List).map((json) => AppNotification.fromJson(json as Map<String, dynamic>)).toList();
     } catch (_) {
       return _getDemoNotifications(userId);
     }
@@ -60,7 +60,7 @@ class NotificationsRepository {
         userId: userId,
         type: 'ENROLLMENT_COMPLETED',
         title: '🎉 Cohort Enrollment Confirmed',
-        body: 'Welcome to Executive Kingdom Leadership Cohort. Your orientation session starts on Monday.',
+        body: 'Welcome to the Christian Leadership Cohort. Your orientation session starts on Monday.',
         channels: ['in_app', 'email', 'fcm_push'],
         deliveryStatus: 'delivered',
         isRead: false,

@@ -33,7 +33,7 @@ class TermsScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 const Text(
-                  'ElitesCircle provides executive leadership coaching, faith-based mentorship, and digital learning. Mentors act as independent facilitators.',
+                  'ElitesCircle provides Christian leadership coaching, faith-based mentorship, and digital learning. Mentors act as independent facilitators.',
                 ),
                 const SizedBox(height: AppSpacing.lg),
                 const Text(

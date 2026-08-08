@@ -16,9 +16,9 @@ class PerformanceBenchmarkItem {
   factory PerformanceBenchmarkItem.fromJson(Map<String, dynamic> json) {
     return PerformanceBenchmarkItem(
       screen: json['screen'] as String? ?? '',
-      beforeLatencyMs: json['beforeLatencyMs'] ?? json['before_latency_ms'] ?? 350,
-      afterLatencyMs: json['afterLatencyMs'] ?? json['after_latency_ms'] ?? 20,
-      improvementPercent: json['improvementPercent'] ?? json['improvement_percent'] ?? '94%',
+      beforeLatencyMs: (json['beforeLatencyMs'] ?? json['before_latency_ms'] ?? 350) as int,
+      afterLatencyMs: (json['afterLatencyMs'] ?? json['after_latency_ms'] ?? 20) as int,
+      improvementPercent: (json['improvementPercent'] ?? json['improvement_percent'] ?? '94%') as String,
       optimization: json['optimization'] as String? ?? '',
     );
   }
@@ -37,8 +37,8 @@ class PerformanceSummary {
 
   factory PerformanceSummary.fromJson(Map<String, dynamic> json) {
     return PerformanceSummary(
-      n1QueriesEliminated: json['n1QueriesEliminated'] ?? json['n1_queries_eliminated'] ?? 6,
-      compositeIndexesCreated: json['compositeIndexesCreated'] ?? json['composite_indexes_created'] ?? 7,
+      n1QueriesEliminated: (json['n1QueriesEliminated'] ?? json['n1_queries_eliminated'] ?? 6) as int,
+      compositeIndexesCreated: (json['compositeIndexesCreated'] ?? json['composite_indexes_created'] ?? 7) as int,
       benchmarks: (json['benchmarks'] as List? ?? [])
           .map((b) => PerformanceBenchmarkItem.fromJson(b as Map<String, dynamic>))
           .toList(),

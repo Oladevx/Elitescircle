@@ -100,9 +100,9 @@ class _PrayerRoomScreenState extends ConsumerState<PrayerRoomScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('Global Kingdom Prayer Room', style: GoogleFonts.plusJakartaSans(fontSize: 17, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                          Text('Global Prayer Room', style: GoogleFonts.plusJakartaSans(fontSize: 17, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                           const SizedBox(height: 2),
-                          Text('Share prayer intents with optional anonymity. Verified mentors and executive peers stand with you in agreement.',
+                          Text('Share prayer intents with optional anonymity. Verified mentors and fellow believers stand with you in agreement.',
                             style: GoogleFonts.inter(fontSize: 12, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                         ],
                       ),

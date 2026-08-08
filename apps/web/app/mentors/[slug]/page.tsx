@@ -30,7 +30,7 @@ export default async function MentorProfilePage({ params }: Props) {
     '@type': 'Person',
     name: name,
     jobTitle: 'Christian Mentor & Pastor',
-    url: `https://elitescircle.com/mentors/${slug}`,
+    url: `https://elitescircle.web.app/mentors/${slug}`,
   };
 
   return (
@@ -55,7 +55,7 @@ export default async function MentorProfilePage({ params }: Props) {
         </div>
         <h1 className="text-4xl font-bold text-foreground mb-2">{name}</h1>
         <p className="text-lg font-medium text-secondary mb-6">
-          Elites Circleship & Pastoral Leadership
+          Discipleship & Pastoral Leadership
         </p>
 
         <h2 className="text-xl font-semibold mb-2">About Ministry</h2>
@@ -73,7 +73,7 @@ export default async function MentorProfilePage({ params }: Props) {
             </p>
           </div>
           <a
-            href="https://app.elitescircle.com/signup"
+            href="https://elitescircle.web.app/signup"
             className="w-full sm:w-auto px-6 py-3 text-sm font-semibold text-white bg-primary hover:bg-primary-hover rounded-xl text-center transition-colors shadow-sm"
           >
             Enroll in App &rarr;

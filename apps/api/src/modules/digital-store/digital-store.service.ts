@@ -4,6 +4,7 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { CreateProductDto } from './dto/create-product.dto';
 import { PurchaseProductDto } from './dto/purchase-product.dto';
 
@@ -13,14 +14,14 @@ export class DigitalStoreService {
   private orders: any[] = [];
   private auditLogs: any[] = [];
 
-  constructor() {
+  constructor(private readonly configService: ConfigService) {
     // Seed default demo digital products
     this.products.push(
       {
         id: 'prod-101',
         mentorId: 'mentor-1',
-        title: 'Kingdom Business Strategy Guidebook',
-        description: 'Complete blueprint for scaling ethical, faith-driven high-growth enterprises.',
+        title: 'Faithful Stewardship Guidebook',
+        description: 'Practical guidance for running a business with biblical integrity and generosity.',
         productType: 'book',
         priceCents: 2999, // $29.99
         currency: 'USD',
@@ -32,8 +33,8 @@ export class DigitalStoreService {
       {
         id: 'prod-102',
         mentorId: 'mentor-1',
-        title: 'Mastering Executive Leadership Audio Sermon',
-        description: 'Exclusive 3-part sermon series on leadership integrity and spiritual authority.',
+        title: 'Christian Leadership Audio Teaching',
+        description: 'Exclusive 3-part teaching series on leadership integrity and faithful service.',
         productType: 'sermon',
         priceCents: 1999, // $19.99
         currency: 'USD',
@@ -143,7 +144,8 @@ export class DigitalStoreService {
     // Generate short-lived signed R2 URL (15 minute expiry) for permanent entitled user
     const expiresSeconds = 900;
     const expiresTimestamp = Math.floor(Date.now() / 1000) + expiresSeconds;
-    const signedUrl = `https://r2.elitescircle.com/${product.r2FileKey}?token=perm_entitlement_exp_${expiresTimestamp}&buyerId=${buyerId}`;
+    const r2AccountId = this.configService.get<string>('R2_ACCOUNT_ID', 'r2-demo-account');
+    const signedUrl = `https://${r2AccountId}.r2.cloudflarestorage.com/${product.r2FileKey}?token=perm_entitlement_exp_${expiresTimestamp}&buyerId=${buyerId}`;
 
     this.auditLogs.push({
       id: `audit-${Date.now()}`,

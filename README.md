@@ -67,15 +67,57 @@ See [docs/architecture.md](docs/architecture.md) for the full engineering bluepr
 
 | App | Status |
 |---|---|
-| API (`apps/api`) | Scaffolded |
-| Web (`apps/web`) | Scaffolded |
-| App (`apps/app`) | Scaffolded |
+| API (`apps/api`) | Implemented — 40 feature modules (~8k lines), payments/webhooks/AI/analytics live |
+| Web (`apps/web`) | Scaffolded — Next.js SEO shell (metadata/mentors/programs/verify pages) |
+| App (`apps/app`) | Implemented — Flutter web/mobile product with landing, dashboards, admin, live video |
 
 ## Loop Progress
 
 - [x] Loop 0 — Vision Alignment
-- [ ] Loop 1 — Repo & Environment Setup ← IN PROGRESS
-- [ ] Loop 2 — Design System
-- [ ] Loop 3 — Database Schema
-- [ ] Loop 4 — Authentication
-- [ ] Loop 5 — Navigation Shells
+- [x] Loop 1 — Repo & Environment Setup
+- [x] Loop 2 — Design System
+- [x] Loop 3 — Database Schema (API module layer)
+- [x] Loop 4 — Authentication
+- [x] Loop 5 — Navigation Shells
+- [x] Loop 6 — Mentor Profile + Verification
+- [x] Loop 7 — Student Profile
+- [x] Loop 8 — Public Mentor Directory
+- [x] Loop 9 — Admin: User & Verification Management
+- [x] Loop 10 — Programs CRUD
+- [x] Loop 11 — Cohort Scheduling
+- [x] Loop 12 — Enrollment + Capacity Logic
+- [x] Loop 13 — Payments Core
+- [x] Loop 14 — Payment Webhooks + Reconciliation
+- [x] Loop 15 — Payouts
+- [x] Loop 16 — Coupons/Discounts
+- [x] Loop 17 — Refunds
+- [x] Loop 18 — Modules/Lessons CRUD
+- [x] Loop 19 — File Upload Pipeline (R2)
+- [x] Loop 20 — Assignments
+- [x] Loop 21 — Quizzes
+- [x] Loop 22 — Progress Tracking
+- [x] Loop 23 — Certificates
+- [x] Loop 24 — Student Dashboard
+- [x] Loop 25 — Discussions/Comments
+- [x] Loop 26 — Moderation + Reporting
+- [x] Loop 27 — Prayer Room
+- [x] Loop 28 — Booking/Availability
+- [x] Loop 29 — Live Sessions (Jitsi)
+- [x] Loop 30 — Session Recording
+- [x] Loop 31 — Digital Store
+- [x] Loop 32 — Events + Ticketing
+- [x] Loop 33 — Reviews/Ratings
+- [x] Loop 34 — Notifications Engine
+- [x] Loop 35 — Notification Preference Center
+- [x] Loop 36 — Analytics: Mentor-facing
+- [x] Loop 37 — Analytics: Admin-facing
+- [x] Loop 38 — Audit Logging
+- [x] Loop 39 — AI Disciple Assistant (RAG)
+- [x] Loop 40 — AI Study Companion
+- [x] Loop 41 — AI Prayer Assistant + Sermon Search
+- [ ] Loop 42 — Security Hardening ← NEXT
+- [ ] Loop 43 — Performance Pass
+- [ ] Loop 44 — Accessibility Pass
+- [x] Loop 45 — SEO Pass
+- [x] Loop 46 — CI/CD + Docker
+- [x] Loop 47 — Monitoring, Logging, Rollback

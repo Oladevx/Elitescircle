@@ -54,7 +54,7 @@ class ModerationRepository {
           .eq('status', 'pending')
           .order('created_at', ascending: false);
 
-      return (response as List).map((json) => CommunityReport.fromJson(json)).toList();
+      return (response as List).map((json) => CommunityReport.fromJson(json as Map<String, dynamic>)).toList();
     } catch (_) {
       return [
         CommunityReport(

@@ -23,7 +23,7 @@ class _MentorProgramsListScreenState
   final List<Map<String, dynamic>> _programs = [
     {
       'id': 'p1',
-      'title': 'Elites Leadership & Ministry Foundations',
+      'title': 'Christian Leadership & Ministry Foundations',
       'description': '12-week intensive cohort for emerging pastors and ministry team leaders.',
       'type': 'cohort',
       'priceCents': 15000,

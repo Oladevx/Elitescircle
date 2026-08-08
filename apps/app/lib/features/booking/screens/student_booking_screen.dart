@@ -179,7 +179,7 @@ class _StudentBookingScreenState extends ConsumerState<StudentBookingScreen> {
                                 ),
                           ),
                           const SizedBox(height: 2),
-                          const Text('Executive Leadership & Kingdom Strategy Consultation'),
+                          const Text('Leadership & Mentorship Consultation'),
                         ],
                       ),
                     ),

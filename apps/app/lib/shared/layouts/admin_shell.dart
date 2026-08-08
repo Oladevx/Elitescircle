@@ -276,8 +276,8 @@ class _AdminDrawer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final initial = user?.email?.substring(0, 1).toUpperCase() ?? 'A';
-    final email = user?.email ?? 'Admin';
+    final email = (user?.email as String?) ?? 'Admin';
+    final initial = email.isEmpty ? 'A' : email.substring(0, 1).toUpperCase();
     return Drawer(
       backgroundColor: isDark ? const Color(0xFF0E0B18) : Colors.white,
       child: Column(

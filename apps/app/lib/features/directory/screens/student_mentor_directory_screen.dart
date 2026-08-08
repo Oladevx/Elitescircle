@@ -19,10 +19,10 @@ class _StudentMentorDirectoryScreenState extends State<StudentMentorDirectoryScr
     {
       'id': 'mentor-1',
       'name': 'Dr. Sarah Vance',
-      'title': 'Executive Leadership & Spiritual Formation Mentor',
+      'title': 'Spiritual Formation & Leadership Mentor',
       'rating': 4.95,
       'reviews': 48,
-      'bio': '20+ years of executive coaching in fortune 500 companies and ministry leadership.',
+      'bio': '20+ years of mentoring leaders in ministry and the workplace.',
       'category': 'Leadership',
       'hourlyRate': 150,
       'avatar': 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400',
@@ -30,10 +30,10 @@ class _StudentMentorDirectoryScreenState extends State<StudentMentorDirectoryScr
     {
       'id': 'mentor-2',
       'name': 'Pastor Marcus Vance',
-      'title': 'Kingdom Business Stewardship & Capital Mentor',
+      'title': 'Biblical Stewardship & Finance Mentor',
       'rating': 4.88,
       'reviews': 32,
-      'bio': 'Specializing in 10% tithing structures, ethical capital allocation, and venture stewardship.',
+      'bio': 'Guiding believers in faithful giving, ethical money management, and serving God through work.',
       'category': 'Business',
       'hourlyRate': 200,
       'avatar': 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400',
@@ -41,7 +41,7 @@ class _StudentMentorDirectoryScreenState extends State<StudentMentorDirectoryScr
     {
       'id': 'mentor-3',
       'name': 'Deborah Okonjo',
-      'title': 'Marketplace Ministry & Career Growth Mentor',
+      'title': 'Ministry & Career Growth Mentor',
       'rating': 4.92,
       'reviews': 26,
       'bio': 'Empowering young professionals to excel in corporate environments with biblical integrity.',
@@ -66,7 +66,7 @@ class _StudentMentorDirectoryScreenState extends State<StudentMentorDirectoryScr
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Kingdom Mentor Directory'),
+        title: const Text('Mentor Directory'),
       ),
       body: Center(
         child: Container(
@@ -153,7 +153,7 @@ class _StudentMentorDirectoryScreenState extends State<StudentMentorDirectoryScr
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        m['name'],
+                                        m['name'] as String,
                                         style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
                                       ),
                                       Row(
@@ -173,12 +173,12 @@ class _StudentMentorDirectoryScreenState extends State<StudentMentorDirectoryScr
                             ),
                             const SizedBox(height: AppSpacing.md),
                             Text(
-                              m['title'],
+                              m['title'] as String,
                               style: const TextStyle(fontWeight: FontWeight.w600, color: Colors.purple, fontSize: 13),
                             ),
                             const SizedBox(height: AppSpacing.xs),
                             Text(
-                              m['bio'],
+                              m['bio'] as String,
                               maxLines: 3,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(fontSize: 13, height: 1.4),

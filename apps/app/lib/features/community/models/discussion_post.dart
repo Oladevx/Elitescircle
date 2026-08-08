@@ -26,13 +26,13 @@ class DiscussionPost {
   factory DiscussionPost.fromJson(Map<String, dynamic> json) {
     return DiscussionPost(
       id: json['id'] as String,
-      mentorshipId: json['mentorship_id'] ?? json['mentorshipId'] ?? '',
-      authorId: json['author_id'] ?? json['authorId'] ?? '',
-      authorName: json['author_name'] ?? json['authorName'] ?? 'Community Member',
-      authorAvatar: json['author_avatar'] ?? json['authorAvatar'],
+      mentorshipId: (json['mentorship_id'] ?? json['mentorshipId'] ?? '') as String,
+      authorId: (json['author_id'] ?? json['authorId'] ?? '') as String,
+      authorName: (json['author_name'] ?? json['authorName'] ?? 'Community Member') as String,
+      authorAvatar: (json['author_avatar'] ?? json['authorAvatar']) as String?,
       type: json['type'] as String? ?? 'discussion',
       body: json['body'] as String? ?? '',
-      commentCount: json['comment_count'] ?? json['commentCount'] ?? 0,
+      commentCount: (json['comment_count'] ?? json['commentCount'] ?? 0) as int,
       createdAt: json['created_at'] != null
           ? DateTime.parse(json['created_at'] as String)
           : DateTime.now(),

@@ -24,14 +24,14 @@ class EventTicket {
   factory EventTicket.fromJson(Map<String, dynamic> json) {
     return EventTicket(
       id: json['id'] as String,
-      eventId: json['event_id'] ?? json['eventId'] ?? '',
-      tierId: json['tier_id'] ?? json['tierId'] ?? '',
-      buyerId: json['buyer_id'] ?? json['buyerId'] ?? '',
-      ticketCode: json['ticket_code'] ?? json['ticketCode'] ?? '',
-      qrCodeData: json['qr_code_data'] ?? json['qrCodeData'] ?? '',
-      checkedInAt: json['checked_in_at'] != null ? DateTime.parse(json['checked_in_at']) : null,
+      eventId: (json['event_id'] ?? json['eventId'] ?? '') as String,
+      tierId: (json['tier_id'] ?? json['tierId'] ?? '') as String,
+      buyerId: (json['buyer_id'] ?? json['buyerId'] ?? '') as String,
+      ticketCode: (json['ticket_code'] ?? json['ticketCode'] ?? '') as String,
+      qrCodeData: (json['qr_code_data'] ?? json['qrCodeData'] ?? '') as String,
+      checkedInAt: json['checked_in_at'] != null ? DateTime.parse(json['checked_in_at'] as String) : null,
       status: json['status'] as String? ?? 'issued',
-      createdAt: json['created_at'] != null ? DateTime.parse(json['created_at']) : DateTime.now(),
+      createdAt: json['created_at'] != null ? DateTime.parse(json['created_at'] as String) : DateTime.now(),
     );
   }
 

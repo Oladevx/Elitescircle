@@ -262,7 +262,7 @@ CREATE UNIQUE INDEX certificates_verify_code_idx ON certificates(verify_code);
 
 ## Part 3 — Roadmap: 48 Loops
 
-### Stage A — Foundation (Loops 0–5) ← CURRENT
+### Stage A — Foundation (Loops 0–5)
 0. Vision Alignment · 1. Repo & Environment Setup · 2. Design System · 3. Database Schema Migration · 4. Auth · 5. Role-Based Navigation Shell
 
 ### Stage B — Identity (Loops 6–9)
@@ -283,7 +283,7 @@ CREATE UNIQUE INDEX certificates_verify_code_idx ON certificates(verify_code);
 ### Stage G — Intelligence (Loops 36–41)
 36. Analytics: Mentor-facing · 37. Analytics: Admin-facing · 38. Audit Logging · 39. AI Disciple Assistant (RAG) · 40. AI Study Companion · 41. AI Prayer Assistant + Sermon Search
 
-### Stage H — Production Readiness (Loops 42–47)
+### Stage H — Production Readiness (Loops 42–47) ← CURRENT
 42. Security Hardening · 43. Performance Pass · 44. Accessibility Pass · 45. SEO Pass · 46. CI/CD + Docker · 47. Monitoring, Logging, Rollback
 
 ---

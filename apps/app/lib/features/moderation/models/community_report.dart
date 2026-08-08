@@ -28,20 +28,20 @@ class CommunityReport {
   factory CommunityReport.fromJson(Map<String, dynamic> json) {
     return CommunityReport(
       id: json['id'] as String,
-      targetType: json['target_type'] ?? json['targetType'] ?? 'discussion',
-      targetId: json['target_id'] ?? json['targetId'] ?? '',
-      reporterId: json['reporter_id'] ?? json['reporterId'] ?? '',
-      reporterName: json['reporter_name'] ?? json['reporterName'] ?? 'Community Member',
+      targetType: (json['target_type'] ?? json['targetType'] ?? 'discussion') as String,
+      targetId: (json['target_id'] ?? json['targetId'] ?? '') as String,
+      reporterId: (json['reporter_id'] ?? json['reporterId'] ?? '') as String,
+      reporterName: (json['reporter_name'] ?? json['reporterName'] ?? 'Community Member') as String,
       reason: json['reason'] as String? ?? '',
       status: json['status'] as String? ?? 'pending',
-      targetSnippet: json['target_snippet'] ?? json['targetSnippet'],
+      targetSnippet: (json['target_snippet'] ?? json['targetSnippet']) as String?,
       createdAt: json['created_at'] != null
           ? DateTime.parse(json['created_at'] as String)
           : DateTime.now(),
       resolvedAt: json['resolved_at'] != null
           ? DateTime.parse(json['resolved_at'] as String)
           : null,
-      resolutionNotes: json['resolution_notes'] ?? json['resolutionNotes'],
+      resolutionNotes: (json['resolution_notes'] ?? json['resolutionNotes']) as String?,
     );
   }
 }

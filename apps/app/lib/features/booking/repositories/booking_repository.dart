@@ -16,7 +16,7 @@ class BookingRepository {
           .eq('mentor_id', mentorId)
           .eq('is_active', true);
 
-      return (response as List).map((json) => AvailabilitySlot.fromJson(json)).toList();
+      return (response as List).map((json) => AvailabilitySlot.fromJson(json as Map<String, dynamic>)).toList();
     } catch (_) {
       return _getDemoSlots(mentorId);
     }
@@ -33,7 +33,7 @@ class BookingRepository {
           .eq('student_id', userId)
           .order('start_time', ascending: true);
 
-      return (response as List).map((json) => ConsultationBooking.fromJson(json)).toList();
+      return (response as List).map((json) => ConsultationBooking.fromJson(json as Map<String, dynamic>)).toList();
     } catch (_) {
       return _getDemoBookings(userId);
     }
@@ -87,7 +87,7 @@ class BookingRepository {
         'p_end_time': endTime.toIso8601String(),
       });
 
-      return ConsultationBooking.fromJson(response);
+      return ConsultationBooking.fromJson(response as Map<String, dynamic>);
     } catch (e) {
       if (e.toString().contains('SLOT_DOUBLE_BOOKING_PREVENTED')) {
         throw Exception('Double booking prevented: This slot was just booked by another student.');

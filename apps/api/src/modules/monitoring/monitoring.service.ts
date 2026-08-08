@@ -39,7 +39,7 @@ export class MonitoringService {
       },
       rollbackProcedure: {
         documentation: 'docs/INCIDENT_RESPONSE_AND_ROLLBACK.md',
-        rollbackCommand: 'docker service update --image kingdommentor/api:v1.4.1 elitescircle-api',
+        rollbackCommand: 'docker service update --image elitescircle/api:v1.4.1 elitescircle-api',
         estimatedRecoveryTime: '<30 seconds',
       },
     };

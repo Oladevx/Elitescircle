@@ -15,7 +15,7 @@ class AuditLogsRepository {
       }
 
       final response = await query.order('created_at', ascending: false);
-      return (response as List).map((json) => AuditLogEntry.fromJson(json)).toList();
+      return (response as List).map((json) => AuditLogEntry.fromJson(json as Map<String, dynamic>)).toList();
     } catch (_) {
       return _getDemoLogs(filterAction);
     }

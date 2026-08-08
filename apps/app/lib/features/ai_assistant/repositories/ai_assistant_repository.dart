@@ -29,9 +29,9 @@ class AiAssistantRepository {
       }
 
       final citations = matches.map((m) => AiCitation(
-        lessonId: m['lesson_id'] ?? 'les-101',
-        lessonTitle: m['lesson_title'] ?? 'Kingdom Leadership Foundations',
-        chunkText: m['chunk_text'] ?? '',
+        lessonId: (m['lesson_id'] ?? 'les-101') as String,
+        lessonTitle: (m['lesson_title'] ?? 'Christian Leadership Foundations') as String,
+        chunkText: (m['chunk_text'] ?? '') as String,
       )).toList();
 
       final firstMatch = matches.first;
@@ -59,12 +59,12 @@ class AiAssistantRepository {
 
   AiResponse _getDemoResponse(String mentorId, String question) {
     return AiResponse(
-      answer: 'Based strictly on Dr. Sarah Vance\'s published curriculum:\n\n"Kingdom leadership prioritizes servant leadership, stewardship, integrity, and biblical alignment over worldly status."\n\n[Source: Kingdom Leadership Foundations (Module 1)]',
+      answer: 'Based strictly on Dr. Sarah Vance\'s published curriculum:\n\n"Christian leadership prioritizes servant leadership, stewardship, integrity, and biblical alignment over worldly status."\n\n[Source: Christian Leadership Foundations (Module 1)]',
       citations: [
         AiCitation(
           lessonId: 'les-101',
-          lessonTitle: 'Kingdom Leadership Foundations',
-          chunkText: 'Kingdom leadership prioritizes servant leadership...',
+          lessonTitle: 'Christian Leadership Foundations',
+          chunkText: 'Christian leadership prioritizes servant leadership...',
         ),
       ],
       mentorId: mentorId,

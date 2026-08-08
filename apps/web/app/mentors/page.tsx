@@ -35,9 +35,9 @@ const verifiedMentors: MentorItem[] = [
     id: 'm2',
     name: 'Dr. Elizabeth Mensah',
     ministry: 'Elites Leadership Academy',
-    bio: 'Author & executive leadership coach specializing in marketplace ministry and organizational ethics.',
+    bio: 'Author & leadership coach specializing in faith-based leadership development and organizational ethics.',
     slug: 'dr-elizabeth-mensah',
-    category: 'Marketplace Coach',
+    category: 'Leadership Coach',
   },
 ];
 
@@ -79,7 +79,7 @@ export default function MentorsDirectoryPage() {
                 View Profile &rarr;
               </Link>
               <a
-                href={`https://app.elitescircle.com/student/mentors`}
+                href={`https://elitescircle.web.app/student/mentors`}
                 className="px-4 py-2 text-sm font-semibold text-white bg-primary hover:bg-primary-hover rounded-xl transition-colors"
               >
                 Connect in App

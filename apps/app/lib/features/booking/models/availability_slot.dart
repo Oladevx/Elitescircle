@@ -22,13 +22,13 @@ class AvailabilitySlot {
   factory AvailabilitySlot.fromJson(Map<String, dynamic> json) {
     return AvailabilitySlot(
       id: json['id'] as String,
-      mentorId: json['mentor_id'] ?? json['mentorId'] ?? '',
-      dayOfWeek: json['day_of_week'] ?? json['dayOfWeek'] ?? 1,
-      startTime: json['start_time'] ?? json['startTime'] ?? '10:00',
-      endTime: json['end_time'] ?? json['endTime'] ?? '11:00',
+      mentorId: (json['mentor_id'] ?? json['mentorId'] ?? '') as String,
+      dayOfWeek: (json['day_of_week'] ?? json['dayOfWeek'] ?? 1) as int,
+      startTime: (json['start_time'] ?? json['startTime'] ?? '10:00') as String,
+      endTime: (json['end_time'] ?? json['endTime'] ?? '11:00') as String,
       timezone: json['timezone'] as String? ?? 'UTC',
-      slotDurationMinutes: json['slot_duration_minutes'] ?? json['slotDurationMinutes'] ?? 60,
-      isActive: json['is_active'] ?? json['isActive'] ?? true,
+      slotDurationMinutes: (json['slot_duration_minutes'] ?? json['slotDurationMinutes'] ?? 60) as int,
+      isActive: (json['is_active'] ?? json['isActive'] ?? true) as bool,
     );
   }
 

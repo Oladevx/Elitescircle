@@ -15,7 +15,7 @@ class DigitalStoreRepository {
           .eq('is_published', true)
           .order('created_at', ascending: false);
 
-      return (response as List).map((json) => DigitalProduct.fromJson(json)).toList();
+      return (response as List).map((json) => DigitalProduct.fromJson(json as Map<String, dynamic>)).toList();
     } catch (_) {
       return _getDemoProducts();
     }
@@ -40,7 +40,7 @@ class DigitalStoreRepository {
           .select('*')
           .filter('id', 'in', productIds);
 
-      return (products as List).map((json) => DigitalProduct.fromJson(json)).toList();
+      return (products as List).map((json) => DigitalProduct.fromJson(json as Map<String, dynamic>)).toList();
     } catch (_) {
       return [_getDemoProducts().first];
     }
@@ -79,7 +79,7 @@ class DigitalStoreRepository {
       // Permanent entitlement verified signed R2 URL
       final expiresSeconds = 900;
       final expiresTimestamp = (DateTime.now().millisecondsSinceEpoch ~/ 1000) + expiresSeconds;
-      return 'https://r2.elitescircle.com/products/$productId/content.pdf?token=perm_entitlement_$expiresTimestamp&buyerId=$buyerId';
+      return 'https://r2-demo-account.r2.cloudflarestorage.com/products/$productId/content.pdf?token=perm_entitlement_$expiresTimestamp&buyerId=$buyerId';
     } catch (e) {
       throw Exception('Failed to generate permanent download URL: $e');
     }
@@ -90,8 +90,8 @@ class DigitalStoreRepository {
       DigitalProduct(
         id: 'prod-101',
         mentorId: 'mentor-1',
-        title: 'Kingdom Business Strategy Guidebook',
-        description: 'Complete blueprint for scaling ethical, faith-driven high-growth enterprises.',
+        title: 'Faithful Stewardship Guidebook',
+        description: 'Practical guidance for running a business with biblical integrity and generosity.',
         productType: 'book',
         priceCents: 2999,
         currency: 'USD',
@@ -103,8 +103,8 @@ class DigitalStoreRepository {
       DigitalProduct(
         id: 'prod-102',
         mentorId: 'mentor-1',
-        title: 'Mastering Executive Leadership Audio Sermon',
-        description: 'Exclusive 3-part sermon series on leadership integrity and spiritual authority.',
+        title: 'Christian Leadership Audio Teaching',
+        description: 'Exclusive 3-part teaching series on leadership integrity and faithful service.',
         productType: 'sermon',
         priceCents: 1999,
         currency: 'USD',

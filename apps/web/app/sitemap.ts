@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = 'https://elitescircle.com';
+  const baseUrl = 'https://elitescircle.web.app';
 
   // Static routes
   const staticRoutes: MetadataRoute.Sitemap = [

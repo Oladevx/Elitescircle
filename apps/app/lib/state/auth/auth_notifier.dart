@@ -90,13 +90,13 @@ class AuthNotifier extends StateNotifier<AuthState> {
         final role = email.contains('mentor')
             ? 'mentor'
             : (email.contains('admin') ? 'admin' : 'student');
-        loginAsDemo(email: email, role: role, displayName: 'Executive User');
+        loginAsDemo(email: email, role: role, displayName: 'Demo User');
       }
     } catch (_) {
       final role = email.contains('mentor')
           ? 'mentor'
           : (email.contains('admin') ? 'admin' : 'student');
-      loginAsDemo(email: email, role: role, displayName: 'Executive User');
+      loginAsDemo(email: email, role: role, displayName: 'Demo User');
     }
   }
 
@@ -152,14 +152,14 @@ class AuthNotifier extends StateNotifier<AuthState> {
         loginAsDemo(
           email: 'google.student@elitescircle.com',
           role: 'student',
-          displayName: 'Google Executive User',
+          displayName: 'Google Demo User',
         );
       }
     } catch (_) {
       loginAsDemo(
         email: 'google.student@elitescircle.com',
         role: 'student',
-        displayName: 'Google Executive User',
+        displayName: 'Google Demo User',
       );
     }
   }

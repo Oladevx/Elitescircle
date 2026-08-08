@@ -11,9 +11,9 @@ class AiCitation {
 
   factory AiCitation.fromJson(Map<String, dynamic> json) {
     return AiCitation(
-      lessonId: json['lessonId'] ?? json['lesson_id'] ?? '',
-      lessonTitle: json['lessonTitle'] ?? json['lesson_title'] ?? 'Uploaded Teaching',
-      chunkText: json['chunkText'] ?? json['chunk_text'] ?? '',
+      lessonId: (json['lessonId'] ?? json['lesson_id'] ?? '') as String,
+      lessonTitle: (json['lessonTitle'] ?? json['lesson_title'] ?? 'Uploaded Teaching') as String,
+      chunkText: (json['chunkText'] ?? json['chunk_text'] ?? '') as String,
     );
   }
 }
@@ -37,7 +37,7 @@ class AiResponse {
       citations: (json['citations'] as List? ?? [])
           .map((c) => AiCitation.fromJson(c as Map<String, dynamic>))
           .toList(),
-      mentorId: json['mentorId'] ?? json['mentor_id'] ?? '',
+      mentorId: (json['mentorId'] ?? json['mentor_id'] ?? '') as String,
       grounded: json['grounded'] as bool? ?? false,
     );
   }

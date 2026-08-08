@@ -61,9 +61,9 @@ export class CertificatesService {
     const programTitle = program?.title || 'Mentorship Program';
     const mentorName = mentor?.display_name || 'Elites Circle';
 
-    // 4. Generate unique 12-character verify code (e.g. KM-2026-A1B2C3)
+    // 4. Generate unique 12-character verify code (e.g. EC-2026-A1B2C3)
     const randomHex = Math.random().toString(36).substring(2, 8).toUpperCase();
-    const verifyCode = `KM-${new Date().getFullYear()}-${randomHex}`;
+    const verifyCode = `EC-${new Date().getFullYear()}-${randomHex}`;
 
     const r2AccountId = this.configService.get<string>('R2_ACCOUNT_ID', 'r2-demo-account');
     const bucketName = this.configService.get<string>('R2_BUCKET_NAME', 'elitescircle-media');

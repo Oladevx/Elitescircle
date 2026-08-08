@@ -23,11 +23,11 @@ class CreateLiveClassModal extends StatefulWidget {
 }
 
 class _CreateLiveClassModalState extends State<CreateLiveClassModal> {
-  final _titleController = TextEditingController(text: 'Executive Leadership & Marketplace Anointing');
-  final _descriptionController = TextEditingController(text: 'Live interactive Q&A and breakout strategy session for Cohort A.');
+  final _titleController = TextEditingController(text: 'Christian Leadership & Faithful Stewardship');
+  final _descriptionController = TextEditingController(text: 'Live interactive Q&A and small-group teaching session for the cohort.');
   final _customUrlController = TextEditingController();
   
-  String _selectedCohort = 'Executive Mastermind 2026';
+  String _selectedCohort = 'Leadership Circle 2026';
   String _selectedProvider = '⚡ Jitsi Meet (Default - Zero Setup)';
   bool _isInstantLaunch = true;
   bool _isSubmitting = false;
@@ -39,9 +39,9 @@ class _CreateLiveClassModalState extends State<CreateLiveClassModal> {
   ];
 
   final List<String> _availableCohorts = [
-    'Executive Mastermind 2026',
-    'Kingdom Marketplace Leadership',
-    'Prophetic Stewardship & Ethics',
+    'Leadership Circle 2026',
+    'Faithful Stewardship & Work',
+    'Christian Ethics & Discipleship',
     'Global Mentorship Circle',
   ];
 
@@ -134,7 +134,7 @@ class _CreateLiveClassModalState extends State<CreateLiveClassModal> {
               ECTextField(
                 controller: _titleController,
                 label: 'Session Title',
-                hint: 'e.g. Kingdom Economics & Wealth Strategy',
+                hint: 'e.g. Biblical Stewardship & Generosity',
               ),
               const SizedBox(height: 14),
 

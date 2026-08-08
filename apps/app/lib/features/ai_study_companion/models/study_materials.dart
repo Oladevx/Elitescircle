@@ -34,7 +34,7 @@ class QuizQuestionItem {
       id: json['id'] as String? ?? '',
       question: json['question'] as String? ?? '',
       options: (json['options'] as List? ?? []).map((o) => o.toString()).toList(),
-      correctIndex: json['correctIndex'] ?? json['correct_index'] ?? 0,
+      correctIndex: (json['correctIndex'] ?? json['correct_index'] ?? 0) as int,
       explanation: json['explanation'] as String? ?? '',
     );
   }
@@ -60,13 +60,13 @@ class StudyMaterials {
   factory StudyMaterials.fromJson(Map<String, dynamic> json) {
     return StudyMaterials(
       id: json['id'] as String? ?? '',
-      lessonId: json['lesson_id'] ?? json['lessonId'] ?? '',
-      mentorId: json['mentor_id'] ?? json['mentorId'] ?? '',
-      summaryText: json['summary_text'] ?? json['summaryText'] ?? '',
+      lessonId: (json['lesson_id'] ?? json['lessonId'] ?? '') as String,
+      mentorId: (json['mentor_id'] ?? json['mentorId'] ?? '') as String,
+      summaryText: (json['summary_text'] ?? json['summaryText'] ?? '') as String,
       flashcards: (json['flashcards'] as List? ?? [])
           .map((f) => FlashcardItem.fromJson(f as Map<String, dynamic>))
           .toList(),
-      quizQuestions: (json['quiz_questions'] ?? json['quizQuestions'] as List? ?? [])
+      quizQuestions: ((json['quiz_questions'] ?? json['quizQuestions'] as List? ?? []) as List)
           .map((q) => QuizQuestionItem.fromJson(q as Map<String, dynamic>))
           .toList(),
     );

@@ -60,11 +60,11 @@ class MentorCurriculumScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('Module 1: Foundations of Kingdom Leadership', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                      const Text('Module 1: Foundations of Christian Leadership', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
                       const SizedBox(height: AppSpacing.md),
                       ListTile(
                         leading: const Icon(Icons.play_circle_fill, color: Colors.purple),
-                        title: const Text('Lesson 1.1: Kingdom vs Secular Leadership'),
+                        title: const Text('Lesson 1.1: Christian vs Secular Leadership'),
                         subtitle: const Text('Video Lecture (24 mins) • Published'),
                         trailing: OutlinedButton(
                           onPressed: () {

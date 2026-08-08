@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:elites_circle_app/core/router/route_names.dart';
 import 'package:elites_circle_app/core/theme/app_theme.dart';
-import 'package:elites_circle_app/shared/widgets/ec_badge.dart';
 import 'package:elites_circle_app/shared/widgets/ec_button.dart';
 
-/// World-Class Public Mentor Directory Screen for ElitesCircle
+/// Public mentor directory screen for ElitesCircle.
 class PublicMentorsScreen extends StatefulWidget {
   const PublicMentorsScreen({super.key});
 
@@ -18,7 +19,7 @@ class _PublicMentorsScreenState extends State<PublicMentorsScreen> {
   final List<String> _categories = [
     'All Faculty',
     'Senior Pastors',
-    'Kingdom Business Leaders',
+    'Business Leaders',
     'Stewardship Advisors',
     'Pastoral Coaches',
   ];
@@ -28,15 +29,15 @@ class _PublicMentorsScreenState extends State<PublicMentorsScreen> {
       'name': 'Dr. Emmanuel Vance',
       'role': 'Senior Pastor & Leadership Mentor',
       'domain': 'Pastoral Care & Strategic Governance',
-      'cohorts': '24 Active Mastermind Cohorts',
+      'cohorts': '24 Active Mentorship Cohorts',
       'initial': 'E',
       'category': 'Senior Pastors',
     },
     {
       'name': 'Pastor Hannah Wright',
-      'role': 'Kingdom Economics & Wealth Advisor',
+      'role': 'Stewardship & Economics Mentor',
       'domain': 'Biblical Stewardship & Enterprise Growth',
-      'cohorts': '18 Active Mastermind Cohorts',
+      'cohorts': '18 Active Mentorship Cohorts',
       'initial': 'H',
       'category': 'Stewardship Advisors',
     },
@@ -44,17 +45,17 @@ class _PublicMentorsScreenState extends State<PublicMentorsScreen> {
       'name': 'Dr. Sarah Vance',
       'role': 'Pastoral Wellness & Team Coach',
       'domain': 'Leadership Resilience & Team Dynamics',
-      'cohorts': '32 Active Mastermind Cohorts',
+      'cohorts': '32 Active Mentorship Cohorts',
       'initial': 'S',
       'category': 'Pastoral Coaches',
     },
     {
       'name': 'David K. O\'Connor',
-      'role': 'Kingdom Business Founder & Tech Leader',
+      'role': 'Business Founder & Tech Leader',
       'domain': 'Ethical Enterprise Scaling & Tech Strategy',
-      'cohorts': '14 Active Mastermind Cohorts',
+      'cohorts': '14 Active Mentorship Cohorts',
       'initial': 'D',
-      'category': 'Kingdom Business Leaders',
+      'category': 'Business Leaders',
     },
   ];
 
@@ -71,7 +72,7 @@ class _PublicMentorsScreenState extends State<PublicMentorsScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Spiritual & Business Faculty', style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700, fontSize: 16)),
+        title: Text('Christian Mentors & Faculty', style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700, fontSize: 16)),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
@@ -81,7 +82,7 @@ class _PublicMentorsScreenState extends State<PublicMentorsScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Walk with Verified Spiritual & Business Mentors', style: GoogleFonts.plusJakartaSans(fontSize: isDesktop ? 32 : 22, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                Text('Walk with Verified Christian Mentors', style: GoogleFonts.plusJakartaSans(fontSize: isDesktop ? 32 : 22, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                 const SizedBox(height: 6),
                 Text('Every mentor is a proven leader committed to walking with you in wisdom, integrity, and faith.', style: GoogleFonts.inter(fontSize: 13, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                 const SizedBox(height: 24),
@@ -175,10 +176,10 @@ class _MentorDetailCard extends StatelessWidget {
             children: [
               Text(m['cohorts'] as String, style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w600, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
               ECButton(
-                label: 'View Profile',
+                label: 'Get Mentorship',
                 size: ECButtonSize.small,
                 variant: ECButtonVariant.ghost,
-                onPressed: () => Navigator.pop(context),
+                onPressed: () => context.push(RouteNames.signup),
               ),
             ],
           ),

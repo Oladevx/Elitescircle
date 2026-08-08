@@ -201,7 +201,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
                                 const SizedBox(height: 16),
                                 Text('ElitesCircle', style: GoogleFonts.plusJakartaSans(fontSize: 28, fontWeight: FontWeight.w800, letterSpacing: -0.8, color: Colors.white)),
                                 const SizedBox(height: 4),
-                                Text('Kingdom Leadership Platform', style: GoogleFonts.inter(fontSize: 13, color: Colors.white.withValues(alpha: 0.5), letterSpacing: 0.2)),
+                                Text('Christian Discipleship & Mentorship Platform', style: GoogleFonts.inter(fontSize: 13, color: Colors.white.withValues(alpha: 0.5), letterSpacing: 0.2)),
                               ],
                             ),
                           ),
@@ -228,7 +228,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
                                   children: [
                                     Text('Welcome back', style: GoogleFonts.plusJakartaSans(fontSize: 22, fontWeight: FontWeight.w700, color: Colors.white, letterSpacing: -0.4)),
                                     const SizedBox(height: 4),
-                                    Text('Sign in to your executive leadership portal', style: GoogleFonts.inter(fontSize: 13, color: Colors.white.withValues(alpha: 0.55))),
+                                    Text('Sign in to your mentorship portal', style: GoogleFonts.inter(fontSize: 13, color: Colors.white.withValues(alpha: 0.55))),
                                     const SizedBox(height: 24),
 
                                     // Email
