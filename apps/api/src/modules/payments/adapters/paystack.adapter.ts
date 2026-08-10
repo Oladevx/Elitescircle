@@ -15,7 +15,7 @@ export class PaystackPaymentAdapter implements PaymentProvider {
   private readonly secretKey: string;
 
   constructor(private readonly configService: ConfigService) {
-    this.secretKey = this.configService.get<string>('PAYSTACK_SECRET_KEY', 'sk_live_90573e6d729a2314f34dc674f9fa6554a1b23ce3');
+    this.secretKey = this.configService.get<string>('PAYSTACK_SECRET_KEY', '');
   }
 
   async createIntent(options: CreateIntentOptions): Promise<PaymentIntentResult> {
@@ -71,7 +71,7 @@ export class PaystackPaymentAdapter implements PaymentProvider {
 
   verifyWebhookSignature(headers: Record<string, any>, rawBody: any): boolean {
     const signature = headers['x-paystack-signature'];
-    if (!signature) return false;
+    if (!signature || !this.secretKey) return false;
 
     const hash = crypto
       .createHmac('sha512', this.secretKey)
