@@ -33,6 +33,6 @@ COPY --from=builder /app/dist ./dist
 EXPOSE 10000
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-  CMD wget --quiet --tries=1 --spider http://localhost:${PORT:-10000}/health/liveness || exit 1
+  CMD wget --quiet --tries=1 --spider http://localhost:${PORT:-10000}/health || exit 1
 
 CMD ["node", "dist/main.js"]

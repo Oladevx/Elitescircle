@@ -26,16 +26,30 @@ SUPABASE_JWT_SECRET=<jwt-secret-if-used-by-auth>
 Never put `SUPABASE_SERVICE_ROLE_KEY` in Flutter, Next.js client code, Git, or
 Firebase Hosting assets.
 
-## API Hosting (Free on Render.com)
+## API Hosting (Render.com)
 
-The repository includes a `render.yaml` Blueprint for 100% free deployment on **Render.com**:
+The live API is deployed at:
 
-1. Log into [Render.com](https://render.com) (free account, no credit card required).
-2. Click **New +** -> **Blueprint**.
-3. Connect your GitHub repository `https://github.com/pastrola1-cmd/Elitescircle`.
-4. Render will automatically detect `render.yaml` and provision `elitescircle-api`.
-5. Under Environment Variables in Render Dashboard, add your secrets (`SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_JWT_SECRET`, `PAYSTACK_SECRET_KEY`).
-6. Your public API URL will be: `https://elitescircle-api.onrender.com/api/v1`
+```text
+https://elitescircle-api.onrender.com/api/v1
+```
+
+If the service shows a 503 error, it usually means required environment variables
+are missing or the service is still waking up on Render's free tier.
+
+Add these environment variables in the Render Dashboard for `elitescircle-api`:
+
+```text
+SUPABASE_URL=https://zniczbbjktgvxshymfsu.supabase.co
+SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpuaWN6YmJqa3RndnhzaHltZnN1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ4OTU1MzYsImV4cCI6MjEwMDQ3MTUzNn0.vo4xAYZrAC1kxGzIt3k1F4M2YVShWW3971Aj78q0TyU
+SUPABASE_SERVICE_ROLE_KEY=<your-service-role-key>
+SUPABASE_JWT_SECRET=<your-jwt-secret>
+CORS_ALLOWED_ORIGINS=https://elitescircle.web.app
+PAYSTACK_SECRET_KEY=<your-paystack-secret>
+PLATFORM_FEE_PERCENT=10
+```
+
+Then click **Manual Deploy** → **Deploy latest commit** in Render.
 
 Alternatively, build and run locally with Docker:
 
