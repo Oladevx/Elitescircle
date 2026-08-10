@@ -71,16 +71,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
     }
   }
 
-  void _quickLogin(String email, String password, String role, String name) {
-    setState(() {
-      _emailController.text = email;
-      _passwordController.text = password;
-    });
-    ref.read(authStateNotifierProvider.notifier).loginAsDemo(
-          email: email, role: role, displayName: name,
-        );
-  }
-
   Future<void> _signInWithGoogle() async {
     try {
       final res = await Supabase.instance.client.auth.signInWithOAuth(
@@ -293,29 +283,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
                                     _GoogleSignInButton(onPressed: _signInWithGoogle),
 
                                     const SizedBox(height: 20),
-
-                                    // Divider
-                                    Row(children: [
-                                      Expanded(child: Container(height: 0.5, color: Colors.white.withValues(alpha: 0.12))),
-                                      Padding(
-                                        padding: const EdgeInsets.symmetric(horizontal: 12),
-                                        child: Text('Demo Logins', style: GoogleFonts.inter(fontSize: 11, color: Colors.white.withValues(alpha: 0.35))),
-                                      ),
-                                      Expanded(child: Container(height: 0.5, color: Colors.white.withValues(alpha: 0.12))),
-                                    ]),
-
-                                    const SizedBox(height: 12),
-
-                                    // Demo chips
-                                    Wrap(
-                                      alignment: WrapAlignment.center,
-                                      spacing: 8, runSpacing: 8,
-                                      children: [
-                                        _DemoChip(label: 'Student', icon: Icons.school_outlined, onTap: () => _quickLogin('student@elitescircle.com', 'Password123!', 'student', 'Alex Johnson')),
-                                        _DemoChip(label: 'Mentor', icon: Icons.stars_outlined, onTap: () => _quickLogin('mentor@elitescircle.com', 'Password123!', 'mentor', 'Dr. Sarah Vance')),
-                                        _DemoChip(label: 'Admin', icon: Icons.admin_panel_settings_outlined, onTap: () => _quickLogin('admin@elitescircle.com', 'Password123!', 'admin', 'Platform Admin')),
-                                      ],
-                                    ),
                                   ],
                                 ),
                               ),
@@ -379,36 +346,6 @@ class _GoogleSignInButton extends StatelessWidget {
             ),
             const SizedBox(width: 10),
             Text('Continue with Google', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w500, color: Colors.white.withValues(alpha: 0.85))),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _DemoChip extends StatelessWidget {
-  const _DemoChip({required this.label, required this.icon, required this.onTap});
-  final String label;
-  final IconData icon;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-        decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.06),
-          borderRadius: BorderRadius.circular(AppRadius.full),
-          border: Border.all(color: Colors.white.withValues(alpha: 0.12), width: 1),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 13, color: const Color(0xFF8B5CF6)),
-            const SizedBox(width: 5),
-            Text(label, style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w500, color: Colors.white.withValues(alpha: 0.7))),
           ],
         ),
       ),

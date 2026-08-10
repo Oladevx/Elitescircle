@@ -47,33 +47,6 @@ class AuthNotifier extends StateNotifier<AuthState> {
     );
   }
 
-  void loginAsDemo({
-    required String email,
-    required String role,
-    required String displayName,
-  }) {
-    state = const AuthLoading();
-    final demoUser = supabase.User(
-      id: role == 'mentor'
-          ? '22222222-2222-2222-2222-222222222222'
-          : role == 'admin'
-              ? '33333333-3333-3333-3333-333333333333'
-              : '11111111-1111-1111-1111-111111111111',
-      appMetadata: {'provider': 'email'},
-      userMetadata: {'role_primary': role, 'display_name': displayName},
-      aud: 'authenticated',
-      createdAt: DateTime.now().toIso8601String(),
-      email: email,
-      emailConfirmedAt: DateTime.now().toIso8601String(),
-    );
-
-    state = Authenticated(
-      user: demoUser,
-      role: role,
-      isEmailVerified: true,
-    );
-  }
-
   Future<void> signIn({
     required String email,
     required String password,
@@ -87,16 +60,10 @@ class AuthNotifier extends StateNotifier<AuthState> {
       if (response.user != null) {
         _setAuthenticatedUser(response.user!);
       } else {
-        final role = email.contains('mentor')
-            ? 'mentor'
-            : (email.contains('admin') ? 'admin' : 'student');
-        loginAsDemo(email: email, role: role, displayName: 'Demo User');
+        state = const AuthError('Unable to sign in. Please check your credentials.');
       }
-    } catch (_) {
-      final role = email.contains('mentor')
-          ? 'mentor'
-          : (email.contains('admin') ? 'admin' : 'student');
-      loginAsDemo(email: email, role: role, displayName: 'Demo User');
+    } catch (error) {
+      state = AuthError(error.toString());
     }
   }
 
@@ -117,10 +84,10 @@ class AuthNotifier extends StateNotifier<AuthState> {
       if (response.user != null) {
         _setAuthenticatedUser(response.user!);
       } else {
-        loginAsDemo(email: email, role: role, displayName: displayName);
+        state = const AuthError('Account created. Check your email to verify your account.');
       }
-    } catch (_) {
-      loginAsDemo(email: email, role: role, displayName: displayName);
+    } catch (error) {
+      state = AuthError(error.toString());
     }
   }
 
@@ -149,18 +116,10 @@ class AuthNotifier extends StateNotifier<AuthState> {
     try {
       final success = await _authRepository.signInWithGoogle();
       if (!success) {
-        loginAsDemo(
-          email: 'google.student@elitescircle.com',
-          role: 'student',
-          displayName: 'Google Demo User',
-        );
+        state = const AuthError('Google Sign-In is unavailable. Please try again later.');
       }
-    } catch (_) {
-      loginAsDemo(
-        email: 'google.student@elitescircle.com',
-        role: 'student',
-        displayName: 'Google Demo User',
-      );
+    } catch (error) {
+      state = AuthError(error.toString());
     }
   }
 

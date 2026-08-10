@@ -6,15 +6,15 @@ import {
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import jwt from 'jsonwebtoken';
-import jwksClient from 'jwks-rsa';
+import { JwksClient } from 'jwks-rsa';
 
 @Injectable()
 export class SupabaseJwtGuard implements CanActivate {
-  private jwksClientInstance: jwksClient.JwksClient;
+  private jwksClientInstance: JwksClient;
 
   constructor(private readonly configService: ConfigService) {
     const supabaseUrl = this.configService.get<string>('SUPABASE_URL', '');
-    this.jwksClientInstance = jwksClient({
+    this.jwksClientInstance = new JwksClient({
       jwksUri: `${supabaseUrl}/auth/v1/jwks`,
       cache: true,
       rateLimit: true,
