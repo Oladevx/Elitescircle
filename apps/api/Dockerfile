@@ -22,13 +22,14 @@ WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=10000
 
-# Security Hardening: Run as non-root user
-USER node
-
 COPY package*.json ./
 RUN npm install --omit=dev --legacy-peer-deps
 
 COPY --from=builder /app/dist ./dist
+
+# Security Hardening: Run as non-root user
+RUN chown -R node:node /app
+USER node
 
 EXPOSE 10000
 
