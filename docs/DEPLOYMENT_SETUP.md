@@ -26,9 +26,18 @@ SUPABASE_JWT_SECRET=<jwt-secret-if-used-by-auth>
 Never put `SUPABASE_SERVICE_ROLE_KEY` in Flutter, Next.js client code, Git, or
 Firebase Hosting assets.
 
-## API Hosting
+## API Hosting (Free on Render.com)
 
-Build and run the API with the Dockerfile in `apps/api`:
+The repository includes a `render.yaml` Blueprint for 100% free deployment on **Render.com**:
+
+1. Log into [Render.com](https://render.com) (free account, no credit card required).
+2. Click **New +** -> **Blueprint**.
+3. Connect your GitHub repository `https://github.com/pastrola1-cmd/Elitescircle`.
+4. Render will automatically detect `render.yaml` and provision `elitescircle-api`.
+5. Under Environment Variables in Render Dashboard, add your secrets (`SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_JWT_SECRET`, `PAYSTACK_SECRET_KEY`).
+6. Your public API URL will be: `https://elitescircle-api.onrender.com/api/v1`
+
+Alternatively, build and run locally with Docker:
 
 ```text
 docker build -t elitescircle-api ./apps/api
