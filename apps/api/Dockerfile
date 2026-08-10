@@ -1,5 +1,5 @@
 # ============================================================
-# KingdomMentor NestJS API Production Multi-Stage Dockerfile
+# ElitesCircle NestJS API Production Multi-Stage Dockerfile
 # Loop 46 CI/CD & Production Readiness
 # ============================================================
 

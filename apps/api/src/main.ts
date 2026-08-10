@@ -12,7 +12,11 @@ async function bootstrap() {
   });
 
   const configService = app.get(ConfigService);
-  const port = configService.get<number>('NESTJS_PORT', 3001);
+  const port = Number(
+    configService.get<string>('PORT') ??
+      configService.get<string>('NESTJS_PORT') ??
+      3001,
+  );
   const nodeEnv = configService.get<string>('NODE_ENV', 'development');
 
   // ── Security ──────────────────────────────────────────────

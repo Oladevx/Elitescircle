@@ -42,6 +42,7 @@ DROP TABLE IF EXISTS public.mentor_profiles CASCADE;
 DROP TABLE IF EXISTS public.student_profiles CASCADE;
 DROP TABLE IF EXISTS public.profiles CASCADE;
 DROP TABLE IF EXISTS public.users CASCADE;
+DROP TABLE IF EXISTS public.contact_inquiries CASCADE;
 -- Drop legacy custom ENUM types
 DROP TYPE IF EXISTS public.user_role CASCADE;
 DROP TYPE IF EXISTS public.mentor_title CASCADE;
@@ -782,6 +783,28 @@ BEGIN
   RETURN jsonb_build_object('valid', true, 'ticket_id', v_ticket.id, 'attendee_name', v_attendee.full_name, 'event_title', v_event.title);
 END;
 $$;
+
+-- Public contact form submissions are written by the NestJS service-role client.
+CREATE TABLE IF NOT EXISTS public.contact_inquiries (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  name TEXT NOT NULL CHECK (char_length(name) BETWEEN 1 AND 120),
+  email TEXT NOT NULL CHECK (char_length(email) BETWEEN 3 AND 160),
+  message TEXT NOT NULL DEFAULT '' CHECK (char_length(message) <= 2000),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_contact_inquiries_created_at
+  ON public.contact_inquiries(created_at DESC);
+
+ALTER TABLE public.contact_inquiries ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "contact inquiries: service role insert"
+  ON public.contact_inquiries;
+
+CREATE POLICY "contact inquiries: service role insert"
+  ON public.contact_inquiries
+  FOR INSERT TO service_role
+  WITH CHECK (true);
 
 -- Admin Platform Analytics RPC
 CREATE OR REPLACE FUNCTION public.get_admin_platform_analytics()

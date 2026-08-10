@@ -1,0 +1,72 @@
+# ElitesCircle Deployment Setup
+
+## Supabase
+
+The canonical schema is `supabase/master_schema.sql`. It is a clean-reset
+schema and contains `DROP TABLE` statements, so back up an existing project
+before running it.
+
+The contact form table is also available as
+`supabase/migrations/00054_contact_inquiries.sql`.
+
+The migration directory contains historical consolidated schema snapshots as
+well as numbered migrations. Do not run every SQL file blindly on an existing
+project. Use the master schema for a clean project, or apply only the missing
+numbered migration to an already-initialized project.
+
+Required API variables:
+
+```text
+SUPABASE_URL=https://<project-ref>.supabase.co
+SUPABASE_ANON_KEY=<anon-key>
+SUPABASE_SERVICE_ROLE_KEY=<service-role-key>
+SUPABASE_JWT_SECRET=<jwt-secret-if-used-by-auth>
+```
+
+Never put `SUPABASE_SERVICE_ROLE_KEY` in Flutter, Next.js client code, Git, or
+Firebase Hosting assets.
+
+## API Hosting
+
+Build and run the API with the Dockerfile in `apps/api`:
+
+```text
+docker build -t elitescircle-api ./apps/api
+docker run -p 3000:3000 --env-file apps/api/.env elitescircle-api
+```
+
+The container listens on `PORT`, while local development can continue using
+`NESTJS_PORT=3001`.
+
+The API must expose:
+
+```text
+https://<api-host>/api/v1
+```
+
+## GitHub Actions Secrets
+
+Add these repository secrets before pushing a production build:
+
+```text
+SUPABASE_URL
+SUPABASE_ANON_KEY
+API_BASE_URL
+FIREBASE_SERVICE_ACCOUNT_ELITESCIRCLE
+```
+
+`API_BASE_URL` must include `/api/v1`, for example:
+
+```text
+https://api.example.com/api/v1
+```
+
+## Web Configuration
+
+Set `NEXT_PUBLIC_API_URL` for the Next.js deployment to the same API base URL,
+including `/api/v1`. This is required for certificate verification.
+
+## Security
+
+If a service-role key or payment secret has been shared outside the secret
+manager, revoke it and issue a replacement before deploying.

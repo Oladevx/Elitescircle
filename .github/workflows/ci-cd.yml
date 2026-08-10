@@ -36,9 +36,21 @@ jobs:
           channel: 'stable'
 
       - name: 🚀 Build Flutter Web
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          API_BASE_URL: ${{ secrets.API_BASE_URL }}
         run: |
           cd apps/app
-          touch .env
+          test -n "$SUPABASE_URL"
+          test -n "$SUPABASE_ANON_KEY"
+          test -n "$API_BASE_URL"
+          printf '%s\n' \
+            "SUPABASE_URL=$SUPABASE_URL" \
+            "SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY" \
+            "API_BASE_URL=$API_BASE_URL" \
+            "ENVIRONMENT=production" \
+            "PLATFORM_FEE_PERCENT=10" > .env
           flutter pub get
           flutter build web --release --no-tree-shake-icons
 
@@ -50,4 +62,3 @@ jobs:
           firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_ELITESCIRCLE }}'
           channelId: live
           projectId: elitescircle
-
