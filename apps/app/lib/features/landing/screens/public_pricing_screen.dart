@@ -5,7 +5,7 @@ import 'package:elites_circle_app/core/router/route_names.dart';
 import 'package:elites_circle_app/core/theme/app_theme.dart';
 import 'package:elites_circle_app/shared/widgets/ec_button.dart';
 
-/// Public pricing page for ElitesCircle — simple, honest membership tiers.
+/// Public pricing page for ElitesCircle — students join free, mentors choose a plan.
 class PublicPricingScreen extends StatefulWidget {
   const PublicPricingScreen({super.key});
 
@@ -24,9 +24,9 @@ class _PublicPricingScreenState extends State<PublicPricingScreen> {
     final isDesktop = MediaQuery.of(context).size.width > 900;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text('Membership & Pricing', style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700, fontSize: 16)),
-      ),
+        appBar: AppBar(
+          title: Text('Pricing', style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700, fontSize: 16)),
+        ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
         child: Center(
@@ -47,7 +47,7 @@ class _PublicPricingScreenState extends State<PublicPricingScreen> {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'Accessible Pricing for Every Leader',
+                  'For Mentors Who Want to Multiply Their Impact',
                   textAlign: TextAlign.center,
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: isDesktop ? 36 : 28,
@@ -56,11 +56,11 @@ class _PublicPricingScreenState extends State<PublicPricingScreen> {
                     color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight,
                   ),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 12),
                 Text(
-                  'Empowering pastors, ministry executives, and marketplace leaders at every stage of growth.',
+                  'Students join, learn, and pray for free. They only pay when enrolling in a paid cohort or booking a mentor session. Mentors choose a plan to create programs and earn.',
                   textAlign: TextAlign.center,
-                  style: GoogleFonts.inter(fontSize: 14, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight),
+                  style: GoogleFonts.inter(fontSize: 14, height: 1.5, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight),
                 ),
                 const SizedBox(height: 28),
 
@@ -82,7 +82,6 @@ class _PublicPricingScreenState extends State<PublicPricingScreen> {
                 ),
                 const SizedBox(height: 40),
 
-                // Pricing Cards Row
                 LayoutBuilder(
                   builder: (context, constraints) {
                     return isDesktop
@@ -91,42 +90,60 @@ class _PublicPricingScreenState extends State<PublicPricingScreen> {
                             children: [
                               Expanded(
                                 child: _PricingCard(
-                                  title: 'Kingdom Scholar',
-                                  subtitle: 'Ideal for pastors, ministry leaders, and Christian entrepreneurs starting their mentorship journey.',
-                                  price: _isAnnual ? '\$90' : '\$9',
-                                  period: _isAnnual ? '/year' : '/month',
-                                  monthlyEquivalent: _isAnnual ? 'Equivalent to \$7.50/mo' : null,
+                                  title: 'Mentor Starter',
+                                  subtitle: 'Start mentoring at no cost. One active program, live sessions, and everything you need to begin.',
+                                  price: 'Free',
+                                  period: '',
+                                  monthlyEquivalent: null,
                                   isPopular: false,
                                   isDark: isDark,
                                   primary: primary,
                                   features: const [
-                                    'Full access to Christian leadership & discipleship courses',
-                                    'Weekly Live Teaching Sessions & Q&As',
-                                    'AI Study Companion (Summaries & Practice Quizzes)',
-                                    '24/7 Global Prayer Wall & Intercessory Support',
-                                    'Verified Course Completion Certificates',
-                                    'Community Feed & Discussion Circles',
+                                    'Public mentor profile',
+                                    '1 active program/cohort',
+                                    'Host live sessions',
+                                    'Basic analytics',
+                                    'Receive student payments',
                                   ],
                                 ),
                               ),
-                              const SizedBox(width: 20),
+                              const SizedBox(width: 16),
                               Expanded(
                                 child: _PricingCard(
-                                  title: 'Executive Fellow',
-                                  subtitle: 'For senior pastors, business owners, and executive leaders seeking dedicated 1-on-1 advisory.',
-                                  price: _isAnnual ? '\$290' : '\$29',
+                                  title: 'Mentor Premium',
+                                  subtitle: 'For growing mentors ready to run more programs, sell resources, and host events.',
+                                  price: _isAnnual ? '\$90' : '\$9',
                                   period: _isAnnual ? '/year' : '/month',
-                                  monthlyEquivalent: _isAnnual ? 'Equivalent to \$24.10/mo' : null,
+                                  monthlyEquivalent: _isAnnual ? 'Equivalent to \$7.50/mo' : null,
                                   isPopular: true,
                                   isDark: isDark,
                                   primary: primary,
                                   features: const [
-                                    'Everything in Kingdom Scholar Tier',
-                                    '2x Monthly 1-on-1 Advisory Sessions with Vetted Mentors',
-                                    'Private Senior Pastor & Business Owner Circle',
-                                    'Priority Verification & Direct Support',
-                                    'Early Access to Live Leadership Gatherings & Retreats',
-                                    'Direct Intercessory Care & Prayer Support',
+                                    'Everything in Starter',
+                                    'Up to 10 active programs',
+                                    'Digital store & products',
+                                    'Host paid events',
+                                    'Advanced analytics',
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(width: 16),
+                              Expanded(
+                                child: _PricingCard(
+                                  title: 'Mentor Pro',
+                                  subtitle: 'For ministries and organizations running multiple leaders and high-volume mentorship.',
+                                  price: _isAnnual ? '\$190' : '\$19',
+                                  period: _isAnnual ? '/year' : '/month',
+                                  monthlyEquivalent: _isAnnual ? 'Equivalent to \$15.83/mo' : null,
+                                  isPopular: false,
+                                  isDark: isDark,
+                                  primary: primary,
+                                  features: const [
+                                    'Everything in Premium',
+                                    'Unlimited active programs',
+                                    'Multi-leader ministry team',
+                                    'Priority verification',
+                                    'Dedicated support',
                                   ],
                                 ),
                               ),
@@ -135,40 +152,56 @@ class _PublicPricingScreenState extends State<PublicPricingScreen> {
                         : Column(
                             children: [
                               _PricingCard(
-                                title: 'Kingdom Scholar',
-                                subtitle: 'Ideal for pastors, ministry leaders, and Christian entrepreneurs starting their mentorship journey.',
-                                price: _isAnnual ? '\$90' : '\$9',
-                                period: _isAnnual ? '/year' : '/month',
-                                monthlyEquivalent: _isAnnual ? 'Equivalent to \$7.50/mo' : null,
+                                title: 'Mentor Starter',
+                                subtitle: 'Start mentoring at no cost. One active program, live sessions, and everything you need to begin.',
+                                price: 'Free',
+                                period: '',
+                                monthlyEquivalent: null,
                                 isPopular: false,
                                 isDark: isDark,
                                 primary: primary,
                                 features: const [
-                                  'Full access to Christian leadership & discipleship courses',
-                                  'Weekly Live Teaching Sessions & Q&As',
-                                  'AI Study Companion (Summaries & Practice Quizzes)',
-                                  '24/7 Global Prayer Wall & Intercessory Support',
-                                  'Verified Course Completion Certificates',
-                                  'Community Feed & Discussion Circles',
+                                  'Public mentor profile',
+                                  '1 active program/cohort',
+                                  'Host live sessions',
+                                  'Basic analytics',
+                                  'Receive student payments',
                                 ],
                               ),
                               const SizedBox(height: 20),
                               _PricingCard(
-                                title: 'Executive Fellow',
-                                subtitle: 'For senior pastors, business owners, and executive leaders seeking dedicated 1-on-1 advisory.',
-                                price: _isAnnual ? '\$290' : '\$29',
+                                title: 'Mentor Premium',
+                                subtitle: 'For growing mentors ready to run more programs, sell resources, and host events.',
+                                price: _isAnnual ? '\$90' : '\$9',
                                 period: _isAnnual ? '/year' : '/month',
-                                monthlyEquivalent: _isAnnual ? 'Equivalent to \$24.10/mo' : null,
+                                monthlyEquivalent: _isAnnual ? 'Equivalent to \$7.50/mo' : null,
                                 isPopular: true,
                                 isDark: isDark,
                                 primary: primary,
                                 features: const [
-                                  'Everything in Kingdom Scholar Tier',
-                                  '2x Monthly 1-on-1 Advisory Sessions with Vetted Mentors',
-                                  'Private Senior Pastor & Business Owner Circle',
-                                  'Priority Verification & Direct Support',
-                                  'Early Access to Live Leadership Gatherings & Retreats',
-                                  'Direct Intercessory Care & Prayer Support',
+                                  'Everything in Starter',
+                                  'Up to 10 active programs',
+                                  'Digital store & products',
+                                  'Host paid events',
+                                  'Advanced analytics',
+                                ],
+                              ),
+                              const SizedBox(height: 20),
+                              _PricingCard(
+                                title: 'Mentor Pro',
+                                subtitle: 'For ministries and organizations running multiple leaders and high-volume mentorship.',
+                                price: _isAnnual ? '\$190' : '\$19',
+                                period: _isAnnual ? '/year' : '/month',
+                                monthlyEquivalent: _isAnnual ? 'Equivalent to \$15.83/mo' : null,
+                                isPopular: false,
+                                isDark: isDark,
+                                primary: primary,
+                                features: const [
+                                  'Everything in Premium',
+                                  'Unlimited active programs',
+                                  'Multi-leader ministry team',
+                                  'Priority verification',
+                                  'Dedicated support',
                                 ],
                               ),
                             ],
@@ -280,7 +313,7 @@ class _PricingCard extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
               margin: const EdgeInsets.only(bottom: 12),
               decoration: BoxDecoration(gradient: AppGradients.kingdomGold, borderRadius: BorderRadius.circular(4)),
-              child: Text('MOST POPULAR FOR PASTORS & EXECUTIVES', style: GoogleFonts.inter(fontSize: 9, fontWeight: FontWeight.w800, color: Colors.white)),
+              child: Text('MOST POPULAR', style: GoogleFonts.inter(fontSize: 9, fontWeight: FontWeight.w800, color: Colors.white)),
             ),
           Text(title, style: GoogleFonts.plusJakartaSans(fontSize: 22, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
           const SizedBox(height: 6),
@@ -291,7 +324,10 @@ class _PricingCard extends StatelessWidget {
             textBaseline: TextBaseline.alphabetic,
             children: [
               Text(price, style: GoogleFonts.plusJakartaSans(fontSize: 42, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
-              Text(period, style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w600, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+              if (period.isNotEmpty) ...[
+                const SizedBox(width: 4),
+                Text(period, style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w600, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+              ],
             ],
           ),
           if (monthlyEquivalent != null) ...[

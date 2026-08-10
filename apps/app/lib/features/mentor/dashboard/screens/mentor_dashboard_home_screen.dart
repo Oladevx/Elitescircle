@@ -22,49 +22,9 @@ class _MentorDashboardHomeScreenState extends State<MentorDashboardHomeScreen>
   late final AnimationController _staggerCtrl;
   late final List<Animation<double>> _itemFades;
 
-  final List<Map<String, dynamic>> _activities = [
-    {
-      'id': 'act_1',
-      'studentName': 'Sarah Jenkins',
-      'action': 'submitted Module 2 Assignment: Covenant Leadership',
-      'timestamp': '12m ago',
-      'type': 'submission',
-      'initial': 'S',
-    },
-    {
-      'id': 'act_2',
-      'studentName': 'David K. O\'Connor',
-      'action': 'booked a 1-on-1 Mentorship Session',
-      'timestamp': '45m ago',
-      'type': 'booking',
-      'initial': 'D',
-    },
-    {
-      'id': 'act_3',
-      'studentName': 'Rachel Vance',
-      'action': 'asked a question in Biblical Stewardship Cohort',
-      'timestamp': '2h ago',
-      'type': 'question',
-      'initial': 'R',
-    },
-  ];
+  final List<Map<String, dynamic>> _activities = [];
 
-  final List<Map<String, dynamic>> _upcomingSessions = [
-    {
-      'id': 'sess_1',
-      'title': 'Biblical Stewardship & Generosity #04',
-      'time': 'Today, 4:00 PM EST',
-      'cohort': 'Cohort Alpha (24 enrolled)',
-      'isLiveNow': false,
-    },
-    {
-      'id': 'sess_2',
-      'title': 'Prayer & Spiritual Alignment',
-      'time': 'Tomorrow, 7:00 AM EST',
-      'cohort': 'Cohort Beta (18 enrolled)',
-      'isLiveNow': false,
-    },
-  ];
+  final List<Map<String, dynamic>> _upcomingSessions = [];
 
   @override
   void initState() {

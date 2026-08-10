@@ -10,13 +10,17 @@ import { ConfigService } from '@nestjs/config';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { CreateProgramDto, UpdateProgramDto, ProgramTypeEnum } from './dto/create-program.dto';
 import { CreateCohortScheduleDto, UpdateCohortScheduleDto } from './dto/create-cohort-schedule.dto';
+import { MentorSubscriptionsService } from '../mentor-subscriptions/mentor-subscriptions.service';
 
 @Injectable()
 export class ProgramsService {
   private readonly logger = new Logger(ProgramsService.name);
   private supabase: SupabaseClient;
 
-  constructor(private readonly configService: ConfigService) {
+  constructor(
+    private readonly configService: ConfigService,
+    private readonly subscriptionsService: MentorSubscriptionsService,
+  ) {
     const supabaseUrl = this.configService.get<string>('SUPABASE_URL', '');
     const serviceRoleKey = this.configService.get<string>(
       'SUPABASE_SERVICE_ROLE_KEY',
@@ -31,6 +35,13 @@ export class ProgramsService {
   ): Promise<any> {
     if (dto.type === ProgramTypeEnum.COHORT && (!dto.maxStudents || dto.maxStudents <= 0)) {
       throw new BadRequestException('Max students capacity is required for cohort programs.');
+    }
+
+    const programLimit = await this.subscriptionsService.canCreateProgram(mentorId);
+    if (!programLimit.allowed) {
+      throw new BadRequestException(
+        `Your ${programLimit.tier} plan allows ${programLimit.limit} published program(s). Upgrade to publish more.`,
+      );
     }
 
     const slug = `${dto.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${Date.now().toString(36)}`;

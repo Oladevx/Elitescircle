@@ -15,30 +15,7 @@ class AdminPayoutsScreen extends StatefulWidget {
 }
 
 class _AdminPayoutsScreenState extends State<AdminPayoutsScreen> {
-  final List<Map<String, dynamic>> _balances = [
-    {
-      'mentorId': 'm1',
-      'mentorName': 'Pastor David Okon',
-      'email': 'david.okon@example.com',
-      'ministryName': 'Grace Discipleship Ministries',
-      'grossCents': 270000, // $2,700.00
-      'feesCents': 27000,   // $270.00 (10% platform fee)
-      'mentorEarnedCents': 243000, // $2,430.00
-      'payoutsPaidCents': 150000,  // $1,500.00
-      'netBalanceCents': 93000,    // $930.00 net payable
-    },
-    {
-      'mentorId': 'm2',
-      'mentorName': 'Dr. Elizabeth Mensah',
-      'email': 'elizabeth.m@example.com',
-      'ministryName': 'Elites Leadership Academy',
-      'grossCents': 180000, // $1,800.00
-      'feesCents': 18000,   // $180.00
-      'mentorEarnedCents': 162000, // $1,620.00
-      'payoutsPaidCents': 162000,  // $1,620.00
-      'netBalanceCents': 0,        // $0.00 net payable
-    },
-  ];
+  final List<Map<String, dynamic>> _balances = [];
 
   void _triggerPayout(Map<String, dynamic> mentor) {
     final netCents = mentor['netBalanceCents'] as int;
@@ -97,10 +74,17 @@ class _AdminPayoutsScreenState extends State<AdminPayoutsScreen> {
       appBar: AppBar(
         title: const Text('Payouts & Platform Fees'),
       ),
-      body: ListView.builder(
-        padding: const EdgeInsets.all(AppSpacing.lg),
-        itemCount: _balances.length,
-        itemBuilder: (context, index) {
+      body: _balances.isEmpty
+          ? const Center(
+              child: Padding(
+                padding: EdgeInsets.all(AppSpacing.lg),
+                child: Text('No payout balances yet. Mentor earnings will appear here once transactions are processed.'),
+              ),
+            )
+          : ListView.builder(
+              padding: const EdgeInsets.all(AppSpacing.lg),
+              itemCount: _balances.length,
+              itemBuilder: (context, index) {
           final item = _balances[index];
           final gross = '\$${((item['grossCents'] as int) / 100).toStringAsFixed(2)}';
           final fee = '\$${((item['feesCents'] as int) / 100).toStringAsFixed(2)}';

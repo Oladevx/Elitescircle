@@ -13,24 +13,14 @@ class MentorPayoutsScreen extends StatefulWidget {
 
 class _MentorPayoutsScreenState extends State<MentorPayoutsScreen> {
   final Map<String, dynamic> _earningsSummary = {
-    'grossRevenueCents': 270000,   // $2,700.00
-    'platformFeeCents': 27000,     // $270.00 (10%)
-    'netEarnedCents': 243000,       // $2,430.00
-    'paidOutCents': 150000,        // $1,500.00
-    'pendingPayableCents': 93000,   // $930.00
+    'grossRevenueCents': 0,
+    'platformFeeCents': 0,
+    'netEarnedCents': 0,
+    'paidOutCents': 0,
+    'pendingPayableCents': 0,
   };
 
-  final List<Map<String, dynamic>> _payoutHistory = [
-    {
-      'id': 'po_1',
-      'amountCents': 150000,
-      'currency': 'USD',
-      'status': 'paid',
-      'method': 'Paystack Bank Transfer',
-      'date': '2026-07-15',
-      'referenceId': 'po_ref_992102',
-    },
-  ];
+  final List<Map<String, dynamic>> _payoutHistory = [];
 
   @override
   Widget build(BuildContext context) {

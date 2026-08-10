@@ -35,31 +35,10 @@ class AdminProgramsScreen extends StatelessWidget {
                     color: Theme.of(context).colorScheme.outlineVariant.withValues(alpha: 0.5),
                   ),
                 ),
-                child: ListView(
-                  shrinkWrap: true,
-                  children: [
-                    ListTile(
-                      leading: const Icon(Icons.school, color: Colors.purple),
-                      title: const Text('Christian Leadership Certificate'),
-                      subtitle: const Text('Mentor: Dr. Sarah Vance • Price: \$499 • 48 Students'),
-                      trailing: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                        decoration: BoxDecoration(color: Colors.green.shade50, borderRadius: BorderRadius.circular(4)),
-                        child: const Text('APPROVED', style: TextStyle(fontSize: 10, color: Colors.green, fontWeight: FontWeight.bold)),
-                      ),
-                    ),
-                    const Divider(height: 1),
-                    ListTile(
-                      leading: const Icon(Icons.business_center, color: Colors.blue),
-                      title: const Text('Faithful Stewardship & Ministry'),
-                      subtitle: const Text('Mentor: Pastor Marcus Vance • Price: \$299 • 32 Students'),
-                      trailing: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                        decoration: BoxDecoration(color: Colors.green.shade50, borderRadius: BorderRadius.circular(4)),
-                        child: const Text('APPROVED', style: TextStyle(fontSize: 10, color: Colors.green, fontWeight: FontWeight.bold)),
-                      ),
-                    ),
-                  ],
+                child: const ListTile(
+                  leading: Icon(Icons.info_outline, color: Colors.grey),
+                  title: Text('No programs to review yet'),
+                  subtitle: Text('Published mentor programs will appear here for oversight.'),
                 ),
               ),
             ],

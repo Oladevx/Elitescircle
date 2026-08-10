@@ -160,6 +160,41 @@ export class PaymentsService {
           p_payment_id: payment.id,
         });
       }
+
+      return { received: true };
+    }
+
+    // Mentor subscription payments are not stored in the payments table.
+    if (event.eventType === 'payment_succeeded') {
+      const { data: sub } = await this.supabase
+        .from('mentor_subscriptions')
+        .select('id, interval')
+        .eq('provider_tx_id', event.providerTxId)
+        .single();
+
+      if (sub) {
+        const now = new Date();
+        const periodEnd = new Date(now);
+        periodEnd.setDate(now.getDate() + (sub.interval === 'annual' ? 365 : 30));
+
+        const { error: updateError } = await this.supabase
+          .from('mentor_subscriptions')
+          .update({
+            status: 'active',
+            current_period_start: now.toISOString(),
+            current_period_end: periodEnd.toISOString(),
+            updated_at: now.toISOString(),
+          })
+          .eq('id', sub.id);
+
+        if (updateError) {
+          this.logger.error(`Failed to activate mentor subscription ${sub.id}`, updateError.message);
+          throw new BadRequestException('Failed to activate mentor subscription');
+        }
+
+        this.logger.log(`Activated mentor subscription ${sub.id}`);
+        return { received: true };
+      }
     }
 
     return { received: true };

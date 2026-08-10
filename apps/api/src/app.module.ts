@@ -23,6 +23,7 @@ import { EnrollmentsModule } from './modules/enrollments/enrollments.module';
 import { ModerationModule } from './modules/moderation/moderation.module';
 import { AiModule } from './modules/ai/ai.module';
 import { ContactModule } from './modules/contact/contact.module';
+import { MentorSubscriptionsModule } from './modules/mentor-subscriptions/mentor-subscriptions.module';
 
 @Module({
   imports: [
@@ -81,6 +82,7 @@ import { ContactModule } from './modules/contact/contact.module';
     ModerationModule,
     AiModule,
     ContactModule,
+    MentorSubscriptionsModule,
   ],
 })
 export class AppModule {}

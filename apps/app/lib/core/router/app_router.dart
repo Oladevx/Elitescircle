@@ -63,7 +63,7 @@ import 'package:elites_circle_app/shared/layouts/admin_shell.dart';
 import 'package:elites_circle_app/shared/layouts/mentor_shell.dart';
 import 'package:elites_circle_app/shared/layouts/pending_verification_shell.dart';
 import 'package:elites_circle_app/shared/layouts/student_shell.dart';
-import 'package:elites_circle_app/shared/widgets/placeholder_feature_screen.dart';
+import 'package:elites_circle_app/state/auth/auth_notifier.dart';
 import 'package:elites_circle_app/state/auth/auth_providers.dart';
 import 'package:elites_circle_app/state/auth/auth_state.dart';
 

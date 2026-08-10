@@ -1044,29 +1044,38 @@ class _LandingPricingSection extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 24),
           child: Column(
             children: [
-              Text('Simple, Honest Pricing', style: GoogleFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w700, color: primary, letterSpacing: 1.0)),
+              Text('Mentor Plans', style: GoogleFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w700, color: primary, letterSpacing: 1.0)),
               const SizedBox(height: 8),
-              Text('Invest in Your Spiritual Growth',
+              Text('Students Join Free. Mentors Grow With the Right Plan.',
                 textAlign: TextAlign.center,
                 style: GoogleFonts.plusJakartaSans(fontSize: isDesktop ? 34 : 26, fontWeight: FontWeight.w800, letterSpacing: -0.8,
                   color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+              const SizedBox(height: 12),
+              Text('Students only pay when enrolling in a mentor\'s paid cohort or session. Mentors choose a plan to create programs, host sessions, and earn.',
+                textAlign: TextAlign.center,
+                style: GoogleFonts.inter(fontSize: 14, height: 1.5, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
               const SizedBox(height: 36),
 
               LayoutBuilder(
                 builder: (context, constraints) {
                   return isDesktop
                       ? Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Expanded(child: _PricingTierCard(title: 'Kingdom Scholar', price: '\$9', period: '/month', desc: 'For anyone beginning their discipleship journey with guided study and community.', features: const ['Access 40+ Courses & Cohorts', 'Weekly Live Bible Studies', 'AI Study Companion', 'Prayer Wall Access', 'Verified Course Certificates'], isPopular: false, isDark: isDark, primary: primary)),
-                            const SizedBox(width: 16),
-                            Expanded(child: _PricingTierCard(title: 'Executive Fellow', price: '\$29', period: '/month', desc: 'For pastors, leaders, and those seeking dedicated 1-on-1 mentorship.', features: const ['Everything in Kingdom Scholar Tier', '2x Monthly 1-on-1 Mentor Sessions', 'Private Leader Cohort', 'Priority Verification & Concierge Support'], isPopular: true, isDark: isDark, primary: primary)),
+                            Expanded(child: _PricingTierCard(title: 'Mentor Starter', price: 'Free', period: '', desc: 'Start mentoring at no cost. Public profile, 1 active program, live sessions, and basic analytics.', features: const ['Public mentor profile', '1 active program/cohort', 'Host live sessions', 'Basic analytics', 'Student payments to your account'], isPopular: false, isDark: isDark, primary: primary)),
+                            const SizedBox(width: 12),
+                            Expanded(child: _PricingTierCard(title: 'Mentor Premium', price: '\$9', period: '/month', desc: 'For growing mentors who want more programs, a store, events, and richer insights.', features: const ['Everything in Starter', 'Up to 10 active programs', 'Digital store & products', 'Host paid events', 'Advanced analytics'], isPopular: true, isDark: isDark, primary: primary)),
+                            const SizedBox(width: 12),
+                            Expanded(child: _PricingTierCard(title: 'Mentor Pro', price: '\$19', period: '/month', desc: 'For ministries and organizations running multiple leaders and high-touch mentorship.', features: const ['Everything in Premium', 'Unlimited programs', 'Multi-leader ministry team', 'Priority verification', 'Dedicated support'], isPopular: false, isDark: isDark, primary: primary)),
                           ],
                         )
                       : Column(
                           children: [
-                            _PricingTierCard(title: 'Kingdom Scholar', price: '\$9', period: '/month', desc: 'For anyone beginning their discipleship journey with guided study and community.', features: const ['Access 40+ Courses & Cohorts', 'Weekly Live Bible Studies', 'AI Study Companion', 'Prayer Wall Access', 'Verified Course Certificates'], isPopular: false, isDark: isDark, primary: primary),
+                            _PricingTierCard(title: 'Mentor Starter', price: 'Free', period: '', desc: 'Start mentoring at no cost. Public profile, 1 active program, live sessions, and basic analytics.', features: const ['Public mentor profile', '1 active program/cohort', 'Host live sessions', 'Basic analytics', 'Student payments to your account'], isPopular: false, isDark: isDark, primary: primary),
                             const SizedBox(height: 16),
-                            _PricingTierCard(title: 'Executive Fellow', price: '\$29', period: '/month', desc: 'For pastors, leaders, and those seeking dedicated 1-on-1 mentorship.', features: const ['Everything in Kingdom Scholar Tier', '2x Monthly 1-on-1 Mentor Sessions', 'Private Leader Cohort', 'Priority Verification & Concierge Support'], isPopular: true, isDark: isDark, primary: primary),
+                            _PricingTierCard(title: 'Mentor Premium', price: '\$9', period: '/month', desc: 'For growing mentors who want more programs, a store, events, and richer insights.', features: const ['Everything in Starter', 'Up to 10 active programs', 'Digital store & products', 'Host paid events', 'Advanced analytics'], isPopular: true, isDark: isDark, primary: primary),
+                            const SizedBox(height: 16),
+                            _PricingTierCard(title: 'Mentor Pro', price: '\$19', period: '/month', desc: 'For ministries and organizations running multiple leaders and high-touch mentorship.', features: const ['Everything in Premium', 'Unlimited programs', 'Multi-leader ministry team', 'Priority verification', 'Dedicated support'], isPopular: false, isDark: isDark, primary: primary),
                           ],
                         );
                 },
@@ -1816,7 +1825,7 @@ class _CommunityShowcaseSectionState extends State<_CommunityShowcaseSection> {
               Row(
                 children: [
                   ElevatedButton.icon(
-                    onPressed: () {},
+                    onPressed: () => context.push(RouteNames.signup),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: widget.primary,
                       foregroundColor: Colors.white,
@@ -1824,7 +1833,7 @@ class _CommunityShowcaseSectionState extends State<_CommunityShowcaseSection> {
                       textStyle: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w700),
                     ),
                     icon: const Icon(Icons.volunteer_activism_rounded, size: 14),
-                    label: const Text('I Stand in Agreement (142)'),
+                    label: const Text('Join the Prayer Wall'),
                   ),
                 ],
               ),

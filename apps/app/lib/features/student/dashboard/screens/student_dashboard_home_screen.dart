@@ -18,41 +18,17 @@ class StudentDashboardHomeScreen extends StatefulWidget {
 
 class _StudentDashboardHomeScreenState extends State<StudentDashboardHomeScreen>
     with TickerProviderStateMixin {
-  final String _studentName = 'Sarah Jenkins';
-  final int _overallProgress = 65;
+  final String _studentName = '';
+  final int _overallProgress = 0;
 
   late final AnimationController _staggerCtrl;
   late final List<Animation<double>> _itemFades;
 
-  final List<Map<String, dynamic>> _enrolledPrograms = [
-    {
-      'id': 'prog_1',
-      'title': 'Christian Leadership & Discipleship',
-      'mentorName': 'Dr. Emmanuel Vance',
-      'completionPercentage': 80,
-    },
-    {
-      'id': 'prog_2',
-      'title': 'Biblical Theology & Covenant Formation',
-      'mentorName': 'Pastor Hannah Wright',
-      'completionPercentage': 50,
-    },
-  ];
+  final List<Map<String, dynamic>> _enrolledPrograms = [];
 
-  final List<Map<String, dynamic>> _certificates = [
-    {
-      'id': 'cert_1',
-      'verifyCode': 'EC-2026-8F92A1',
-      'programTitle': 'Foundations of Christian Leadership',
-      'issuedAt': 'Jul 20, 2026',
-    },
-  ];
+  final List<Map<String, dynamic>> _certificates = [];
 
-  final List<Map<String, dynamic>> _activities = [
-    {'type': 'assignment', 'text': 'Module 3 quiz unlocked in Leadership program', 'time': '2h ago'},
-    {'type': 'session', 'text': 'Live class scheduled: Wed, Jul 30 at 6PM', 'time': '5h ago'},
-    {'type': 'cert', 'text': 'Certificate issued for Foundations course', 'time': 'Yesterday'},
-  ];
+  final List<Map<String, dynamic>> _activities = [];
 
   @override
   void initState() {
@@ -80,6 +56,7 @@ class _StudentDashboardHomeScreenState extends State<StudentDashboardHomeScreen>
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final primary = isDark ? AppTheme.primaryDark : AppTheme.primaryLight;
+    final displayName = _studentName.isNotEmpty ? _studentName : 'Student';
     final hasEnrollments = _enrolledPrograms.isNotEmpty;
     final bottomPad = MediaQuery.of(context).padding.bottom;
 
@@ -102,7 +79,7 @@ class _StudentDashboardHomeScreenState extends State<StudentDashboardHomeScreen>
                     borderRadius: BorderRadius.circular(AppRadius.md),
                   ),
                   child: Center(
-                    child: Text(_studentName.substring(0, 1),
+                    child: Text(displayName.substring(0, 1),
                       style: GoogleFonts.plusJakartaSans(fontSize: 18, fontWeight: FontWeight.w700, color: Colors.white)),
                   ),
                 ),
@@ -113,7 +90,7 @@ class _StudentDashboardHomeScreenState extends State<StudentDashboardHomeScreen>
                     children: [
                       Text('Welcome back 👋', style: GoogleFonts.inter(fontSize: 12,
                         color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
-                      Text(_studentName, style: GoogleFonts.plusJakartaSans(fontSize: 17, fontWeight: FontWeight.w700, letterSpacing: -0.3,
+                      Text(displayName, style: GoogleFonts.plusJakartaSans(fontSize: 17, fontWeight: FontWeight.w700, letterSpacing: -0.3,
                         color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
                         maxLines: 1, overflow: TextOverflow.ellipsis),
                     ],
