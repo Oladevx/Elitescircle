@@ -66,7 +66,7 @@ async function bootstrap() {
     SwaggerModule.setup('api/docs', app, document);
   }
 
-  await app.listen(port);
+  await app.listen(port, '0.0.0.0');
   console.log(`🚀 ElitesCircle API running on port ${port} [${nodeEnv}]`);
 }
 
