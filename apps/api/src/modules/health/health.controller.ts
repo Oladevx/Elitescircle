@@ -13,4 +13,10 @@ export class HealthController {
       service: 'elitescircle-api',
     };
   }
+
+  @Get('liveness')
+  @ApiOperation({ summary: 'Liveness probe (Render health check path)' })
+  liveness(): { status: string; timestamp: string; service: string } {
+    return this.check();
+  }
 }
