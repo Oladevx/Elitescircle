@@ -52,7 +52,9 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
         ECSnackbar.show(
           context,
           message: next.message,
-          type: ECSnackbarType.error,
+          type: next.message.startsWith('Account created')
+              ? ECSnackbarType.success
+              : ECSnackbarType.error,
         );
       }
     });
