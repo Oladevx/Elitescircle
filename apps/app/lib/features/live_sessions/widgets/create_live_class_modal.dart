@@ -117,8 +117,8 @@ class _CreateLiveClassModalState extends State<CreateLiveClassModal> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Create Live Class', style: GoogleFonts.plusJakartaSans(fontSize: 18, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
-                        Text('Choose Jitsi, Google Meet, or Zoom', style: GoogleFonts.inter(fontSize: 12, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                        Text('Create Live Class', style: GoogleFonts.fraunces(fontSize: 18, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                        Text('Choose Jitsi, Google Meet, or Zoom', style: GoogleFonts.manrope(fontSize: 12, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                       ],
                     ),
                   ),
@@ -139,7 +139,7 @@ class _CreateLiveClassModalState extends State<CreateLiveClassModal> {
               const SizedBox(height: 14),
 
               // Video Platform Provider Selector
-              Text('Video Call Provider', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+              Text('Video Call Provider', style: GoogleFonts.manrope(fontSize: 13, fontWeight: FontWeight.w600, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
               const SizedBox(height: 6),
               SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
@@ -149,7 +149,7 @@ class _CreateLiveClassModalState extends State<CreateLiveClassModal> {
                     return Padding(
                       padding: const EdgeInsets.only(right: 8),
                       child: ChoiceChip(
-                        label: Text(p, style: GoogleFonts.inter(fontSize: 11, fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500)),
+                        label: Text(p, style: GoogleFonts.manrope(fontSize: 11, fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500)),
                         selected: isSelected,
                         selectedColor: primary,
                         labelStyle: TextStyle(color: isSelected ? Colors.white : (isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
@@ -183,7 +183,7 @@ class _CreateLiveClassModalState extends State<CreateLiveClassModal> {
               const SizedBox(height: 14),
 
               // Cohort Selector
-              Text('Target Cohort', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+              Text('Target Cohort', style: GoogleFonts.manrope(fontSize: 13, fontWeight: FontWeight.w600, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
               const SizedBox(height: 6),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -197,7 +197,7 @@ class _CreateLiveClassModalState extends State<CreateLiveClassModal> {
                     value: _selectedCohort,
                     isExpanded: true,
                     dropdownColor: isDark ? const Color(0xFF1A1430) : Colors.white,
-                    style: GoogleFonts.inter(fontSize: 13, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
+                    style: GoogleFonts.manrope(fontSize: 13, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
                     items: _availableCohorts.map((c) => DropdownMenuItem(value: c, child: Text(c))).toList(),
                     onChanged: (val) {
                       if (val != null) setState(() => _selectedCohort = val);
@@ -223,8 +223,8 @@ class _CreateLiveClassModalState extends State<CreateLiveClassModal> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('Instant Launch Mode', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
-                          Text('Notify cohort members immediately', style: GoogleFonts.inter(fontSize: 11, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                          Text('Instant Launch Mode', style: GoogleFonts.manrope(fontSize: 13, fontWeight: FontWeight.w600, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                          Text('Notify cohort members immediately', style: GoogleFonts.manrope(fontSize: 11, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                         ],
                       ),
                     ),

@@ -72,7 +72,7 @@ class _PublicMentorsScreenState extends State<PublicMentorsScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Christian Mentors & Faculty', style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700, fontSize: 16)),
+        title: Text('Christian Mentors & Faculty', style: GoogleFonts.fraunces(fontWeight: FontWeight.w700, fontSize: 16)),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
@@ -82,9 +82,9 @@ class _PublicMentorsScreenState extends State<PublicMentorsScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Walk with Verified Christian Mentors', style: GoogleFonts.plusJakartaSans(fontSize: isDesktop ? 32 : 22, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                Text('Walk with Verified Christian Mentors', style: GoogleFonts.fraunces(fontSize: isDesktop ? 32 : 22, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                 const SizedBox(height: 6),
-                Text('Every mentor is a proven leader committed to walking with you in wisdom, integrity, and faith.', style: GoogleFonts.inter(fontSize: 13, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                Text('Every mentor is a proven leader committed to walking with you in wisdom, integrity, and faith.', style: GoogleFonts.manrope(fontSize: 13, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                 const SizedBox(height: 24),
 
                 // Category Filter Pills
@@ -96,7 +96,7 @@ class _PublicMentorsScreenState extends State<PublicMentorsScreen> {
                       return Padding(
                         padding: const EdgeInsets.only(right: 8),
                         child: ChoiceChip(
-                          label: Text(c, style: GoogleFonts.inter(fontSize: 12, fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500)),
+                          label: Text(c, style: GoogleFonts.manrope(fontSize: 12, fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500)),
                           selected: isSelected,
                           selectedColor: primary,
                           labelStyle: TextStyle(color: isSelected ? Colors.white : (isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
@@ -151,7 +151,7 @@ class _MentorDetailCard extends StatelessWidget {
               CircleAvatar(
                 radius: 22,
                 backgroundColor: primary.withValues(alpha: 0.2),
-                child: Text(m['initial'] as String, style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700, fontSize: 16, color: primary)),
+                child: Text(m['initial'] as String, style: GoogleFonts.fraunces(fontWeight: FontWeight.w700, fontSize: 16, color: primary)),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -160,21 +160,21 @@ class _MentorDetailCard extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Expanded(child: Text(m['name'] as String, style: GoogleFonts.plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight), maxLines: 1, overflow: TextOverflow.ellipsis)),
+                        Expanded(child: Text(m['name'] as String, style: GoogleFonts.fraunces(fontSize: 15, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight), maxLines: 1, overflow: TextOverflow.ellipsis)),
                         const Icon(Icons.verified_rounded, size: 16, color: Color(0xFF34D399)),
                       ],
                     ),
-                    Text(m['role'] as String, style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w600, color: primary), maxLines: 1, overflow: TextOverflow.ellipsis),
+                    Text(m['role'] as String, style: GoogleFonts.manrope(fontSize: 11, fontWeight: FontWeight.w600, color: primary), maxLines: 1, overflow: TextOverflow.ellipsis),
                   ],
                 ),
               ),
             ],
           ),
-          Text(m['domain'] as String, style: GoogleFonts.inter(fontSize: 12, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight), maxLines: 2, overflow: TextOverflow.ellipsis),
+          Text(m['domain'] as String, style: GoogleFonts.manrope(fontSize: 12, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight), maxLines: 2, overflow: TextOverflow.ellipsis),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(m['cohorts'] as String, style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w600, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+              Text(m['cohorts'] as String, style: GoogleFonts.manrope(fontSize: 11, fontWeight: FontWeight.w600, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
               ECButton(
                 label: 'Get Mentorship',
                 size: ECButtonSize.small,

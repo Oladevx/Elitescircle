@@ -55,7 +55,7 @@ class _AiStudyCompanionScreenState extends ConsumerState<AiStudyCompanionScreen>
               child: const Icon(Icons.auto_awesome_rounded, color: Colors.white, size: 15),
             ),
             const SizedBox(width: 10),
-            Text('AI Study Companion', style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700, fontSize: 16)),
+            Text('AI Study Companion', style: GoogleFonts.fraunces(fontWeight: FontWeight.w700, fontSize: 16)),
           ],
         ),
         bottom: TabBar(
@@ -63,7 +63,7 @@ class _AiStudyCompanionScreenState extends ConsumerState<AiStudyCompanionScreen>
           indicatorColor: primary,
           labelColor: primary,
           unselectedLabelColor: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight,
-          labelStyle: GoogleFonts.inter(fontWeight: FontWeight.w600, fontSize: 12),
+          labelStyle: GoogleFonts.manrope(fontWeight: FontWeight.w600, fontSize: 12),
           tabs: const [
             Tab(text: 'Summary', icon: Icon(Icons.summarize_rounded, size: 18)),
             Tab(text: 'Flashcards', icon: Icon(Icons.style_rounded, size: 18)),
@@ -87,7 +87,7 @@ class _AiStudyCompanionScreenState extends ConsumerState<AiStudyCompanionScreen>
                         Icon(Icons.bolt_rounded, color: AppTheme.secondaryDark, size: 22),
                         const SizedBox(width: 8),
                         Text('Pre-Generated Key Takeaways',
-                          style: GoogleFonts.plusJakartaSans(fontSize: 18, fontWeight: FontWeight.w800,
+                          style: GoogleFonts.fraunces(fontSize: 18, fontWeight: FontWeight.w800,
                             color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                       ],
                     ),
@@ -104,7 +104,7 @@ class _AiStudyCompanionScreenState extends ConsumerState<AiStudyCompanionScreen>
                           const Icon(Icons.cached_rounded, size: 12, color: Color(0xFF34D399)),
                           const SizedBox(width: 4),
                           Text('Cached at Publish Time (Zero Latency)',
-                            style: GoogleFonts.inter(fontSize: 10, color: const Color(0xFF34D399), fontWeight: FontWeight.w600)),
+                            style: GoogleFonts.manrope(fontSize: 10, color: const Color(0xFF34D399), fontWeight: FontWeight.w600)),
                         ],
                       ),
                     ),
@@ -118,7 +118,7 @@ class _AiStudyCompanionScreenState extends ConsumerState<AiStudyCompanionScreen>
                       ),
                       child: SelectableText(
                         materials.summaryText,
-                        style: GoogleFonts.inter(height: 1.6, fontSize: 14,
+                        style: GoogleFonts.manrope(height: 1.6, fontSize: 14,
                           color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
                       ),
                     ),
@@ -133,11 +133,11 @@ class _AiStudyCompanionScreenState extends ConsumerState<AiStudyCompanionScreen>
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text('Interactive Concept Cards (${materials.flashcards.length})',
-                      style: GoogleFonts.plusJakartaSans(fontSize: 18, fontWeight: FontWeight.w800,
+                      style: GoogleFonts.fraunces(fontSize: 18, fontWeight: FontWeight.w800,
                         color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                     const SizedBox(height: 4),
                     Text('Tap any card to flip between Question and Answer.',
-                      style: GoogleFonts.inter(fontSize: 12, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                      style: GoogleFonts.manrope(fontSize: 12, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                     const SizedBox(height: 16),
 
                     ListView.separated(
@@ -169,7 +169,7 @@ class _AiStudyCompanionScreenState extends ConsumerState<AiStudyCompanionScreen>
                                   children: [
                                     Text(
                                       isFlipped ? '💡 ANSWER' : '❓ QUESTION #${index + 1}',
-                                      style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700,
+                                      style: GoogleFonts.manrope(fontSize: 10, fontWeight: FontWeight.w700,
                                         color: isFlipped ? primary : (isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight), letterSpacing: 0.8),
                                     ),
                                     Icon(Icons.flip_rounded, size: 16, color: isFlipped ? primary : (isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
@@ -178,7 +178,7 @@ class _AiStudyCompanionScreenState extends ConsumerState<AiStudyCompanionScreen>
                                 const SizedBox(height: 10),
                                 Text(
                                   isFlipped ? fc.back : fc.front,
-                                  style: GoogleFonts.plusJakartaSans(fontSize: 15, fontWeight: isFlipped ? FontWeight.w500 : FontWeight.w700,
+                                  style: GoogleFonts.fraunces(fontSize: 15, fontWeight: isFlipped ? FontWeight.w500 : FontWeight.w700,
                                     color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
                                 ),
                               ],
@@ -198,11 +198,11 @@ class _AiStudyCompanionScreenState extends ConsumerState<AiStudyCompanionScreen>
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text('Knowledge Verification Quiz',
-                      style: GoogleFonts.plusJakartaSans(fontSize: 18, fontWeight: FontWeight.w800,
+                      style: GoogleFonts.fraunces(fontSize: 18, fontWeight: FontWeight.w800,
                         color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                     const SizedBox(height: 4),
                     Text('Test your mastery of lesson concepts with instant feedback.',
-                      style: GoogleFonts.inter(fontSize: 12, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                      style: GoogleFonts.manrope(fontSize: 12, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                     const SizedBox(height: 16),
 
                     ListView.separated(
@@ -225,7 +225,7 @@ class _AiStudyCompanionScreenState extends ConsumerState<AiStudyCompanionScreen>
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text('Q${index + 1}: ${qq.question}',
-                                style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700, fontSize: 14,
+                                style: GoogleFonts.fraunces(fontWeight: FontWeight.w700, fontSize: 14,
                                   color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                               const SizedBox(height: 12),
 
@@ -255,7 +255,7 @@ class _AiStudyCompanionScreenState extends ConsumerState<AiStudyCompanionScreen>
                                     ),
                                     child: Row(
                                       children: [
-                                        Expanded(child: Text(optionText, style: GoogleFonts.inter(fontSize: 13,
+                                        Expanded(child: Text(optionText, style: GoogleFonts.manrope(fontSize: 13,
                                           color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight))),
                                         if (selectedIndex != null && isCorrect)
                                           const Icon(Icons.check_circle_rounded, color: Color(0xFF34D399), size: 18),

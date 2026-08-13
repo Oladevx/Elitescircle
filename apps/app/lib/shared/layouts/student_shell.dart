@@ -264,7 +264,7 @@ class _NavItem extends StatelessWidget {
             const SizedBox(height: 2),
             AnimatedDefaultTextStyle(
               duration: const Duration(milliseconds: 200),
-              style: GoogleFonts.inter(
+              style: GoogleFonts.manrope(
                 fontSize: 10,
                 fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
                 color: fgColor,
@@ -335,7 +335,7 @@ class _ECAppBar extends StatelessWidget implements PreferredSizeWidget {
                   'ElitesCircle',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.plusJakartaSans(
+                  style: GoogleFonts.fraunces(
                     fontSize: 17,
                     fontWeight: FontWeight.w700,
                     letterSpacing: -0.3,
@@ -420,7 +420,7 @@ class _ECDrawer extends StatelessWidget {
                   ),
                   child: Center(
                     child: Text(initial,
-                        style: GoogleFonts.plusJakartaSans(
+                        style: GoogleFonts.fraunces(
                             fontSize: 18,
                             fontWeight: FontWeight.w700,
                             color: Colors.white)),
@@ -432,14 +432,14 @@ class _ECDrawer extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text('ElitesCircle',
-                          style: GoogleFonts.plusJakartaSans(
+                          style: GoogleFonts.fraunces(
                               fontSize: 15,
                               fontWeight: FontWeight.w700,
                               color: Colors.white)),
                       const SizedBox(height: 2),
                       Text(email,
                           overflow: TextOverflow.ellipsis,
-                          style: GoogleFonts.inter(
+                          style: GoogleFonts.manrope(
                               fontSize: 12,
                               color: Colors.white.withValues(alpha: 0.75))),
                     ],
@@ -484,7 +484,7 @@ class _ECDrawer extends StatelessWidget {
                     ),
                     title: Text(
                       item.$2,
-                      style: GoogleFonts.inter(
+                      style: GoogleFonts.manrope(
                         fontSize: 13.5,
                         fontWeight:
                             isSelected ? FontWeight.w600 : FontWeight.w400,
@@ -526,7 +526,7 @@ class _ECDrawer extends StatelessWidget {
                   ),
                   child: Center(
                     child: Text(initial,
-                        style: GoogleFonts.inter(
+                        style: GoogleFonts.manrope(
                             fontSize: 13,
                             fontWeight: FontWeight.w700,
                             color: Colors.white)),
@@ -536,7 +536,7 @@ class _ECDrawer extends StatelessWidget {
                 Expanded(
                   child: Text(email,
                       overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.inter(
+                      style: GoogleFonts.manrope(
                           fontSize: 12,
                           fontWeight: FontWeight.w500,
                           color: isDark
@@ -622,7 +622,7 @@ class _DesktopShell extends StatelessWidget {
                       const SizedBox(width: 8),
                       Text(
                         'ElitesCircle',
-                        style: GoogleFonts.plusJakartaSans(
+                        style: GoogleFonts.fraunces(
                           fontSize: 15,
                           fontWeight: FontWeight.w700,
                           letterSpacing: -0.3,
@@ -640,7 +640,7 @@ class _DesktopShell extends StatelessWidget {
                           borderRadius: BorderRadius.circular(AppRadius.full),
                         ),
                         child: Text(roleLabel,
-                            style: GoogleFonts.inter(
+                            style: GoogleFonts.manrope(
                                 fontSize: 9,
                                 fontWeight: FontWeight.w600,
                                 color: Colors.white,
@@ -675,7 +675,7 @@ class _DesktopShell extends StatelessWidget {
                           const SizedBox(width: 6),
                           Expanded(
                             child: Text('Quick search...',
-                                style: GoogleFonts.inter(
+                                style: GoogleFonts.manrope(
                                     fontSize: 12,
                                     color: isDark
                                         ? AppTheme.onSurfaceDark.withValues(alpha: 0.5)
@@ -739,7 +739,7 @@ class _DesktopShell extends StatelessWidget {
                           ),
                           title: Text(
                             item.$2,
-                            style: GoogleFonts.inter(
+                            style: GoogleFonts.manrope(
                               fontSize: 13,
                               fontWeight: isSelected
                                   ? FontWeight.w600
@@ -779,7 +779,7 @@ class _DesktopShell extends StatelessWidget {
                         ),
                         child: Center(
                           child: Text(initial,
-                              style: GoogleFonts.inter(
+                              style: GoogleFonts.manrope(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w700,
                                   color: Colors.white)),
@@ -789,7 +789,7 @@ class _DesktopShell extends StatelessWidget {
                       Expanded(
                         child: Text(email,
                             overflow: TextOverflow.ellipsis,
-                            style: GoogleFonts.inter(
+                            style: GoogleFonts.manrope(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w500,
                                 color: isDark

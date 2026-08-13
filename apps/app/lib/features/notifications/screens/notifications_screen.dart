@@ -5,7 +5,8 @@ import 'package:elites_circle_app/features/notifications/models/app_notification
 import 'package:elites_circle_app/features/notifications/repositories/notifications_repository.dart';
 import 'package:elites_circle_app/shared/widgets/ec_snackbar.dart';
 
-final userNotificationsProvider = FutureProvider<List<AppNotification>>((ref) async {
+final userNotificationsProvider =
+    FutureProvider<List<AppNotification>>((ref) async {
   final repo = NotificationsRepository();
   return repo.fetchNotifications();
 });
@@ -14,7 +15,8 @@ class NotificationsScreen extends ConsumerStatefulWidget {
   const NotificationsScreen({super.key});
 
   @override
-  ConsumerState<NotificationsScreen> createState() => _NotificationsScreenState();
+  ConsumerState<NotificationsScreen> createState() =>
+      _NotificationsScreenState();
 }
 
 class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
@@ -61,13 +63,16 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
           children: [
             Row(
               children: [
-                const Icon(Icons.notifications_active_rounded, size: 28, color: Colors.purple),
+                const Icon(Icons.notifications_active_rounded,
+                    size: 28, color: Colors.purple),
                 const SizedBox(width: AppSpacing.sm),
-                Text(
-                  'Multi-Channel Notifications',
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                Expanded(
+                  child: Text(
+                    'Multi-Channel Notifications',
+                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                  ),
                 ),
               ],
             ),
@@ -75,11 +80,13 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
             Text(
               'Consumes domain events emitted across Loops 6–33. Routed via In-App, FCM Push, and Email channels.',
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
+                    color: Theme.of(context)
+                        .colorScheme
+                        .onSurface
+                        .withValues(alpha: 0.7),
                   ),
             ),
             const SizedBox(height: AppSpacing.lg),
-
             notificationsAsync.when(
               data: (notifications) {
                 if (notifications.isEmpty) {
@@ -93,7 +100,8 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   itemCount: notifications.length,
-                  separatorBuilder: (context, index) => const SizedBox(height: AppSpacing.md),
+                  separatorBuilder: (context, index) =>
+                      const SizedBox(height: AppSpacing.md),
                   itemBuilder: (context, index) {
                     final n = notifications[index];
                     return Card(
@@ -102,23 +110,34 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                         borderRadius: BorderRadius.circular(AppRadius.md),
                         side: BorderSide(
                           color: n.isRead
-                              ? Theme.of(context).colorScheme.outlineVariant.withValues(alpha: 0.3)
-                              : Theme.of(context).colorScheme.primary.withValues(alpha: 0.5),
+                              ? Theme.of(context)
+                                  .colorScheme
+                                  .outlineVariant
+                                  .withValues(alpha: 0.3)
+                              : Theme.of(context)
+                                  .colorScheme
+                                  .primary
+                                  .withValues(alpha: 0.5),
                           width: n.isRead ? 1 : 1.5,
                         ),
                       ),
                       child: ListTile(
                         leading: CircleAvatar(
-                          backgroundColor: n.isRead ? Colors.grey.shade200 : Colors.purple.shade100,
+                          backgroundColor: n.isRead
+                              ? Colors.grey.shade200
+                              : Colors.purple.shade100,
                           child: Icon(
-                            n.isRead ? Icons.notifications_none_rounded : Icons.notifications_active_rounded,
+                            n.isRead
+                                ? Icons.notifications_none_rounded
+                                : Icons.notifications_active_rounded,
                             color: n.isRead ? Colors.grey : Colors.purple,
                           ),
                         ),
                         title: Text(
                           n.title,
                           style: TextStyle(
-                            fontWeight: n.isRead ? FontWeight.normal : FontWeight.bold,
+                            fontWeight:
+                                n.isRead ? FontWeight.normal : FontWeight.bold,
                           ),
                         ),
                         subtitle: Column(
@@ -131,15 +150,20 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                               spacing: 6,
                               children: n.channels.map((ch) {
                                 return Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 6, vertical: 2),
                                   decoration: BoxDecoration(
                                     color: Colors.purple.shade50,
                                     borderRadius: BorderRadius.circular(4),
-                                    border: Border.all(color: Colors.purple.shade200),
+                                    border: Border.all(
+                                        color: Colors.purple.shade200),
                                   ),
                                   child: Text(
                                     ch.toUpperCase(),
-                                    style: const TextStyle(fontSize: 9, color: Colors.purple, fontWeight: FontWeight.bold),
+                                    style: const TextStyle(
+                                        fontSize: 9,
+                                        color: Colors.purple,
+                                        fontWeight: FontWeight.bold),
                                   ),
                                 );
                               }).toList(),
@@ -149,7 +173,9 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                         trailing: n.isRead
                             ? null
                             : IconButton(
-                                icon: const Icon(Icons.check_circle_outline_rounded, color: Colors.purple),
+                                icon: const Icon(
+                                    Icons.check_circle_outline_rounded,
+                                    color: Colors.purple),
                                 tooltip: 'Mark as read',
                                 onPressed: () => _markAsRead(n),
                               ),

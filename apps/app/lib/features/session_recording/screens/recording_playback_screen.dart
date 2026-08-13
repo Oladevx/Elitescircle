@@ -7,7 +7,8 @@ import 'package:elites_circle_app/features/session_recording/repositories/sessio
 import 'package:elites_circle_app/shared/widgets/ec_button.dart';
 import 'package:elites_circle_app/shared/widgets/ec_snackbar.dart';
 
-final sessionRecordingsListProvider = FutureProvider<List<LiveSession>>((ref) async {
+final sessionRecordingsListProvider =
+    FutureProvider<List<LiveSession>>((ref) async {
   final repo = LiveSessionsRepository();
   return repo.fetchLiveSessions();
 });
@@ -16,10 +17,12 @@ class RecordingPlaybackScreen extends ConsumerStatefulWidget {
   const RecordingPlaybackScreen({super.key});
 
   @override
-  ConsumerState<RecordingPlaybackScreen> createState() => _RecordingPlaybackScreenState();
+  ConsumerState<RecordingPlaybackScreen> createState() =>
+      _RecordingPlaybackScreenState();
 }
 
-class _RecordingPlaybackScreenState extends ConsumerState<RecordingPlaybackScreen> {
+class _RecordingPlaybackScreenState
+    extends ConsumerState<RecordingPlaybackScreen> {
   String? _activeSignedUrl;
   bool _isLoadingSignedUrl = false;
 
@@ -34,14 +37,16 @@ class _RecordingPlaybackScreenState extends ConsumerState<RecordingPlaybackScree
       if (mounted) {
         ECSnackbar.show(
           context,
-          message: '🔒 Enrollment verified! Signed R2 URL generated (expires in 15 minutes).',
+          message:
+              '🔒 Enrollment verified! Signed R2 URL generated (expires in 15 minutes).',
         );
       }
     } catch (e) {
       if (mounted) {
         ECSnackbar.show(
           context,
-          message: 'Access denied: You must be actively enrolled to stream session recordings.',
+          message:
+              'Access denied: You must be actively enrolled to stream session recordings.',
           type: ECSnackbarType.error,
         );
       }
@@ -60,7 +65,8 @@ class _RecordingPlaybackScreenState extends ConsumerState<RecordingPlaybackScree
     if (mounted) {
       ECSnackbar.show(
         context,
-        message: '⚠️ RECORDING FAILED ALERT: Mentor host notified via in-app alert & email.',
+        message:
+            '⚠️ RECORDING FAILED ALERT: Mentor host notified via in-app alert & email.',
         type: ECSnackbarType.error,
       );
     }
@@ -87,13 +93,16 @@ class _RecordingPlaybackScreenState extends ConsumerState<RecordingPlaybackScree
           children: [
             Row(
               children: [
-                const Icon(Icons.video_library_rounded, size: 28, color: Colors.purple),
+                const Icon(Icons.video_library_rounded,
+                    size: 28, color: Colors.purple),
                 const SizedBox(width: AppSpacing.sm),
-                Text(
-                  'Opt-In Session Recording Vault',
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                Expanded(
+                  child: Text(
+                    'Opt-In Session Recording Vault',
+                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                  ),
                 ),
               ],
             ),
@@ -101,7 +110,10 @@ class _RecordingPlaybackScreenState extends ConsumerState<RecordingPlaybackScree
             Text(
               'Enrollment-scoped video playback with 15-minute signed R2 URLs (Loop 19 pattern). Mid-session failure alerts protect against lost stream data.',
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
+                    color: Theme.of(context)
+                        .colorScheme
+                        .onSurface
+                        .withValues(alpha: 0.7),
                   ),
             ),
             const SizedBox(height: AppSpacing.lg),
@@ -117,16 +129,21 @@ class _RecordingPlaybackScreenState extends ConsumerState<RecordingPlaybackScree
                 ),
                 child: Column(
                   children: [
-                    const Icon(Icons.play_circle_fill_rounded, size: 64, color: Colors.purple),
+                    const Icon(Icons.play_circle_fill_rounded,
+                        size: 64, color: Colors.purple),
                     const SizedBox(height: AppSpacing.md),
                     const Text(
                       'Streaming DRM Protected Session Recording',
-                      style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
+                      style: TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16),
                     ),
                     const SizedBox(height: AppSpacing.xs),
                     Text(
                       _activeSignedUrl!,
-                      style: const TextStyle(color: Colors.white60, fontSize: 10),
+                      style:
+                          const TextStyle(color: Colors.white60, fontSize: 10),
                       textAlign: TextAlign.center,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
@@ -134,8 +151,10 @@ class _RecordingPlaybackScreenState extends ConsumerState<RecordingPlaybackScree
                     const SizedBox(height: AppSpacing.md),
                     OutlinedButton.icon(
                       onPressed: () => setState(() => _activeSignedUrl = null),
-                      icon: const Icon(Icons.close_rounded, color: Colors.white),
-                      label: const Text('Close Stream', style: TextStyle(color: Colors.white)),
+                      icon:
+                          const Icon(Icons.close_rounded, color: Colors.white),
+                      label: const Text('Close Stream',
+                          style: TextStyle(color: Colors.white)),
                     ),
                   ],
                 ),
@@ -149,7 +168,8 @@ class _RecordingPlaybackScreenState extends ConsumerState<RecordingPlaybackScree
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   itemCount: sessions.length,
-                  separatorBuilder: (context, index) => const SizedBox(height: AppSpacing.md),
+                  separatorBuilder: (context, index) =>
+                      const SizedBox(height: AppSpacing.md),
                   itemBuilder: (context, index) {
                     final s = sessions[index];
                     return Card(
@@ -157,7 +177,10 @@ class _RecordingPlaybackScreenState extends ConsumerState<RecordingPlaybackScree
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(AppRadius.md),
                         side: BorderSide(
-                          color: Theme.of(context).colorScheme.outlineVariant.withValues(alpha: 0.5),
+                          color: Theme.of(context)
+                              .colorScheme
+                              .outlineVariant
+                              .withValues(alpha: 0.5),
                         ),
                       ),
                       child: Padding(
@@ -167,18 +190,23 @@ class _RecordingPlaybackScreenState extends ConsumerState<RecordingPlaybackScree
                           children: [
                             Row(
                               children: [
-                                const Icon(Icons.movie_rounded, size: 20, color: Colors.purple),
+                                const Icon(Icons.movie_rounded,
+                                    size: 20, color: Colors.purple),
                                 const SizedBox(width: AppSpacing.sm),
                                 Expanded(
                                   child: Text(
                                     s.title,
-                                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .titleSmall
+                                        ?.copyWith(
                                           fontWeight: FontWeight.bold,
                                         ),
                                   ),
                                 ),
                                 Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 8, vertical: 4),
                                   decoration: BoxDecoration(
                                     color: Colors.green.shade100,
                                     borderRadius: BorderRadius.circular(6),
@@ -195,9 +223,9 @@ class _RecordingPlaybackScreenState extends ConsumerState<RecordingPlaybackScree
                               ],
                             ),
                             const SizedBox(height: AppSpacing.sm),
-                            const Text('Duration: 58 mins • Cloudflare R2 Storage (Encryption at Rest)'),
+                            const Text(
+                                'Duration: 58 mins • Cloudflare R2 Storage (Encryption at Rest)'),
                             const SizedBox(height: AppSpacing.md),
-
                             Row(
                               children: [
                                 Expanded(
@@ -210,8 +238,11 @@ class _RecordingPlaybackScreenState extends ConsumerState<RecordingPlaybackScree
                                 const SizedBox(width: AppSpacing.sm),
                                 TextButton.icon(
                                   onPressed: () => _simulateRecordingFailure(s),
-                                  icon: const Icon(Icons.error_outline_rounded, size: 16, color: Colors.red),
-                                  label: const Text('Simulate Failure', style: TextStyle(color: Colors.red, fontSize: 12)),
+                                  icon: const Icon(Icons.error_outline_rounded,
+                                      size: 16, color: Colors.red),
+                                  label: const Text('Simulate Failure',
+                                      style: TextStyle(
+                                          color: Colors.red, fontSize: 12)),
                                 ),
                               ],
                             ),

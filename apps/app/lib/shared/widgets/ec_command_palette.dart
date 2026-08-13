@@ -197,14 +197,14 @@ class _ECCommandPaletteState extends State<ECCommandPalette> {
                     controller: _searchController,
                     focusNode: _focusNode,
                     autofocus: true,
-                    style: GoogleFonts.inter(
+                    style: GoogleFonts.manrope(
                       fontSize: 16,
                       fontWeight: FontWeight.w500,
                       color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight,
                     ),
                     decoration: InputDecoration(
                       hintText: 'Type a command or search feature...',
-                      hintStyle: GoogleFonts.inter(
+                      hintStyle: GoogleFonts.manrope(
                         fontSize: 16,
                         color: isDark ? const Color(0xFF64748B) : const Color(0xFF94A3B8),
                       ),
@@ -244,7 +244,7 @@ class _ECCommandPaletteState extends State<ECCommandPalette> {
                     child: Center(
                       child: Text(
                         'No commands matching "${_searchController.text}"',
-                        style: GoogleFonts.inter(
+                        style: GoogleFonts.manrope(
                           color: isDark ? const Color(0xFF64748B) : const Color(0xFF94A3B8),
                         ),
                       ),
@@ -289,7 +289,7 @@ class _ECCommandPaletteState extends State<ECCommandPalette> {
                                   children: [
                                     Text(
                                       item.title,
-                                      style: GoogleFonts.inter(
+                                      style: GoogleFonts.manrope(
                                         fontSize: 14,
                                         fontWeight: FontWeight.w600,
                                         color: isDark
@@ -299,7 +299,7 @@ class _ECCommandPaletteState extends State<ECCommandPalette> {
                                     ),
                                     Text(
                                       item.subtitle,
-                                      style: GoogleFonts.inter(
+                                      style: GoogleFonts.manrope(
                                         fontSize: 12,
                                         color: isDark
                                             ? const Color(0xFF64748B)
@@ -341,7 +341,7 @@ class _ECCommandPaletteState extends State<ECCommandPalette> {
               children: [
                 Text(
                   'ElitesCircle Quick Command Engine',
-                  style: GoogleFonts.inter(
+                  style: GoogleFonts.manrope(
                     fontSize: 11,
                     color: isDark ? const Color(0xFF475569) : const Color(0xFF94A3B8),
                   ),
@@ -349,7 +349,7 @@ class _ECCommandPaletteState extends State<ECCommandPalette> {
                 const Spacer(),
                 Text(
                   'Use ↑ ↓ to navigate, ↵ to select',
-                  style: GoogleFonts.inter(
+                  style: GoogleFonts.manrope(
                     fontSize: 11,
                     color: isDark ? const Color(0xFF475569) : const Color(0xFF94A3B8),
                   ),

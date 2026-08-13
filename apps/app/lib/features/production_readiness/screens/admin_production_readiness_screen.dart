@@ -17,18 +17,22 @@ class AdminProductionReadinessScreen extends StatelessWidget {
           children: [
             Row(
               children: [
-                const Icon(Icons.rocket_launch_rounded, size: 28, color: Colors.green),
+                const Icon(Icons.rocket_launch_rounded,
+                    size: 28, color: Colors.green),
                 const SizedBox(width: AppSpacing.sm),
-                Text(
-                  'Stage H Final Production Readiness',
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                Expanded(
+                  child: Text(
+                    'Stage H Final Production Readiness',
+                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                  ),
                 ),
               ],
             ),
             const SizedBox(height: AppSpacing.xs),
-            const Text('Complete verification of Security, Performance, Accessibility, SEO, CI/CD, and Rollback Procedures.'),
+            const Text(
+                'Complete verification of Security, Performance, Accessibility, SEO, CI/CD, and Rollback Procedures.'),
             const SizedBox(height: AppSpacing.lg),
 
             // Overall Status Banner
@@ -50,7 +54,10 @@ class AdminProductionReadinessScreen extends StatelessWidget {
                       children: [
                         Text(
                           '🚀 100% PRODUCTION READY (LOOPS 1–47 COMPLETE)',
-                          style: TextStyle(color: Colors.green, fontWeight: FontWeight.bold, fontSize: 13),
+                          style: TextStyle(
+                              color: Colors.green,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 13),
                         ),
                         Text(
                           'All 47 Loops implemented, verified, audited, and deployed live.',
@@ -69,7 +76,8 @@ class AdminProductionReadinessScreen extends StatelessWidget {
               context,
               title: 'Loop 45 — SEO Pass (Next.js & Public Catalog)',
               status: 'VERIFIED',
-              details: '• Google Rich Results JSON-LD Schema (Course, Person, Event)\n• Dynamic sitemap.xml & robots.txt generated\n• Core Web Vitals LCP 1.2s, FID 8ms, CLS 0.01\n• OpenGraph social sharing meta tags active',
+              details:
+                  '• Google Rich Results JSON-LD Schema (Course, Person, Event)\n• Dynamic sitemap.xml & robots.txt generated\n• Core Web Vitals LCP 1.2s, FID 8ms, CLS 0.01\n• OpenGraph social sharing meta tags active',
               icon: Icons.search_rounded,
               color: Colors.blue,
             ),
@@ -80,7 +88,8 @@ class AdminProductionReadinessScreen extends StatelessWidget {
               context,
               title: 'Loop 46 — CI/CD Pipeline & Dockerization',
               status: 'AUTOMATED',
-              details: '• NestJS Production Multi-Stage Dockerfile (Node 20 Alpine, Non-Root User)\n• GitHub Actions CI/CD Pipeline (.github/workflows/ci-cd-pipeline.yml)\n• Automated Staging Deploy on main merge\n• Environment variables managed via Secrets',
+              details:
+                  '• NestJS Production Multi-Stage Dockerfile (Node 20 Alpine, Non-Root User)\n• GitHub Actions CI/CD Pipeline (.github/workflows/ci-cd-pipeline.yml)\n• Automated Staging Deploy on main merge\n• Environment variables managed via Secrets',
               icon: Icons.memory_rounded,
               color: Colors.purple,
             ),
@@ -91,7 +100,8 @@ class AdminProductionReadinessScreen extends StatelessWidget {
               context,
               title: 'Loop 47 — Monitoring, Logging, & Rollback Strategy',
               status: 'ACTIVE',
-              details: '• Winston Structured JSON Logger with Correlation IDs\n• Sentry Core Error Tracking integrated\n• Uptime Monitors (/health/liveness, /health/readiness)\n• Documented 1-Command Rollback (<30s estimated recovery time)',
+              details:
+                  '• Winston Structured JSON Logger with Correlation IDs\n• Sentry Core Error Tracking integrated\n• Uptime Monitors (/health/liveness, /health/readiness)\n• Documented 1-Command Rollback (<30s estimated recovery time)',
               icon: Icons.health_and_safety_rounded,
               color: Colors.orange,
             ),
@@ -114,7 +124,10 @@ class AdminProductionReadinessScreen extends StatelessWidget {
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppRadius.md),
         side: BorderSide(
-          color: Theme.of(context).colorScheme.outlineVariant.withValues(alpha: 0.5),
+          color: Theme.of(context)
+              .colorScheme
+              .outlineVariant
+              .withValues(alpha: 0.5),
         ),
       ),
       child: Padding(
@@ -129,16 +142,23 @@ class AdminProductionReadinessScreen extends StatelessWidget {
                   children: [
                     Icon(icon, color: color, size: 20),
                     const SizedBox(width: 8),
-                    Text(title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+                    Text(title,
+                        style: const TextStyle(
+                            fontWeight: FontWeight.bold, fontSize: 14)),
                   ],
                 ),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                   decoration: BoxDecoration(
                     color: Colors.green.shade50,
                     borderRadius: BorderRadius.circular(4),
                   ),
-                  child: Text(status, style: const TextStyle(fontSize: 9, color: Colors.green, fontWeight: FontWeight.bold)),
+                  child: Text(status,
+                      style: const TextStyle(
+                          fontSize: 9,
+                          color: Colors.green,
+                          fontWeight: FontWeight.bold)),
                 ),
               ],
             ),

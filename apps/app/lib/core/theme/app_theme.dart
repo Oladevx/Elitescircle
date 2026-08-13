@@ -274,67 +274,67 @@ abstract class AppTheme {
 
     final textTheme = TextTheme(
       // Display
-      displayLarge: GoogleFonts.plusJakartaSans(
+      displayLarge: GoogleFonts.fraunces(
         fontSize: 48, fontWeight: FontWeight.w800, letterSpacing: -1.5, height: 1.08,
         color: isLight ? onBackgroundLight : onBackgroundDark,
       ),
-      displayMedium: GoogleFonts.plusJakartaSans(
+      displayMedium: GoogleFonts.fraunces(
         fontSize: 36, fontWeight: FontWeight.w700, letterSpacing: -1.0, height: 1.1,
         color: isLight ? onBackgroundLight : onBackgroundDark,
       ),
-      displaySmall: GoogleFonts.plusJakartaSans(
+      displaySmall: GoogleFonts.fraunces(
         fontSize: 28, fontWeight: FontWeight.w700, letterSpacing: -0.5, height: 1.15,
         color: isLight ? onBackgroundLight : onBackgroundDark,
       ),
       // Headline
-      headlineLarge: GoogleFonts.plusJakartaSans(
+      headlineLarge: GoogleFonts.fraunces(
         fontSize: 24, fontWeight: FontWeight.w700, letterSpacing: -0.4, height: 1.2,
         color: isLight ? onBackgroundLight : onBackgroundDark,
       ),
-      headlineMedium: GoogleFonts.plusJakartaSans(
+      headlineMedium: GoogleFonts.fraunces(
         fontSize: 20, fontWeight: FontWeight.w600, letterSpacing: -0.3, height: 1.25,
         color: isLight ? onBackgroundLight : onBackgroundDark,
       ),
-      headlineSmall: GoogleFonts.plusJakartaSans(
+      headlineSmall: GoogleFonts.fraunces(
         fontSize: 18, fontWeight: FontWeight.w600, letterSpacing: -0.2, height: 1.3,
         color: isLight ? onBackgroundLight : onBackgroundDark,
       ),
       // Title
-      titleLarge: GoogleFonts.inter(
+      titleLarge: GoogleFonts.manrope(
         fontSize: 16, fontWeight: FontWeight.w600, letterSpacing: -0.1, height: 1.4,
         color: isLight ? onBackgroundLight : onBackgroundDark,
       ),
-      titleMedium: GoogleFonts.inter(
+      titleMedium: GoogleFonts.manrope(
         fontSize: 14, fontWeight: FontWeight.w600, letterSpacing: 0, height: 1.4,
         color: isLight ? onBackgroundLight : onBackgroundDark,
       ),
-      titleSmall: GoogleFonts.inter(
+      titleSmall: GoogleFonts.manrope(
         fontSize: 12, fontWeight: FontWeight.w600, letterSpacing: 0.2, height: 1.4,
         color: isLight ? onSurfaceLight : onSurfaceDark,
       ),
       // Body
-      bodyLarge: GoogleFonts.inter(
+      bodyLarge: GoogleFonts.manrope(
         fontSize: 16, fontWeight: FontWeight.w400, height: 1.6,
         color: isLight ? onSurfaceLight : onSurfaceDark,
       ),
-      bodyMedium: GoogleFonts.inter(
+      bodyMedium: GoogleFonts.manrope(
         fontSize: 14, fontWeight: FontWeight.w400, height: 1.55,
         color: isLight ? onSurfaceLight : onSurfaceDark,
       ),
-      bodySmall: GoogleFonts.inter(
+      bodySmall: GoogleFonts.manrope(
         fontSize: 12, fontWeight: FontWeight.w400, height: 1.5,
         color: isLight ? const Color(0xFF6B5FA8) : const Color(0xFF8B7EC8),
       ),
       // Label
-      labelLarge: GoogleFonts.inter(
+      labelLarge: GoogleFonts.manrope(
         fontSize: 14, fontWeight: FontWeight.w500, letterSpacing: 0.1,
         color: isLight ? onBackgroundLight : onBackgroundDark,
       ),
-      labelMedium: GoogleFonts.inter(
+      labelMedium: GoogleFonts.manrope(
         fontSize: 12, fontWeight: FontWeight.w500, letterSpacing: 0.3,
         color: isLight ? onSurfaceLight : onSurfaceDark,
       ),
-      labelSmall: GoogleFonts.inter(
+      labelSmall: GoogleFonts.manrope(
         fontSize: 11, fontWeight: FontWeight.w500, letterSpacing: 0.4,
         color: isLight ? const Color(0xFF6B5FA8) : const Color(0xFF8B7EC8),
       ),
@@ -357,7 +357,7 @@ abstract class AppTheme {
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
-        titleTextStyle: GoogleFonts.plusJakartaSans(
+        titleTextStyle: GoogleFonts.fraunces(
           fontSize: 17,
           fontWeight: FontWeight.w600,
           letterSpacing: -0.2,
@@ -377,12 +377,12 @@ abstract class AppTheme {
             : primaryDark.withValues(alpha: 0.2),
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
-            return GoogleFonts.inter(
+            return GoogleFonts.manrope(
               fontSize: 11, fontWeight: FontWeight.w600,
               color: isLight ? primaryLight : primaryDark,
             );
           }
-          return GoogleFonts.inter(
+          return GoogleFonts.manrope(
             fontSize: 11, fontWeight: FontWeight.w400,
             color: isLight ? onSurfaceLight : onSurfaceDark,
           );
@@ -456,19 +456,19 @@ abstract class AppTheme {
             width: 1.5,
           ),
         ),
-        labelStyle: GoogleFonts.inter(
+        labelStyle: GoogleFonts.manrope(
           fontSize: 14,
           fontWeight: FontWeight.w400,
           color: isLight ? const Color(0xFF6B5FA8) : const Color(0xFF8B7EC8),
         ),
-        hintStyle: GoogleFonts.inter(
+        hintStyle: GoogleFonts.manrope(
           fontSize: 14,
           fontWeight: FontWeight.w400,
           color: isLight
               ? const Color(0xFF9D8DC8)
               : const Color(0xFF4D4580),
         ),
-        errorStyle: GoogleFonts.inter(
+        errorStyle: GoogleFonts.manrope(
           fontSize: 12,
           fontWeight: FontWeight.w400,
           color: isLight ? errorLight : errorDark,
@@ -487,7 +487,7 @@ abstract class AppTheme {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppRadius.md),
           ),
-          textStyle: GoogleFonts.inter(
+          textStyle: GoogleFonts.manrope(
             fontSize: 14,
             fontWeight: FontWeight.w600,
             letterSpacing: 0.1,
@@ -497,7 +497,7 @@ abstract class AppTheme {
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           foregroundColor: isLight ? primaryLight : primaryDark,
-          textStyle: GoogleFonts.inter(
+          textStyle: GoogleFonts.manrope(
             fontSize: 14,
             fontWeight: FontWeight.w500,
           ),
@@ -512,7 +512,7 @@ abstract class AppTheme {
         selectedColor: isLight
             ? primaryLight.withValues(alpha: 0.12)
             : primaryDark.withValues(alpha: 0.2),
-        labelStyle: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w500),
+        labelStyle: GoogleFonts.manrope(fontSize: 12, fontWeight: FontWeight.w500),
         side: BorderSide(color: isLight ? dividerLight : dividerDark),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.full)),
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: 4),
@@ -547,7 +547,7 @@ abstract class AppTheme {
       ),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: isLight ? const Color(0xFF1A0D3D) : const Color(0xFF1E1835),
-        contentTextStyle: GoogleFonts.inter(
+        contentTextStyle: GoogleFonts.manrope(
           fontSize: 14,
           fontWeight: FontWeight.w400,
           color: Colors.white,

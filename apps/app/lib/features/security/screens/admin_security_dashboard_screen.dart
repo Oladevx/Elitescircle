@@ -4,7 +4,8 @@ import 'package:elites_circle_app/core/theme/app_theme.dart';
 import 'package:elites_circle_app/features/security/models/security_health_status.dart';
 import 'package:elites_circle_app/features/security/repositories/security_repository.dart';
 
-final securityHealthProvider = FutureProvider<SecurityHealthStatus>((ref) async {
+final securityHealthProvider =
+    FutureProvider<SecurityHealthStatus>((ref) async {
   final repo = SecurityRepository();
   return repo.fetchSecurityHealth();
 });
@@ -35,18 +36,20 @@ class AdminSecurityDashboardScreen extends ConsumerWidget {
               children: [
                 const Icon(Icons.shield_rounded, size: 28, color: Colors.green),
                 const SizedBox(width: AppSpacing.sm),
-                Text(
-                  'Loop 42 Security Audit Pass',
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                Expanded(
+                  child: Text(
+                    'Loop 42 Security Audit Pass',
+                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                  ),
                 ),
               ],
             ),
             const SizedBox(height: AppSpacing.xs),
-            const Text('RBAC guard coverage, rate limiting, DTO input validation, and security incident logs.'),
+            const Text(
+                'RBAC guard coverage, rate limiting, DTO input validation, and security incident logs.'),
             const SizedBox(height: AppSpacing.lg),
-
             healthAsync.when(
               data: (health) {
                 return Column(
@@ -58,11 +61,13 @@ class AdminSecurityDashboardScreen extends ConsumerWidget {
                       decoration: BoxDecoration(
                         color: Colors.green.shade50,
                         borderRadius: BorderRadius.circular(AppRadius.sm),
-                        border: Border.all(color: Colors.green.shade300, width: 1.5),
+                        border: Border.all(
+                            color: Colors.green.shade300, width: 1.5),
                       ),
                       child: Row(
                         children: [
-                          const Icon(Icons.verified_user_rounded, color: Colors.green, size: 24),
+                          const Icon(Icons.verified_user_rounded,
+                              color: Colors.green, size: 24),
                           const SizedBox(width: AppSpacing.md),
                           Expanded(
                             child: Column(
@@ -70,11 +75,15 @@ class AdminSecurityDashboardScreen extends ConsumerWidget {
                               children: [
                                 const Text(
                                   '🟢 SYSTEM HARDENED — SECURE',
-                                  style: TextStyle(color: Colors.green, fontWeight: FontWeight.bold, fontSize: 13),
+                                  style: TextStyle(
+                                      color: Colors.green,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 13),
                                 ),
                                 Text(
                                   'Audit Timestamp: ${health.auditTimestamp.replaceAll("T", " ").substring(0, 19)}',
-                                  style: const TextStyle(fontSize: 11, color: Colors.grey),
+                                  style: const TextStyle(
+                                      fontSize: 11, color: Colors.grey),
                                 ),
                               ],
                             ),
@@ -111,7 +120,8 @@ class AdminSecurityDashboardScreen extends ConsumerWidget {
                       context,
                       title: '3. API Rate Limiting Rules',
                       status: 'ACTIVE THROTTLING',
-                      description: '• /auth: 5 req/min\n• /payments: 10 req/min\n• /ai-*: 20 req/min',
+                      description:
+                          '• /auth: 5 req/min\n• /payments: 10 req/min\n• /ai-*: 20 req/min',
                       icon: Icons.speed_rounded,
                       color: Colors.orange,
                     ),
@@ -119,7 +129,8 @@ class AdminSecurityDashboardScreen extends ConsumerWidget {
                 );
               },
               loading: () => const Center(child: CircularProgressIndicator()),
-              error: (err, stack) => Text('Error loading security status: $err'),
+              error: (err, stack) =>
+                  Text('Error loading security status: $err'),
             ),
           ],
         ),
@@ -140,7 +151,10 @@ class AdminSecurityDashboardScreen extends ConsumerWidget {
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppRadius.md),
         side: BorderSide(
-          color: Theme.of(context).colorScheme.outlineVariant.withValues(alpha: 0.5),
+          color: Theme.of(context)
+              .colorScheme
+              .outlineVariant
+              .withValues(alpha: 0.5),
         ),
       ),
       child: Padding(
@@ -155,11 +169,13 @@ class AdminSecurityDashboardScreen extends ConsumerWidget {
                 Expanded(
                   child: Text(
                     title,
-                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+                    style: const TextStyle(
+                        fontWeight: FontWeight.bold, fontSize: 15),
                   ),
                 ),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                   decoration: BoxDecoration(
                     color: Colors.green.shade50,
                     borderRadius: BorderRadius.circular(4),
@@ -167,13 +183,17 @@ class AdminSecurityDashboardScreen extends ConsumerWidget {
                   ),
                   child: Text(
                     status,
-                    style: const TextStyle(fontSize: 9, color: Colors.green, fontWeight: FontWeight.bold),
+                    style: const TextStyle(
+                        fontSize: 9,
+                        color: Colors.green,
+                        fontWeight: FontWeight.bold),
                   ),
                 ),
               ],
             ),
             const SizedBox(height: AppSpacing.md),
-            Text(description, style: const TextStyle(fontSize: 13, height: 1.4)),
+            Text(description,
+                style: const TextStyle(fontSize: 13, height: 1.4)),
           ],
         ),
       ),

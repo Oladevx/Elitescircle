@@ -48,16 +48,13 @@ class ECCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
-    final hasHeader = title != null || subtitle != null || action != null || icon != null;
+    final hasHeader =
+        title != null || subtitle != null || action != null || icon != null;
     const emeraldColor = Color(0xFF10B981);
 
-    final cardBorder = isDark
-        ? AppTheme.dividerDark
-        : AppTheme.dividerLight;
+    final cardBorder = isDark ? AppTheme.dividerDark : AppTheme.dividerLight;
 
-    final cardBg = isDark
-        ? AppTheme.surfaceVariantDark
-        : AppTheme.surfaceLight;
+    final cardBg = isDark ? AppTheme.surfaceVariantDark : AppTheme.surfaceLight;
 
     Widget bodyContent;
 
@@ -66,9 +63,19 @@ class ECCard extends StatelessWidget {
         padding: padding,
         child: Column(
           children: [
-            Container(height: 20, width: double.infinity, decoration: BoxDecoration(color: theme.colorScheme.outline.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(4))),
+            Container(
+                height: 20,
+                width: double.infinity,
+                decoration: BoxDecoration(
+                    color: theme.colorScheme.outline.withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(4))),
             const SizedBox(height: 12),
-            Container(height: 14, width: 180, decoration: BoxDecoration(color: theme.colorScheme.outline.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(4))),
+            Container(
+                height: 14,
+                width: 180,
+                decoration: BoxDecoration(
+                    color: theme.colorScheme.outline.withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(4))),
           ],
         ),
       );
@@ -79,9 +86,14 @@ class ECCard extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.inbox_rounded, size: 40, color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.4)),
+              Icon(Icons.inbox_rounded,
+                  size: 40,
+                  color: theme.colorScheme.onSurfaceVariant
+                      .withValues(alpha: 0.4)),
               const SizedBox(height: 12),
-              Text(emptyMessage, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+              Text(emptyMessage,
+                  style: theme.textTheme.bodySmall
+                      ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
               if (emptyActionLabel != null && onEmptyAction != null) ...[
                 const SizedBox(height: 16),
                 ECButton(
@@ -114,10 +126,13 @@ class ECCard extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: (iconColor ?? theme.colorScheme.primary).withValues(alpha: 0.1),
+                      color: (iconColor ?? theme.colorScheme.primary)
+                          .withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(AppRadius.sm),
                     ),
-                    child: Icon(icon, size: 18, color: iconColor ?? theme.colorScheme.primary),
+                    child: Icon(icon,
+                        size: 18,
+                        color: iconColor ?? theme.colorScheme.primary),
                   ),
                   const SizedBox(width: AppSpacing.md),
                 ],
@@ -128,28 +143,40 @@ class ECCard extends StatelessWidget {
                       if (title != null)
                         Row(
                           children: [
-                            Text(
-                              title!,
-                              style: theme.textTheme.titleMedium?.copyWith(
-                                fontWeight: FontWeight.bold,
-                                letterSpacing: -0.2,
+                            Expanded(
+                              child: Text(
+                                title!,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.titleMedium?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                  letterSpacing: -0.2,
+                                ),
                               ),
                             ),
                             if (trendLabel != null) ...[
                               const SizedBox(width: 8),
                               Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 6, vertical: 2),
                                 decoration: BoxDecoration(
-                                  color: (trendPositive ? emeraldColor : Colors.red).withValues(alpha: 0.1),
+                                  color: (trendPositive
+                                          ? emeraldColor
+                                          : Colors.red)
+                                      .withValues(alpha: 0.1),
                                   borderRadius: BorderRadius.circular(4),
                                 ),
                                 child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
                                     Icon(
-                                      trendPositive ? Icons.arrow_upward_rounded : Icons.arrow_downward_rounded,
+                                      trendPositive
+                                          ? Icons.arrow_upward_rounded
+                                          : Icons.arrow_downward_rounded,
                                       size: 12,
-                                      color: trendPositive ? emeraldColor : Colors.red,
+                                      color: trendPositive
+                                          ? emeraldColor
+                                          : Colors.red,
                                     ),
                                     const SizedBox(width: 2),
                                     Text(
@@ -157,7 +184,9 @@ class ECCard extends StatelessWidget {
                                       style: TextStyle(
                                         fontSize: 10,
                                         fontWeight: FontWeight.bold,
-                                        color: trendPositive ? emeraldColor : Colors.red,
+                                        color: trendPositive
+                                            ? emeraldColor
+                                            : Colors.red,
                                       ),
                                     ),
                                   ],

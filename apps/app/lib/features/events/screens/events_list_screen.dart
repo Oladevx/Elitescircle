@@ -48,7 +48,9 @@ class _EventsListScreenState extends ConsumerState<EventsListScreen>
 
   Future<void> _purchaseTicket(EventTier tier) async {
     if (tier.isSoldOut) {
-      ECSnackbar.show(context, message: 'This ticket tier is completely sold out.', type: ECSnackbarType.error);
+      ECSnackbar.show(context,
+          message: 'This ticket tier is completely sold out.',
+          type: ECSnackbarType.error);
       return;
     }
 
@@ -64,7 +66,8 @@ class _EventsListScreenState extends ConsumerState<EventsListScreen>
       if (mounted) {
         ECSnackbar.show(
           context,
-          message: '🎟️ Pass issued! Code: ${ticket.ticketCode}. View pass in My Tickets tab.',
+          message:
+              '🎟️ Pass issued! Code: ${ticket.ticketCode}. View pass in My Tickets tab.',
         );
       }
     } catch (e) {
@@ -91,11 +94,13 @@ class _EventsListScreenState extends ConsumerState<EventsListScreen>
       ref.invalidate(myTicketsProvider);
 
       if (mounted) {
-        ECSnackbar.show(context, message: '✅ Ticket check-in successful for $code!');
+        ECSnackbar.show(context,
+            message: '✅ Ticket check-in successful for $code!');
       }
     } catch (e) {
       if (mounted) {
-        ECSnackbar.show(context, message: 'Check-in failed: $e', type: ECSnackbarType.error);
+        ECSnackbar.show(context,
+            message: 'Check-in failed: $e', type: ECSnackbarType.error);
       }
     }
   }
@@ -131,7 +136,8 @@ class _EventsListScreenState extends ConsumerState<EventsListScreen>
       if (mounted) {
         ECSnackbar.show(
           context,
-          message: 'Event cancelled. Bulk refund initiated across all issued tickets.',
+          message:
+              'Event cancelled. Bulk refund initiated across all issued tickets.',
         );
       }
     }
@@ -142,7 +148,8 @@ class _EventsListScreenState extends ConsumerState<EventsListScreen>
     final eventsAsync = ref.watch(eventsListProvider);
     final ticketsAsync = ref.watch(myTicketsProvider);
     final authState = ref.watch(authStateNotifierProvider);
-    final isMentorOrAdmin = (authState is Authenticated) && (authState.role == 'mentor' || authState.role == 'admin');
+    final isMentorOrAdmin = (authState is Authenticated) &&
+        (authState.role == 'mentor' || authState.role == 'admin');
 
     return Scaffold(
       appBar: AppBar(
@@ -150,10 +157,15 @@ class _EventsListScreenState extends ConsumerState<EventsListScreen>
         bottom: TabBar(
           controller: _tabController,
           tabs: [
-            const Tab(text: 'Events Catalog', icon: Icon(Icons.event_seat_rounded)),
-            const Tab(text: 'My Ticket Passes', icon: Icon(Icons.confirmation_number_rounded)),
+            const Tab(
+                text: 'Events Catalog', icon: Icon(Icons.event_seat_rounded)),
+            const Tab(
+                text: 'My Ticket Passes',
+                icon: Icon(Icons.confirmation_number_rounded)),
             if (isMentorOrAdmin)
-              const Tab(text: 'Organizer Check-in', icon: Icon(Icons.qr_code_scanner_rounded)),
+              const Tab(
+                  text: 'Organizer Check-in',
+                  icon: Icon(Icons.qr_code_scanner_rounded)),
           ],
         ),
       ),
@@ -168,20 +180,24 @@ class _EventsListScreenState extends ConsumerState<EventsListScreen>
               children: [
                 Row(
                   children: [
-                    const Icon(Icons.event_note_rounded, size: 28, color: Colors.orange),
+                    const Icon(Icons.event_note_rounded,
+                        size: 28, color: Colors.orange),
                     const SizedBox(width: AppSpacing.sm),
-                    Text(
-                      'Upcoming Retreats & Summits',
-                      style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
+                    Expanded(
+                      child: Text(
+                        'Upcoming Retreats & Summits',
+                        style:
+                            Theme.of(context).textTheme.headlineSmall?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                      ),
                     ),
                   ],
                 ),
                 const SizedBox(height: AppSpacing.xs),
-                const Text('Multi-tier capacity ticketing with row-level locking concurrency protection.'),
+                const Text(
+                    'Multi-tier capacity ticketing with row-level locking concurrency protection.'),
                 const SizedBox(height: AppSpacing.lg),
-
                 eventsAsync.when(
                   data: (events) {
                     if (events.isEmpty) {
@@ -195,7 +211,8 @@ class _EventsListScreenState extends ConsumerState<EventsListScreen>
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       itemCount: events.length,
-                      separatorBuilder: (context, index) => const SizedBox(height: AppSpacing.lg),
+                      separatorBuilder: (context, index) =>
+                          const SizedBox(height: AppSpacing.lg),
                       itemBuilder: (context, index) {
                         final e = events[index];
                         return Card(
@@ -205,7 +222,10 @@ class _EventsListScreenState extends ConsumerState<EventsListScreen>
                             side: BorderSide(
                               color: e.isCancelled
                                   ? Colors.red.shade400
-                                  : Theme.of(context).colorScheme.outlineVariant.withValues(alpha: 0.5),
+                                  : Theme.of(context)
+                                      .colorScheme
+                                      .outlineVariant
+                                      .withValues(alpha: 0.5),
                             ),
                           ),
                           child: Padding(
@@ -216,25 +236,32 @@ class _EventsListScreenState extends ConsumerState<EventsListScreen>
                                 if (e.isCancelled)
                                   Container(
                                     width: double.infinity,
-                                    margin: const EdgeInsets.only(bottom: AppSpacing.md),
+                                    margin: const EdgeInsets.only(
+                                        bottom: AppSpacing.md),
                                     padding: const EdgeInsets.all(8),
                                     color: Colors.red.shade100,
                                     child: const Text(
                                       '🚫 EVENT CANCELLED — BULK REFUNDS PROCESSED',
-                                      style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold, fontSize: 11),
+                                      style: TextStyle(
+                                          color: Colors.red,
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 11),
                                     ),
                                   ),
-
                                 Text(
                                   e.title,
-                                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .titleLarge
+                                      ?.copyWith(
                                         fontWeight: FontWeight.bold,
                                       ),
                                 ),
                                 const SizedBox(height: AppSpacing.xs),
                                 Row(
                                   children: [
-                                    const Icon(Icons.location_on_rounded, size: 16, color: Colors.grey),
+                                    const Icon(Icons.location_on_rounded,
+                                        size: 16, color: Colors.grey),
                                     const SizedBox(width: 4),
                                     Text(e.location),
                                   ],
@@ -242,32 +269,42 @@ class _EventsListScreenState extends ConsumerState<EventsListScreen>
                                 const SizedBox(height: AppSpacing.xs),
                                 Text(e.description),
                                 const SizedBox(height: AppSpacing.md),
-
                                 Text(
                                   'Available Ticket Tiers',
-                                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .titleSmall
+                                      ?.copyWith(
                                         fontWeight: FontWeight.bold,
                                       ),
                                 ),
                                 const SizedBox(height: AppSpacing.sm),
-
                                 ...e.tiers.map((tier) {
                                   return Container(
-                                    margin: const EdgeInsets.only(bottom: AppSpacing.sm),
-                                    padding: const EdgeInsets.all(AppSpacing.md),
+                                    margin: const EdgeInsets.only(
+                                        bottom: AppSpacing.sm),
+                                    padding:
+                                        const EdgeInsets.all(AppSpacing.md),
                                     decoration: BoxDecoration(
-                                      color: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
-                                      borderRadius: BorderRadius.circular(AppRadius.sm),
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .surfaceContainerHighest
+                                          .withValues(alpha: 0.3),
+                                      borderRadius:
+                                          BorderRadius.circular(AppRadius.sm),
                                     ),
                                     child: Row(
                                       children: [
                                         Expanded(
                                           child: Column(
-                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
                                             children: [
                                               Text(
                                                 tier.tierName,
-                                                style: const TextStyle(fontWeight: FontWeight.bold),
+                                                style: const TextStyle(
+                                                    fontWeight:
+                                                        FontWeight.bold),
                                               ),
                                               Text(
                                                 tier.isSoldOut
@@ -275,7 +312,9 @@ class _EventsListScreenState extends ConsumerState<EventsListScreen>
                                                     : '🟢 ${tier.remainingCapacity} seats left (${tier.ticketsSold}/${tier.totalCapacity} sold)',
                                                 style: TextStyle(
                                                   fontSize: 11,
-                                                  color: tier.isSoldOut ? Colors.red : Colors.green.shade800,
+                                                  color: tier.isSoldOut
+                                                      ? Colors.red
+                                                      : Colors.green.shade800,
                                                   fontWeight: FontWeight.bold,
                                                 ),
                                               ),
@@ -286,12 +325,16 @@ class _EventsListScreenState extends ConsumerState<EventsListScreen>
                                           tier.formattedPrice,
                                           style: TextStyle(
                                             fontWeight: FontWeight.bold,
-                                            color: Theme.of(context).colorScheme.primary,
+                                            color: Theme.of(context)
+                                                .colorScheme
+                                                .primary,
                                           ),
                                         ),
                                         const SizedBox(width: AppSpacing.md),
                                         ElevatedButton(
-                                          onPressed: (!tier.isSoldOut && !e.isCancelled && !_isPurchasing)
+                                          onPressed: (!tier.isSoldOut &&
+                                                  !e.isCancelled &&
+                                                  !_isPurchasing)
                                               ? () => _purchaseTicket(tier)
                                               : null,
                                           child: const Text('Get Ticket'),
@@ -300,15 +343,17 @@ class _EventsListScreenState extends ConsumerState<EventsListScreen>
                                     ),
                                   );
                                 }),
-
                                 if (isMentorOrAdmin && !e.isCancelled) ...[
                                   const SizedBox(height: AppSpacing.md),
                                   Align(
                                     alignment: Alignment.centerRight,
                                     child: TextButton.icon(
                                       onPressed: () => _cancelEvent(e),
-                                      icon: const Icon(Icons.cancel, color: Colors.red, size: 16),
-                                      label: const Text('Cancel Event & Refund All', style: TextStyle(color: Colors.red)),
+                                      icon: const Icon(Icons.cancel,
+                                          color: Colors.red, size: 16),
+                                      label: const Text(
+                                          'Cancel Event & Refund All',
+                                          style: TextStyle(color: Colors.red)),
                                     ),
                                   ),
                                 ],
@@ -319,7 +364,8 @@ class _EventsListScreenState extends ConsumerState<EventsListScreen>
                       },
                     );
                   },
-                  loading: () => const Center(child: CircularProgressIndicator()),
+                  loading: () =>
+                      const Center(child: CircularProgressIndicator()),
                   error: (err, stack) => Text('Error loading events: $err'),
                 ),
               ],
@@ -334,20 +380,22 @@ class _EventsListScreenState extends ConsumerState<EventsListScreen>
               children: [
                 Row(
                   children: [
-                    const Icon(Icons.qr_code_2_rounded, size: 28, color: Colors.purple),
+                    const Icon(Icons.qr_code_2_rounded,
+                        size: 28, color: Colors.purple),
                     const SizedBox(width: AppSpacing.sm),
                     Text(
                       'My Event Digital Passes',
-                      style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
+                      style:
+                          Theme.of(context).textTheme.headlineSmall?.copyWith(
+                                fontWeight: FontWeight.bold,
+                              ),
                     ),
                   ],
                 ),
                 const SizedBox(height: AppSpacing.xs),
-                const Text('Present QR Pass or Ticket Code at check-in desk for entry.'),
+                const Text(
+                    'Present QR Pass or Ticket Code at check-in desk for entry.'),
                 const SizedBox(height: AppSpacing.lg),
-
                 ticketsAsync.when(
                   data: (tickets) {
                     if (tickets.isEmpty) {
@@ -361,7 +409,8 @@ class _EventsListScreenState extends ConsumerState<EventsListScreen>
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       itemCount: tickets.length,
-                      separatorBuilder: (context, index) => const SizedBox(height: AppSpacing.md),
+                      separatorBuilder: (context, index) =>
+                          const SizedBox(height: AppSpacing.md),
                       itemBuilder: (context, index) {
                         final t = tickets[index];
                         return Card(
@@ -369,7 +418,10 @@ class _EventsListScreenState extends ConsumerState<EventsListScreen>
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(AppRadius.md),
                             side: BorderSide(
-                              color: Theme.of(context).colorScheme.outlineVariant.withValues(alpha: 0.5),
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .outlineVariant
+                                  .withValues(alpha: 0.5),
                             ),
                           ),
                           child: Padding(
@@ -380,19 +432,35 @@ class _EventsListScreenState extends ConsumerState<EventsListScreen>
                                   padding: const EdgeInsets.all(AppSpacing.md),
                                   decoration: BoxDecoration(
                                     color: Colors.grey.shade200,
-                                    borderRadius: BorderRadius.circular(AppRadius.sm),
+                                    borderRadius:
+                                        BorderRadius.circular(AppRadius.sm),
                                   ),
                                   child: Row(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
-                                      const Icon(Icons.qr_code_rounded, size: 48),
+                                      const Icon(Icons.qr_code_rounded,
+                                          size: 48),
                                       const SizedBox(width: AppSpacing.md),
                                       Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
                                         children: [
-                                          const Text('DIGITAL ENTRY PASS', style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold)),
-                                          Text(t.ticketCode, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-                                          Text('Status: ${t.status.toUpperCase()}', style: TextStyle(fontSize: 12, color: t.isCheckedIn ? Colors.green : Colors.purple, fontWeight: FontWeight.bold)),
+                                          const Text('DIGITAL ENTRY PASS',
+                                              style: TextStyle(
+                                                  fontSize: 10,
+                                                  fontWeight: FontWeight.bold)),
+                                          Text(t.ticketCode,
+                                              style: const TextStyle(
+                                                  fontSize: 16,
+                                                  fontWeight: FontWeight.bold)),
+                                          Text(
+                                              'Status: ${t.status.toUpperCase()}',
+                                              style: TextStyle(
+                                                  fontSize: 12,
+                                                  color: t.isCheckedIn
+                                                      ? Colors.green
+                                                      : Colors.purple,
+                                                  fontWeight: FontWeight.bold)),
                                         ],
                                       ),
                                     ],
@@ -405,7 +473,8 @@ class _EventsListScreenState extends ConsumerState<EventsListScreen>
                       },
                     );
                   },
-                  loading: () => const Center(child: CircularProgressIndicator()),
+                  loading: () =>
+                      const Center(child: CircularProgressIndicator()),
                   error: (err, stack) => Text('Error loading tickets: $err'),
                 ),
               ],
@@ -426,16 +495,15 @@ class _EventsListScreenState extends ConsumerState<EventsListScreen>
                         ),
                   ),
                   const SizedBox(height: AppSpacing.xs),
-                  const Text('Enter or scan attendee ticket code to record entry.'),
+                  const Text(
+                      'Enter or scan attendee ticket code to record entry.'),
                   const SizedBox(height: AppSpacing.lg),
-
                   ECTextField(
                     controller: _checkinCodeController,
                     label: 'Ticket Code',
                     hint: 'EC-EVT-EVT101-VIP99',
                   ),
                   const SizedBox(height: AppSpacing.md),
-
                   ECButton(
                     label: 'Confirm Attendee Check-In',
                     onPressed: _checkInTicket,

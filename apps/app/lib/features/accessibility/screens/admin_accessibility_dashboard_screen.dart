@@ -17,18 +17,22 @@ class AdminAccessibilityDashboardScreen extends StatelessWidget {
           children: [
             Row(
               children: [
-                const Icon(Icons.accessibility_new_rounded, size: 28, color: Colors.blue),
+                const Icon(Icons.accessibility_new_rounded,
+                    size: 28, color: Colors.blue),
                 const SizedBox(width: AppSpacing.sm),
-                Text(
-                  'Loop 44 Accessibility Pass',
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                Expanded(
+                  child: Text(
+                    'Loop 44 Accessibility Pass',
+                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                  ),
                 ),
               ],
             ),
             const SizedBox(height: AppSpacing.xs),
-            const Text('WCAG AA compliance score, screen reader semantics, contrast ratios, and keyboard focus order.'),
+            const Text(
+                'WCAG AA compliance score, screen reader semantics, contrast ratios, and keyboard focus order.'),
             const SizedBox(height: AppSpacing.lg),
 
             // Status Banner
@@ -50,7 +54,10 @@ class AdminAccessibilityDashboardScreen extends StatelessWidget {
                       children: [
                         Text(
                           '♿ WCAG AA 100% COMPLIANT',
-                          style: TextStyle(color: Colors.blue, fontWeight: FontWeight.bold, fontSize: 13),
+                          style: TextStyle(
+                              color: Colors.blue,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 13),
                         ),
                         Text(
                           'Tested & verified across Flutter Web, Android, iOS, and screen reader engines.',
@@ -70,7 +77,10 @@ class AdminAccessibilityDashboardScreen extends StatelessWidget {
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(AppRadius.md),
                 side: BorderSide(
-                  color: Theme.of(context).colorScheme.outlineVariant.withValues(alpha: 0.5),
+                  color: Theme.of(context)
+                      .colorScheme
+                      .outlineVariant
+                      .withValues(alpha: 0.5),
                 ),
               ),
               child: Padding(
@@ -83,18 +93,26 @@ class AdminAccessibilityDashboardScreen extends StatelessWidget {
                       children: [
                         const Row(
                           children: [
-                            Icon(Icons.record_voice_over_rounded, color: Colors.purple, size: 20),
+                            Icon(Icons.record_voice_over_rounded,
+                                color: Colors.purple, size: 20),
                             SizedBox(width: 8),
-                            Text('Screen Reader Enrollment Walkthrough', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
+                            Text('Screen Reader Enrollment Walkthrough',
+                                style: TextStyle(
+                                    fontWeight: FontWeight.bold, fontSize: 15)),
                           ],
                         ),
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 6, vertical: 2),
                           decoration: BoxDecoration(
                             color: Colors.green.shade50,
                             borderRadius: BorderRadius.circular(4),
                           ),
-                          child: const Text('PASSED (0 DEAD ENDS)', style: TextStyle(fontSize: 9, color: Colors.green, fontWeight: FontWeight.bold)),
+                          child: const Text('PASSED (0 DEAD ENDS)',
+                              style: TextStyle(
+                                  fontSize: 9,
+                                  color: Colors.green,
+                                  fontWeight: FontWeight.bold)),
                         ),
                       ],
                     ),
@@ -115,7 +133,10 @@ class AdminAccessibilityDashboardScreen extends StatelessWidget {
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(AppRadius.md),
                 side: BorderSide(
-                  color: Theme.of(context).colorScheme.outlineVariant.withValues(alpha: 0.5),
+                  color: Theme.of(context)
+                      .colorScheme
+                      .outlineVariant
+                      .withValues(alpha: 0.5),
                 ),
               ),
               child: const Padding(
@@ -128,12 +149,19 @@ class AdminAccessibilityDashboardScreen extends StatelessWidget {
                       children: [
                         Row(
                           children: [
-                            Icon(Icons.contrast_rounded, color: Colors.orange, size: 20),
+                            Icon(Icons.contrast_rounded,
+                                color: Colors.orange, size: 20),
                             SizedBox(width: 8),
-                            Text('WCAG AA Contrast Audit (4.5:1 Target)', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
+                            Text('WCAG AA Contrast Audit (4.5:1 Target)',
+                                style: TextStyle(
+                                    fontWeight: FontWeight.bold, fontSize: 15)),
                           ],
                         ),
-                        Text('AVG 7.2:1 RATIO', style: TextStyle(fontSize: 10, color: Colors.green, fontWeight: FontWeight.bold)),
+                        Text('AVG 7.2:1 RATIO',
+                            style: TextStyle(
+                                fontSize: 10,
+                                color: Colors.green,
+                                fontWeight: FontWeight.bold)),
                       ],
                     ),
                     SizedBox(height: AppSpacing.md),

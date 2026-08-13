@@ -200,8 +200,8 @@ class _MentorAppBar extends StatelessWidget implements PreferredSizeWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('ElitesCircle', maxLines: 1, overflow: TextOverflow.ellipsis, style: GoogleFonts.plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w700, letterSpacing: -0.3, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
-                    Text('Mentor Console', maxLines: 1, overflow: TextOverflow.ellipsis, style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w500, color: primary, letterSpacing: 0.3)),
+                    Text('ElitesCircle', maxLines: 1, overflow: TextOverflow.ellipsis, style: GoogleFonts.fraunces(fontSize: 15, fontWeight: FontWeight.w700, letterSpacing: -0.3, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                    Text('Mentor Console', maxLines: 1, overflow: TextOverflow.ellipsis, style: GoogleFonts.manrope(fontSize: 10, fontWeight: FontWeight.w500, color: primary, letterSpacing: 0.3)),
                   ],
                 ),
               ),
@@ -264,7 +264,7 @@ class _MentorBottomNav extends StatelessWidget {
                       ),
                       const SizedBox(height: 2),
                       Text(t.$2, maxLines: 1, overflow: TextOverflow.ellipsis,
-                          style: GoogleFonts.inter(fontSize: 10, fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400, color: fg)),
+                          style: GoogleFonts.manrope(fontSize: 10, fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400, color: fg)),
                     ],
                   ),
                 ),
@@ -301,12 +301,12 @@ class _MentorDrawer extends StatelessWidget {
               children: [
                 Container(width: 44, height: 44,
                   decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.2), borderRadius: BorderRadius.circular(AppRadius.md), border: Border.all(color: Colors.white.withValues(alpha: 0.3))),
-                  child: Center(child: Text(initial, style: GoogleFonts.plusJakartaSans(fontSize: 18, fontWeight: FontWeight.w700, color: Colors.white))),
+                  child: Center(child: Text(initial, style: GoogleFonts.fraunces(fontSize: 18, fontWeight: FontWeight.w700, color: Colors.white))),
                 ),
                 const SizedBox(width: 12),
                 Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('Mentor Console', style: GoogleFonts.plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w700, color: Colors.white)),
-                  Text(email, overflow: TextOverflow.ellipsis, style: GoogleFonts.inter(fontSize: 12, color: Colors.white.withValues(alpha: 0.75))),
+                  Text('Mentor Console', style: GoogleFonts.fraunces(fontSize: 15, fontWeight: FontWeight.w700, color: Colors.white)),
+                  Text(email, overflow: TextOverflow.ellipsis, style: GoogleFonts.manrope(fontSize: 12, color: Colors.white.withValues(alpha: 0.75))),
                 ])),
               ],
             ),
@@ -324,7 +324,7 @@ class _MentorDrawer extends StatelessWidget {
                     if (item.sectionHeader != null)
                       Padding(
                         padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
-                        child: Text(item.sectionHeader!, style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w600, color: primary, letterSpacing: 0.8)),
+                        child: Text(item.sectionHeader!, style: GoogleFonts.manrope(fontSize: 10, fontWeight: FontWeight.w600, color: primary, letterSpacing: 0.8)),
                       ),
                     AnimatedContainer(
                       duration: const Duration(milliseconds: 150),
@@ -337,7 +337,7 @@ class _MentorDrawer extends StatelessWidget {
                       child: ListTile(
                         dense: true, horizontalTitleGap: 10,
                         leading: Icon(isSelected ? item.selectedIcon : item.icon, color: isSelected ? primary : (isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight), size: 19),
-                        title: Text(item.label, style: GoogleFonts.inter(fontSize: 13.5, fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400, color: isSelected ? (isDark ? Colors.white : AppTheme.onBackgroundLight) : (isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight))),
+                        title: Text(item.label, style: GoogleFonts.manrope(fontSize: 13.5, fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400, color: isSelected ? (isDark ? Colors.white : AppTheme.onBackgroundLight) : (isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight))),
                         onTap: () { Navigator.of(context).pop(); context.go(item.route); },
                       ),
                     ),
@@ -351,9 +351,9 @@ class _MentorDrawer extends StatelessWidget {
             decoration: BoxDecoration(border: Border(top: BorderSide(color: isDark ? AppTheme.dividerDark : AppTheme.dividerLight))),
             child: Row(children: [
               Container(width: 32, height: 32, decoration: BoxDecoration(gradient: AppGradients.electricPurple, borderRadius: BorderRadius.circular(AppRadius.sm)),
-                child: Center(child: Text(initial, style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: Colors.white)))),
+                child: Center(child: Text(initial, style: GoogleFonts.manrope(fontSize: 13, fontWeight: FontWeight.w700, color: Colors.white)))),
               const SizedBox(width: 8),
-              Expanded(child: Text(email, overflow: TextOverflow.ellipsis, style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w500, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight))),
+              Expanded(child: Text(email, overflow: TextOverflow.ellipsis, style: GoogleFonts.manrope(fontSize: 12, fontWeight: FontWeight.w500, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight))),
               IconButton(icon: Icon(Icons.logout_rounded, size: 18, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight), tooltip: 'Sign Out', onPressed: onSignOut),
             ]),
           ),

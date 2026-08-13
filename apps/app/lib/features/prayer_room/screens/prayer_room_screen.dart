@@ -67,7 +67,7 @@ class _PrayerRoomScreenState extends ConsumerState<PrayerRoomScreen> {
         onPressed: _openCreateDialog,
         backgroundColor: primary,
         icon: const Icon(Icons.volunteer_activism_rounded, color: Colors.white),
-        label: Text('Submit Request', style: GoogleFonts.inter(fontWeight: FontWeight.w700, color: Colors.white)),
+        label: Text('Submit Request', style: GoogleFonts.manrope(fontWeight: FontWeight.w700, color: Colors.white)),
       ),
       body: CustomScrollView(
         physics: const BouncingScrollPhysics(),
@@ -100,10 +100,10 @@ class _PrayerRoomScreenState extends ConsumerState<PrayerRoomScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('Global Prayer Room', style: GoogleFonts.plusJakartaSans(fontSize: 17, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                          Text('Global Prayer Room', style: GoogleFonts.fraunces(fontSize: 17, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                           const SizedBox(height: 2),
                           Text('Share prayer intents with optional anonymity. Verified mentors and fellow believers stand with you in agreement.',
-                            style: GoogleFonts.inter(fontSize: 12, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                            style: GoogleFonts.manrope(fontSize: 12, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                         ],
                       ),
                     ),
@@ -124,7 +124,7 @@ class _PrayerRoomScreenState extends ConsumerState<PrayerRoomScreen> {
                       child: Padding(
                         padding: const EdgeInsets.all(40),
                         child: Text('No prayer requests posted yet. Be the first to share!',
-                          style: GoogleFonts.inter(fontSize: 14, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                          style: GoogleFonts.manrope(fontSize: 14, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                       ),
                     ),
                   );
@@ -161,7 +161,7 @@ class _PrayerRoomScreenState extends ConsumerState<PrayerRoomScreen> {
                                   ),
                                 ),
                                 const SizedBox(width: 8),
-                                Text(req.authorName, style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                                Text(req.authorName, style: GoogleFonts.manrope(fontSize: 13, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                                 if (req.isAnonymous) ...[
                                   const SizedBox(width: 6),
                                   Container(
@@ -170,7 +170,7 @@ class _PrayerRoomScreenState extends ConsumerState<PrayerRoomScreen> {
                                       color: const Color(0xFF7C3AED).withValues(alpha: 0.15),
                                       borderRadius: BorderRadius.circular(4),
                                     ),
-                                    child: Text('ANONYMOUS', style: GoogleFonts.inter(fontSize: 9, fontWeight: FontWeight.w700, color: const Color(0xFF7C3AED))),
+                                    child: Text('ANONYMOUS', style: GoogleFonts.manrope(fontSize: 9, fontWeight: FontWeight.w700, color: const Color(0xFF7C3AED))),
                                   ),
                                 ],
                                 const Spacer(),
@@ -187,9 +187,9 @@ class _PrayerRoomScreenState extends ConsumerState<PrayerRoomScreen> {
                               ],
                             ),
                             const SizedBox(height: 8),
-                            Text(req.title, style: GoogleFonts.plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                            Text(req.title, style: GoogleFonts.fraunces(fontSize: 15, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                             const SizedBox(height: 4),
-                            Text(req.body, style: GoogleFonts.inter(fontSize: 13, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                            Text(req.body, style: GoogleFonts.manrope(fontSize: 13, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                             const SizedBox(height: 14),
 
                             // Action buttons
@@ -221,7 +221,7 @@ class _PrayerRoomScreenState extends ConsumerState<PrayerRoomScreen> {
                                           size: 15, color: hasPrayed ? AppTheme.secondaryDark : (isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                                         const SizedBox(width: 6),
                                         Text(hasPrayed ? 'Praying Along' : 'Pray Along',
-                                          style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600,
+                                          style: GoogleFonts.manrope(fontSize: 12, fontWeight: FontWeight.w600,
                                             color: hasPrayed ? AppTheme.secondaryDark : (isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight))),
                                       ],
                                     ),
@@ -231,7 +231,7 @@ class _PrayerRoomScreenState extends ConsumerState<PrayerRoomScreen> {
                                 TextButton.icon(
                                   onPressed: () => _showResponsesModal(req, userRole),
                                   icon: Icon(Icons.forum_outlined, size: 15, color: primary),
-                                  label: Text('${req.responseCount} Responses', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: primary)),
+                                  label: Text('${req.responseCount} Responses', style: GoogleFonts.manrope(fontSize: 12, fontWeight: FontWeight.w600, color: primary)),
                                 ),
                               ],
                             ),
@@ -304,15 +304,15 @@ class _PrayerResponsesSheetState extends ConsumerState<_PrayerResponsesSheet> {
         children: [
           Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: isDark ? AppTheme.dividerDark : AppTheme.dividerLight, borderRadius: BorderRadius.circular(2)))),
           const SizedBox(height: 16),
-          Text(widget.request.title, style: GoogleFonts.plusJakartaSans(fontSize: 16, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+          Text(widget.request.title, style: GoogleFonts.fraunces(fontSize: 16, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
           const SizedBox(height: 4),
-          Text('Responses & Words of Encouragement', style: GoogleFonts.inter(fontSize: 12, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+          Text('Responses & Words of Encouragement', style: GoogleFonts.manrope(fontSize: 12, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
           const Divider(height: 24),
           Expanded(
             child: responsesAsync.when(
               data: (responses) {
                 if (responses.isEmpty) {
-                  return Center(child: Text('No responses yet. Write a word of faith!', style: GoogleFonts.inter(fontSize: 13, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)));
+                  return Center(child: Text('No responses yet. Write a word of faith!', style: GoogleFonts.manrope(fontSize: 13, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)));
                 }
                 return ListView.builder(
                   itemCount: responses.length,
@@ -331,17 +331,17 @@ class _PrayerResponsesSheetState extends ConsumerState<_PrayerResponsesSheet> {
                         children: [
                           Row(
                             children: [
-                              Text(r.mentorName, style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                              Text(r.mentorName, style: GoogleFonts.manrope(fontSize: 12, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                               const SizedBox(width: 6),
                               Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                                 decoration: BoxDecoration(gradient: AppGradients.kingdomGold, borderRadius: BorderRadius.circular(4)),
-                                child: Text('MENTOR', style: GoogleFonts.inter(fontSize: 8, fontWeight: FontWeight.w800, color: Colors.white)),
+                                child: Text('MENTOR', style: GoogleFonts.manrope(fontSize: 8, fontWeight: FontWeight.w800, color: Colors.white)),
                               ),
                             ],
                           ),
                           const SizedBox(height: 4),
-                          Text(r.body, style: GoogleFonts.inter(fontSize: 12, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                          Text(r.body, style: GoogleFonts.manrope(fontSize: 12, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                         ],
                       ),
                     );

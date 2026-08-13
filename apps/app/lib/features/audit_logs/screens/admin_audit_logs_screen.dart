@@ -17,7 +17,8 @@ class AdminAuditLogsScreen extends ConsumerWidget {
   const AdminAuditLogsScreen({super.key});
 
   void _showMetadataInspector(BuildContext context, AuditLogEntry entry) {
-    final jsonString = const JsonEncoder.withIndent('  ').convert(entry.metadata);
+    final jsonString =
+        const JsonEncoder.withIndent('  ').convert(entry.metadata);
 
     showDialog(
       context: context,
@@ -28,12 +29,14 @@ class AdminAuditLogsScreen extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text('Actor ID: ${entry.actorId} (${entry.actorRole.toUpperCase()})'),
+              Text(
+                  'Actor ID: ${entry.actorId} (${entry.actorRole.toUpperCase()})'),
               Text('Target Type: ${entry.targetType} [${entry.targetId}]'),
               Text('IP Address: ${entry.ipAddress}'),
               Text('Timestamp: ${entry.createdAt.toIso8601String()}'),
               const SizedBox(height: 12),
-              const Text('Payload Metadata:', style: TextStyle(fontWeight: FontWeight.bold)),
+              const Text('Payload Metadata:',
+                  style: TextStyle(fontWeight: FontWeight.bold)),
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(12),
@@ -43,7 +46,10 @@ class AdminAuditLogsScreen extends ConsumerWidget {
                 ),
                 child: SelectableText(
                   jsonString,
-                  style: const TextStyle(fontFamily: 'monospace', color: Colors.greenAccent, fontSize: 11),
+                  style: const TextStyle(
+                      fontFamily: 'monospace',
+                      color: Colors.greenAccent,
+                      fontSize: 11),
                 ),
               ),
             ],
@@ -64,7 +70,14 @@ class AdminAuditLogsScreen extends ConsumerWidget {
     final logsAsync = ref.watch(auditLogsProvider);
     final currentFilter = ref.watch(selectedAuditFilterProvider);
 
-    final filters = ['ALL', 'KYC', 'PAYOUT', 'REFUND', 'MODERATION', 'DEANONYMIZE'];
+    final filters = [
+      'ALL',
+      'KYC',
+      'PAYOUT',
+      'REFUND',
+      'MODERATION',
+      'DEANONYMIZE'
+    ];
 
     return Scaffold(
       appBar: AppBar(
@@ -83,18 +96,22 @@ class AdminAuditLogsScreen extends ConsumerWidget {
           children: [
             Row(
               children: [
-                const Icon(Icons.security_rounded, size: 28, color: Colors.redAccent),
+                const Icon(Icons.security_rounded,
+                    size: 28, color: Colors.redAccent),
                 const SizedBox(width: AppSpacing.sm),
-                Text(
-                  'Sensitive Platform Audit Trail',
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                Expanded(
+                  child: Text(
+                    'Sensitive Platform Audit Trail',
+                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                  ),
                 ),
               ],
             ),
             const SizedBox(height: AppSpacing.xs),
-            const Text('Captures sensitive actions from Loops 9, 15, 17, 26, & 27: "Who did what, when".'),
+            const Text(
+                'Captures sensitive actions from Loops 9, 15, 17, 26, & 27: "Who did what, when".'),
             const SizedBox(height: AppSpacing.lg),
 
             // Category Filter Chips
@@ -128,24 +145,35 @@ class AdminAuditLogsScreen extends ConsumerWidget {
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   itemCount: logs.length,
-                  separatorBuilder: (context, index) => const SizedBox(height: AppSpacing.sm),
+                  separatorBuilder: (context, index) =>
+                      const SizedBox(height: AppSpacing.sm),
                   itemBuilder: (context, index) {
                     final log = logs[index];
-                    final isDanger = log.action.contains('DEANONYMIZE') || log.action.contains('REFUND');
+                    final isDanger = log.action.contains('DEANONYMIZE') ||
+                        log.action.contains('REFUND');
 
                     return Card(
                       elevation: 0,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(AppRadius.md),
                         side: BorderSide(
-                          color: isDanger ? Colors.red.shade300 : Theme.of(context).colorScheme.outlineVariant.withValues(alpha: 0.5),
+                          color: isDanger
+                              ? Colors.red.shade300
+                              : Theme.of(context)
+                                  .colorScheme
+                                  .outlineVariant
+                                  .withValues(alpha: 0.5),
                         ),
                       ),
                       child: ListTile(
                         leading: CircleAvatar(
-                          backgroundColor: isDanger ? Colors.red.shade100 : Colors.blue.shade100,
+                          backgroundColor: isDanger
+                              ? Colors.red.shade100
+                              : Colors.blue.shade100,
                           child: Icon(
-                            isDanger ? Icons.warning_rounded : Icons.receipt_long_rounded,
+                            isDanger
+                                ? Icons.warning_rounded
+                                : Icons.receipt_long_rounded,
                             color: isDanger ? Colors.red : Colors.blue,
                             size: 20,
                           ),
@@ -154,18 +182,21 @@ class AdminAuditLogsScreen extends ConsumerWidget {
                           children: [
                             Text(
                               log.action,
-                              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                              style: const TextStyle(
+                                  fontWeight: FontWeight.bold, fontSize: 13),
                             ),
                             const SizedBox(width: 8),
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 6, vertical: 2),
                               decoration: BoxDecoration(
                                 color: Colors.grey.shade200,
                                 borderRadius: BorderRadius.circular(4),
                               ),
                               child: Text(
                                 log.actorRole.toUpperCase(),
-                                style: const TextStyle(fontSize: 9, fontWeight: FontWeight.bold),
+                                style: const TextStyle(
+                                    fontSize: 9, fontWeight: FontWeight.bold),
                               ),
                             ),
                           ],

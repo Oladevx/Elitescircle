@@ -95,7 +95,7 @@ class _AiPrayerSermonScreenState extends State<AiPrayerSermonScreen>
               child: const Icon(Icons.menu_book_rounded, color: Colors.white, size: 15),
             ),
             const SizedBox(width: 10),
-            Text('AI Prayer & Sermon Engine', style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700, fontSize: 16)),
+            Text('AI Prayer & Sermon Engine', style: GoogleFonts.fraunces(fontWeight: FontWeight.w700, fontSize: 16)),
           ],
         ),
         bottom: TabBar(
@@ -103,7 +103,7 @@ class _AiPrayerSermonScreenState extends State<AiPrayerSermonScreen>
           indicatorColor: primary,
           labelColor: primary,
           unselectedLabelColor: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight,
-          labelStyle: GoogleFonts.inter(fontWeight: FontWeight.w600, fontSize: 12),
+          labelStyle: GoogleFonts.manrope(fontWeight: FontWeight.w600, fontSize: 12),
           tabs: const [
             Tab(text: 'Scriptural Prayer Generator', icon: Icon(Icons.volunteer_activism_rounded, size: 18)),
             Tab(text: 'Sermon Vector Search', icon: Icon(Icons.travel_explore_rounded, size: 18)),
@@ -120,11 +120,11 @@ class _AiPrayerSermonScreenState extends State<AiPrayerSermonScreen>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('Generate Contextual Prayer Points',
-                  style: GoogleFonts.plusJakartaSans(fontSize: 18, fontWeight: FontWeight.w800,
+                  style: GoogleFonts.fraunces(fontSize: 18, fontWeight: FontWeight.w800,
                     color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                 const SizedBox(height: 4),
                 Text('Powered by RAG over biblical concordances and leadership themes.',
-                  style: GoogleFonts.inter(fontSize: 12, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                  style: GoogleFonts.manrope(fontSize: 12, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                 const SizedBox(height: 16),
 
                 Row(
@@ -167,12 +167,12 @@ class _AiPrayerSermonScreenState extends State<AiPrayerSermonScreen>
                               const Icon(Icons.menu_book_rounded, color: Color(0xFFD97706), size: 18),
                               const SizedBox(width: 8),
                               Text('Anchor Scripture: ${_prayerResult!.suggestedScriptures.first.reference}',
-                                style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                                style: GoogleFonts.manrope(fontSize: 13, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                             ],
                           ),
                           const SizedBox(height: 6),
                           Text(_prayerResult!.suggestedScriptures.first.text,
-                            style: GoogleFonts.inter(fontSize: 12, fontStyle: FontStyle.italic, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                            style: GoogleFonts.manrope(fontSize: 12, fontStyle: FontStyle.italic, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                         ],
                       ),
                     ),
@@ -194,11 +194,11 @@ class _AiPrayerSermonScreenState extends State<AiPrayerSermonScreen>
                           Container(
                             width: 24, height: 24,
                             decoration: BoxDecoration(color: primary.withValues(alpha: 0.15), shape: BoxShape.circle),
-                            child: Center(child: Text('${i + 1}', style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w700, color: primary))),
+                            child: Center(child: Text('${i + 1}', style: GoogleFonts.manrope(fontSize: 11, fontWeight: FontWeight.w700, color: primary))),
                           ),
                           const SizedBox(width: 10),
                           Expanded(
-                            child: Text(point, style: GoogleFonts.inter(fontSize: 13, height: 1.5,
+                            child: Text(point, style: GoogleFonts.manrope(fontSize: 13, height: 1.5,
                               color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                           ),
                         ],
@@ -217,11 +217,11 @@ class _AiPrayerSermonScreenState extends State<AiPrayerSermonScreen>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('Sermon Outline Vector Search',
-                  style: GoogleFonts.plusJakartaSans(fontSize: 18, fontWeight: FontWeight.w800,
+                  style: GoogleFonts.fraunces(fontSize: 18, fontWeight: FontWeight.w800,
                     color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                 const SizedBox(height: 4),
                 Text('Semantic search across verified leadership sermon transcripts.',
-                  style: GoogleFonts.inter(fontSize: 12, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                  style: GoogleFonts.manrope(fontSize: 12, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                 const SizedBox(height: 16),
 
                 Row(
@@ -256,9 +256,9 @@ class _AiPrayerSermonScreenState extends State<AiPrayerSermonScreen>
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(s.title, style: GoogleFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight), maxLines: 1, overflow: TextOverflow.ellipsis),
+                        Text(s.title, style: GoogleFonts.fraunces(fontSize: 14, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight), maxLines: 1, overflow: TextOverflow.ellipsis),
                         const SizedBox(height: 6),
-                        Text(s.transcriptChunk, style: GoogleFonts.inter(fontSize: 12, height: 1.5, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                        Text(s.transcriptChunk, style: GoogleFonts.manrope(fontSize: 12, height: 1.5, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                       ],
                     ),
                   )),

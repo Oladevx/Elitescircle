@@ -93,16 +93,16 @@ class _MentorDashboardHomeScreenState extends State<MentorDashboardHomeScreen>
                       ),
                       const SizedBox(width: 8),
                       Text('LIVE ONLINE • MENTOR CONSOLE ACTIVE',
-                        style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF34D399), letterSpacing: 0.8)),
+                        style: GoogleFonts.manrope(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF34D399), letterSpacing: 0.8)),
                     ],
                   ),
                   const SizedBox(height: 12),
                   Text('Good afternoon, Dr. Emmanuel Vance',
-                    style: GoogleFonts.plusJakartaSans(fontSize: isDesktop ? 22 : 18, fontWeight: FontWeight.w800, letterSpacing: -0.5,
+                    style: GoogleFonts.fraunces(fontSize: isDesktop ? 22 : 18, fontWeight: FontWeight.w800, letterSpacing: -0.5,
                       color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                   const SizedBox(height: 4),
                   Text('You have 1 live session scheduled today and 3 pending student reviews.',
-                    style: GoogleFonts.inter(fontSize: 13, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                    style: GoogleFonts.manrope(fontSize: 13, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                   const SizedBox(height: 16),
                   Wrap(
                     spacing: 10,
@@ -148,14 +148,14 @@ class _MentorDashboardHomeScreenState extends State<MentorDashboardHomeScreen>
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text('Upcoming Live Sessions',
-                      style: GoogleFonts.plusJakartaSans(fontSize: 16, fontWeight: FontWeight.w700,
+                      style: GoogleFonts.fraunces(fontSize: 16, fontWeight: FontWeight.w700,
                         color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                     TextButton(
                       onPressed: () => context.go(RouteNames.mentorLiveSessions),
                       style: TextButton.styleFrom(
                         foregroundColor: primary,
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                        textStyle: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w500),
+                        textStyle: GoogleFonts.manrope(fontSize: 12, fontWeight: FontWeight.w500),
                       ),
                       child: const Text('Manage Rooms →'),
                     ),
@@ -186,10 +186,10 @@ class _MentorDashboardHomeScreenState extends State<MentorDashboardHomeScreen>
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(sess['title'] as String, style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600,
+                              Text(sess['title'] as String, style: GoogleFonts.manrope(fontSize: 13, fontWeight: FontWeight.w600,
                                 color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
                                 maxLines: 1, overflow: TextOverflow.ellipsis),
-                              Text('${sess['time']} • ${sess['cohort']}', style: GoogleFonts.inter(fontSize: 11,
+                              Text('${sess['time']} • ${sess['cohort']}', style: GoogleFonts.manrope(fontSize: 11,
                                 color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight),
                                 maxLines: 1, overflow: TextOverflow.ellipsis),
                             ],
@@ -218,7 +218,7 @@ class _MentorDashboardHomeScreenState extends State<MentorDashboardHomeScreen>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('Recent Activity Feed',
-                  style: GoogleFonts.plusJakartaSans(fontSize: 16, fontWeight: FontWeight.w700,
+                  style: GoogleFonts.fraunces(fontSize: 16, fontWeight: FontWeight.w700,
                     color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                 const SizedBox(height: 8),
                 ..._activities.map((act) => Padding(
@@ -236,7 +236,7 @@ class _MentorDashboardHomeScreenState extends State<MentorDashboardHomeScreen>
                           radius: 16,
                           backgroundColor: primary.withValues(alpha: 0.2),
                           child: Text(act['initial'] as String,
-                            style: GoogleFonts.plusJakartaSans(fontSize: 12, fontWeight: FontWeight.w700, color: primary)),
+                            style: GoogleFonts.manrope(fontSize: 12, fontWeight: FontWeight.w700, color: primary)),
                         ),
                         const SizedBox(width: 10),
                         Expanded(
@@ -247,7 +247,7 @@ class _MentorDashboardHomeScreenState extends State<MentorDashboardHomeScreen>
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                                 text: TextSpan(
-                                  style: GoogleFonts.inter(fontSize: 12, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
+                                  style: GoogleFonts.manrope(fontSize: 12, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
                                   children: [
                                     TextSpan(text: '${act['studentName']} ', style: const TextStyle(fontWeight: FontWeight.w700)),
                                     TextSpan(text: act['action'] as String),
@@ -258,7 +258,7 @@ class _MentorDashboardHomeScreenState extends State<MentorDashboardHomeScreen>
                           ),
                         ),
                         const SizedBox(width: 8),
-                        Text(act['timestamp'] as String, style: GoogleFonts.inter(fontSize: 10,
+                        Text(act['timestamp'] as String, style: GoogleFonts.manrope(fontSize: 10,
                           color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                       ],
                     ),
@@ -295,10 +295,10 @@ class _MentorDashboardHomeScreenState extends State<MentorDashboardHomeScreen>
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Monthly Payout Readiness', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600,
+                        Text('Monthly Payout Readiness', style: GoogleFonts.manrope(fontSize: 13, fontWeight: FontWeight.w600,
                           color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                         Text('Next transfer scheduled for Aug 1st • \$14,850.00 Net',
-                          style: GoogleFonts.inter(fontSize: 11, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight),
+                          style: GoogleFonts.manrope(fontSize: 11, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight),
                           maxLines: 1, overflow: TextOverflow.ellipsis),
                       ],
                     ),
@@ -371,26 +371,26 @@ class _MentorKpiRow extends StatelessWidget {
                           color: const Color(0xFF34D399).withValues(alpha: 0.12),
                           borderRadius: BorderRadius.circular(AppRadius.full),
                         ),
-                        child: Text('+18.4%', style: GoogleFonts.inter(fontSize: 9, fontWeight: FontWeight.w700, color: const Color(0xFF34D399))),
+                        child: Text('+18.4%', style: GoogleFonts.manrope(fontSize: 9, fontWeight: FontWeight.w700, color: const Color(0xFF34D399))),
                       ),
                     ],
                   ),
                   const SizedBox(height: 10),
                   if (item.$6)
-                    Text('\$14,850', style: GoogleFonts.plusJakartaSans(
+                    Text('\$14,850', style: GoogleFonts.fraunces(
                       fontSize: 22, fontWeight: FontWeight.w800, letterSpacing: -0.5,
                       color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight,
                     ))
                   else
                     ECAnimatedCounter(
                       value: item.$1,
-                      style: GoogleFonts.plusJakartaSans(
+                      style: GoogleFonts.fraunces(
                         fontSize: 22, fontWeight: FontWeight.w800, letterSpacing: -0.5,
                         color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight,
                       ),
                     ),
                   const SizedBox(height: 2),
-                  Text(item.$3, style: GoogleFonts.inter(fontSize: 11,
+                  Text(item.$3, style: GoogleFonts.manrope(fontSize: 11,
                     color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight),
                     maxLines: 1, overflow: TextOverflow.ellipsis),
                 ],

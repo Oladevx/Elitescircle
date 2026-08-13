@@ -12,7 +12,8 @@ import 'package:elites_circle_app/state/auth/auth_providers.dart';
 import 'package:elites_circle_app/state/auth/auth_state.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-final activeLiveSessionsProvider = FutureProvider<List<LiveSession>>((ref) async {
+final activeLiveSessionsProvider =
+    FutureProvider<List<LiveSession>>((ref) async {
   final repo = LiveSessionsRepository();
   return repo.fetchLiveSessions();
 });
@@ -73,7 +74,9 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
                 ref.invalidate(activeLiveSessionsProvider);
                 if (mounted) {
                   Navigator.pop(context);
-                  ECSnackbar.show(context, message: 'Emergency fallback link broadcasted to all participants!');
+                  ECSnackbar.show(context,
+                      message:
+                          'Emergency fallback link broadcasted to all participants!');
                 }
               }
             },
@@ -120,13 +123,16 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
           children: [
             Row(
               children: [
-                const Icon(Icons.video_camera_front_rounded, size: 28, color: Colors.red),
+                const Icon(Icons.video_camera_front_rounded,
+                    size: 28, color: Colors.red),
                 const SizedBox(width: AppSpacing.sm),
-                Text(
-                  'Hosted Jitsi Video Room',
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                Expanded(
+                  child: Text(
+                    'Hosted Jitsi Video Room',
+                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                  ),
                 ),
               ],
             ),
@@ -134,7 +140,10 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
             Text(
               'Config-driven Jitsi server integration (${_activeSession?.serverUrl ?? 'https://meet.jit.si'}) with server-side enrollment access gating.',
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
+                    color: Theme.of(context)
+                        .colorScheme
+                        .onSurface
+                        .withValues(alpha: 0.7),
                   ),
             ),
             // Mentor Moderator & Google Meet Helper Banner
@@ -152,9 +161,16 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
                 children: [
                   Row(
                     children: [
-                      Icon(Icons.info_outline_rounded, color: primary, size: 20),
+                      Icon(Icons.info_outline_rounded,
+                          color: primary, size: 20),
                       const SizedBox(width: 8),
-                      Text('Mentor Moderator Instructions', style: GoogleFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                      Text('Mentor Moderator Instructions',
+                          style: GoogleFonts.fraunces(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
+                              color: isDark
+                                  ? AppTheme.onBackgroundDark
+                                  : AppTheme.onBackgroundLight)),
                     ],
                   ),
                   const SizedBox(height: 6),
@@ -163,7 +179,12 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
                     '2. If prompted by Jitsi with "Asking to join meeting", click the blue "Log-in" button to authenticate as Moderator (Sign in with Google).\n'
                     '3. Once authenticated, the room unlocks for all your students.\n'
                     '4. Prefer Google Meet or Zoom? Use "Set Zoom/Meet Fallback" below to paste a direct Google Meet link!',
-                    style: GoogleFonts.inter(fontSize: 12, height: 1.5, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight),
+                    style: GoogleFonts.manrope(
+                        fontSize: 12,
+                        height: 1.5,
+                        color: isDark
+                            ? AppTheme.onSurfaceDark
+                            : AppTheme.onSurfaceLight),
                   ),
                 ],
               ),
@@ -184,7 +205,8 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
                   ),
                   child: Row(
                     children: [
-                      const Icon(Icons.warning_amber_rounded, color: Colors.amber),
+                      const Icon(Icons.warning_amber_rounded,
+                          color: Colors.amber),
                       const SizedBox(width: AppSpacing.sm),
                       Expanded(
                         child: Column(
@@ -192,9 +214,12 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
                           children: [
                             const Text(
                               '⚠️ Emergency Fallback Link Active',
-                              style: TextStyle(fontWeight: FontWeight.bold, color: Colors.amber),
+                              style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.amber),
                             ),
-                            Text('Join backup session: ${_activeSession!.overrideUrl}'),
+                            Text(
+                                'Join backup session: ${_activeSession!.overrideUrl}'),
                           ],
                         ),
                       ),
@@ -216,16 +241,21 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          const Icon(Icons.video_call_rounded, size: 64, color: Colors.white70),
+                          const Icon(Icons.video_call_rounded,
+                              size: 64, color: Colors.white70),
                           const SizedBox(height: AppSpacing.md),
                           Text(
                             _activeSession!.title,
-                            style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+                            style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold),
                           ),
                           const SizedBox(height: AppSpacing.xs),
                           Text(
                             'Room: ${_activeSession!.roomName}',
-                            style: const TextStyle(color: Colors.white60, fontSize: 13),
+                            style: const TextStyle(
+                                color: Colors.white60, fontSize: 13),
                           ),
                           const SizedBox(height: AppSpacing.lg),
                           ECButton(
@@ -233,18 +263,25 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
                             icon: Icons.video_call_rounded,
                             size: ECButtonSize.large,
                             onPressed: () async {
-                              final roomUrl = _activeSession!.hasEmergencyOverride
+                              final roomUrl = _activeSession!
+                                      .hasEmergencyOverride
                                   ? (_activeSession!.overrideUrl ?? '')
                                   : '${_activeSession!.serverUrl}/${_activeSession!.roomName}#config.prejoinPageEnabled=false';
                               final uri = Uri.parse(roomUrl);
                               if (await canLaunchUrl(uri)) {
-                                await launchUrl(uri, mode: LaunchMode.externalApplication);
+                                await launchUrl(uri,
+                                    mode: LaunchMode.externalApplication);
                                 if (mounted) {
-                                  ECSnackbar.show(context, message: 'Connected to Live HD Jitsi Session!');
+                                  ECSnackbar.show(context,
+                                      message:
+                                          'Connected to Live HD Jitsi Session!');
                                 }
                               } else {
                                 if (mounted) {
-                                  ECSnackbar.show(context, message: 'Could not launch video room: $roomUrl', type: ECSnackbarType.error);
+                                  ECSnackbar.show(context,
+                                      message:
+                                          'Could not launch video room: $roomUrl',
+                                      type: ECSnackbarType.error);
                                 }
                               }
                             },
@@ -263,15 +300,21 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
                             const Padding(
                               padding: EdgeInsets.only(right: 8),
                               child: Chip(
-                                avatar: Icon(Icons.mic_off_rounded, size: 14, color: Colors.white),
-                                label: Text('Muted All', style: TextStyle(color: Colors.white, fontSize: 11)),
+                                avatar: Icon(Icons.mic_off_rounded,
+                                    size: 14, color: Colors.white),
+                                label: Text('Muted All',
+                                    style: TextStyle(
+                                        color: Colors.white, fontSize: 11)),
                                 backgroundColor: Colors.red,
                               ),
                             ),
                           if (_isRoomLocked)
                             const Chip(
-                              avatar: Icon(Icons.lock_rounded, size: 14, color: Colors.white),
-                              label: Text('Locked Room', style: TextStyle(color: Colors.white, fontSize: 11)),
+                              avatar: Icon(Icons.lock_rounded,
+                                  size: 14, color: Colors.white),
+                              label: Text('Locked Room',
+                                  style: TextStyle(
+                                      color: Colors.white, fontSize: 11)),
                               backgroundColor: Colors.purple,
                             ),
                         ],
@@ -300,10 +343,14 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
                         setState(() => _isMutedAll = !_isMutedAll);
                         ECSnackbar.show(
                           context,
-                          message: _isMutedAll ? 'Muted all participants.' : 'Unmuted participants.',
+                          message: _isMutedAll
+                              ? 'Muted all participants.'
+                              : 'Unmuted participants.',
                         );
                       },
-                      icon: Icon(_isMutedAll ? Icons.mic_rounded : Icons.mic_off_rounded),
+                      icon: Icon(_isMutedAll
+                          ? Icons.mic_rounded
+                          : Icons.mic_off_rounded),
                       label: Text(_isMutedAll ? 'Unmute All' : 'Mute All'),
                     ),
                     OutlinedButton.icon(
@@ -311,15 +358,20 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
                         setState(() => _isRoomLocked = !_isRoomLocked);
                         ECSnackbar.show(
                           context,
-                          message: _isRoomLocked ? 'Locked video room.' : 'Unlocked video room.',
+                          message: _isRoomLocked
+                              ? 'Locked video room.'
+                              : 'Unlocked video room.',
                         );
                       },
-                      icon: Icon(_isRoomLocked ? Icons.lock_open_rounded : Icons.lock_rounded),
+                      icon: Icon(_isRoomLocked
+                          ? Icons.lock_open_rounded
+                          : Icons.lock_rounded),
                       label: Text(_isRoomLocked ? 'Unlock Room' : 'Lock Room'),
                     ),
                     OutlinedButton.icon(
                       onPressed: () => _showSetOverrideDialog(_activeSession!),
-                      icon: const Icon(Icons.add_link_rounded, color: Colors.amber),
+                      icon: const Icon(Icons.add_link_rounded,
+                          color: Colors.amber),
                       label: const Text('Set Zoom/Meet Fallback'),
                     ),
                     ECButton(
@@ -331,7 +383,9 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
                         setState(() => _activeSession = null);
                         ref.invalidate(activeLiveSessionsProvider);
                         if (mounted) {
-                          ECSnackbar.show(context, message: 'Live session ended for all participants.');
+                          ECSnackbar.show(context,
+                              message:
+                                  'Live session ended for all participants.');
                         }
                       },
                     ),
@@ -363,7 +417,8 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   itemCount: sessions.length,
-                  separatorBuilder: (context, index) => const SizedBox(height: AppSpacing.md),
+                  separatorBuilder: (context, index) =>
+                      const SizedBox(height: AppSpacing.md),
                   itemBuilder: (context, index) {
                     final s = sessions[index];
                     return Card(
@@ -373,7 +428,10 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
                         side: BorderSide(
                           color: s.isLive
                               ? Colors.red.shade400
-                              : Theme.of(context).colorScheme.outlineVariant.withValues(alpha: 0.5),
+                              : Theme.of(context)
+                                  .colorScheme
+                                  .outlineVariant
+                                  .withValues(alpha: 0.5),
                           width: s.isLive ? 1.5 : 1,
                         ),
                       ),
@@ -385,21 +443,28 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
                             Row(
                               children: [
                                 Icon(
-                                  s.isLive ? Icons.circle : Icons.schedule_rounded,
+                                  s.isLive
+                                      ? Icons.circle
+                                      : Icons.schedule_rounded,
                                   size: 16,
                                   color: s.isLive ? Colors.red : Colors.grey,
                                 ),
                                 const SizedBox(width: AppSpacing.xs),
                                 Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 8, vertical: 4),
                                   decoration: BoxDecoration(
-                                    color: s.isLive ? Colors.red.shade100 : Colors.blue.shade100,
+                                    color: s.isLive
+                                        ? Colors.red.shade100
+                                        : Colors.blue.shade100,
                                     borderRadius: BorderRadius.circular(6),
                                   ),
                                   child: Text(
                                     s.isLive ? 'LIVE NOW' : 'SCHEDULED',
                                     style: TextStyle(
-                                      color: s.isLive ? Colors.red.shade900 : Colors.blue.shade900,
+                                      color: s.isLive
+                                          ? Colors.red.shade900
+                                          : Colors.blue.shade900,
                                       fontWeight: FontWeight.bold,
                                       fontSize: 10,
                                     ),
@@ -415,31 +480,37 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
                             const SizedBox(height: AppSpacing.sm),
                             Text(
                               s.title,
-                              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .titleMedium
+                                  ?.copyWith(
                                     fontWeight: FontWeight.bold,
                                   ),
                             ),
                             const SizedBox(height: AppSpacing.xs),
                             Text(
                               'Room: ${s.roomName}',
-                              style: const TextStyle(fontSize: 12, color: Colors.grey),
+                              style: const TextStyle(
+                                  fontSize: 12, color: Colors.grey),
                             ),
                             const SizedBox(height: AppSpacing.md),
-
-                             ECButton(
-                               label: s.isLive ? 'Join Live Jitsi Video' : 'Enter Meeting Room',
-                               icon: Icons.video_call_rounded,
-                               onPressed: () async {
-                                 setState(() => _activeSession = s);
-                                  final roomUrl = s.hasEmergencyOverride
-                                      ? (s.overrideUrl ?? '')
-                                      : '${s.serverUrl}/${s.roomName}';
-                                  final uri = Uri.parse(roomUrl);
-                                 if (await canLaunchUrl(uri)) {
-                                   await launchUrl(uri, mode: LaunchMode.externalApplication);
-                                 }
-                               },
-                             ),
+                            ECButton(
+                              label: s.isLive
+                                  ? 'Join Live Jitsi Video'
+                                  : 'Enter Meeting Room',
+                              icon: Icons.video_call_rounded,
+                              onPressed: () async {
+                                setState(() => _activeSession = s);
+                                final roomUrl = s.hasEmergencyOverride
+                                    ? (s.overrideUrl ?? '')
+                                    : '${s.serverUrl}/${s.roomName}';
+                                final uri = Uri.parse(roomUrl);
+                                if (await canLaunchUrl(uri)) {
+                                  await launchUrl(uri,
+                                      mode: LaunchMode.externalApplication);
+                                }
+                              },
+                            ),
                           ],
                         ),
                       ),

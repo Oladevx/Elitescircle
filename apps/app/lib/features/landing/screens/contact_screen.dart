@@ -59,7 +59,7 @@ class _ContactScreenState extends State<ContactScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Contact Support', style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700, fontSize: 16)),
+        title: Text('Contact Support', style: GoogleFonts.fraunces(fontWeight: FontWeight.w700, fontSize: 16)),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
@@ -80,11 +80,11 @@ class _ContactScreenState extends State<ContactScreen> {
                     children: [
                       Icon(Icons.headset_mic_rounded, color: primary, size: 24),
                       const SizedBox(width: 10),
-                      Text('Institutional Inquiries & Support', style: GoogleFonts.plusJakartaSans(fontSize: 18, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                      Text('Institutional Inquiries & Support', style: GoogleFonts.fraunces(fontSize: 18, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                     ],
                   ),
                   const SizedBox(height: 6),
-                  Text('Direct channel to our platform operations team and mentor concierge.', style: GoogleFonts.inter(fontSize: 12, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                  Text('Direct channel to our platform operations team and mentor concierge.', style: GoogleFonts.manrope(fontSize: 12, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                   const SizedBox(height: 20),
 
                   ECTextField(controller: _nameCtrl, label: 'Full Name', hint: 'Dr. John Doe'),

@@ -11,7 +11,8 @@ final storeCatalogProvider = FutureProvider<List<DigitalProduct>>((ref) async {
   return repo.fetchCatalog();
 });
 
-final purchasedProductsProvider = FutureProvider<List<DigitalProduct>>((ref) async {
+final purchasedProductsProvider =
+    FutureProvider<List<DigitalProduct>>((ref) async {
   final repo = DigitalStoreRepository();
   return repo.fetchPurchasedProducts();
 });
@@ -20,10 +21,12 @@ class DigitalStoreCatalogScreen extends ConsumerStatefulWidget {
   const DigitalStoreCatalogScreen({super.key});
 
   @override
-  ConsumerState<DigitalStoreCatalogScreen> createState() => _DigitalStoreCatalogScreenState();
+  ConsumerState<DigitalStoreCatalogScreen> createState() =>
+      _DigitalStoreCatalogScreenState();
 }
 
-class _DigitalStoreCatalogScreenState extends ConsumerState<DigitalStoreCatalogScreen>
+class _DigitalStoreCatalogScreenState
+    extends ConsumerState<DigitalStoreCatalogScreen>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
   String _selectedCategory = 'all';
@@ -80,12 +83,14 @@ class _DigitalStoreCatalogScreenState extends ConsumerState<DigitalStoreCatalogS
         if (mounted) {
           ECSnackbar.show(
             context,
-            message: '🎉 Purchase complete! Permanent lifetime access added to your library.',
+            message:
+                '🎉 Purchase complete! Permanent lifetime access added to your library.',
           );
         }
       } catch (e) {
         if (mounted) {
-          ECSnackbar.show(context, message: 'Purchase failed: $e', type: ECSnackbarType.error);
+          ECSnackbar.show(context,
+              message: 'Purchase failed: $e', type: ECSnackbarType.error);
         }
       } finally {
         if (mounted) setState(() => _isPurchasing = false);
@@ -100,12 +105,14 @@ class _DigitalStoreCatalogScreenState extends ConsumerState<DigitalStoreCatalogS
       if (mounted) {
         ECSnackbar.show(
           context,
-          message: '🔒 Permanent entitlement verified! Signed download URL generated.',
+          message:
+              '🔒 Permanent entitlement verified! Signed download URL generated.',
         );
       }
     } catch (e) {
       if (mounted) {
-        ECSnackbar.show(context, message: e.toString(), type: ECSnackbarType.error);
+        ECSnackbar.show(context,
+            message: e.toString(), type: ECSnackbarType.error);
       }
     }
   }
@@ -122,7 +129,9 @@ class _DigitalStoreCatalogScreenState extends ConsumerState<DigitalStoreCatalogS
           controller: _tabController,
           tabs: const [
             Tab(text: 'Store Catalog', icon: Icon(Icons.storefront_rounded)),
-            Tab(text: 'My Purchased Library', icon: Icon(Icons.library_books_rounded)),
+            Tab(
+                text: 'My Purchased Library',
+                icon: Icon(Icons.library_books_rounded)),
           ],
         ),
       ),
@@ -137,13 +146,17 @@ class _DigitalStoreCatalogScreenState extends ConsumerState<DigitalStoreCatalogS
               children: [
                 Row(
                   children: [
-                    const Icon(Icons.shopping_bag_rounded, size: 28, color: Colors.blue),
+                    const Icon(Icons.shopping_bag_rounded,
+                        size: 28, color: Colors.blue),
                     const SizedBox(width: AppSpacing.sm),
-                    Text(
-                      'Digital Resources & Books',
-                      style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
+                    Expanded(
+                      child: Text(
+                        'Digital Resources & Books',
+                        style:
+                            Theme.of(context).textTheme.headlineSmall?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                      ),
                     ),
                   ],
                 ),
@@ -151,7 +164,10 @@ class _DigitalStoreCatalogScreenState extends ConsumerState<DigitalStoreCatalogS
                 Text(
                   'Standalone digital goods published by mentors. Purchased items include permanent lifetime re-download rights.',
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
+                        color: Theme.of(context)
+                            .colorScheme
+                            .onSurface
+                            .withValues(alpha: 0.7),
                       ),
                 ),
                 const SizedBox(height: AppSpacing.lg),
@@ -164,25 +180,29 @@ class _DigitalStoreCatalogScreenState extends ConsumerState<DigitalStoreCatalogS
                       FilterChip(
                         label: const Text('All Products'),
                         selected: _selectedCategory == 'all',
-                        onSelected: (sel) => setState(() => _selectedCategory = 'all'),
+                        onSelected: (sel) =>
+                            setState(() => _selectedCategory = 'all'),
                       ),
                       const SizedBox(width: AppSpacing.xs),
                       FilterChip(
                         label: const Text('Books'),
                         selected: _selectedCategory == 'book',
-                        onSelected: (sel) => setState(() => _selectedCategory = 'book'),
+                        onSelected: (sel) =>
+                            setState(() => _selectedCategory = 'book'),
                       ),
                       const SizedBox(width: AppSpacing.xs),
                       FilterChip(
                         label: const Text('Sermons'),
                         selected: _selectedCategory == 'sermon',
-                        onSelected: (sel) => setState(() => _selectedCategory = 'sermon'),
+                        onSelected: (sel) =>
+                            setState(() => _selectedCategory = 'sermon'),
                       ),
                       const SizedBox(width: AppSpacing.xs),
                       FilterChip(
                         label: const Text('Templates'),
                         selected: _selectedCategory == 'template',
-                        onSelected: (sel) => setState(() => _selectedCategory = 'template'),
+                        onSelected: (sel) =>
+                            setState(() => _selectedCategory = 'template'),
                       ),
                     ],
                   ),
@@ -193,12 +213,15 @@ class _DigitalStoreCatalogScreenState extends ConsumerState<DigitalStoreCatalogS
                   data: (products) {
                     final filtered = _selectedCategory == 'all'
                         ? products
-                        : products.where((p) => p.productType == _selectedCategory).toList();
+                        : products
+                            .where((p) => p.productType == _selectedCategory)
+                            .toList();
 
                     if (filtered.isEmpty) {
                       return const Padding(
                         padding: EdgeInsets.all(AppSpacing.lg),
-                        child: Text('No digital products found in this category.'),
+                        child:
+                            Text('No digital products found in this category.'),
                       );
                     }
 
@@ -206,7 +229,8 @@ class _DigitalStoreCatalogScreenState extends ConsumerState<DigitalStoreCatalogS
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       itemCount: filtered.length,
-                      separatorBuilder: (context, index) => const SizedBox(height: AppSpacing.md),
+                      separatorBuilder: (context, index) =>
+                          const SizedBox(height: AppSpacing.md),
                       itemBuilder: (context, index) {
                         final p = filtered[index];
                         return Card(
@@ -214,7 +238,10 @@ class _DigitalStoreCatalogScreenState extends ConsumerState<DigitalStoreCatalogS
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(AppRadius.md),
                             side: BorderSide(
-                              color: Theme.of(context).colorScheme.outlineVariant.withValues(alpha: 0.5),
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .outlineVariant
+                                  .withValues(alpha: 0.5),
                             ),
                           ),
                           child: Padding(
@@ -225,7 +252,8 @@ class _DigitalStoreCatalogScreenState extends ConsumerState<DigitalStoreCatalogS
                                 Row(
                                   children: [
                                     Container(
-                                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 8, vertical: 4),
                                       decoration: BoxDecoration(
                                         color: Colors.blue.shade100,
                                         borderRadius: BorderRadius.circular(6),
@@ -242,9 +270,14 @@ class _DigitalStoreCatalogScreenState extends ConsumerState<DigitalStoreCatalogS
                                     const Spacer(),
                                     Text(
                                       p.formattedPrice,
-                                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .titleMedium
+                                          ?.copyWith(
                                             fontWeight: FontWeight.bold,
-                                            color: Theme.of(context).colorScheme.primary,
+                                            color: Theme.of(context)
+                                                .colorScheme
+                                                .primary,
                                           ),
                                     ),
                                   ],
@@ -252,14 +285,16 @@ class _DigitalStoreCatalogScreenState extends ConsumerState<DigitalStoreCatalogS
                                 const SizedBox(height: AppSpacing.sm),
                                 Text(
                                   p.title,
-                                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .titleMedium
+                                      ?.copyWith(
                                         fontWeight: FontWeight.bold,
                                       ),
                                 ),
                                 const SizedBox(height: AppSpacing.xs),
                                 Text(p.description),
                                 const SizedBox(height: AppSpacing.md),
-
                                 ECButton(
                                   label: 'Buy Now (${p.formattedPrice})',
                                   isLoading: _isPurchasing,
@@ -272,7 +307,8 @@ class _DigitalStoreCatalogScreenState extends ConsumerState<DigitalStoreCatalogS
                       },
                     );
                   },
-                  loading: () => const Center(child: CircularProgressIndicator()),
+                  loading: () =>
+                      const Center(child: CircularProgressIndicator()),
                   error: (err, stack) => Text('Error loading catalog: $err'),
                 ),
               ],
@@ -287,26 +323,29 @@ class _DigitalStoreCatalogScreenState extends ConsumerState<DigitalStoreCatalogS
               children: [
                 Row(
                   children: [
-                    const Icon(Icons.verified_rounded, size: 28, color: Colors.green),
+                    const Icon(Icons.verified_rounded,
+                        size: 28, color: Colors.green),
                     const SizedBox(width: AppSpacing.sm),
                     Text(
                       'Permanent Entitlement Vault',
-                      style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
+                      style:
+                          Theme.of(context).textTheme.headlineSmall?.copyWith(
+                                fontWeight: FontWeight.bold,
+                              ),
                     ),
                   ],
                 ),
                 const SizedBox(height: AppSpacing.xs),
-                const Text('All items purchased here remain permanently downloadable lifetime.'),
+                const Text(
+                    'All items purchased here remain permanently downloadable lifetime.'),
                 const SizedBox(height: AppSpacing.lg),
-
                 purchasedAsync.when(
                   data: (products) {
                     if (products.isEmpty) {
                       return const Padding(
                         padding: EdgeInsets.all(AppSpacing.lg),
-                        child: Text('No purchased digital products in your library yet.'),
+                        child: Text(
+                            'No purchased digital products in your library yet.'),
                       );
                     }
 
@@ -314,7 +353,8 @@ class _DigitalStoreCatalogScreenState extends ConsumerState<DigitalStoreCatalogS
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       itemCount: products.length,
-                      separatorBuilder: (context, index) => const SizedBox(height: AppSpacing.md),
+                      separatorBuilder: (context, index) =>
+                          const SizedBox(height: AppSpacing.md),
                       itemBuilder: (context, index) {
                         final p = products[index];
                         return Card(
@@ -329,12 +369,17 @@ class _DigitalStoreCatalogScreenState extends ConsumerState<DigitalStoreCatalogS
                           child: ListTile(
                             leading: CircleAvatar(
                               backgroundColor: Colors.green.shade100,
-                              child: const Icon(Icons.download_done_rounded, color: Colors.green),
+                              child: const Icon(Icons.download_done_rounded,
+                                  color: Colors.green),
                             ),
-                            title: Text(p.title, style: const TextStyle(fontWeight: FontWeight.bold)),
-                            subtitle: const Text('Permanent Lifetime License • Cloudflare R2 Stream'),
+                            title: Text(p.title,
+                                style: const TextStyle(
+                                    fontWeight: FontWeight.bold)),
+                            subtitle: const Text(
+                                'Permanent Lifetime License • Cloudflare R2 Stream'),
                             trailing: IconButton(
-                              icon: const Icon(Icons.cloud_download_rounded, color: Colors.purple),
+                              icon: const Icon(Icons.cloud_download_rounded,
+                                  color: Colors.purple),
                               onPressed: () => _downloadProduct(p),
                             ),
                           ),
@@ -342,7 +387,8 @@ class _DigitalStoreCatalogScreenState extends ConsumerState<DigitalStoreCatalogS
                       },
                     );
                   },
-                  loading: () => const Center(child: CircularProgressIndicator()),
+                  loading: () =>
+                      const Center(child: CircularProgressIndicator()),
                   error: (err, stack) => Text('Error loading library: $err'),
                 ),
               ],

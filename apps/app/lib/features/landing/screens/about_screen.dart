@@ -18,7 +18,7 @@ class AboutScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('About ElitesCircle', style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700, fontSize: 16)),
+        title: Text('About ElitesCircle', style: GoogleFonts.fraunces(fontWeight: FontWeight.w700, fontSize: 16)),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
@@ -41,10 +41,10 @@ class AboutScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text('Grow in Faith, Leadership & Service',
-                            style: GoogleFonts.plusJakartaSans(fontSize: isDesktop ? 24 : 20, fontWeight: FontWeight.w800,
+                            style: GoogleFonts.fraunces(fontSize: isDesktop ? 24 : 20, fontWeight: FontWeight.w800,
                               color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                           Text('Equipping Christians, pastors & ministry leaders worldwide',
-                            style: GoogleFonts.inter(fontSize: 13, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                            style: GoogleFonts.manrope(fontSize: 13, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                         ],
                       ),
                     ),
@@ -55,21 +55,21 @@ class AboutScreen extends StatelessWidget {
                 const SizedBox(height: 24),
 
                 // Core Mission for Christian Leaders
-                Text('Discipleship for Faithful Leaders', style: GoogleFonts.plusJakartaSans(fontSize: 20, fontWeight: FontWeight.w800, color: primary)),
+                Text('Discipleship for Faithful Leaders', style: GoogleFonts.fraunces(fontSize: 20, fontWeight: FontWeight.w800, color: primary)),
                 const SizedBox(height: 10),
                 Text(
                   'ElitesCircle exists to help Christians grow in faith, character, and competence. Pastors, ministry leaders, and everyday believers all face the same challenge—living faithfully in every area of life while serving others well.',
-                  style: GoogleFonts.inter(fontSize: 14, height: 1.6, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
+                  style: GoogleFonts.manrope(fontSize: 14, height: 1.6, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
                 ),
                 const SizedBox(height: 12),
                 Text(
                   'We connect believers with verified mentors, structured discipleship programs, live teaching sessions, and intercessory prayer support—all in one trusted community.',
-                  style: GoogleFonts.inter(fontSize: 14, height: 1.6, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
+                  style: GoogleFonts.manrope(fontSize: 14, height: 1.6, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
                 ),
                 const SizedBox(height: 32),
 
                 // 4 Strategic Pillars for Christian Leaders
-                Text('Four Pillars of Christian Discipleship', style: GoogleFonts.plusJakartaSans(fontSize: 20, fontWeight: FontWeight.w800, color: primary)),
+                Text('Four Pillars of Christian Discipleship', style: GoogleFonts.fraunces(fontSize: 20, fontWeight: FontWeight.w800, color: primary)),
                 const SizedBox(height: 14),
 
                 _AboutPillarTile(
@@ -114,9 +114,9 @@ class AboutScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Faculty & Advisory Council', style: GoogleFonts.plusJakartaSans(fontSize: 18, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                      Text('Faculty & Advisory Council', style: GoogleFonts.fraunces(fontSize: 18, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                       const SizedBox(height: 6),
-                      Text('Guarded by seasoned senior pastors, corporate directors, and theological scholars.', style: GoogleFonts.inter(fontSize: 12, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                      Text('Guarded by seasoned senior pastors, corporate directors, and theological scholars.', style: GoogleFonts.manrope(fontSize: 12, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                       const SizedBox(height: 16),
                       Row(
                         children: [
@@ -148,9 +148,9 @@ class AboutScreen extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('Join Our Growing Christian Community', style: GoogleFonts.plusJakartaSans(fontSize: 18, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                            Text('Join Our Growing Christian Community', style: GoogleFonts.fraunces(fontSize: 18, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                             const SizedBox(height: 4),
-                            Text('Begin with an affordable membership from \$9/month.', style: GoogleFonts.inter(fontSize: 13, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                            Text('Begin with an affordable membership from \$9/month.', style: GoogleFonts.manrope(fontSize: 13, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                           ],
                         ),
                       ),
@@ -203,9 +203,9 @@ class _AboutPillarTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: GoogleFonts.plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                Text(title, style: GoogleFonts.fraunces(fontSize: 15, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                 const SizedBox(height: 4),
-                Text(desc, style: GoogleFonts.inter(fontSize: 13, height: 1.5, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                Text(desc, style: GoogleFonts.manrope(fontSize: 13, height: 1.5, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
               ],
             ),
           ),
@@ -231,15 +231,15 @@ class _CouncilAvatar extends StatelessWidget {
           CircleAvatar(
             radius: 18,
             backgroundColor: primary.withValues(alpha: 0.2),
-            child: Text(initial, style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700, color: primary)),
+            child: Text(initial, style: GoogleFonts.fraunces(fontWeight: FontWeight.w700, color: primary)),
           ),
           const SizedBox(width: 10),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(name, style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight), maxLines: 1, overflow: TextOverflow.ellipsis),
-                Text(role, style: GoogleFonts.inter(fontSize: 10, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight), maxLines: 1, overflow: TextOverflow.ellipsis),
+                Text(name, style: GoogleFonts.manrope(fontSize: 13, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight), maxLines: 1, overflow: TextOverflow.ellipsis),
+                Text(role, style: GoogleFonts.manrope(fontSize: 10, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight), maxLines: 1, overflow: TextOverflow.ellipsis),
               ],
             ),
           ),

@@ -64,12 +64,12 @@ class _AdminAnalyticsDashboardScreenState
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: Theme.of(ctx).brightness == Brightness.dark ? const Color(0xFF16112A) : Colors.white,
-        title: Text('Impersonate User Session', style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700)),
+        title: Text('Impersonate User Session', style: GoogleFonts.fraunces(fontWeight: FontWeight.w700)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Enter user ID or email address to generate an administrative session token:', style: GoogleFonts.inter(fontSize: 12)),
+            Text('Enter user ID or email address to generate an administrative session token:', style: GoogleFonts.manrope(fontSize: 12)),
             const SizedBox(height: 12),
             TextField(
               controller: controller,
@@ -99,7 +99,7 @@ class _AdminAnalyticsDashboardScreenState
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: Theme.of(ctx).brightness == Brightness.dark ? const Color(0xFF16112A) : Colors.white,
-        title: Text('Broadcast Platform Announcement', style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700)),
+        title: Text('Broadcast Platform Announcement', style: GoogleFonts.fraunces(fontWeight: FontWeight.w700)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -150,10 +150,10 @@ class _AdminAnalyticsDashboardScreenState
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Admin Command Center', style: GoogleFonts.plusJakartaSans(fontSize: 18, fontWeight: FontWeight.w800,
+                      Text('Admin Command Center', style: GoogleFonts.fraunces(fontSize: 18, fontWeight: FontWeight.w800,
                         color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                       Text('Platform telemetry, system status, and financial governance',
-                        style: GoogleFonts.inter(fontSize: 12, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                        style: GoogleFonts.manrope(fontSize: 12, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                     ],
                   ),
                 ),
@@ -190,7 +190,7 @@ class _AdminAnalyticsDashboardScreenState
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Data Visualization & Telemetry', style: GoogleFonts.plusJakartaSans(fontSize: 16, fontWeight: FontWeight.w700,
+                Text('Data Visualization & Telemetry', style: GoogleFonts.fraunces(fontSize: 16, fontWeight: FontWeight.w700,
                   color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                 const SizedBox(height: 12),
                 LayoutBuilder(
@@ -226,7 +226,7 @@ class _AdminAnalyticsDashboardScreenState
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Quick Administrative Actions', style: GoogleFonts.plusJakartaSans(fontSize: 16, fontWeight: FontWeight.w700,
+                Text('Quick Administrative Actions', style: GoogleFonts.fraunces(fontSize: 16, fontWeight: FontWeight.w700,
                   color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                 const SizedBox(height: 12),
                 Wrap(
@@ -263,30 +263,30 @@ class _AdminAnalyticsDashboardScreenState
                         children: [
                           Icon(Icons.tune_rounded, size: 18, color: primary),
                           const SizedBox(width: 8),
-                          Text('Platform Feature Flags', style: GoogleFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                          Text('Platform Feature Flags', style: GoogleFonts.fraunces(fontSize: 14, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                         ],
                       ),
                       const SizedBox(height: 12),
                       SwitchListTile(
                         dense: true,
-                        title: Text('New Student Enrollments Gate', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
-                        subtitle: Text('Allow students to purchase and enroll in mentor programs', style: GoogleFonts.inter(fontSize: 11, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                        title: Text('New Student Enrollments Gate', style: GoogleFonts.manrope(fontSize: 13, fontWeight: FontWeight.w600, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                        subtitle: Text('Allow students to purchase and enroll in mentor programs', style: GoogleFonts.manrope(fontSize: 11, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                         value: _flagNewEnrollments,
                         activeColor: primary,
                         onChanged: (v) => setState(() => _flagNewEnrollments = v),
                       ),
                       SwitchListTile(
                         dense: true,
-                        title: Text('AI Study Companion Module', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
-                        subtitle: Text('Enable LLM summary, flashcard, and quiz generation', style: GoogleFonts.inter(fontSize: 11, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                        title: Text('AI Study Companion Module', style: GoogleFonts.manrope(fontSize: 13, fontWeight: FontWeight.w600, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                        subtitle: Text('Enable LLM summary, flashcard, and quiz generation', style: GoogleFonts.manrope(fontSize: 11, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                         value: _flagAiCompanion,
                         activeColor: primary,
                         onChanged: (v) => setState(() => _flagAiCompanion = v),
                       ),
                       SwitchListTile(
                         dense: true,
-                        title: Text('Live Jitsi Session Broadcaster', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
-                        subtitle: Text('Allow mentors to launch video meeting rooms', style: GoogleFonts.inter(fontSize: 11, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                        title: Text('Live Jitsi Session Broadcaster', style: GoogleFonts.manrope(fontSize: 13, fontWeight: FontWeight.w600, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                        subtitle: Text('Allow mentors to launch video meeting rooms', style: GoogleFonts.manrope(fontSize: 11, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                         value: _flagJitsiIntegration,
                         activeColor: primary,
                         onChanged: (v) => setState(() => _flagJitsiIntegration = v),
@@ -365,8 +365,8 @@ class _PlatformHealthStrip extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Users Online Now', style: GoogleFonts.inter(fontSize: 10, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
-                      ECAnimatedCounter(value: 142, style: GoogleFonts.plusJakartaSans(fontSize: 18, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                      Text('Users Online Now', style: GoogleFonts.manrope(fontSize: 10, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                      ECAnimatedCounter(value: 142, style: GoogleFonts.fraunces(fontSize: 18, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                     ],
                   ),
                 ),
@@ -380,8 +380,8 @@ class _PlatformHealthStrip extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Revenue Today', style: GoogleFonts.inter(fontSize: 10, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
-                  Text('\$4,850.00', style: GoogleFonts.plusJakartaSans(fontSize: 18, fontWeight: FontWeight.w800, color: const Color(0xFF34D399))),
+                  Text('Revenue Today', style: GoogleFonts.manrope(fontSize: 10, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                  Text('\$4,850.00', style: GoogleFonts.fraunces(fontSize: 18, fontWeight: FontWeight.w800, color: const Color(0xFF34D399))),
                 ],
               ),
             ),
@@ -393,8 +393,8 @@ class _PlatformHealthStrip extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('New Signups Today', style: GoogleFonts.inter(fontSize: 10, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
-                  ECAnimatedCounter(value: 28, style: GoogleFonts.plusJakartaSans(fontSize: 18, fontWeight: FontWeight.w800, color: primary)),
+                  Text('New Signups Today', style: GoogleFonts.manrope(fontSize: 10, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                  ECAnimatedCounter(value: 28, style: GoogleFonts.fraunces(fontSize: 18, fontWeight: FontWeight.w800, color: primary)),
                 ],
               ),
             ),
@@ -433,7 +433,7 @@ class _SystemStatusStrip extends StatelessWidget {
           children: [
             Container(width: 7, height: 7, decoration: BoxDecoration(color: s.$3, shape: BoxShape.circle)),
             const SizedBox(width: 6),
-            Text(s.$1, style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w600, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+            Text(s.$1, style: GoogleFonts.manrope(fontSize: 11, fontWeight: FontWeight.w600, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
           ],
         )).toList(),
       ),
@@ -465,8 +465,8 @@ class _RevenueTrendCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Revenue Trend (7 Days)', style: GoogleFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
-              Text('+24.8%', style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w700, color: const Color(0xFF34D399))),
+              Text('Revenue Trend (7 Days)', style: GoogleFonts.fraunces(fontSize: 14, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+              Text('+24.8%', style: GoogleFonts.manrope(fontSize: 11, fontWeight: FontWeight.w700, color: const Color(0xFF34D399))),
             ],
           ),
           const SizedBox(height: 16),
@@ -511,7 +511,7 @@ class _RoleDistributionDonutCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('User Role Distribution', style: GoogleFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+          Text('User Role Distribution', style: GoogleFonts.fraunces(fontSize: 14, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
           const SizedBox(height: 14),
           Row(
             children: [
@@ -521,7 +521,7 @@ class _RoleDistributionDonutCard extends StatelessWidget {
                   shape: BoxShape.circle,
                   border: Border.all(color: primary, width: 8),
                 ),
-                child: Center(child: Text('2.4k', style: GoogleFonts.plusJakartaSans(fontSize: 12, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight))),
+                child: Center(child: Text('2.4k', style: GoogleFonts.manrope(fontSize: 12, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight))),
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -555,7 +555,7 @@ class _RoleItem extends StatelessWidget {
       children: [
         Container(width: 8, height: 8, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
         const SizedBox(width: 6),
-        Text(label, style: GoogleFonts.inter(fontSize: 11, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+        Text(label, style: GoogleFonts.manrope(fontSize: 11, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
       ],
     );
   }
@@ -586,12 +586,12 @@ class _KpiTile extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Expanded(child: Text(title, style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight), maxLines: 1, overflow: TextOverflow.ellipsis)),
+              Expanded(child: Text(title, style: GoogleFonts.manrope(fontSize: 10, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight), maxLines: 1, overflow: TextOverflow.ellipsis)),
               Icon(icon, color: color, size: 16),
             ],
           ),
-          Text(value, style: GoogleFonts.plusJakartaSans(fontSize: 18, fontWeight: FontWeight.w800, color: color)),
-          Text(subtitle, style: GoogleFonts.inter(fontSize: 9, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight), maxLines: 1, overflow: TextOverflow.ellipsis),
+          Text(value, style: GoogleFonts.fraunces(fontSize: 18, fontWeight: FontWeight.w800, color: color)),
+          Text(subtitle, style: GoogleFonts.manrope(fontSize: 9, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight), maxLines: 1, overflow: TextOverflow.ellipsis),
         ],
       ),
     );

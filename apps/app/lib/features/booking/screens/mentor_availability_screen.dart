@@ -8,7 +8,8 @@ import 'package:elites_circle_app/shared/widgets/ec_snackbar.dart';
 import 'package:elites_circle_app/shared/widgets/ec_text_field.dart';
 
 final mentorAvailabilitySlotsProvider =
-    FutureProvider.family<List<AvailabilitySlot>, String>((ref, mentorId) async {
+    FutureProvider.family<List<AvailabilitySlot>, String>(
+        (ref, mentorId) async {
   final repo = BookingRepository();
   return repo.fetchMentorSlots(mentorId);
 });
@@ -22,10 +23,12 @@ class MentorAvailabilityScreen extends ConsumerStatefulWidget {
   final String mentorId;
 
   @override
-  ConsumerState<MentorAvailabilityScreen> createState() => _MentorAvailabilityScreenState();
+  ConsumerState<MentorAvailabilityScreen> createState() =>
+      _MentorAvailabilityScreenState();
 }
 
-class _MentorAvailabilityScreenState extends ConsumerState<MentorAvailabilityScreen> {
+class _MentorAvailabilityScreenState
+    extends ConsumerState<MentorAvailabilityScreen> {
   int _selectedDay = 1; // Mon
   final _startTimeController = TextEditingController(text: '10:00');
   final _endTimeController = TextEditingController(text: '11:00');
@@ -66,7 +69,8 @@ class _MentorAvailabilityScreenState extends ConsumerState<MentorAvailabilityScr
       }
     } catch (e) {
       if (mounted) {
-        ECSnackbar.show(context, message: 'Failed to add slot: $e', type: ECSnackbarType.error);
+        ECSnackbar.show(context,
+            message: 'Failed to add slot: $e', type: ECSnackbarType.error);
       }
     } finally {
       if (mounted) setState(() => _isSubmitting = false);
@@ -75,7 +79,8 @@ class _MentorAvailabilityScreenState extends ConsumerState<MentorAvailabilityScr
 
   @override
   Widget build(BuildContext context) {
-    final slotsAsync = ref.watch(mentorAvailabilitySlotsProvider(widget.mentorId));
+    final slotsAsync =
+        ref.watch(mentorAvailabilitySlotsProvider(widget.mentorId));
 
     return Scaffold(
       appBar: AppBar(
@@ -83,7 +88,8 @@ class _MentorAvailabilityScreenState extends ConsumerState<MentorAvailabilityScr
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh),
-            onPressed: () => ref.invalidate(mentorAvailabilitySlotsProvider(widget.mentorId)),
+            onPressed: () => ref
+                .invalidate(mentorAvailabilitySlotsProvider(widget.mentorId)),
           ),
         ],
       ),
@@ -94,13 +100,16 @@ class _MentorAvailabilityScreenState extends ConsumerState<MentorAvailabilityScr
           children: [
             Row(
               children: [
-                const Icon(Icons.event_available_rounded, size: 28, color: Colors.purple),
+                const Icon(Icons.event_available_rounded,
+                    size: 28, color: Colors.purple),
                 const SizedBox(width: AppSpacing.sm),
-                Text(
-                  'Recurring Consultation Slots',
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                Expanded(
+                  child: Text(
+                    'Recurring Consultation Slots',
+                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                  ),
                 ),
               ],
             ),
@@ -108,7 +117,10 @@ class _MentorAvailabilityScreenState extends ConsumerState<MentorAvailabilityScr
             Text(
               'Expose recurring weekly consultation slots for your mentees with explicit IANA timezone handling.',
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
+                    color: Theme.of(context)
+                        .colorScheme
+                        .onSurface
+                        .withValues(alpha: 0.7),
                   ),
             ),
             const SizedBox(height: AppSpacing.lg),
@@ -119,7 +131,10 @@ class _MentorAvailabilityScreenState extends ConsumerState<MentorAvailabilityScr
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(AppRadius.md),
                 side: BorderSide(
-                  color: Theme.of(context).colorScheme.outlineVariant.withValues(alpha: 0.5),
+                  color: Theme.of(context)
+                      .colorScheme
+                      .outlineVariant
+                      .withValues(alpha: 0.5),
                 ),
               ),
               child: Padding(
@@ -138,7 +153,8 @@ class _MentorAvailabilityScreenState extends ConsumerState<MentorAvailabilityScr
                     // Day of Week Dropdown
                     DropdownButtonFormField<int>(
                       value: _selectedDay,
-                      decoration: const InputDecoration(labelText: 'Day of Week'),
+                      decoration:
+                          const InputDecoration(labelText: 'Day of Week'),
                       items: const [
                         DropdownMenuItem(value: 0, child: Text('Sunday')),
                         DropdownMenuItem(value: 1, child: Text('Monday')),
@@ -183,7 +199,8 @@ class _MentorAvailabilityScreenState extends ConsumerState<MentorAvailabilityScr
                         return DropdownMenuItem(value: tz, child: Text(tz));
                       }).toList(),
                       onChanged: (val) {
-                        if (val != null) setState(() => _selectedTimezone = val);
+                        if (val != null)
+                          setState(() => _selectedTimezone = val);
                       },
                     ),
                     const SizedBox(height: AppSpacing.lg),
@@ -220,7 +237,8 @@ class _MentorAvailabilityScreenState extends ConsumerState<MentorAvailabilityScr
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   itemCount: slots.length,
-                  separatorBuilder: (context, index) => const SizedBox(height: AppSpacing.sm),
+                  separatorBuilder: (context, index) =>
+                      const SizedBox(height: AppSpacing.sm),
                   itemBuilder: (context, index) {
                     final s = slots[index];
                     return Card(
@@ -228,7 +246,10 @@ class _MentorAvailabilityScreenState extends ConsumerState<MentorAvailabilityScr
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(AppRadius.sm),
                         side: BorderSide(
-                          color: Theme.of(context).colorScheme.outlineVariant.withValues(alpha: 0.3),
+                          color: Theme.of(context)
+                              .colorScheme
+                              .outlineVariant
+                              .withValues(alpha: 0.3),
                         ),
                       ),
                       child: ListTile(
@@ -242,9 +263,12 @@ class _MentorAvailabilityScreenState extends ConsumerState<MentorAvailabilityScr
                             ),
                           ),
                         ),
-                        title: Text('${s.dayName}s: ${s.startTime} - ${s.endTime}'),
-                        subtitle: Text('Timezone: ${s.timezone} • ${s.slotDurationMinutes} mins'),
-                        trailing: const Icon(Icons.check_circle_rounded, color: Colors.green),
+                        title: Text(
+                            '${s.dayName}s: ${s.startTime} - ${s.endTime}'),
+                        subtitle: Text(
+                            'Timezone: ${s.timezone} • ${s.slotDurationMinutes} mins'),
+                        trailing: const Icon(Icons.check_circle_rounded,
+                            color: Colors.green),
                       ),
                     );
                   },

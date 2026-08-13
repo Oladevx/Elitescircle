@@ -138,7 +138,7 @@ class _LandingTopNav extends StatelessWidget implements PreferredSizeWidget {
                   child: Image.asset('assets/images/logo.png', width: 32, height: 32, fit: BoxFit.cover),
                 ),
                 const SizedBox(width: 10),
-                Text('ElitesCircle', style: GoogleFonts.plusJakartaSans(fontSize: 18, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                Text('ElitesCircle', style: GoogleFonts.fraunces(fontSize: 18, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                 const Spacer(),
                 IconButton(
                   icon: Icon(Icons.close_rounded, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
@@ -149,22 +149,22 @@ class _LandingTopNav extends StatelessWidget implements PreferredSizeWidget {
             const SizedBox(height: 20),
             ListTile(
               leading: Icon(Icons.school_outlined, color: primary),
-              title: Text('Programs', style: GoogleFonts.inter(fontWeight: FontWeight.w600, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+              title: Text('Programs', style: GoogleFonts.manrope(fontWeight: FontWeight.w600, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
               onTap: () { Navigator.pop(context); context.push(RouteNames.studentPrograms); },
             ),
             ListTile(
               leading: Icon(Icons.verified_user_outlined, color: primary),
-              title: Text('Faculty Directory', style: GoogleFonts.inter(fontWeight: FontWeight.w600, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+              title: Text('Faculty Directory', style: GoogleFonts.manrope(fontWeight: FontWeight.w600, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
               onTap: () { Navigator.pop(context); context.push('/landing/mentors'); },
             ),
             ListTile(
               leading: Icon(Icons.workspace_premium_outlined, color: primary),
-              title: Text('Membership & Pricing', style: GoogleFonts.inter(fontWeight: FontWeight.w600, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+              title: Text('Membership & Pricing', style: GoogleFonts.manrope(fontWeight: FontWeight.w600, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
               onTap: () { Navigator.pop(context); context.push('/landing/pricing'); },
             ),
             ListTile(
               leading: Icon(Icons.info_outline_rounded, color: primary),
-              title: Text('About & Governance', style: GoogleFonts.inter(fontWeight: FontWeight.w600, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+              title: Text('About & Governance', style: GoogleFonts.manrope(fontWeight: FontWeight.w600, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
               onTap: () { Navigator.pop(context); context.push('/landing/about'); },
             ),
             const Divider(height: 24),
@@ -217,7 +217,7 @@ class _LandingTopNav extends StatelessWidget implements PreferredSizeWidget {
               const SizedBox(width: 8),
               Text(
                 'ElitesCircle',
-                style: GoogleFonts.plusJakartaSans(
+                style: GoogleFonts.fraunces(
                   fontSize: isMobile ? 16 : 18,
                   fontWeight: FontWeight.w800,
                   letterSpacing: -0.5,
@@ -274,7 +274,7 @@ class _NavTextButton extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return TextButton(
       onPressed: onTap,
-      child: Text(label, style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w500,
+      child: Text(label, style: GoogleFonts.manrope(fontSize: 13, fontWeight: FontWeight.w500,
         color: isDark ? AppTheme.onBackgroundDark.withValues(alpha: 0.8) : AppTheme.onBackgroundLight.withValues(alpha: 0.8))),
     );
   }
@@ -313,7 +313,7 @@ class _LandingHeroSection extends StatelessWidget {
                     Container(width: 6, height: 6, decoration: BoxDecoration(color: primary, shape: BoxShape.circle)),
                     const SizedBox(width: 8),
                     Text('CHRISTIAN DISCIPLESHIP & MENTORSHIP',
-                      style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700, color: primary, letterSpacing: 0.8)),
+                      style: GoogleFonts.manrope(fontSize: 10, fontWeight: FontWeight.w700, color: primary, letterSpacing: 0.8)),
                   ],
                 ),
               ),
@@ -324,7 +324,7 @@ class _LandingHeroSection extends StatelessWidget {
               Text(
                 'Grow in Faith with\nVerified Christian Mentors',
                 textAlign: TextAlign.center,
-                style: GoogleFonts.plusJakartaSans(
+                style: GoogleFonts.fraunces(
                   fontSize: isMobile ? 30 : (isDesktop ? 52 : 40),
                   fontWeight: FontWeight.w800,
                   letterSpacing: -1.5,
@@ -341,7 +341,7 @@ class _LandingHeroSection extends StatelessWidget {
                 child: Text(
                   'Connect with verified pastors, teachers, and Christian leaders in trusted mentorship cohorts. Receive 1-on-1 guidance, structured study, and a supportive community as you grow.',
                   textAlign: TextAlign.center,
-                  style: GoogleFonts.inter(
+                  style: GoogleFonts.manrope(
                     fontSize: isMobile ? 15 : 18,
                     height: 1.6,
                     color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight,
@@ -511,11 +511,11 @@ class _HeroStudioMockupState extends State<_HeroStudioMockup> {
                 children: [
                   Container(width: 6, height: 6, decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle)),
                   const SizedBox(width: 5),
-                  Text('BROADCASTING LIVE', style: GoogleFonts.inter(fontSize: 9, fontWeight: FontWeight.w800, color: Colors.white)),
+                  Text('BROADCASTING LIVE', style: GoogleFonts.manrope(fontSize: 9, fontWeight: FontWeight.w800, color: Colors.white)),
                 ],
               ),
             ),
-            Text('Bible Study Circle • 42 Members Active', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: widget.isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+            Text('Bible Study Circle • 42 Members Active', style: GoogleFonts.manrope(fontSize: 12, fontWeight: FontWeight.w600, color: widget.isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
           ],
         ),
         const SizedBox(height: 16),
@@ -572,7 +572,7 @@ class _MockupTabPill extends StatelessWidget {
           color: isSelected ? const Color(0xFF7C3AED) : Colors.transparent,
           borderRadius: BorderRadius.circular(AppRadius.full),
         ),
-        child: Text(label, style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w600, color: isSelected ? Colors.white : (isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight))),
+        child: Text(label, style: GoogleFonts.manrope(fontSize: 11, fontWeight: FontWeight.w600, color: isSelected ? Colors.white : (isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight))),
       ),
     );
   }
@@ -613,8 +613,8 @@ class _VideoTile extends StatelessWidget {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(name, style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
-                    Text(role, style: GoogleFonts.inter(fontSize: 10, color: color)),
+                    Text(name, style: GoogleFonts.manrope(fontSize: 12, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                    Text(role, style: GoogleFonts.manrope(fontSize: 10, color: color)),
                   ],
                 ),
                 Container(width: 6, height: 6, decoration: const BoxDecoration(color: Color(0xFF34D399), shape: BoxShape.circle)),
@@ -638,10 +638,10 @@ class _TelemetryBlock extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Text(title, style: GoogleFonts.inter(fontSize: 11, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+        Text(title, style: GoogleFonts.manrope(fontSize: 11, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
         const SizedBox(height: 4),
-        Text(value, style: GoogleFonts.plusJakartaSans(fontSize: 24, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
-        Text(label, style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF34D399))),
+        Text(value, style: GoogleFonts.fraunces(fontSize: 24, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+        Text(label, style: GoogleFonts.manrope(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFF34D399))),
       ],
     );
   }
@@ -707,11 +707,11 @@ class _LandingMentorsSection extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 24),
           child: Column(
             children: [
-              Text('Verified Christian Mentors', style: GoogleFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w700, color: primary, letterSpacing: 1.0)),
+              Text('Verified Christian Mentors', style: GoogleFonts.fraunces(fontSize: 14, fontWeight: FontWeight.w700, color: primary, letterSpacing: 1.0)),
               const SizedBox(height: 8),
               Text('Walk with Seasoned Spiritual Mentors',
                 textAlign: TextAlign.center,
-                style: GoogleFonts.plusJakartaSans(fontSize: isDesktop ? 34 : 24, fontWeight: FontWeight.w800, letterSpacing: -0.8,
+                style: GoogleFonts.fraunces(fontSize: isDesktop ? 34 : 24, fontWeight: FontWeight.w800, letterSpacing: -0.8,
                   color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
               const SizedBox(height: 36),
 
@@ -777,7 +777,7 @@ class _EliteMentorCard extends StatelessWidget {
                     backgroundColor: primary.withValues(alpha: 0.2),
                     child: Text(
                       mentor['initial'] as String,
-                      style: GoogleFonts.plusJakartaSans(fontSize: 22, fontWeight: FontWeight.w800, color: primary),
+                      style: GoogleFonts.fraunces(fontSize: 22, fontWeight: FontWeight.w800, color: primary),
                     ),
                   ),
                   Positioned(
@@ -798,12 +798,12 @@ class _EliteMentorCard extends StatelessWidget {
                   children: [
                     Text(
                       mentor['name'] as String,
-                      style: GoogleFonts.plusJakartaSans(fontSize: 16, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
+                      style: GoogleFonts.fraunces(fontSize: 16, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
                     ),
                     const SizedBox(height: 2),
                     Text(
                       mentor['title'] as String,
-                      style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w600, color: primary),
+                      style: GoogleFonts.manrope(fontSize: 11, fontWeight: FontWeight.w600, color: primary),
                     ),
                     const SizedBox(height: 4),
                     Container(
@@ -811,7 +811,7 @@ class _EliteMentorCard extends StatelessWidget {
                       decoration: BoxDecoration(color: isDark ? Colors.white10 : const Color(0xFFF1F5F9), borderRadius: BorderRadius.circular(4)),
                       child: Text(
                         mentor['experience'] as String,
-                        style: GoogleFonts.inter(fontSize: 9, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight),
+                        style: GoogleFonts.manrope(fontSize: 9, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight),
                       ),
                     ),
                   ],
@@ -832,7 +832,7 @@ class _EliteMentorCard extends StatelessWidget {
             ),
             child: Text(
               mentor['expertise'] as String,
-              style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700, color: primary),
+              style: GoogleFonts.manrope(fontSize: 10, fontWeight: FontWeight.w700, color: primary),
             ),
           ),
 
@@ -841,7 +841,7 @@ class _EliteMentorCard extends StatelessWidget {
           // Bio
           Text(
             mentor['bio'] as String,
-            style: GoogleFonts.inter(fontSize: 12, height: 1.5, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight),
+            style: GoogleFonts.manrope(fontSize: 12, height: 1.5, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight),
             maxLines: 3,
             overflow: TextOverflow.ellipsis,
           ),
@@ -863,11 +863,11 @@ class _EliteMentorCard extends StatelessWidget {
                       const SizedBox(width: 4),
                       Text(
                         '${mentor['rating']} (${mentor['reviewsCount']})',
-                        style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
+                        style: GoogleFonts.manrope(fontSize: 11, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
                       ),
                     ],
                   ),
-                  Text('Rating & Reviews', style: GoogleFonts.inter(fontSize: 9, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                  Text('Rating & Reviews', style: GoogleFonts.manrope(fontSize: 9, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                 ],
               ),
               Column(
@@ -875,9 +875,9 @@ class _EliteMentorCard extends StatelessWidget {
                 children: [
                   Text(
                     mentor['studentsTaught'] as String,
-                    style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
+                    style: GoogleFonts.manrope(fontSize: 11, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
                   ),
-                  Text('Disciples Mentored', style: GoogleFonts.inter(fontSize: 9, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                  Text('Disciples Mentored', style: GoogleFonts.manrope(fontSize: 9, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                 ],
               ),
             ],
@@ -900,7 +900,7 @@ class _EliteMentorCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     mentor['nextSession'] as String,
-                    style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w600, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
+                    style: GoogleFonts.manrope(fontSize: 10, fontWeight: FontWeight.w600, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -968,26 +968,26 @@ void _showPublicMentorBioModal(BuildContext context, Map<String, dynamic> mentor
                   CircleAvatar(
                     radius: 32,
                     backgroundColor: primary.withValues(alpha: 0.2),
-                    child: Text(mentor['initial'] as String, style: GoogleFonts.plusJakartaSans(fontSize: 24, fontWeight: FontWeight.bold, color: primary)),
+                    child: Text(mentor['initial'] as String, style: GoogleFonts.fraunces(fontSize: 24, fontWeight: FontWeight.bold, color: primary)),
                   ),
                   const SizedBox(width: 16),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(mentor['name'] as String, style: GoogleFonts.plusJakartaSans(fontSize: 20, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
-                        Text(mentor['title'] as String, style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: primary)),
+                        Text(mentor['name'] as String, style: GoogleFonts.fraunces(fontSize: 20, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                        Text(mentor['title'] as String, style: GoogleFonts.manrope(fontSize: 13, fontWeight: FontWeight.w600, color: primary)),
                         const SizedBox(height: 4),
-                        Text(mentor['experience'] as String, style: GoogleFonts.inter(fontSize: 11, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                        Text(mentor['experience'] as String, style: GoogleFonts.manrope(fontSize: 11, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                       ],
                     ),
                   ),
                 ],
               ),
               const SizedBox(height: 24),
-              Text('About Mentor', style: GoogleFonts.plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+              Text('About Mentor', style: GoogleFonts.fraunces(fontSize: 15, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
               const SizedBox(height: 8),
-              Text(mentor['bio'] as String, style: GoogleFonts.inter(fontSize: 14, height: 1.6, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+              Text(mentor['bio'] as String, style: GoogleFonts.manrope(fontSize: 14, height: 1.6, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
               const SizedBox(height: 24),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -995,15 +995,15 @@ void _showPublicMentorBioModal(BuildContext context, Map<String, dynamic> mentor
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Programs & Cohorts', style: GoogleFonts.inter(fontSize: 11, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
-                      Text(mentor['programs'] as String, style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.bold, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                      Text('Programs & Cohorts', style: GoogleFonts.manrope(fontSize: 11, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                      Text(mentor['programs'] as String, style: GoogleFonts.manrope(fontSize: 13, fontWeight: FontWeight.bold, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                     ],
                   ),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      Text('Disciples Mentored', style: GoogleFonts.inter(fontSize: 11, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
-                      Text(mentor['studentsTaught'] as String, style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.bold, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                      Text('Disciples Mentored', style: GoogleFonts.manrope(fontSize: 11, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                      Text(mentor['studentsTaught'] as String, style: GoogleFonts.manrope(fontSize: 13, fontWeight: FontWeight.bold, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                     ],
                   ),
                 ],
@@ -1044,16 +1044,16 @@ class _LandingPricingSection extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 24),
           child: Column(
             children: [
-              Text('Mentor Plans', style: GoogleFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w700, color: primary, letterSpacing: 1.0)),
+              Text('Mentor Plans', style: GoogleFonts.fraunces(fontSize: 14, fontWeight: FontWeight.w700, color: primary, letterSpacing: 1.0)),
               const SizedBox(height: 8),
               Text('Students Join Free. Mentors Grow With the Right Plan.',
                 textAlign: TextAlign.center,
-                style: GoogleFonts.plusJakartaSans(fontSize: isDesktop ? 34 : 26, fontWeight: FontWeight.w800, letterSpacing: -0.8,
+                style: GoogleFonts.fraunces(fontSize: isDesktop ? 34 : 26, fontWeight: FontWeight.w800, letterSpacing: -0.8,
                   color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
               const SizedBox(height: 12),
               Text('Students only pay when enrolling in a mentor\'s paid cohort or session. Mentors choose a plan to create programs, host sessions, and earn.',
                 textAlign: TextAlign.center,
-                style: GoogleFonts.inter(fontSize: 14, height: 1.5, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                style: GoogleFonts.manrope(fontSize: 14, height: 1.5, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
               const SizedBox(height: 36),
 
               LayoutBuilder(
@@ -1116,20 +1116,20 @@ class _PricingTierCard extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
               margin: const EdgeInsets.only(bottom: 12),
               decoration: BoxDecoration(gradient: AppGradients.kingdomGold, borderRadius: BorderRadius.circular(4)),
-              child: Text('RECOMMENDED TIER', style: GoogleFonts.inter(fontSize: 9, fontWeight: FontWeight.w800, color: Colors.white)),
+              child: Text('RECOMMENDED TIER', style: GoogleFonts.manrope(fontSize: 9, fontWeight: FontWeight.w800, color: Colors.white)),
             ),
-          Text(title, style: GoogleFonts.plusJakartaSans(fontSize: 18, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+          Text(title, style: GoogleFonts.fraunces(fontSize: 18, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
           const SizedBox(height: 8),
           Row(
             crossAxisAlignment: CrossAxisAlignment.baseline,
             textBaseline: TextBaseline.alphabetic,
             children: [
-              Text(price, style: GoogleFonts.plusJakartaSans(fontSize: 32, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
-              Text(period, style: GoogleFonts.inter(fontSize: 13, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+              Text(price, style: GoogleFonts.fraunces(fontSize: 32, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+              Text(period, style: GoogleFonts.manrope(fontSize: 13, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
             ],
           ),
           const SizedBox(height: 8),
-          Text(desc, style: GoogleFonts.inter(fontSize: 12, height: 1.4, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+          Text(desc, style: GoogleFonts.manrope(fontSize: 12, height: 1.4, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
           const SizedBox(height: 16),
           const Divider(height: 1),
           const SizedBox(height: 16),
@@ -1139,7 +1139,7 @@ class _PricingTierCard extends StatelessWidget {
               children: [
                 Icon(Icons.check_circle_rounded, size: 16, color: primary),
                 const SizedBox(width: 8),
-                Expanded(child: Text(f, style: GoogleFonts.inter(fontSize: 12, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight))),
+                Expanded(child: Text(f, style: GoogleFonts.manrope(fontSize: 12, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight))),
               ],
             ),
           )),
@@ -1158,7 +1158,7 @@ class _PricingTierCard extends StatelessWidget {
               const SizedBox(width: 4),
               Text(
                 '256-bit SSL Paystack Encryption',
-                style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w500, color: isDark ? Colors.white54 : Colors.black45),
+                style: GoogleFonts.manrope(fontSize: 10, fontWeight: FontWeight.w500, color: isDark ? Colors.white54 : Colors.black45),
               ),
             ],
           ),
@@ -1191,7 +1191,7 @@ class _LandingFaqSection extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 24),
           child: Column(
             children: [
-              Text('Frequently Asked Questions', style: GoogleFonts.plusJakartaSans(fontSize: 26, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+              Text('Frequently Asked Questions', style: GoogleFonts.fraunces(fontSize: 26, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
               const SizedBox(height: 24),
               ...faqs.map((faq) => Container(
                 margin: const EdgeInsets.only(bottom: 12),
@@ -1202,11 +1202,11 @@ class _LandingFaqSection extends StatelessWidget {
                   border: Border.all(color: isDark ? AppTheme.dividerDark : AppTheme.dividerLight),
                 ),
                 child: ExpansionTile(
-                  title: Text(faq.$1, style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                  title: Text(faq.$1, style: GoogleFonts.manrope(fontSize: 14, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                   children: [
                     Padding(
                       padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-                      child: Text(faq.$2, style: GoogleFonts.inter(fontSize: 13, height: 1.5, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                      child: Text(faq.$2, style: GoogleFonts.manrope(fontSize: 13, height: 1.5, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                     ),
                   ],
                 ),
@@ -1252,11 +1252,11 @@ class _LandingFooter extends StatelessWidget {
                         child: Image.asset('assets/images/logo.png', width: 24, height: 24, fit: BoxFit.cover),
                       ),
                       const SizedBox(width: 8),
-                      Text('ElitesCircle', style: GoogleFonts.plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                      Text('ElitesCircle', style: GoogleFonts.fraunces(fontSize: 15, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                     ],
                   ),
                   Text('© 2026 ElitesCircle Platform. All rights reserved.',
-                    style: GoogleFonts.inter(fontSize: 11, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                    style: GoogleFonts.manrope(fontSize: 11, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                 ],
               ),
             ],
@@ -1302,7 +1302,7 @@ class _HeroTrustBar extends StatelessWidget {
           ),
           Text(
             'Serving a growing community of pastors, leaders, and disciples',
-            style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
+            style: GoogleFonts.manrope(fontSize: 12, fontWeight: FontWeight.w600, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
           ),
         ],
       ),
@@ -1337,7 +1337,7 @@ class _PartnerLogosSection extends StatelessWidget {
             children: [
               Text(
                 'AFFILIATED ENTERPRISE & MINISTRY PARTNERS',
-                style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.2, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight),
+                style: GoogleFonts.manrope(fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.2, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight),
               ),
               const SizedBox(height: 20),
               Wrap(
@@ -1353,7 +1353,7 @@ class _PartnerLogosSection extends StatelessWidget {
                   ),
                   child: Text(
                     logo,
-                    style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: isDark ? AppTheme.onSurfaceDark.withValues(alpha: 0.7) : AppTheme.onSurfaceLight.withValues(alpha: 0.7)),
+                    style: GoogleFonts.manrope(fontSize: 12, fontWeight: FontWeight.w600, color: isDark ? AppTheme.onSurfaceDark.withValues(alpha: 0.7) : AppTheme.onSurfaceLight.withValues(alpha: 0.7)),
                   ),
                 )).toList(),
               ),
@@ -1410,12 +1410,12 @@ class _TestimonialsSection extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 24),
           child: Column(
             children: [
-              Text('MEMBER STORIES', style: GoogleFonts.plusJakartaSans(fontSize: 13, fontWeight: FontWeight.w700, color: primary, letterSpacing: 1.0)),
+              Text('MEMBER STORIES', style: GoogleFonts.manrope(fontSize: 13, fontWeight: FontWeight.w700, color: primary, letterSpacing: 1.0)),
               const SizedBox(height: 8),
               Text(
                 'Impact for Pastors, Leaders & Disciples',
                 textAlign: TextAlign.center,
-                style: GoogleFonts.plusJakartaSans(fontSize: isDesktop ? 34 : 26, fontWeight: FontWeight.w800, letterSpacing: -0.8, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
+                style: GoogleFonts.fraunces(fontSize: isDesktop ? 34 : 26, fontWeight: FontWeight.w800, letterSpacing: -0.8, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
               ),
               const SizedBox(height: 36),
               LayoutBuilder(
@@ -1470,20 +1470,20 @@ class _TestimonialCard extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(color: primary.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(4)),
-                child: Text(data['tag'] as String, style: GoogleFonts.inter(fontSize: 9, fontWeight: FontWeight.w800, color: primary)),
+                child: Text(data['tag'] as String, style: GoogleFonts.manrope(fontSize: 9, fontWeight: FontWeight.w800, color: primary)),
               ),
               if (data['hasVideo'] as bool)
                 Row(
                   children: [
                     const Icon(Icons.play_circle_fill_rounded, size: 14, color: Color(0xFFF59E0B)),
                     const SizedBox(width: 4),
-                    Text(data['videoDuration'] as String, style: GoogleFonts.inter(fontSize: 9, fontWeight: FontWeight.w700, color: const Color(0xFFF59E0B))),
+                    Text(data['videoDuration'] as String, style: GoogleFonts.manrope(fontSize: 9, fontWeight: FontWeight.w700, color: const Color(0xFFF59E0B))),
                   ],
                 ),
             ],
           ),
           const SizedBox(height: 16),
-          Text(data['quote'] as String, style: GoogleFonts.inter(fontSize: 13, height: 1.5, fontStyle: FontStyle.italic, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+          Text(data['quote'] as String, style: GoogleFonts.manrope(fontSize: 13, height: 1.5, fontStyle: FontStyle.italic, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
           const SizedBox(height: 20),
           Row(
             children: [
@@ -1497,8 +1497,8 @@ class _TestimonialCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(data['name'] as String, style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
-                    Text(data['role'] as String, style: GoogleFonts.inter(fontSize: 10, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                    Text(data['name'] as String, style: GoogleFonts.manrope(fontSize: 12, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                    Text(data['role'] as String, style: GoogleFonts.manrope(fontSize: 10, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                   ],
                 ),
               ),
@@ -1538,13 +1538,13 @@ class _CommunityShowcaseSectionState extends State<_CommunityShowcaseSection> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(color: widget.primary.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(4)),
-                child: Text('PRODUCT IN ACTION', style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w800, color: widget.primary, letterSpacing: 0.8)),
+                child: Text('PRODUCT IN ACTION', style: GoogleFonts.manrope(fontSize: 10, fontWeight: FontWeight.w800, color: widget.primary, letterSpacing: 0.8)),
               ),
               const SizedBox(height: 8),
               Text(
                 'Experience the ElitesCircle Community Ecosystem',
                 textAlign: TextAlign.center,
-                style: GoogleFonts.plusJakartaSans(
+                style: GoogleFonts.fraunces(
                   fontSize: widget.isDesktop ? 34 : 24,
                   fontWeight: FontWeight.w800,
                   letterSpacing: -0.8,
@@ -1555,7 +1555,7 @@ class _CommunityShowcaseSectionState extends State<_CommunityShowcaseSection> {
               Text(
                 'No generic social media noise. A confidential, high-trust space for Kingdom leaders.',
                 textAlign: TextAlign.center,
-                style: GoogleFonts.inter(fontSize: 14, color: widget.isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight),
+                style: GoogleFonts.manrope(fontSize: 14, color: widget.isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight),
               ),
               const SizedBox(height: 28),
 
@@ -1617,7 +1617,7 @@ class _CommunityShowcaseSectionState extends State<_CommunityShowcaseSection> {
         ),
         child: Text(
           title,
-          style: GoogleFonts.inter(
+          style: GoogleFonts.manrope(
             fontSize: 12,
             fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
             color: isSelected ? Colors.white : (widget.isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
@@ -1662,10 +1662,10 @@ class _CommunityShowcaseSectionState extends State<_CommunityShowcaseSection> {
               children: [
                 Container(width: 8, height: 8, decoration: const BoxDecoration(color: Color(0xFF34D399), shape: BoxShape.circle)),
                 const SizedBox(width: 8),
-                Text('LIVE COMMUNITY ACTIVITY FEED', style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w800, color: widget.primary, letterSpacing: 0.8)),
+                Text('LIVE COMMUNITY ACTIVITY FEED', style: GoogleFonts.manrope(fontSize: 11, fontWeight: FontWeight.w800, color: widget.primary, letterSpacing: 0.8)),
               ],
             ),
-            Text('Updating Real-Time', style: GoogleFonts.inter(fontSize: 10, color: widget.isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+            Text('Updating Real-Time', style: GoogleFonts.manrope(fontSize: 10, color: widget.isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
           ],
         ),
         const SizedBox(height: 16),
@@ -1691,7 +1691,7 @@ class _CommunityShowcaseSectionState extends State<_CommunityShowcaseSection> {
                   children: [
                     RichText(
                       text: TextSpan(
-                        style: GoogleFonts.inter(fontSize: 12, color: widget.isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
+                        style: GoogleFonts.manrope(fontSize: 12, color: widget.isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
                         children: [
                           TextSpan(text: '${a['user']} ', style: const TextStyle(fontWeight: FontWeight.w700)),
                           TextSpan(text: '${a['action']}'),
@@ -1699,7 +1699,7 @@ class _CommunityShowcaseSectionState extends State<_CommunityShowcaseSection> {
                       ),
                     ),
                     const SizedBox(height: 2),
-                    Text('${a['role']} • ${a['time']}', style: GoogleFonts.inter(fontSize: 10, color: widget.isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                    Text('${a['role']} • ${a['time']}', style: GoogleFonts.manrope(fontSize: 10, color: widget.isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                   ],
                 ),
               ),
@@ -1719,11 +1719,11 @@ class _CommunityShowcaseSectionState extends State<_CommunityShowcaseSection> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text('PRIVATE DISCUSSION CIRCLES', style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w800, color: widget.primary, letterSpacing: 0.8)),
+            Text('PRIVATE DISCUSSION CIRCLES', style: GoogleFonts.manrope(fontSize: 11, fontWeight: FontWeight.w800, color: widget.primary, letterSpacing: 0.8)),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
               decoration: BoxDecoration(color: const Color(0xFF34D399).withValues(alpha: 0.15), borderRadius: BorderRadius.circular(4)),
-              child: Text('CONFIDENTIAL ROOMS', style: GoogleFonts.inter(fontSize: 9, fontWeight: FontWeight.w800, color: const Color(0xFF34D399))),
+              child: Text('CONFIDENTIAL ROOMS', style: GoogleFonts.manrope(fontSize: 9, fontWeight: FontWeight.w800, color: const Color(0xFF34D399))),
             ),
           ],
         ),
@@ -1742,30 +1742,30 @@ class _CommunityShowcaseSectionState extends State<_CommunityShowcaseSection> {
                 children: [
                   const CircleAvatar(radius: 14, backgroundColor: Color(0xFF7C3AED), child: Text('E', style: TextStyle(fontSize: 12, color: Colors.white, fontWeight: FontWeight.bold))),
                   const SizedBox(width: 10),
-                  Text('Dr. Emmanuel Vance', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w700, color: widget.isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                  Text('Dr. Emmanuel Vance', style: GoogleFonts.manrope(fontSize: 12, fontWeight: FontWeight.w700, color: widget.isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                   const SizedBox(width: 6),
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                     decoration: BoxDecoration(color: widget.primary.withValues(alpha: 0.2), borderRadius: BorderRadius.circular(4)),
-                    child: Text('FACULTY LEAD', style: GoogleFonts.inter(fontSize: 8, fontWeight: FontWeight.w800, color: widget.primary)),
+                    child: Text('FACULTY LEAD', style: GoogleFonts.manrope(fontSize: 8, fontWeight: FontWeight.w800, color: widget.primary)),
                   ),
                 ],
               ),
               const SizedBox(height: 10),
               Text(
                 'How can leaders bring biblical ethical frameworks into board decisions? Let\'s discuss case studies from this season.',
-                style: GoogleFonts.inter(fontSize: 13, height: 1.4, fontWeight: FontWeight.w600, color: widget.isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
+                style: GoogleFonts.manrope(fontSize: 13, height: 1.4, fontWeight: FontWeight.w600, color: widget.isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
               ),
               const SizedBox(height: 12),
               Row(
                 children: [
                   const Icon(Icons.chat_bubble_outline_rounded, size: 14, color: Color(0xFF60A5FA)),
                   const SizedBox(width: 4),
-                  Text('28 Replies', style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w600, color: const Color(0xFF60A5FA))),
+                  Text('28 Replies', style: GoogleFonts.manrope(fontSize: 11, fontWeight: FontWeight.w600, color: const Color(0xFF60A5FA))),
                   const SizedBox(width: 16),
                   const Icon(Icons.thumb_up_alt_outlined, size: 14, color: Color(0xFFF59E0B)),
                   const SizedBox(width: 4),
-                  Text('42 Insights Endorsed', style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w600, color: const Color(0xFFF59E0B))),
+                  Text('42 Insights Endorsed', style: GoogleFonts.manrope(fontSize: 11, fontWeight: FontWeight.w600, color: const Color(0xFFF59E0B))),
                 ],
               ),
             ],
@@ -1784,8 +1784,8 @@ class _CommunityShowcaseSectionState extends State<_CommunityShowcaseSection> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text('24/7 GLOBAL PRAYER AGREEMENT WALL', style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w800, color: widget.primary, letterSpacing: 0.8)),
-            Text('Prayers Lifted Daily', style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFFF59E0B))),
+            Text('24/7 GLOBAL PRAYER AGREEMENT WALL', style: GoogleFonts.manrope(fontSize: 11, fontWeight: FontWeight.w800, color: widget.primary, letterSpacing: 0.8)),
+            Text('Prayers Lifted Daily', style: GoogleFonts.manrope(fontSize: 10, fontWeight: FontWeight.w700, color: const Color(0xFFF59E0B))),
           ],
         ),
         const SizedBox(height: 16),
@@ -1806,20 +1806,20 @@ class _CommunityShowcaseSectionState extends State<_CommunityShowcaseSection> {
                     children: [
                       const CircleAvatar(radius: 14, backgroundColor: Color(0xFFF59E0B), child: Icon(Icons.shield_rounded, size: 14, color: Colors.white)),
                       const SizedBox(width: 10),
-                      Text('Verified Member', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w700, color: widget.isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                      Text('Verified Member', style: GoogleFonts.manrope(fontSize: 12, fontWeight: FontWeight.w700, color: widget.isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                     ],
                   ),
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                     decoration: BoxDecoration(color: const Color(0xFF34D399).withValues(alpha: 0.15), borderRadius: BorderRadius.circular(4)),
-                    child: Text('ANONYMOUS PRAYER', style: GoogleFonts.inter(fontSize: 8, fontWeight: FontWeight.w800, color: const Color(0xFF34D399))),
+                    child: Text('ANONYMOUS PRAYER', style: GoogleFonts.manrope(fontSize: 8, fontWeight: FontWeight.w800, color: const Color(0xFF34D399))),
                   ),
                 ],
               ),
               const SizedBox(height: 10),
               Text(
                 '"Standing in faith for divine wisdom during complex organizational restructuring. Asking for grace to shepherd 400+ employees with honor."',
-                style: GoogleFonts.inter(fontSize: 13, height: 1.4, fontStyle: FontStyle.italic, color: widget.isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
+                style: GoogleFonts.manrope(fontSize: 13, height: 1.4, fontStyle: FontStyle.italic, color: widget.isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
               ),
               const SizedBox(height: 14),
               Row(
@@ -1830,7 +1830,7 @@ class _CommunityShowcaseSectionState extends State<_CommunityShowcaseSection> {
                       backgroundColor: widget.primary,
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                      textStyle: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w700),
+                      textStyle: GoogleFonts.manrope(fontSize: 11, fontWeight: FontWeight.w700),
                     ),
                     icon: const Icon(Icons.volunteer_activism_rounded, size: 14),
                     label: const Text('Join the Prayer Wall'),
@@ -1853,11 +1853,11 @@ class _CommunityShowcaseSectionState extends State<_CommunityShowcaseSection> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text('UPCOMING LIVE BIBLE STUDIES', style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w800, color: widget.primary, letterSpacing: 0.8)),
+            Text('UPCOMING LIVE BIBLE STUDIES', style: GoogleFonts.manrope(fontSize: 11, fontWeight: FontWeight.w800, color: widget.primary, letterSpacing: 0.8)),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
               decoration: BoxDecoration(color: widget.primary.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(4)),
-              child: Text('BUILT-IN HD LIVE VIDEO', style: GoogleFonts.inter(fontSize: 9, fontWeight: FontWeight.w800, color: widget.primary)),
+              child: Text('BUILT-IN HD LIVE VIDEO', style: GoogleFonts.manrope(fontSize: 9, fontWeight: FontWeight.w800, color: widget.primary)),
             ),
           ],
         ),
@@ -1882,9 +1882,9 @@ class _CommunityShowcaseSectionState extends State<_CommunityShowcaseSection> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Foundations of Faith & Economics', style: GoogleFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w800, color: widget.isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                    Text('Foundations of Faith & Economics', style: GoogleFonts.fraunces(fontSize: 14, fontWeight: FontWeight.w800, color: widget.isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                     const SizedBox(height: 2),
-                    Text('Host: Dr. Emmanuel Vance • 48 Members Registered', style: GoogleFonts.inter(fontSize: 11, color: widget.isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                    Text('Host: Dr. Emmanuel Vance • 48 Members Registered', style: GoogleFonts.manrope(fontSize: 11, color: widget.isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                   ],
                 ),
               ),

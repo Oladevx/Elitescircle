@@ -69,14 +69,14 @@ class AppNavigationSidebar extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(portalTitle, style: GoogleFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w700, letterSpacing: -0.3, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                      Text(portalTitle, style: GoogleFonts.fraunces(fontSize: 14, fontWeight: FontWeight.w700, letterSpacing: -0.3, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                     ],
                   ),
                 ),
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
                   decoration: BoxDecoration(gradient: AppGradients.electricPurple, borderRadius: BorderRadius.circular(AppRadius.full)),
-                  child: Text(portalBadge, style: GoogleFonts.inter(fontSize: 9, fontWeight: FontWeight.w600, color: Colors.white, letterSpacing: 0.3)),
+                  child: Text(portalBadge, style: GoogleFonts.manrope(fontSize: 9, fontWeight: FontWeight.w600, color: Colors.white, letterSpacing: 0.3)),
                 ),
               ],
             ),
@@ -97,7 +97,7 @@ class AppNavigationSidebar extends StatelessWidget {
                       Padding(
                         padding: const EdgeInsets.fromLTRB(10, 14, 10, 4),
                         child: Text(item.sectionHeader!.toUpperCase(),
-                          style: GoogleFonts.inter(fontSize: 9, fontWeight: FontWeight.w600, letterSpacing: 0.9,
+                          style: GoogleFonts.manrope(fontSize: 9, fontWeight: FontWeight.w600, letterSpacing: 0.9,
                             color: primary.withValues(alpha: 0.7)),
                         ),
                       ),
@@ -120,7 +120,7 @@ class AppNavigationSidebar extends StatelessWidget {
                                 color: isSelected ? primary : (isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                               const SizedBox(width: 10),
                               Expanded(
-                                child: Text(item.label, style: GoogleFonts.inter(fontSize: 13,
+                                child: Text(item.label, style: GoogleFonts.manrope(fontSize: 13,
                                   fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
                                   color: isSelected ? (isDark ? Colors.white : AppTheme.onBackgroundLight) : (isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                                 ),
@@ -145,18 +145,18 @@ class AppNavigationSidebar extends StatelessWidget {
                 Container(
                   width: 30, height: 30,
                   decoration: BoxDecoration(gradient: AppGradients.electricPurple, borderRadius: BorderRadius.circular(AppRadius.sm)),
-                  child: Center(child: Text(initial, style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w700, color: Colors.white))),
+                  child: Center(child: Text(initial, style: GoogleFonts.manrope(fontSize: 12, fontWeight: FontWeight.w700, color: Colors.white))),
                 ),
                 const SizedBox(width: 8),
                 Expanded(child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(userEmail, overflow: TextOverflow.ellipsis, style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w500, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                    Text(userEmail, overflow: TextOverflow.ellipsis, style: GoogleFonts.manrope(fontSize: 11, fontWeight: FontWeight.w500, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                     const SizedBox(height: 1),
                     Row(children: [
                       Container(width: 6, height: 6, decoration: const BoxDecoration(color: Color(0xFF34D399), shape: BoxShape.circle)),
                       const SizedBox(width: 4),
-                      Text('Online', style: GoogleFonts.inter(fontSize: 10, color: const Color(0xFF34D399), fontWeight: FontWeight.w500)),
+                      Text('Online', style: GoogleFonts.manrope(fontSize: 10, color: const Color(0xFF34D399), fontWeight: FontWeight.w500)),
                     ]),
                   ],
                 )),

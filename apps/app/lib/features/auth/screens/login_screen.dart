@@ -189,9 +189,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
                                   ),
                                 ),
                                 const SizedBox(height: 16),
-                                Text('ElitesCircle', style: GoogleFonts.plusJakartaSans(fontSize: 28, fontWeight: FontWeight.w800, letterSpacing: -0.8, color: Colors.white)),
+                                Text('ElitesCircle', style: GoogleFonts.fraunces(fontSize: 28, fontWeight: FontWeight.w800, letterSpacing: -0.8, color: Colors.white)),
                                 const SizedBox(height: 4),
-                                Text('Christian Discipleship & Mentorship Platform', style: GoogleFonts.inter(fontSize: 13, color: Colors.white.withValues(alpha: 0.5), letterSpacing: 0.2)),
+                                Text('Christian Discipleship & Mentorship Platform', style: GoogleFonts.manrope(fontSize: 13, color: Colors.white.withValues(alpha: 0.5), letterSpacing: 0.2)),
                               ],
                             ),
                           ),
@@ -216,9 +216,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.stretch,
                                   children: [
-                                    Text('Welcome back', style: GoogleFonts.plusJakartaSans(fontSize: 22, fontWeight: FontWeight.w700, color: Colors.white, letterSpacing: -0.4)),
+                                    Text('Welcome back', style: GoogleFonts.fraunces(fontSize: 22, fontWeight: FontWeight.w700, color: Colors.white, letterSpacing: -0.4)),
                                     const SizedBox(height: 4),
-                                    Text('Sign in to your mentorship portal', style: GoogleFonts.inter(fontSize: 13, color: Colors.white.withValues(alpha: 0.55))),
+                                    Text('Sign in to your mentorship portal', style: GoogleFonts.manrope(fontSize: 13, color: Colors.white.withValues(alpha: 0.55))),
                                     const SizedBox(height: 24),
 
                                     // Email
@@ -260,7 +260,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
                                         style: TextButton.styleFrom(
                                           foregroundColor: const Color(0xFF8B5CF6),
                                           padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-                                          textStyle: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w500),
+                                          textStyle: GoogleFonts.manrope(fontSize: 12, fontWeight: FontWeight.w500),
                                         ),
                                         child: const Text('Forgot password?'),
                                       ),
@@ -297,10 +297,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Text("Don't have an account? ", style: GoogleFonts.inter(fontSize: 13, color: Colors.white.withValues(alpha: 0.45))),
+                                Text("Don't have an account? ", style: GoogleFonts.manrope(fontSize: 13, color: Colors.white.withValues(alpha: 0.45))),
                                 GestureDetector(
                                   onTap: () => context.push(RouteNames.signup),
-                                  child: Text('Sign Up', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF8B5CF6))),
+                                  child: Text('Sign Up', style: GoogleFonts.manrope(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF8B5CF6))),
                                 ),
                               ],
                             ),
@@ -345,7 +345,7 @@ class _GoogleSignInButton extends StatelessWidget {
               child: const Center(child: Text('G', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w900, color: Color(0xFF4285F4)))),
             ),
             const SizedBox(width: 10),
-            Text('Continue with Google', style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w500, color: Colors.white.withValues(alpha: 0.85))),
+            Text('Continue with Google', style: GoogleFonts.manrope(fontSize: 14, fontWeight: FontWeight.w500, color: Colors.white.withValues(alpha: 0.85))),
           ],
         ),
       ),

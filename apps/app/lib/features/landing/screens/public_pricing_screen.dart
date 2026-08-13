@@ -25,7 +25,7 @@ class _PublicPricingScreenState extends State<PublicPricingScreen> {
 
     return Scaffold(
         appBar: AppBar(
-          title: Text('Pricing', style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700, fontSize: 16)),
+          title: Text('Pricing', style: GoogleFonts.fraunces(fontWeight: FontWeight.w700, fontSize: 16)),
         ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
@@ -43,13 +43,13 @@ class _PublicPricingScreenState extends State<PublicPricingScreen> {
                     border: Border.all(color: primary.withValues(alpha: 0.3)),
                   ),
                   child: Text('SIMPLE, TRANSPARENT MEMBERSHIP',
-                    style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w700, color: primary, letterSpacing: 0.8)),
+                    style: GoogleFonts.manrope(fontSize: 10, fontWeight: FontWeight.w700, color: primary, letterSpacing: 0.8)),
                 ),
                 const SizedBox(height: 16),
                 Text(
                   'For Mentors Who Want to Multiply Their Impact',
                   textAlign: TextAlign.center,
-                  style: GoogleFonts.plusJakartaSans(
+                  style: GoogleFonts.fraunces(
                     fontSize: isDesktop ? 36 : 28,
                     fontWeight: FontWeight.w800,
                     letterSpacing: -0.8,
@@ -60,7 +60,7 @@ class _PublicPricingScreenState extends State<PublicPricingScreen> {
                 Text(
                   'Students join, learn, and pray for free. They only pay when enrolling in a paid cohort or booking a mentor session. Mentors choose a plan to create programs and earn.',
                   textAlign: TextAlign.center,
-                  style: GoogleFonts.inter(fontSize: 14, height: 1.5, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight),
+                  style: GoogleFonts.manrope(fontSize: 14, height: 1.5, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight),
                 ),
                 const SizedBox(height: 28),
 
@@ -231,8 +231,8 @@ class _PublicPricingScreenState extends State<PublicPricingScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('256-Bit SSL Paystack Encrypted Checkout', style: GoogleFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
-                            Text('Supports Card, Bank Transfer, USSD, and Mobile Money. 14-day full refund guarantee.', style: GoogleFonts.inter(fontSize: 12, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                            Text('256-Bit SSL Paystack Encrypted Checkout', style: GoogleFonts.fraunces(fontSize: 14, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                            Text('Supports Card, Bank Transfer, USSD, and Mobile Money. 14-day full refund guarantee.', style: GoogleFonts.manrope(fontSize: 12, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                           ],
                         ),
                       ),
@@ -266,7 +266,7 @@ class _TogglePill extends StatelessWidget {
           color: isSelected ? const Color(0xFF7C3AED) : Colors.transparent,
           borderRadius: BorderRadius.circular(AppRadius.full),
         ),
-        child: Text(label, style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w700, color: isSelected ? Colors.white : (isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight))),
+        child: Text(label, style: GoogleFonts.manrope(fontSize: 12, fontWeight: FontWeight.w700, color: isSelected ? Colors.white : (isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight))),
       ),
     );
   }
@@ -313,26 +313,26 @@ class _PricingCard extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
               margin: const EdgeInsets.only(bottom: 12),
               decoration: BoxDecoration(gradient: AppGradients.kingdomGold, borderRadius: BorderRadius.circular(4)),
-              child: Text('MOST POPULAR', style: GoogleFonts.inter(fontSize: 9, fontWeight: FontWeight.w800, color: Colors.white)),
+              child: Text('MOST POPULAR', style: GoogleFonts.manrope(fontSize: 9, fontWeight: FontWeight.w800, color: Colors.white)),
             ),
-          Text(title, style: GoogleFonts.plusJakartaSans(fontSize: 22, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+          Text(title, style: GoogleFonts.fraunces(fontSize: 22, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
           const SizedBox(height: 6),
-          Text(subtitle, style: GoogleFonts.inter(fontSize: 12, height: 1.4, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+          Text(subtitle, style: GoogleFonts.manrope(fontSize: 12, height: 1.4, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
           const SizedBox(height: 20),
           Row(
             crossAxisAlignment: CrossAxisAlignment.baseline,
             textBaseline: TextBaseline.alphabetic,
             children: [
-              Text(price, style: GoogleFonts.plusJakartaSans(fontSize: 42, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+              Text(price, style: GoogleFonts.fraunces(fontSize: 42, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
               if (period.isNotEmpty) ...[
                 const SizedBox(width: 4),
-                Text(period, style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w600, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                Text(period, style: GoogleFonts.manrope(fontSize: 15, fontWeight: FontWeight.w600, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
               ],
             ],
           ),
           if (monthlyEquivalent != null) ...[
             const SizedBox(height: 2),
-            Text(monthlyEquivalent!, style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w700, color: const Color(0xFF34D399))),
+            Text(monthlyEquivalent!, style: GoogleFonts.manrope(fontSize: 11, fontWeight: FontWeight.w700, color: const Color(0xFF34D399))),
           ],
           const SizedBox(height: 20),
           const Divider(),
@@ -344,7 +344,7 @@ class _PricingCard extends StatelessWidget {
               children: [
                 Icon(Icons.check_circle_rounded, size: 16, color: primary),
                 const SizedBox(width: 10),
-                Expanded(child: Text(f, style: GoogleFonts.inter(fontSize: 13, height: 1.4, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight))),
+                Expanded(child: Text(f, style: GoogleFonts.manrope(fontSize: 13, height: 1.4, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight))),
               ],
             ),
           )),

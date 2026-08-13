@@ -109,8 +109,8 @@ class _PaystackCheckoutModalState extends State<PaystackCheckoutModal> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Encrypted Checkout', style: GoogleFonts.plusJakartaSans(fontSize: 16, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
-                        Text('Powered by Paystack 256-bit SSL', style: GoogleFonts.inter(fontSize: 11, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                        Text('Encrypted Checkout', style: GoogleFonts.fraunces(fontSize: 16, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                        Text('Powered by Paystack 256-bit SSL', style: GoogleFonts.manrope(fontSize: 11, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                       ],
                     ),
                   ),
@@ -136,22 +136,22 @@ class _PaystackCheckoutModalState extends State<PaystackCheckoutModal> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(widget.programTitle, style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
+                          Text(widget.programTitle, style: GoogleFonts.manrope(fontSize: 13, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
                             maxLines: 1, overflow: TextOverflow.ellipsis),
                           const SizedBox(height: 2),
-                          Text('Mentor: ${widget.mentorName}', style: GoogleFonts.inter(fontSize: 11, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                          Text('Mentor: ${widget.mentorName}', style: GoogleFonts.manrope(fontSize: 11, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                         ],
                       ),
                     ),
                     const SizedBox(width: 12),
-                    Text(widget.amountFormatted, style: GoogleFonts.plusJakartaSans(fontSize: 20, fontWeight: FontWeight.w800, color: primary)),
+                    Text(widget.amountFormatted, style: GoogleFonts.fraunces(fontSize: 20, fontWeight: FontWeight.w800, color: primary)),
                   ],
                 ),
               ),
               const SizedBox(height: 20),
 
               // Payment Methods
-              Text('Select Payment Method', style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+              Text('Select Payment Method', style: GoogleFonts.manrope(fontSize: 13, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
               const SizedBox(height: 10),
 
               ...List.generate(_paymentMethods.length, (i) {
@@ -176,8 +176,8 @@ class _PaystackCheckoutModalState extends State<PaystackCheckoutModal> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(m['title'] as String, style: GoogleFonts.inter(fontSize: 13, fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
-                              Text(m['subtitle'] as String, style: GoogleFonts.inter(fontSize: 11, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                              Text(m['title'] as String, style: GoogleFonts.manrope(fontSize: 13, fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                              Text(m['subtitle'] as String, style: GoogleFonts.manrope(fontSize: 11, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                             ],
                           ),
                         ),
