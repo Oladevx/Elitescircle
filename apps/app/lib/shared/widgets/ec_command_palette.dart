@@ -165,8 +165,7 @@ class _ECCommandPaletteState extends State<ECCommandPalette> {
     final border = isDark ? const Color(0xFF1E2028) : const Color(0xFFE2E8F0);
 
     return Container(
-      width: 620,
-      constraints: const BoxConstraints(maxHeight: 520),
+      constraints: const BoxConstraints(maxWidth: 620, maxHeight: 520),
       decoration: BoxDecoration(
         color: bg,
         borderRadius: BorderRadius.circular(AppRadius.lg),

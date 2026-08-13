@@ -195,15 +195,16 @@ class _MentorAppBar extends StatelessWidget implements PreferredSizeWidget {
                 child: Image.asset('assets/images/logo.png', width: 28, height: 28, fit: BoxFit.cover),
               ),
               const SizedBox(width: 8),
-              Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('ElitesCircle', style: GoogleFonts.plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w700, letterSpacing: -0.3, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
-                  Text('Mentor Console', style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w500, color: primary, letterSpacing: 0.3)),
-                ],
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('ElitesCircle', maxLines: 1, overflow: TextOverflow.ellipsis, style: GoogleFonts.plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w700, letterSpacing: -0.3, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                    Text('Mentor Console', maxLines: 1, overflow: TextOverflow.ellipsis, style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w500, color: primary, letterSpacing: 0.3)),
+                  ],
+                ),
               ),
-              const Spacer(),
               IconButton(
                 icon: Icon(Icons.logout_rounded, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight, size: 20),
                 tooltip: 'Sign Out', onPressed: onSignOut,

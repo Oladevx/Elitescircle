@@ -43,6 +43,8 @@ abstract class ECSnackbar {
         backgroundColor: bg,
         duration: duration,
         action: action,
+        behavior: SnackBarBehavior.floating,
+        margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
         content: Row(
           children: [
             Icon(icon, color: fg, size: 20),

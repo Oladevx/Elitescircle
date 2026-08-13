@@ -92,7 +92,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
     final authState = ref.watch(authStateNotifierProvider);
     final isLoading = authState is AuthLoading;
     final size = MediaQuery.of(context).size;
-    final isMobile = size.width < 600;
+    final isMobile = size.width < AppBreakpoints.tablet;
 
     ref.listen<AuthState>(authStateNotifierProvider, (_, next) {
       if (next is AuthError && mounted) {
@@ -129,24 +129,24 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
 
           // Purple glow blobs
           Positioned(top: -60, left: -60,
-            child: AnimatedBuilder(animation: _bgCtrl, builder: (_, __) =>
+            child: IgnorePointer(child: AnimatedBuilder(animation: _bgCtrl, builder: (_, __) =>
               Transform.scale(scale: 0.9 + _bgCtrl.value * 0.15,
                 child: Container(width: 280, height: 280,
                   decoration: BoxDecoration(shape: BoxShape.circle,
                     boxShadow: [BoxShadow(color: const Color(0xFF7C3AED).withValues(alpha: 0.25), blurRadius: 120, spreadRadius: 40)]),
                 ),
               ),
-            ),
+            )),
           ),
           Positioned(bottom: -40, right: -40,
-            child: AnimatedBuilder(animation: _bgCtrl, builder: (_, __) =>
+            child: IgnorePointer(child: AnimatedBuilder(animation: _bgCtrl, builder: (_, __) =>
               Transform.scale(scale: 0.85 + (1 - _bgCtrl.value) * 0.2,
                 child: Container(width: 200, height: 200,
                   decoration: BoxDecoration(shape: BoxShape.circle,
                     boxShadow: [BoxShadow(color: const Color(0xFFB45309).withValues(alpha: 0.15), blurRadius: 100, spreadRadius: 30)]),
                 ),
               ),
-            ),
+            )),
           ),
 
           // ── Content ───────────────────────────────────────────────────────

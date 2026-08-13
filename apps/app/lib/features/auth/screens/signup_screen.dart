@@ -114,7 +114,8 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                       children: [
                         Expanded(
                           child: ChoiceChip(
-                            label: const Center(child: Text('I want to Learn (Student)')),
+                            label: const Text('I want to Learn',
+                                maxLines: 1, overflow: TextOverflow.ellipsis),
                             selected: _selectedRole == 'student',
                             onSelected: (val) {
                               if (val) setState(() => _selectedRole = 'student');
@@ -124,7 +125,8 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                         const SizedBox(width: AppSpacing.sm),
                         Expanded(
                           child: ChoiceChip(
-                            label: const Center(child: Text('I want to Mentor')),
+                            label: const Text('I want to Mentor',
+                                maxLines: 1, overflow: TextOverflow.ellipsis),
                             selected: _selectedRole == 'mentor',
                             onSelected: (val) {
                               if (val) setState(() => _selectedRole = 'mentor');

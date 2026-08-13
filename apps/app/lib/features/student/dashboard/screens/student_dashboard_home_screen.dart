@@ -524,12 +524,15 @@ class _EmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(32),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: constraints.maxHeight),
+          child: Padding(
+            padding: const EdgeInsets.all(32),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
             Container(
               width: 80, height: 80,
               decoration: BoxDecoration(gradient: AppGradients.royalPurple, borderRadius: BorderRadius.circular(AppRadius.xl),
@@ -545,7 +548,9 @@ class _EmptyState extends StatelessWidget {
               style: GoogleFonts.inter(fontSize: 14, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
             const SizedBox(height: 24),
             ECButton(label: 'Browse Program Catalog', icon: Icons.explore_rounded, onPressed: () => context.go(RouteNames.studentMentors), size: ECButtonSize.large),
-          ],
+              ],
+            ),
+          ),
         ),
       ),
     );

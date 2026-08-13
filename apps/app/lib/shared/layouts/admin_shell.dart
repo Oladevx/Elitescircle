@@ -184,15 +184,16 @@ class _AdminAppBar extends StatelessWidget implements PreferredSizeWidget {
                 child: const Icon(Icons.admin_panel_settings_rounded, color: Colors.white, size: 16),
               ),
               const SizedBox(width: 8),
-              Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('ElitesCircle', style: GoogleFonts.plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w700, letterSpacing: -0.3, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
-                  Text('Admin Command Center', style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w600, color: const Color(0xFFDC2626), letterSpacing: 0.3)),
-                ],
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('ElitesCircle', maxLines: 1, overflow: TextOverflow.ellipsis, style: GoogleFonts.plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w700, letterSpacing: -0.3, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                    Text('Admin Command Center', maxLines: 1, overflow: TextOverflow.ellipsis, style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w600, color: const Color(0xFFDC2626), letterSpacing: 0.3)),
+                  ],
+                ),
               ),
-              const Spacer(),
               IconButton(
                 icon: Icon(Icons.logout_rounded, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight, size: 20),
                 tooltip: 'Sign Out', onPressed: onSignOut,

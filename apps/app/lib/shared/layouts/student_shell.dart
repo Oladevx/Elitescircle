@@ -190,14 +190,16 @@ class _GlassBottomNav extends StatelessWidget {
             children: List.generate(destinations.length, (i) {
               final dest = destinations[i];
               final isSelected = i == selectedIndex;
-              return _NavItem(
-                icon: dest.$3,
-                selectedIcon: dest.$4,
-                label: dest.$2,
-                isSelected: isSelected,
-                primary: primary,
-                isDark: isDark,
-                onTap: () => onDestinationSelected(i),
+              return Expanded(
+                child: _NavItem(
+                  icon: dest.$3,
+                  selectedIcon: dest.$4,
+                  label: dest.$2,
+                  isSelected: isSelected,
+                  primary: primary,
+                  isDark: isDark,
+                  onTap: () => onDestinationSelected(i),
+                ),
               );
             }),
           ),
@@ -236,7 +238,7 @@ class _NavItem extends StatelessWidget {
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
       child: SizedBox(
-        width: 64,
+        width: double.infinity,
         height: 64,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -328,16 +330,19 @@ class _ECAppBar extends StatelessWidget implements PreferredSizeWidget {
                 child: Image.asset('assets/images/logo.png', width: 28, height: 28, fit: BoxFit.cover),
               ),
               const SizedBox(width: 8),
-              Text(
-                'ElitesCircle',
-                style: GoogleFonts.plusJakartaSans(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: -0.3,
-                  color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight,
+              Expanded(
+                child: Text(
+                  'ElitesCircle',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: GoogleFonts.plusJakartaSans(
+                    fontSize: 17,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: -0.3,
+                    color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight,
+                  ),
                 ),
               ),
-              const Spacer(),
               // Search icon
               IconButton(
                 icon: Icon(Icons.search_rounded,
