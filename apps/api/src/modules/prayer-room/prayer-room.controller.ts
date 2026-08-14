@@ -25,7 +25,7 @@ export class PrayerRoomController {
     @Request() req: any,
     @Body() dto: CreatePrayerRequestDto,
   ) {
-    const userId = req.user?.id || 'demo-user-id';
+    const userId = req.user!.id;
     return this.prayerRoomService.createPrayerRequest(userId, dto);
   }
 

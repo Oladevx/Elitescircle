@@ -36,7 +36,7 @@ export class SessionRecordingController {
 
   @Get(':id/recording-url')
   async getSignedRecordingUrl(@Param('id') id: string, @Request() req: any) {
-    const userId = req.user?.id || 'demo-user-id';
+    const userId = req.user!.id;
     const userRole = req.user?.role || 'student';
     return this.sessionRecordingService.getSignedRecordingUrl(userId, userRole, id);
   }

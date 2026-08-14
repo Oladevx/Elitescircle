@@ -12,14 +12,14 @@ export class AdminAnalyticsController {
 
   @Get()
   async getPlatformAnalytics(@Request() req: any) {
-    const userId = req.user?.id || 'admin-1';
+    const userId = req.user!.id;
     const userRole = req.user?.role || 'admin';
     return this.adminAnalyticsService.getPlatformAnalytics(userId, userRole);
   }
 
   @Post('rollup')
   async runPlatformRollup(@Request() req: any) {
-    const userId = req.user?.id || 'admin-1';
+    const userId = req.user!.id;
     const userRole = req.user?.role || 'admin';
     return this.adminAnalyticsService.runPlatformRollup(userId, userRole);
   }

@@ -16,19 +16,19 @@ export class NotificationsController {
 
   @Get()
   async getUserNotifications(@Request() req: any) {
-    const userId = req.user?.id || 'demo-user-id';
+    const userId = req.user!.id;
     return this.notificationsService.getUserNotifications(userId);
   }
 
   @Patch(':id/read')
   async markAsRead(@Param('id') id: string, @Request() req: any) {
-    const userId = req.user?.id || 'demo-user-id';
+    const userId = req.user!.id;
     return this.notificationsService.markAsRead(userId, id);
   }
 
   @Post('read-all')
   async markAllAsRead(@Request() req: any) {
-    const userId = req.user?.id || 'demo-user-id';
+    const userId = req.user!.id;
     return this.notificationsService.markAsRead(userId);
   }
 
@@ -37,7 +37,7 @@ export class NotificationsController {
     @Request() req: any,
     @Body() dto: RegisterFcmTokenDto,
   ) {
-    const userId = req.user?.id || 'demo-user-id';
+    const userId = req.user!.id;
     return this.notificationsService.registerFcmToken(userId, dto);
   }
 }

@@ -23,50 +23,50 @@ export class PaystackPaymentAdapter implements PaymentProvider {
 
     const reference = `km_ps_${options.paymentId}_${Date.now()}`;
 
-    try {
-      if (this.secretKey && !this.secretKey.includes('mock')) {
-        const response = await fetch('https://api.paystack.co/transaction/initialize', {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${this.secretKey}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            email: options.userEmail || 'student@elitescircle.com',
-            amount: options.amountCents,
-            currency: options.currency || 'NGN',
-            reference: reference,
-            callback_url: options.callbackUrl || 'https://elitescircle.web.app/#/student/checkout-success',
-            metadata: options.metadata || { paymentId: options.paymentId },
-          }),
-        });
-
-        const resData: any = await response.json();
-
-        if (resData && resData.status && resData.data) {
-          const authUrl = resData.data.authorization_url;
-          const accessCode = resData.data.access_code;
-          this.logger.log(`[Paystack API] Success! Authorization URL generated: ${authUrl}`);
-
-          return {
-            providerTxId: reference,
-            checkoutUrl: authUrl,
-            provider: 'paystack',
-            rawResponse: { reference, accessCode, authorization_url: authUrl },
-          };
-        }
-      }
-    } catch (error: any) {
-      this.logger.warn(`[Paystack API Warning] REST initialization fallback: ${error?.message || error}`);
+    if (!this.secretKey) {
+      throw new Error('PAYSTACK_SECRET_KEY is not configured for this deployment.');
+    }
+    if (!options.userEmail) {
+      throw new Error('A customer email is required to initialize a Paystack transaction.');
     }
 
-    const checkoutUrl = `https://checkout.paystack.com/${reference}`;
-    return {
-      providerTxId: reference,
-      checkoutUrl: checkoutUrl,
-      provider: 'paystack',
-      rawResponse: { reference, authorization_url: checkoutUrl },
-    };
+    try {
+      const response = await fetch('https://api.paystack.co/transaction/initialize', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${this.secretKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          email: options.userEmail,
+          amount: options.amountCents,
+          currency: options.currency || 'NGN',
+          reference: reference,
+          callback_url: options.callbackUrl || 'https://elitescircle.web.app/#/student/checkout-success',
+          metadata: options.metadata || { paymentId: options.paymentId },
+        }),
+      });
+
+      const resData: any = await response.json();
+
+      if (resData && resData.status && resData.data) {
+        const authUrl = resData.data.authorization_url;
+        const accessCode = resData.data.access_code;
+        this.logger.log(`[Paystack API] Success! Authorization URL generated: ${authUrl}`);
+
+        return {
+          providerTxId: reference,
+          checkoutUrl: authUrl,
+          provider: 'paystack',
+          rawResponse: { reference, accessCode, authorization_url: authUrl },
+        };
+      }
+
+      throw new Error(`Paystack initialization failed: ${resData?.message || 'Unknown provider error'}`);
+    } catch (error: any) {
+      this.logger.warn(`[Paystack API] Initialization error: ${error?.message || error}`);
+      throw new Error(`Paystack live payment integration failed: ${error?.message || error}`);
+    }
   }
 
   verifyWebhookSignature(headers: Record<string, any>, rawBody: any): boolean {

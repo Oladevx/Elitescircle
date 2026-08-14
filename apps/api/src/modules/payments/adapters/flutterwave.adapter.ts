@@ -14,21 +14,18 @@ export class FlutterwavePaymentAdapter implements PaymentProvider {
   private readonly secretHash: string;
 
   constructor(private readonly configService: ConfigService) {
-    this.secretHash = this.configService.get<string>('FLUTTERWAVE_SECRET_HASH', 'flw_secret_hash_mock');
+    this.secretHash = this.configService.get<string>('FLUTTERWAVE_SECRET_HASH', '');
   }
 
   async createIntent(options: CreateIntentOptions): Promise<PaymentIntentResult> {
     this.logger.log(`[Flutterwave] Creating checkout intent for ${options.paymentId} (${options.amountCents} ${options.currency})`);
 
-    const txRef = `km_flw_${options.paymentId}_${Date.now()}`;
-    const checkoutUrl = `https://checkout.flutterwave.com/v3/hosted/pay/${txRef}`;
+    if (!this.secretHash) {
+      throw new Error('FLUTTERWAVE_SECRET_HASH is not configured for this deployment.');
+    }
 
-    return {
-      providerTxId: txRef,
-      checkoutUrl: checkoutUrl,
-      provider: 'flutterwave',
-      rawResponse: { tx_ref: txRef, link: checkoutUrl },
-    };
+    // Live Flutterwave API integration is not yet wired; refuse to fabricate checkout links.
+    throw new Error('Flutterwave live payment integration is not yet configured.');
   }
 
   verifyWebhookSignature(headers: Record<string, any>, rawBody: any): boolean {

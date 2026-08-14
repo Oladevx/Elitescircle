@@ -18,7 +18,7 @@ export class ReviewsController {
     @Request() req: any,
     @Body() dto: CreateReviewDto,
   ) {
-    const studentId = req.user?.id || 'demo-user-id';
+    const studentId = req.user!.id;
     const studentName = req.user?.name || 'Student Participant';
     return this.reviewsService.createReview(studentId, studentName, dto);
   }

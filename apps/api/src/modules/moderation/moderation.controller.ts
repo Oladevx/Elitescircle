@@ -18,27 +18,27 @@ export class ModerationController {
 
   @Post('moderation/reports')
   async createReport(@Request() req: any, @Body() dto: CreateReportDto) {
-    const userId = req.user?.id || 'demo-user-id';
+    const userId = req.user!.id;
     return this.moderationService.createReport(userId, dto);
   }
 
   @Post('moderation/posts/:id/pin')
   async pinPost(@Param('id') id: string, @Request() req: any) {
-    const userId = req.user?.id || 'demo-user-id';
+    const userId = req.user!.id;
     const userRole = req.user?.role || 'mentor';
     return this.moderationService.moderatePost(userId, userRole, id, 'pin');
   }
 
   @Post('moderation/posts/:id/unpin')
   async unpinPost(@Param('id') id: string, @Request() req: any) {
-    const userId = req.user?.id || 'demo-user-id';
+    const userId = req.user!.id;
     const userRole = req.user?.role || 'mentor';
     return this.moderationService.moderatePost(userId, userRole, id, 'unpin');
   }
 
   @Delete('moderation/posts/:id')
   async deletePost(@Param('id') id: string, @Request() req: any) {
-    const userId = req.user?.id || 'demo-user-id';
+    const userId = req.user!.id;
     const userRole = req.user?.role || 'mentor';
     return this.moderationService.moderatePost(userId, userRole, id, 'delete');
   }

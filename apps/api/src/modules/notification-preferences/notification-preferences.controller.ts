@@ -16,7 +16,7 @@ export class NotificationPreferencesController {
 
   @Get()
   async getUserPreferences(@Request() req: any) {
-    const userId = req.user?.id || 'demo-user-id';
+    const userId = req.user!.id;
     return this.notificationPreferencesService.getUserPreferences(userId);
   }
 
@@ -25,7 +25,7 @@ export class NotificationPreferencesController {
     @Request() req: any,
     @Body() dto: UpdatePreferencesDto,
   ) {
-    const userId = req.user?.id || 'demo-user-id';
+    const userId = req.user!.id;
     return this.notificationPreferencesService.updateUserPreferences(userId, dto);
   }
 }

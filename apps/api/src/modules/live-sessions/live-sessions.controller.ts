@@ -26,7 +26,7 @@ export class LiveSessionsController {
 
   @Get(':id/join')
   async joinSession(@Param('id') id: string, @Request() req: any) {
-    const userId = req.user?.id || 'demo-user-id';
+    const userId = req.user!.id;
     const userRole = req.user?.role || 'student';
     return this.liveSessionsService.joinSession(userId, userRole, id);
   }

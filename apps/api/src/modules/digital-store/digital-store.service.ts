@@ -14,37 +14,7 @@ export class DigitalStoreService {
   private orders: any[] = [];
   private auditLogs: any[] = [];
 
-  constructor(private readonly configService: ConfigService) {
-    // Seed default demo digital products
-    this.products.push(
-      {
-        id: 'prod-101',
-        mentorId: 'mentor-1',
-        title: 'Faithful Stewardship Guidebook',
-        description: 'Practical guidance for running a business with biblical integrity and generosity.',
-        productType: 'book',
-        priceCents: 2999, // $29.99
-        currency: 'USD',
-        r2FileKey: 'products/prod-101/guidebook.pdf',
-        thumbnailUrl: 'https://picsum.photos/400/300?random=1',
-        isPublished: true,
-        createdAt: new Date().toISOString(),
-      },
-      {
-        id: 'prod-102',
-        mentorId: 'mentor-1',
-        title: 'Christian Leadership Audio Teaching',
-        description: 'Exclusive 3-part teaching series on leadership integrity and faithful service.',
-        productType: 'sermon',
-        priceCents: 1999, // $19.99
-        currency: 'USD',
-        r2FileKey: 'products/prod-102/sermon_series.mp3',
-        thumbnailUrl: 'https://picsum.photos/400/300?random=2',
-        isPublished: true,
-        createdAt: new Date().toISOString(),
-      },
-    );
-  }
+  constructor(private readonly configService: ConfigService) {}
 
   async createProduct(mentorId: string, mentorRole: string, dto: CreateProductDto) {
     if (mentorRole !== 'mentor' && mentorRole !== 'admin') {
@@ -92,7 +62,7 @@ export class DigitalStoreService {
       amountCents: product.priceCents,
       platformFeeCents,
       mentorPayoutCents,
-      paymentIntentId: `pi_${Date.now()}_mock`,
+      paymentIntentId: `pi_${Date.now()}`,
       status: 'paid',
       createdAt: new Date().toISOString(),
     };
@@ -144,7 +114,10 @@ export class DigitalStoreService {
     // Generate short-lived signed R2 URL (15 minute expiry) for permanent entitled user
     const expiresSeconds = 900;
     const expiresTimestamp = Math.floor(Date.now() / 1000) + expiresSeconds;
-    const r2AccountId = this.configService.get<string>('R2_ACCOUNT_ID', 'r2-demo-account');
+    const r2AccountId = this.configService.get<string>('R2_ACCOUNT_ID');
+    if (!r2AccountId) {
+      throw new BadRequestException('R2 storage is not configured for this deployment.');
+    }
     const signedUrl = `https://${r2AccountId}.r2.cloudflarestorage.com/${product.r2FileKey}?token=perm_entitlement_exp_${expiresTimestamp}&buyerId=${buyerId}`;
 
     this.auditLogs.push({

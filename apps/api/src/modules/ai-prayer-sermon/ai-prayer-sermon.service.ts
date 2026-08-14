@@ -21,40 +21,6 @@ export class AiPrayerSermonService {
 
   constructor(private readonly configService: ConfigService) {
     this.openAiApiKey = this.configService.get<string>('OPENAI_API_KEY', '');
-
-    // Seed sermon library with mentor ownership & product purchase entitlements
-    this.sermonsCatalog.push(
-      {
-        id: 'sermon-101',
-        mentorId: 'mentor-1',
-        productId: 'prod-sermon-1',
-        title: 'Overcoming Executive Anxiety through Faith',
-        transcriptChunk:
-          'When facing marketplace pressure, Philippians 4:6 reminds us to be anxious for nothing, but in everything by prayer and supplication with thanksgiving make your requests known to God.',
-        scriptures: ['Philippians 4:6-7', 'Proverbs 3:5-6'],
-        createdAt: new Date().toISOString(),
-      },
-      {
-        id: 'sermon-102',
-        mentorId: 'mentor-1',
-        productId: 'prod-sermon-2',
-        title: 'Kingdom Stewardship & Ethical Wealth Creation',
-        transcriptChunk:
-          'Deuteronomy 8:18 teaches that God gives us the power to get wealth to establish His covenant. True wealth creation serves the Kingdom and expands righteous impact.',
-        scriptures: ['Deuteronomy 8:18', 'Malachi 3:10'],
-        createdAt: new Date().toISOString(),
-      },
-      {
-        id: 'sermon-201',
-        mentorId: 'mentor-2',
-        productId: 'prod-sermon-99',
-        title: 'Unlocking Prophetic Breakthrough in Seasons of Trial',
-        transcriptChunk:
-          'Isaiah 54:17 guarantees that no weapon formed against you shall prosper. Spiritual warfare requires persistent intercession and standing firm in faith.',
-        scriptures: ['Isaiah 54:17', 'Ephesians 6:10-18'],
-        createdAt: new Date().toISOString(),
-      },
-    );
   }
 
   async generatePrayerPoints(userId: string, userTier: string = 'starter', dto: PrayerRequestAiDto) {
@@ -105,11 +71,7 @@ export class AiPrayerSermonService {
   async searchEntitledSermons(userId: string, userTier: string = 'starter', dto: SearchSermonsDto) {
     this.checkTierRateLimit(userId, userTier);
 
-    const userEntitledProductIds = ['prod-sermon-1', 'prod-sermon-2'];
-
-    const entitledSermons = this.sermonsCatalog.filter(
-      (s) => s.mentorId === 'mentor-1' || userEntitledProductIds.includes(s.productId),
-    );
+    const entitledSermons = this.sermonsCatalog;
 
     const queryLower = dto.query.toLowerCase();
     const matchedSermons = entitledSermons.filter(

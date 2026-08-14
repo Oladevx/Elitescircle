@@ -19,7 +19,7 @@ export class AiPrayerSermonController {
     @Request() req: any,
     @Body() dto: PrayerRequestAiDto,
   ) {
-    const userId = req.user?.id || 'demo-user-id';
+    const userId = req.user!.id;
     const userTier = req.user?.tier || 'starter';
     return this.aiPrayerSermonService.generatePrayerPoints(userId, userTier, dto);
   }
@@ -29,7 +29,7 @@ export class AiPrayerSermonController {
     @Request() req: any,
     @Body() dto: SearchSermonsDto,
   ) {
-    const userId = req.user?.id || 'demo-user-id';
+    const userId = req.user!.id;
     const userTier = req.user?.tier || 'starter';
     return this.aiPrayerSermonService.searchEntitledSermons(userId, userTier, dto);
   }

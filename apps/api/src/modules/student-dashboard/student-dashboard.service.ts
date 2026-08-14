@@ -75,37 +75,20 @@ export class StudentDashboardService {
       .eq('student_id', studentId)
       .order('issued_at', { ascending: false });
 
-    // 4. Structured Placeholders for Future Loops (Loop 29 Live Sessions & Loop 25 Community)
-    const upcomingLiveSessionsPlaceholder = [
-      {
-        id: 'session_demo_1',
-        title: 'Weekly Live Mentorship Q&A',
-        mentorName: 'Dr. Emmanuel Vance',
-        scheduledAt: new Date(Date.now() + 2 * 86400 * 1000).toISOString(),
-        meetingUrl: 'https://zoom.us/j/elitescircle_demo',
-        isPlaceholder: true,
-      },
-    ];
-
-    const communityActivityPlaceholder = [
-      {
-        id: 'comm_demo_1',
-        authorName: 'Sarah Jenkins',
-        action: 'shared a reflection in Foundations Cohort',
-        timeAgo: '2 hours ago',
-        isPlaceholder: true,
-      },
-    ];
+    // 4. Future Loops: Live Sessions (Loop 29) & Community Activity (Loop 25)
+    // Returned empty until real data sources are wired.
+    const upcomingLiveSessions: any[] = [];
+    const communityActivity: any[] = [];
 
     this.logger.log(`Compiled dashboard data for student ${studentId} (${enrolledPrograms.length} programs)`);
 
     return {
-      profile: profile || { id: studentId, display_name: 'Elites Student' },
+      profile: profile || null,
       overallAverageProgress,
       enrolledPrograms,
       certificates: certificates || [],
-      upcomingLiveSessions: upcomingLiveSessionsPlaceholder,
-      communityActivity: communityActivityPlaceholder,
+      upcomingLiveSessions,
+      communityActivity,
     };
   }
 }

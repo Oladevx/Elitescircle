@@ -6,61 +6,10 @@ export class AiStudyCompanionService {
   private materialsCacheMap: Map<string, any> = new Map();
   private auditLogs: any[] = [];
 
-  constructor() {
-    // Seed pre-generated study materials for les-101
-    this.materialsCacheMap.set('les-101', {
-      id: 'mat-101',
-      lessonId: 'les-101',
-      mentorId: 'mentor-1',
-      summaryText:
-        'Key Takeaways:\n• Kingdom leadership prioritizes servant hearts over hierarchical authority.\n• Stewardship requires financial transparency and ethical capital allocation.\n• Integrity is the cornerstone of sustainable marketplace ministry.',
-      flashcards: [
-        {
-          id: 'fc-1',
-          front: 'What is the primary foundation of Kingdom Leadership?',
-          back: 'Servant leadership, humility, and biblical stewardship.',
-        },
-        {
-          id: 'fc-2',
-          front: 'How is financial stewardship defined in this curriculum?',
-          back: '10% tithing, transparent reporting, and investing in sustainable ministry.',
-        },
-        {
-          id: 'fc-3',
-          front: 'What distinguishes Kingdom leadership from secular management?',
-          back: 'Focus on eternal impact, spiritual alignment, and servant hearts.',
-        },
-      ],
-      quizQuestions: [
-        {
-          id: 'qq-1',
-          question: 'Which principle is essential for Kingdom financial stewardship?',
-          options: ['Maximizing short-term profit', '10% tithing & transparent reporting', 'Speculative trading', 'Unregulated debt'],
-          correctIndex: 1,
-          explanation: 'Lesson 1.2 emphasizes 10% tithing and transparent financial reporting as core stewardship pillars.',
-        },
-        {
-          id: 'qq-2',
-          question: 'What is the core metric of success in Kingdom leadership?',
-          options: ['Corporate title', 'Spiritual alignment & servant leadership', 'Net worth', 'Follower count'],
-          correctIndex: 1,
-          explanation: 'Servant leadership and spiritual alignment are the primary measures of Kingdom leadership success.',
-        },
-      ],
-      createdAt: new Date().toISOString(),
-    });
-  }
-
   async getLessonStudyMaterials(lessonId: string) {
-    let materials = this.materialsCacheMap.get(lessonId);
+    const materials = this.materialsCacheMap.get(lessonId);
     if (!materials) {
-      // Fallback: Generate and cache if missing
-      materials = await this.generateAndCacheMaterials({
-        lessonId,
-        mentorId: 'mentor-1',
-        lessonTitle: 'Kingdom Leadership Foundations',
-        lessonContent: 'Kingdom leadership prioritizes servant leadership and stewardship...',
-      });
+      throw new NotFoundException('No study materials have been generated for this lesson yet.');
     }
 
     return materials;

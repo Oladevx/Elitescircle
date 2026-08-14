@@ -8,41 +8,11 @@ export class NotificationsService {
   private fcmTokens: Map<string, string> = new Map();
   private auditLogs: any[] = [];
 
-  constructor() {
-    // Seed default demo notifications
-    this.notifications.push(
-      {
-        id: 'notif-101',
-        userId: 'demo-user-id',
-        type: 'ENROLLMENT_COMPLETED',
-        title: '🎉 Enrollment Confirmed!',
-        body: 'Welcome to Executive Kingdom Leadership Cohort. Your orientation starts on Monday.',
-        channels: ['in_app', 'email', 'fcm_push'],
-        deliveryStatus: 'delivered',
-        isRead: false,
-        data: { programId: 'prog-1' },
-        createdAt: new Date(Date.now() - 3600000 * 2).toISOString(),
-      },
-      {
-        id: 'notif-102',
-        userId: 'demo-user-id',
-        type: 'BOOKING_CONFIRMED',
-        title: '📅 1-on-1 Consultation Booked',
-        body: 'Consultation session with Dr. Sarah Vance confirmed for Thursday at 10:00 AM.',
-        channels: ['in_app', 'email'],
-        deliveryStatus: 'delivered',
-        isRead: true,
-        data: { bookingId: 'b-101' },
-        createdAt: new Date(Date.now() - 86400000 * 1).toISOString(),
-      },
-    );
-  }
-
   // Central Domain Event Consumer for Loops 6–33
   async handleDomainEvent(eventType: string, payload: any) {
     let title = 'Notification';
     let body = 'You have a new update.';
-    let userId = payload.userId || payload.studentId || payload.buyerId || 'demo-user-id';
+    const userId = payload.userId || payload.studentId || payload.buyerId;
 
     switch (eventType) {
       case 'ENROLLMENT_COMPLETED':

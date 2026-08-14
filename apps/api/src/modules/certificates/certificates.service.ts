@@ -57,7 +57,7 @@ export class CertificatesService {
     const { data: program } = await this.supabase.from('programs').select('title, mentor_id').eq('id', programId).single();
     const { data: mentor } = await this.supabase.from('profiles').select('display_name').eq('id', program?.mentor_id).single();
 
-    const studentName = student?.display_name || 'Elites Student';
+    const studentName = student?.display_name || 'Student';
     const programTitle = program?.title || 'Mentorship Program';
     const mentorName = mentor?.display_name || 'Elites Circle';
 
@@ -65,7 +65,10 @@ export class CertificatesService {
     const randomHex = Math.random().toString(36).substring(2, 8).toUpperCase();
     const verifyCode = `EC-${new Date().getFullYear()}-${randomHex}`;
 
-    const r2AccountId = this.configService.get<string>('R2_ACCOUNT_ID', 'r2-demo-account');
+    const r2AccountId = this.configService.get<string>('R2_ACCOUNT_ID');
+    if (!r2AccountId) {
+      throw new BadRequestException('R2 storage is not configured for this deployment.');
+    }
     const bucketName = this.configService.get<string>('R2_BUCKET_NAME', 'elitescircle-media');
     const pdfUrl = `https://${r2AccountId}.r2.cloudflarestorage.com/${bucketName}/certificates/${verifyCode}.pdf`;
 

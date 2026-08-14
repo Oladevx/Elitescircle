@@ -23,17 +23,7 @@ export class SessionRecordingService {
 
     const session = this.liveSessions.find((s) => s.id === sessionId);
     if (!session) {
-      // Mock session fallback for testing
-      const mockSession = {
-        id: sessionId,
-        hostId,
-        title: 'Live Leadership Session',
-        isRecordingEnabled: true,
-        recordingStatus: 'recording',
-        recordingR2Key: null,
-      };
-      this.liveSessions.push(mockSession);
-      return mockSession;
+      throw new NotFoundException('Live session not found.');
     }
 
     session.isRecordingEnabled = dto.optIn ?? true;
@@ -52,10 +42,9 @@ export class SessionRecordingService {
   }
 
   async processRecording(sessionId: string, dto: ProcessRecordingDto) {
-    let session = this.liveSessions.find((s) => s.id === sessionId);
+    const session = this.liveSessions.find((s) => s.id === sessionId);
     if (!session) {
-      session = { id: sessionId, hostId: 'mentor-1', title: 'Live Session' };
-      this.liveSessions.push(session);
+      throw new NotFoundException('Live session not found.');
     }
 
     session.recordingStatus = 'ready';
@@ -71,8 +60,8 @@ export class SessionRecordingService {
   }
 
   async getSignedRecordingUrl(userId: string, userRole: string, sessionId: string) {
-    // Enrollment Check: Verify user is actively enrolled or host/admin
-    const isEnrolled = true; // In DB: check enrollments.status === 'active'
+    // Enrollment Check: requires a DB enrollments.status === 'active' lookup (not yet wired)
+    const isEnrolled = false;
     const isAdmin = userRole === 'admin';
     const isHost = userRole === 'mentor';
 
@@ -85,7 +74,10 @@ export class SessionRecordingService {
     // Generate enrollment-scoped short-lived signed R2 URL (15 minute expiry)
     const expiresSeconds = 900;
     const expiresTimestamp = Math.floor(Date.now() / 1000) + expiresSeconds;
-    const r2AccountId = this.configService.get<string>('R2_ACCOUNT_ID', 'r2-demo-account');
+    const r2AccountId = this.configService.get<string>('R2_ACCOUNT_ID');
+    if (!r2AccountId) {
+      throw new BadRequestException('R2 storage is not configured for this deployment.');
+    }
     const signedUrl = `https://${r2AccountId}.r2.cloudflarestorage.com/recordings/${sessionId}/session.mp4?token=signed_exp_${expiresTimestamp}&studentId=${userId}`;
 
     this.auditLogs.push({

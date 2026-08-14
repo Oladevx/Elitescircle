@@ -56,7 +56,10 @@ export class MediaStorageService {
 
     // Generate direct-to-R2 upload PUT URL (15-minute expiration)
     // Note: Simulated R2/S3 presigned PUT URL endpoint
-    const r2AccountId = this.configService.get<string>('R2_ACCOUNT_ID', 'r2-demo-account');
+    const r2AccountId = this.configService.get<string>('R2_ACCOUNT_ID');
+    if (!r2AccountId) {
+      throw new BadRequestException('R2 storage is not configured for this deployment.');
+    }
     const uploadUrl = `https://${r2AccountId}.r2.cloudflarestorage.com/${this.bucketName}/${fileKey}?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Expires=900`;
 
     this.logger.log(`Issued presigned upload URL for asset ${asset.id} (Mentor ${mentorId})`);
@@ -143,7 +146,10 @@ export class MediaStorageService {
 
     // Generate short-lived (60-minute) signed streaming URL
     const expiresAt = new Date(Date.now() + 3600 * 1000).toISOString();
-    const r2AccountId = this.configService.get<string>('R2_ACCOUNT_ID', 'r2-demo-account');
+    const r2AccountId = this.configService.get<string>('R2_ACCOUNT_ID');
+    if (!r2AccountId) {
+      throw new BadRequestException('R2 storage is not configured for this deployment.');
+    }
     const playbackUrl = `https://${r2AccountId}.r2.cloudflarestorage.com/${this.bucketName}/${asset.file_key}?token=signed_stream_${assetId}_${Date.now()}`;
 
     return {

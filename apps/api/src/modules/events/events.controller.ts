@@ -35,7 +35,7 @@ export class EventsController {
     @Request() req: any,
     @Body() dto: PurchaseTicketDto,
   ) {
-    const buyerId = req.user?.id || 'demo-user-id';
+    const buyerId = req.user!.id;
     return this.eventsService.purchaseTicket(buyerId, dto);
   }
 

@@ -16,43 +16,6 @@ export class EventsService {
   private tickets: any[] = [];
   private auditLogs: any[] = [];
 
-  constructor() {
-    // Seed default demo event & ticket tiers
-    const demoEventId = 'evt-101';
-    this.events.push({
-      id: demoEventId,
-      organizerId: 'mentor-1',
-      title: 'Kingdom Executive Leadership Summit 2026',
-      description: 'Annual flagship conference for faith-driven C-suite executives and entrepreneurs.',
-      location: 'Dallas Convention Center / Hybrid Stream',
-      startTime: new Date(Date.now() + 86400000 * 14).toISOString(),
-      endTime: new Date(Date.now() + 86400000 * 16).toISOString(),
-      status: 'upcoming',
-      createdAt: new Date().toISOString(),
-    });
-
-    this.ticketTiers.push(
-      {
-        id: 'tier-vip-1',
-        eventId: demoEventId,
-        tierName: 'VIP Executive Pass',
-        priceCents: 29900, // $299.00
-        totalCapacity: 50,
-        ticketsSold: 42,
-        createdAt: new Date().toISOString(),
-      },
-      {
-        id: 'tier-gen-1',
-        eventId: demoEventId,
-        tierName: 'General Admission Pass',
-        priceCents: 9900, // $99.00
-        totalCapacity: 200,
-        ticketsSold: 180,
-        createdAt: new Date().toISOString(),
-      },
-    );
-  }
-
   async createEvent(organizerId: string, organizerRole: string, dto: CreateEventDto) {
     if (organizerRole !== 'mentor' && organizerRole !== 'admin') {
       throw new ForbiddenException('Only mentors or admins can organize events.');

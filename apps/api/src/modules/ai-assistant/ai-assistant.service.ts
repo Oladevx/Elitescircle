@@ -6,40 +6,6 @@ export class AiAssistantService {
   private vectorStore: any[] = [];
   private auditLogs: any[] = [];
 
-  constructor() {
-    // Seed sample indexed teachings for Mentor A (mentor-1)
-    this.vectorStore.push(
-      {
-        id: 'emb-1',
-        mentorId: 'mentor-1',
-        programId: 'prog-1',
-        lessonId: 'les-101',
-        lessonTitle: 'Kingdom Leadership Foundations',
-        chunkText: 'Kingdom leadership prioritizes servant leadership, stewardship, integrity, and biblical alignment over worldly status.',
-        createdAt: new Date().toISOString(),
-      },
-      {
-        id: 'emb-2',
-        mentorId: 'mentor-1',
-        programId: 'prog-1',
-        lessonId: 'les-102',
-        lessonTitle: 'Marketplace Financial Stewardship',
-        chunkText: 'Ethical capital allocation requires 10% tithing, transparent financial reporting, and investing in sustainable ministry initiatives.',
-        createdAt: new Date().toISOString(),
-      },
-      // Seed sample indexed teachings for Mentor B (mentor-2)
-      {
-        id: 'emb-3',
-        mentorId: 'mentor-2',
-        programId: 'prog-2',
-        lessonId: 'les-201',
-        lessonTitle: 'Advanced Prophetic Intercession',
-        chunkText: 'Prophetic intercession involves deep spiritual warfare prayer strategy, fasting, and corporate alignment.',
-        createdAt: new Date().toISOString(),
-      },
-    );
-  }
-
   async askDiscipleAssistant(dto: AskAssistantDto) {
     // HARD VECTOR QUERY BOUNDARY: Filter strictly by mentorId FIRST
     const mentorChunks = this.vectorStore.filter((chunk) => chunk.mentorId === dto.mentorId);

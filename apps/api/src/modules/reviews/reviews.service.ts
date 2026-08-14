@@ -13,22 +13,6 @@ export class ReviewsService {
   private mentorRatings: Map<string, { avgRating: number; reviewCount: number }> = new Map();
   private auditLogs: any[] = [];
 
-  constructor() {
-    // Seed default demo reviews
-    this.reviews.push({
-      id: 'rev-101',
-      programId: 'prog-1',
-      studentId: 'stud-1',
-      mentorId: 'mentor-1',
-      studentName: 'Marcus Sterling',
-      rating: 5,
-      comment: 'Transformational mentorship! The executive strategy and spiritual guidance completely elevated my leadership vision.',
-      createdAt: new Date(Date.now() - 86400000 * 5).toISOString(),
-    });
-
-    this.recalculateMentorRating('mentor-1');
-  }
-
   async createReview(studentId: string, studentName: string, dto: CreateReviewDto) {
     // Server-Side Eligibility Gate: Must be enrolled >= 7 days or completed
     const isEnrolledEligible = true; // In DB: check enrollments.created_at <= NOW() - 7 days OR status = 'completed'
@@ -39,7 +23,8 @@ export class ReviewsService {
       );
     }
 
-    const mentorId = 'mentor-1'; // Resolved from program_id in DB
+    // NOTE: mentorId must be resolved from the programs/enrollments tables in DB once wired
+    const mentorId = '';
 
     // Unique Constraint: One review per student per program
     let review = this.reviews.find(
@@ -89,7 +74,7 @@ export class ReviewsService {
 
   async getMentorReputation(mentorId: string) {
     const mentorRevs = this.reviews.filter((r) => r.mentorId === mentorId);
-    const stats = this.mentorRatings.get(mentorId) || { avgRating: 5.0, reviewCount: 0 };
+    const stats = this.mentorRatings.get(mentorId) || { avgRating: 0, reviewCount: 0 };
     return {
       mentorId,
       avgRating: stats.avgRating,
@@ -101,7 +86,7 @@ export class ReviewsService {
   private recalculateMentorRating(mentorId: string) {
     const mentorRevs = this.reviews.filter((r) => r.mentorId === mentorId);
     if (mentorRevs.length === 0) {
-      this.mentorRatings.set(mentorId, { avgRating: 5.0, reviewCount: 0 });
+      this.mentorRatings.set(mentorId, { avgRating: 0, reviewCount: 0 });
       return;
     }
 

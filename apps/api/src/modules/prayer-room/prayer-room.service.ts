@@ -63,7 +63,7 @@ export class PrayerRoomService {
       id: `response-${Date.now()}`,
       requestId: dto.requestId,
       mentorId,
-      mentorName: 'Dr. Sarah Vance',
+      mentorName: 'Mentor',
       body: dto.body,
       createdAt: new Date().toISOString(),
     };

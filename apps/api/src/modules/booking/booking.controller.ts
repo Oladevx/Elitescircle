@@ -32,7 +32,7 @@ export class BookingController {
 
   @Post('book')
   async bookSlot(@Request() req: any, @Body() dto: BookSlotDto) {
-    const studentId = req.user?.id || 'demo-user-id';
+    const studentId = req.user!.id;
     return this.bookingService.bookSlot(studentId, dto);
   }
 
@@ -42,7 +42,7 @@ export class BookingController {
     @Request() req: any,
     @Body() dto: CancelBookingDto,
   ) {
-    const userId = req.user?.id || 'demo-user-id';
+    const userId = req.user!.id;
     return this.bookingService.cancelBooking(userId, id, dto);
   }
 }

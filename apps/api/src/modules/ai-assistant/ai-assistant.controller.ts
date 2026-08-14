@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Get,
@@ -22,8 +23,9 @@ export class AiAssistantController {
     @Query('targetMentorId') targetMentorId?: string,
     @Query('competingMentorId') competingMentorId?: string,
   ) {
-    const mentorA = targetMentorId || 'mentor-1';
-    const mentorB = competingMentorId || 'mentor-2';
-    return this.aiAssistantService.testCrossMentorIsolation(mentorA, mentorB);
+    if (!targetMentorId || !competingMentorId) {
+      throw new BadRequestException('Both targetMentorId and competingMentorId query params are required.');
+    }
+    return this.aiAssistantService.testCrossMentorIsolation(targetMentorId, competingMentorId);
   }
 }

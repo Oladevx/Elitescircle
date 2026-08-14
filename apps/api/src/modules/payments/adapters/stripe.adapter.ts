@@ -17,15 +17,13 @@ export class StripePaymentAdapter implements PaymentProvider {
   async createIntent(options: CreateIntentOptions): Promise<PaymentIntentResult> {
     this.logger.log(`[Stripe] Creating PaymentIntent for ${options.paymentId} (${options.amountCents} ${options.currency})`);
 
-    const intentId = `pi_stripe_${options.paymentId}_${Date.now()}`;
-    const clientSecret = `${intentId}_secret_mock`;
+    const secretKey = this.configService.get<string>('STRIPE_SECRET_KEY', '');
+    if (!secretKey) {
+      throw new Error('STRIPE_SECRET_KEY is not configured for this deployment.');
+    }
 
-    return {
-      providerTxId: intentId,
-      clientSecret: clientSecret,
-      provider: 'stripe',
-      rawResponse: { id: intentId, client_secret: clientSecret },
-    };
+    // Live Stripe API integration is not yet wired; refuse to fabricate payment intents.
+    throw new Error('Stripe live payment integration is not yet configured.');
   }
 
   verifyWebhookSignature(headers: Record<string, any>, rawBody: any): boolean {

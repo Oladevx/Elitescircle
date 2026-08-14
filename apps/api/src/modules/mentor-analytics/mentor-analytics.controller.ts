@@ -17,14 +17,14 @@ export class MentorAnalyticsController {
     @Request() req: any,
     @Query() dto: GetAnalyticsDto,
   ) {
-    const userId = req.user?.id || 'mentor-1';
+    const userId = req.user!.id;
     const userRole = req.user?.role || 'mentor';
     return this.mentorAnalyticsService.getMentorAnalytics(userId, userRole, dto);
   }
 
   @Post('rollup')
   async runDailyRollup(@Request() req: any) {
-    const userId = req.user?.id || 'mentor-1';
+    const userId = req.user!.id;
     const userRole = req.user?.role || 'mentor';
     return this.mentorAnalyticsService.runDailyRollup(userId, userRole);
   }

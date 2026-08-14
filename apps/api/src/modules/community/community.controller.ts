@@ -21,7 +21,7 @@ export class CommunityController {
     @Param('mentorshipId') mentorshipId: string,
     @Request() req: any,
   ) {
-    const userId = req.user?.id || 'demo-user-id';
+    const userId = req.user!.id;
     const userRole = req.user?.role || 'student';
     return this.communityService.getMentorshipFeed(mentorshipId, userId, userRole);
   }
@@ -31,7 +31,7 @@ export class CommunityController {
     @Request() req: any,
     @Body() dto: CreateDiscussionDto,
   ) {
-    const userId = req.user?.id || 'demo-user-id';
+    const userId = req.user!.id;
     const userRole = req.user?.role || 'student';
     return this.communityService.createDiscussion(userId, userRole, dto);
   }
@@ -46,7 +46,7 @@ export class CommunityController {
     @Request() req: any,
     @Body() dto: CreateCommentDto,
   ) {
-    const userId = req.user?.id || 'demo-user-id';
+    const userId = req.user!.id;
     const userRole = req.user?.role || 'student';
     return this.communityService.createComment(userId, userRole, dto);
   }
@@ -56,7 +56,7 @@ export class CommunityController {
     @Param('id') id: string,
     @Request() req: any,
   ) {
-    const userId = req.user?.id || 'demo-user-id';
+    const userId = req.user!.id;
     const userRole = req.user?.role || 'student';
     return this.communityService.deleteDiscussion(userId, userRole, id);
   }

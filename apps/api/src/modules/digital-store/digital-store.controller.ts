@@ -34,7 +34,7 @@ export class DigitalStoreController {
     @Param('id') id: string,
     @Request() req: any,
   ) {
-    const buyerId = req.user?.id || 'demo-user-id';
+    const buyerId = req.user!.id;
     return this.digitalStoreService.purchaseProduct(buyerId, { productId: id });
   }
 
@@ -43,7 +43,7 @@ export class DigitalStoreController {
     @Param('id') id: string,
     @Request() req: any,
   ) {
-    const buyerId = req.user?.id || 'demo-user-id';
+    const buyerId = req.user!.id;
     const userRole = req.user?.role || 'student';
     return this.digitalStoreService.getSignedDownloadUrl(buyerId, userRole, id);
   }

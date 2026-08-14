@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Get,
@@ -18,15 +19,18 @@ export class AuditLogsController {
     @Request() req: any,
     @Query() dto: GetAuditLogsDto,
   ) {
-    const userId = req.user?.id || 'admin-1';
-    const userRole = req.user?.role || 'admin';
+    const userId = req.user!.id;
+    const userRole = req.user!.role;
     return this.auditLogsService.getAuditLogs(userId, userRole, dto);
   }
 
   @Post('test-entry')
   async createTestAuditEntry(@Body() body: any) {
+    if (!body.actorId) {
+      throw new BadRequestException('actorId is required to create an audit entry.');
+    }
     return this.auditLogsService.logAction(
-      body.actorId || 'admin-1',
+      body.actorId,
       body.actorRole || 'admin',
       body.action || 'TEST_SENSITIVE_ACTION',
       body.targetType || 'system',
