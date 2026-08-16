@@ -9,56 +9,38 @@ class MentorAnalyticsRepository {
 
   Future<MentorAnalyticsSummary> fetchMentorAnalytics() async {
     final user = _client.auth.currentUser;
-    final mentorId = user?.id ?? 'mentor-1';
+    final mentorId = user!.id;
 
-    try {
-      final response = await _client
-          .from('mentor_analytics_rollups')
-          .select('*')
-          .eq('mentor_id', mentorId)
-          .order('rollup_date', ascending: false)
-          .limit(1)
-          .maybeSingle();
+    final response = await _client
+        .from('mentor_analytics_rollups')
+        .select('*')
+        .eq('mentor_id', mentorId)
+        .order('rollup_date', ascending: false)
+        .limit(1)
+        .maybeSingle();
 
-      if (response == null) return _getDemoSummary(mentorId);
-      return MentorAnalyticsSummary.fromJson(response);
-    } catch (_) {
-      return _getDemoSummary(mentorId);
+    if (response == null) {
+      return MentorAnalyticsSummary(
+        mentorId: mentorId,
+        totalRevenueCents: 0,
+        activeEnrollments: 0,
+        completionRatePercent: 0,
+        engagementPostsCount: 0,
+        attendanceRatePercent: 0,
+        rollupDate: DateTime.now().toIso8601String().split('T')[0],
+      );
     }
+    return MentorAnalyticsSummary.fromJson(response);
   }
 
   Future<MentorAnalyticsSummary> triggerRollupRefresh() async {
     final user = _client.auth.currentUser;
-    final mentorId = user?.id ?? 'mentor-1';
+    final mentorId = user!.id;
 
-    try {
-      await _client.rpc('compute_mentor_analytics_rollup_atomic', params: {
-        'p_mentor_id': mentorId,
-      });
+    await _client.rpc('compute_mentor_analytics_rollup_atomic', params: {
+      'p_mentor_id': mentorId,
+    });
 
-      return await fetchMentorAnalytics();
-    } catch (_) {
-      return MentorAnalyticsSummary(
-        mentorId: mentorId,
-        totalRevenueCents: 1590000,
-        activeEnrollments: 52,
-        completionRatePercent: 91.0,
-        engagementPostsCount: 168,
-        attendanceRatePercent: 96.5,
-        rollupDate: DateTime.now().toIso8601String().split('T')[0],
-      );
-    }
-  }
-
-  MentorAnalyticsSummary _getDemoSummary(String mentorId) {
-    return MentorAnalyticsSummary(
-      mentorId: mentorId,
-      totalRevenueCents: 1485000,
-      activeEnrollments: 48,
-      completionRatePercent: 87.5,
-      engagementPostsCount: 142,
-      attendanceRatePercent: 94.2,
-      rollupDate: DateTime.now().toIso8601String().split('T')[0],
-    );
+    return fetchMentorAnalytics();
   }
 }

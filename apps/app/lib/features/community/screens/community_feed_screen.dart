@@ -12,7 +12,7 @@ import 'package:elites_circle_app/state/auth/auth_state.dart';
 
 class CommunityFeedScreen extends ConsumerStatefulWidget {
   const CommunityFeedScreen({
-    this.mentorshipId = 'demo-mentorship-id',
+    this.mentorshipId = '',
     this.canWrite = true,
     super.key,
   });

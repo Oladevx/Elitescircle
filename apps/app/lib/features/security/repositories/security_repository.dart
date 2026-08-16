@@ -8,28 +8,17 @@ class SecurityRepository {
   final SupabaseClient _client;
 
   Future<SecurityHealthStatus> fetchSecurityHealth() async {
-    try {
-      final response = await _client
-          .from('security_audit_events')
-          .select('count');
+    final response = await _client
+        .from('security_audit_events')
+        .select('count');
 
-      return _getDemoHealth((response as List).length);
-    } catch (_) {
-      return _getDemoHealth(2);
-    }
-  }
-
-  SecurityHealthStatus _getDemoHealth(int eventsCount) {
+    final eventsCount = (response as List).length;
     return SecurityHealthStatus(
-      status: 'SECURE',
-      rbacGuardCoverage: '100% (All NestJS controller endpoints guarded with JwtAuthGuard & RolesGuard)',
-      globalValidationPipe: 'ENABLED (whitelist: true, forbidNonWhitelisted: true, transform: true)',
-      rateLimitingRules: {
-        'auth': '5 req / min',
-        'payments': '10 req / min',
-        'aiAssistant': '20 req / min',
-      },
-      securityEventsCount: eventsCount > 0 ? eventsCount : 2,
+      status: 'MONITORING',
+      rbacGuardCoverage: null,
+      globalValidationPipe: null,
+      rateLimitingRules: const {},
+      securityEventsCount: eventsCount,
       auditTimestamp: DateTime.now().toIso8601String(),
     );
   }

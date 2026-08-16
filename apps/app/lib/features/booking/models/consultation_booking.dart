@@ -32,7 +32,7 @@ class ConsultationBooking {
       id: json['id'] as String,
       slotId: (json['slot_id'] ?? json['slotId'] ?? '') as String,
       mentorId: (json['mentor_id'] ?? json['mentorId'] ?? '') as String,
-      mentorName: (json['mentor_name'] ?? json['mentorName'] ?? 'Dr. Sarah Vance') as String,
+      mentorName: (json['mentor_name'] ?? json['mentorName'] ?? '') as String,
       studentId: (json['student_id'] ?? json['studentId'] ?? '') as String,
       startTime: json['start_time'] != null ? DateTime.parse(json['start_time'] as String) : DateTime.now(),
       endTime: json['end_time'] != null ? DateTime.parse(json['end_time'] as String) : DateTime.now().add(const Duration(hours: 1)),
