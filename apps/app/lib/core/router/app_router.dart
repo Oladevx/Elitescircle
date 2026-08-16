@@ -87,13 +87,33 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           loc == RouteNames.signup ||
           loc == RouteNames.forgotPassword;
 
-      if (auth is AuthInitial || auth is AuthLoading) {
+      // Initial app load: resolve the session on the splash screen.
+      if (auth is AuthInitial) {
         return loc == RouteNames.splash ? null : RouteNames.splash;
       }
 
+      // A user-initiated action is in flight (sign in / sign up / sign out).
+      // Stay on the current screen — redirecting mid-action used to kick users
+      // off the auth forms to splash and then the landing page.
+      if (auth is AuthLoading) {
+        return null;
+      }
+
+      // Signup finished but the email is unconfirmed: show the
+      // "check your inbox" screen regardless of where the user is.
+      if (auth is AwaitingVerification) {
+        return loc == RouteNames.verifyEmail ? null : RouteNames.verifyEmail;
+      }
+
       if (auth is Unauthenticated || auth is AuthError) {
-        if (isAuthRoute || isPublicLanding || loc == RouteNames.devStyleGuide) return null;
-        return '/landing';
+        if (loc == RouteNames.verifyEmail) {
+          return RouteNames.login;
+        }
+        final isAuthFlowRoute = isAuthRoute ||
+            isPublicLanding ||
+            loc == RouteNames.splash ||
+            loc == RouteNames.devStyleGuide;
+        return isAuthFlowRoute ? null : '/landing';
       }
 
       if (auth is Authenticated) {
@@ -101,7 +121,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           return loc == RouteNames.verifyEmail ? null : RouteNames.verifyEmail;
         }
 
-        if (loc == RouteNames.verifyEmail || isAuthRoute || loc == RouteNames.splash || isPublicLanding) {
+        if (loc == RouteNames.verifyEmail ||
+            isAuthRoute ||
+            loc == RouteNames.splash ||
+            isPublicLanding) {
           switch (auth.role) {
             case 'mentor':
               return RouteNames.mentorDashboard;

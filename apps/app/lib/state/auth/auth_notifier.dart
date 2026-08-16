@@ -81,24 +81,22 @@ class AuthNotifier extends StateNotifier<AuthState> {
         displayName: displayName,
         role: role,
       );
-final user = response.user;
+      final user = response.user;
       if (user != null && response.session != null) {
         _setAuthenticatedUser(user);
-      } else if (user != null) {
+      } else {
         // Email confirmation required (autoconfirm off): a fresh signup has
         // no session. An existing account returns the stored user instead of
         // an error, which would otherwise silently log in with its old role.
         final isFreshAccount = DateTime.now()
-                .difference(DateTime.tryParse(user.createdAt) ?? DateTime.now())
+                .difference(DateTime.tryParse(user?.createdAt ?? '') ?? DateTime.now())
                 .inMinutes <
             2;
-        state = AuthError(
-          isFreshAccount
-              ? 'Account created. Check your email to verify your account.'
-              : 'An account with this email already exists. Sign in instead.',
-        );
-      } else {
-        state = const AuthError('Account created. Check your email to verify your account.');
+        state = isFreshAccount
+            ? AwaitingVerification(email)
+            : const AuthError(
+                'An account with this email already exists. Sign in instead.',
+              );
       }
     } catch (error) {
       state = AuthError(error.toString());

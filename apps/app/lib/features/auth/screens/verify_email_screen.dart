@@ -13,7 +13,11 @@ class VerifyEmailScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final authState = ref.watch(authStateNotifierProvider);
-    final email = authState is Authenticated ? authState.user.email : '';
+    final email = authState is Authenticated
+        ? (authState.user.email ?? '')
+        : authState is AwaitingVerification
+            ? authState.email
+            : '';
 
     return Scaffold(
       appBar: AppBar(
@@ -71,7 +75,7 @@ class VerifyEmailScreen extends ConsumerWidget {
                   label: 'Resend Verification Email',
                   variant: ECButtonVariant.secondary,
                   onPressed: () {
-                    if (email != null && email.isNotEmpty) {
+                    if (email.isNotEmpty) {
                       ref
                           .read(authStateNotifierProvider.notifier)
                           .resendVerificationEmail(email);
@@ -84,7 +88,7 @@ class VerifyEmailScreen extends ConsumerWidget {
                 ),
                 const SizedBox(height: AppSpacing.sm),
                 ECButton(
-                  label: 'Sign Out',
+                  label: 'Back to Sign In',
                   variant: ECButtonVariant.ghost,
                   onPressed: () =>
                       ref.read(authStateNotifierProvider.notifier).signOut(),

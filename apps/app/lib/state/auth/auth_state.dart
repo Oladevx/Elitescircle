@@ -36,6 +36,16 @@ final class Unauthenticated extends AuthState {
   const Unauthenticated();
 }
 
+/// Signup succeeded but email confirmation is pending — no session exists yet.
+final class AwaitingVerification extends AuthState {
+  const AwaitingVerification(this.email);
+
+  final String email;
+
+  @override
+  List<Object?> get props => [email];
+}
+
 final class AuthError extends AuthState {
   const AuthError(this.message);
 
