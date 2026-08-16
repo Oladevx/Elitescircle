@@ -299,7 +299,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
                               children: [
                                 Text("Don't have an account? ", style: GoogleFonts.manrope(fontSize: 13, color: Colors.white.withValues(alpha: 0.45))),
                                 GestureDetector(
-                                  onTap: () => context.push(RouteNames.signup),
+                                  onTap: () => context.go(RouteNames.signup),
                                   child: Text('Sign Up', style: GoogleFonts.manrope(fontSize: 13, fontWeight: FontWeight.w600, color: const Color(0xFF8B5CF6))),
                                 ),
                               ],

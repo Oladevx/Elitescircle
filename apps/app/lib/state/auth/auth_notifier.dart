@@ -32,7 +32,9 @@ class AuthNotifier extends StateNotifier<AuthState> {
           _setAuthenticatedUser(session.user);
         }
       } else if (event == supabase.AuthChangeEvent.signedOut) {
-        state = const Unauthenticated();
+        if (state is! AuthLoading && state is! AwaitingVerification) {
+          state = const Unauthenticated();
+        }
       }
     });
   }
@@ -63,7 +65,11 @@ class AuthNotifier extends StateNotifier<AuthState> {
         state = const AuthError('Unable to sign in. Please check your credentials.');
       }
     } catch (error) {
-      state = AuthError(error.toString());
+      if (error is supabase.AuthException) {
+        state = AuthError(error.message);
+      } else {
+        state = AuthError(error.toString());
+      }
     }
   }
 
@@ -99,7 +105,16 @@ class AuthNotifier extends StateNotifier<AuthState> {
               );
       }
     } catch (error) {
-      state = AuthError(error.toString());
+      final errorStr = error.toString();
+      if (errorStr.contains('rate limit')) {
+        state = const AuthError(
+          'Email confirmation limit reached for today. Please check your email inbox or sign in with Google.',
+        );
+      } else if (error is supabase.AuthException) {
+        state = AuthError(error.message);
+      } else {
+        state = AuthError(errorStr);
+      }
     }
   }
 

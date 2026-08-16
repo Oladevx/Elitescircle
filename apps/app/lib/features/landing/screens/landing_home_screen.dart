@@ -207,7 +207,7 @@ class _LandingTopNav extends StatelessWidget implements PreferredSizeWidget {
                     variant: ECButtonVariant.ghost,
                     onPressed: () {
                       Navigator.pop(context);
-                      context.push(RouteNames.login);
+                      context.go(RouteNames.login);
                     },
                   ),
                 ),
@@ -217,7 +217,7 @@ class _LandingTopNav extends StatelessWidget implements PreferredSizeWidget {
                     label: 'Get Started',
                     onPressed: () {
                       Navigator.pop(context);
-                      context.push(RouteNames.signup);
+                      context.go(RouteNames.signup);
                     },
                   ),
                 ),
@@ -291,19 +291,19 @@ class _LandingTopNav extends StatelessWidget implements PreferredSizeWidget {
                   label: 'Sign In',
                   variant: ECButtonVariant.ghost,
                   size: ECButtonSize.small,
-                  onPressed: () => context.push(RouteNames.login),
+                  onPressed: () => context.go(RouteNames.login),
                 ),
                 const SizedBox(width: 8),
                 ECButton(
                   label: 'Get Started',
                   size: ECButtonSize.small,
-                  onPressed: () => context.push(RouteNames.signup),
+                  onPressed: () => context.go(RouteNames.signup),
                 ),
               ] else ...[
                 ECButton(
                   label: 'Get Started',
                   size: ECButtonSize.small,
-                  onPressed: () => context.push(RouteNames.signup),
+                  onPressed: () => context.go(RouteNames.signup),
                 ),
                 const SizedBox(width: 4),
                 IconButton(
@@ -441,14 +441,14 @@ class _LandingHeroSection extends StatelessWidget {
                     label: 'Join as a Student',
                     icon: Icons.arrow_forward_rounded,
                     size: ECButtonSize.large,
-                    onPressed: () => context.push(RouteNames.signup),
+                    onPressed: () => context.go(RouteNames.signup),
                   ),
                   ECButton(
                     label: 'Become a Mentor',
                     icon: Icons.workspace_premium_rounded,
                     variant: ECButtonVariant.gold,
                     size: ECButtonSize.large,
-                    onPressed: () => context.push(RouteNames.signup),
+                    onPressed: () => context.go(RouteNames.signup),
                   ),
                 ],
               ),
@@ -1030,7 +1030,7 @@ class _PricingTierCard extends StatelessWidget {
             fullWidth: true,
             variant:
                 isPopular ? ECButtonVariant.primary : ECButtonVariant.secondary,
-            onPressed: () => context.push(RouteNames.signup),
+            onPressed: () => context.go(RouteNames.signup),
           ),
           const SizedBox(height: 10),
           Row(

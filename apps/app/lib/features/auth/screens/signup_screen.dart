@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:elites_circle_app/core/router/route_names.dart';
 import 'package:elites_circle_app/core/theme/app_theme.dart';
 import 'package:elites_circle_app/shared/widgets/ec_button.dart';
 import 'package:elites_circle_app/shared/widgets/ec_snackbar.dart';
@@ -205,7 +206,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                           style: Theme.of(context).textTheme.bodyMedium,
                         ),
                         GestureDetector(
-                          onTap: () => context.pop(),
+                          onTap: () => context.go(RouteNames.login),
                           child: Text(
                             'Sign In',
                             style: Theme.of(context).textTheme.bodyMedium?.copyWith(

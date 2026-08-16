@@ -106,12 +106,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       }
 
       if (auth is Unauthenticated || auth is AuthError) {
-        if (loc == RouteNames.verifyEmail) {
-          return RouteNames.login;
+        if (loc == RouteNames.verifyEmail || loc == RouteNames.splash) {
+          return '/landing';
         }
         final isAuthFlowRoute = isAuthRoute ||
             isPublicLanding ||
-            loc == RouteNames.splash ||
             loc == RouteNames.devStyleGuide;
         return isAuthFlowRoute ? null : '/landing';
       }
