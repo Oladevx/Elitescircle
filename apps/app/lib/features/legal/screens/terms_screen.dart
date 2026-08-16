@@ -42,11 +42,20 @@ class TermsScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 const Text(
-                  'All payments are processed securely via Stripe. A standard 10% platform net service fee is deducted from gross mentorship program sales to support operations, hosting, and AI services.',
+                  'All payments are processed securely through our regional payment partners — Paystack, Flutterwave, or Stripe — depending on your country and currency. A standard 10% platform net service fee is deducted from gross mentorship program sales to support operations, hosting, and AI services.',
                 ),
                 const SizedBox(height: AppSpacing.lg),
                 const Text(
-                  '3. Code of Conduct & Pastoral Guidance',
+                  '3. Refunds',
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  'If a paid program is not the right fit, you may request a full refund within 14 days of enrollment, provided you have not completed more than 25% of the program. Approved refunds are returned via the original payment method and your enrollment access is revoked once the refund is processed. Mentor subscription plans (Premium and Pro) can be cancelled at any time and remain active until the end of the paid period.',
+                ),
+                const SizedBox(height: AppSpacing.lg),
+                const Text(
+                  '4. Code of Conduct & Pastoral Guidance',
                   style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
                 ),
                 const SizedBox(height: 8),

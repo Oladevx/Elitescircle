@@ -169,7 +169,7 @@ class _LandingTopNav extends StatelessWidget implements PreferredSizeWidget {
                           : AppTheme.onBackgroundLight)),
               onTap: () {
                 Navigator.pop(context);
-                context.push('/landing/pricing');
+                context.push('/landing/about');
               },
             ),
             ListTile(
@@ -282,7 +282,7 @@ class _LandingTopNav extends StatelessWidget implements PreferredSizeWidget {
                     onTap: () => context.push('/landing/about')),
                 _NavTextButton(
                     label: 'How It Works',
-                    onTap: () => context.push('/landing/pricing')),
+                    onTap: () => context.push('/landing/about')),
                 _NavTextButton(
                     label: 'Mentor Plans',
                     onTap: () => context.push('/landing/pricing')),
@@ -1083,7 +1083,7 @@ class _LandingFaqSection extends StatelessWidget {
       ),
       (
         'How does payment billing work?',
-        'Payments are processed securely with Paystack, supporting Card, Bank Transfer, USSD, and Mobile Money.'
+        'Payments are processed securely through our regional payment partners — Paystack (Card, Bank Transfer, USSD, Mobile Money) or Stripe — depending on your country.'
       ),
     ];
 
@@ -1196,6 +1196,39 @@ class _LandingFooter extends StatelessWidget {
                           color: isDark
                               ? AppTheme.onSurfaceDark
                               : AppTheme.onSurfaceLight)),
+                ],
+              ),
+              const SizedBox(height: 20),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  TextButton(
+                    onPressed: () => context.push(RouteNames.terms),
+                    child: Text('Terms of Service',
+                        style: GoogleFonts.manrope(
+                            fontSize: 12,
+                            color: isDark
+                                ? AppTheme.onSurfaceDark
+                                : AppTheme.onSurfaceLight)),
+                  ),
+                  TextButton(
+                    onPressed: () => context.push(RouteNames.privacy),
+                    child: Text('Privacy Policy',
+                        style: GoogleFonts.manrope(
+                            fontSize: 12,
+                            color: isDark
+                                ? AppTheme.onSurfaceDark
+                                : AppTheme.onSurfaceLight)),
+                  ),
+                  TextButton(
+                    onPressed: () => context.push('/landing/contact'),
+                    child: Text('Contact',
+                        style: GoogleFonts.manrope(
+                            fontSize: 12,
+                            color: isDark
+                                ? AppTheme.onSurfaceDark
+                                : AppTheme.onSurfaceLight)),
+                  ),
                 ],
               ),
             ],

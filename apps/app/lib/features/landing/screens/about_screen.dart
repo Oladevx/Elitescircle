@@ -95,7 +95,7 @@ class AboutScreen extends StatelessWidget {
                 ),
                 _AboutPillarTile(
                   title: '4. 24/7 Global Intercessory Network',
-                  desc: 'A platform-wide prayer wall where Christian leaders post prayer intents with optional anonymity, standing together in agreement across timezones.',
+                  desc: 'A platform-wide prayer wall where Christian leaders share prayer requests with optional anonymity, standing together in agreement across time zones.',
                   icon: Icons.auto_awesome_rounded,
                   color: const Color(0xFF8B5CF6),
                   isDark: isDark,
@@ -103,7 +103,7 @@ class AboutScreen extends StatelessWidget {
 
                 const SizedBox(height: 32),
 
-                // Leadership & Advisory Council
+                // Mentor Verification — how trust is earned on the platform
                 Container(
                   padding: const EdgeInsets.all(24),
                   decoration: BoxDecoration(
@@ -114,15 +114,18 @@ class AboutScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Faculty & Advisory Council', style: GoogleFonts.fraunces(fontSize: 18, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                      Text('How Mentors Are Verified', style: GoogleFonts.fraunces(fontSize: 18, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                       const SizedBox(height: 6),
-                      Text('Guarded by seasoned senior pastors, corporate directors, and theological scholars.', style: GoogleFonts.manrope(fontSize: 12, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                      Text(
+                        'Every mentor application is reviewed by our team before their profile goes public. Verified mentors can then publish programs, host live sessions, and accept students.',
+                        style: GoogleFonts.manrope(fontSize: 12, height: 1.6, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight),
+                      ),
                       const SizedBox(height: 16),
                       Row(
                         children: [
-                          _CouncilAvatar(initial: 'E', name: 'Dr. Emmanuel Vance', role: 'Senior Pastor & Board Chair', isDark: isDark, primary: primary),
+                          _VerificationStep(icon: Icons.fact_check_rounded, label: 'Application & references reviewed', isDark: isDark, primary: primary),
                           const SizedBox(width: 16),
-                          _CouncilAvatar(initial: 'H', name: 'Pastor Hannah Wright', role: 'Stewardship & Teaching Dean', isDark: isDark, primary: primary),
+                          _VerificationStep(icon: Icons.verified_rounded, label: 'Manual approval & verified badge', isDark: isDark, primary: primary),
                         ],
                       ),
                     ],
@@ -215,11 +218,10 @@ class _AboutPillarTile extends StatelessWidget {
   }
 }
 
-class _CouncilAvatar extends StatelessWidget {
-  const _CouncilAvatar({required this.initial, required this.name, required this.role, required this.isDark, required this.primary});
-  final String initial;
-  final String name;
-  final String role;
+class _VerificationStep extends StatelessWidget {
+  const _VerificationStep({required this.icon, required this.label, required this.isDark, required this.primary});
+  final IconData icon;
+  final String label;
   final bool isDark;
   final Color primary;
 
@@ -231,16 +233,15 @@ class _CouncilAvatar extends StatelessWidget {
           CircleAvatar(
             radius: 18,
             backgroundColor: primary.withValues(alpha: 0.2),
-            child: Text(initial, style: GoogleFonts.fraunces(fontWeight: FontWeight.w700, color: primary)),
+            child: Icon(icon, size: 16, color: primary),
           ),
           const SizedBox(width: 10),
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(name, style: GoogleFonts.manrope(fontSize: 13, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight), maxLines: 1, overflow: TextOverflow.ellipsis),
-                Text(role, style: GoogleFonts.manrope(fontSize: 10, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight), maxLines: 1, overflow: TextOverflow.ellipsis),
-              ],
+            child: Text(
+              label,
+              style: GoogleFonts.manrope(fontSize: 12, fontWeight: FontWeight.w600, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
             ),
           ),
         ],

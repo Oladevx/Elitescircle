@@ -1,11 +1,33 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:intl/intl.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
 import 'package:elites_circle_app/core/router/route_names.dart';
 import 'package:elites_circle_app/core/theme/app_theme.dart';
 import 'package:elites_circle_app/shared/widgets/ec_button.dart';
 
-/// Public mentor directory screen for ElitesCircle.
+class _PublicMentorEntry {
+  const _PublicMentorEntry({
+    required this.name,
+    required this.ministryName,
+    required this.programTitle,
+    required this.priceCents,
+    required this.currency,
+    required this.programCount,
+  });
+
+  final String name;
+  final String? ministryName;
+  final String programTitle;
+  final int priceCents;
+  final String currency;
+  final int programCount;
+}
+
+/// Public mentor directory — shows real, verified mentors and their published
+/// programs straight from the database. No seeded or fictional profiles.
 class PublicMentorsScreen extends StatefulWidget {
   const PublicMentorsScreen({super.key});
 
@@ -14,50 +36,68 @@ class PublicMentorsScreen extends StatefulWidget {
 }
 
 class _PublicMentorsScreenState extends State<PublicMentorsScreen> {
-  String _selectedCategory = 'All Faculty';
+  bool _isLoading = true;
+  String? _error;
+  List<_PublicMentorEntry> _mentors = [];
 
-  final List<String> _categories = [
-    'All Faculty',
-    'Senior Pastors',
-    'Business Leaders',
-    'Stewardship Advisors',
-    'Pastoral Coaches',
-  ];
+  @override
+  void initState() {
+    super.initState();
+    _loadMentors();
+  }
 
-  final List<Map<String, dynamic>> _mentors = [
-    {
-      'name': 'Dr. Emmanuel Vance',
-      'role': 'Senior Pastor & Leadership Mentor',
-      'domain': 'Pastoral Care & Strategic Governance',
-      'cohorts': '24 Active Mentorship Cohorts',
-      'initial': 'E',
-      'category': 'Senior Pastors',
-    },
-    {
-      'name': 'Pastor Hannah Wright',
-      'role': 'Stewardship & Economics Mentor',
-      'domain': 'Biblical Stewardship & Enterprise Growth',
-      'cohorts': '18 Active Mentorship Cohorts',
-      'initial': 'H',
-      'category': 'Stewardship Advisors',
-    },
-    {
-      'name': 'Dr. Sarah Vance',
-      'role': 'Pastoral Wellness & Team Coach',
-      'domain': 'Leadership Resilience & Team Dynamics',
-      'cohorts': '32 Active Mentorship Cohorts',
-      'initial': 'S',
-      'category': 'Pastoral Coaches',
-    },
-    {
-      'name': 'David K. O\'Connor',
-      'role': 'Business Founder & Tech Leader',
-      'domain': 'Ethical Enterprise Scaling & Tech Strategy',
-      'cohorts': '14 Active Mentorship Cohorts',
-      'initial': 'D',
-      'category': 'Business Leaders',
-    },
-  ];
+  Future<void> _loadMentors() async {
+    setState(() {
+      _isLoading = true;
+      _error = null;
+    });
+
+    try {
+      final response = await Supabase.instance.client
+          .from('mentor_profiles')
+          .select(
+            'user_id, ministry_name, '
+            'profiles(display_name), '
+            'programs(id, title, price_cents, currency, status, deleted_at)',
+          )
+          .eq('verification_status', 'verified');
+
+      final entries = <_PublicMentorEntry>[];
+      for (final row in (response as List).cast<Map<String, dynamic>>()) {
+        final profile = (row['profiles'] as Map<String, dynamic>?) ?? const {};
+        final publishedPrograms =
+            ((row['programs'] as List?) ?? const []).cast<Map<String, dynamic>>()
+                .where((p) =>
+                    p['status'] == 'published' && p['deleted_at'] == null)
+                .toList();
+        if (publishedPrograms.isEmpty) continue;
+
+        final first = publishedPrograms.first;
+        entries.add(_PublicMentorEntry(
+          name: (profile['display_name'] as String?) ?? 'Mentor',
+          ministryName: row['ministry_name'] as String?,
+          programTitle: (first['title'] as String?) ?? 'Mentorship Program',
+          priceCents: (first['price_cents'] as num?)?.toInt() ?? 0,
+          currency: (first['currency'] as String?) ?? 'USD',
+          programCount: publishedPrograms.length,
+        ));
+      }
+
+      entries.sort((a, b) => a.name.compareTo(b.name));
+
+      if (!mounted) return;
+      setState(() {
+        _mentors = entries;
+        _isLoading = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _error = 'Could not load mentors right now. Please try again shortly.';
+        _isLoading = false;
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -66,81 +106,193 @@ class _PublicMentorsScreenState extends State<PublicMentorsScreen> {
     final primary = isDark ? AppTheme.primaryDark : AppTheme.primaryLight;
     final isDesktop = MediaQuery.of(context).size.width > 900;
 
-    final filtered = _selectedCategory == 'All Faculty'
-        ? _mentors
-        : _mentors.where((m) => m['category'] == _selectedCategory).toList();
-
     return Scaffold(
       appBar: AppBar(
-        title: Text('Christian Mentors & Faculty', style: GoogleFonts.fraunces(fontWeight: FontWeight.w700, fontSize: 16)),
+        title: Text('Christian Mentors & Faculty',
+            style: GoogleFonts.fraunces(fontWeight: FontWeight.w700, fontSize: 16)),
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 1000),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('Walk with Verified Christian Mentors', style: GoogleFonts.fraunces(fontSize: isDesktop ? 32 : 22, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
-                const SizedBox(height: 6),
-                Text('Every mentor is a proven leader committed to walking with you in wisdom, integrity, and faith.', style: GoogleFonts.manrope(fontSize: 13, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
-                const SizedBox(height: 24),
-
-                // Category Filter Pills
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    children: _categories.map((c) {
-                      final isSelected = c == _selectedCategory;
-                      return Padding(
-                        padding: const EdgeInsets.only(right: 8),
-                        child: ChoiceChip(
-                          label: Text(c, style: GoogleFonts.manrope(fontSize: 12, fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500)),
-                          selected: isSelected,
-                          selectedColor: primary,
-                          labelStyle: TextStyle(color: isSelected ? Colors.white : (isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
-                          onSelected: (_) => setState(() => _selectedCategory = c),
-                        ),
-                      );
-                    }).toList(),
+      body: RefreshIndicator(
+        onRefresh: _loadMentors,
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 1000),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Walk with Verified Christian Mentors',
+                      style: GoogleFonts.fraunces(
+                          fontSize: isDesktop ? 32 : 22,
+                          fontWeight: FontWeight.w800,
+                          color: isDark
+                              ? AppTheme.onBackgroundDark
+                              : AppTheme.onBackgroundLight)),
+                  const SizedBox(height: 6),
+                  Text(
+                    'Every mentor listed here has completed our verification process and published at least one mentorship program.',
+                    style: GoogleFonts.manrope(
+                        fontSize: 13,
+                        color: isDark
+                            ? AppTheme.onSurfaceDark
+                            : AppTheme.onSurfaceLight),
                   ),
-                ),
-                const SizedBox(height: 28),
-
-                // Mentor Cards Grid
-                GridView.count(
-                  crossAxisCount: isDesktop ? 2 : 1,
-                  crossAxisSpacing: 16,
-                  mainAxisSpacing: 16,
-                  shrinkWrap: true,
-                  childAspectRatio: isDesktop ? 2.4 : 2.2,
-                  physics: const NeverScrollableScrollPhysics(),
-                  children: filtered.map((m) => _MentorDetailCard(m: m, isDark: isDark, primary: primary)).toList(),
-                ),
-              ],
+                  const SizedBox(height: 28),
+                  _buildBody(isDesktop: isDesktop, isDark: isDark, primary: primary),
+                ],
+              ),
             ),
           ),
         ),
       ),
     );
   }
+
+  Widget _buildBody({
+    required bool isDesktop,
+    required bool isDark,
+    required Color primary,
+  }) {
+    if (_isLoading) {
+      return const Padding(
+        padding: EdgeInsets.symmetric(vertical: 64),
+        child: Center(child: CircularProgressIndicator()),
+      );
+    }
+
+    if (_error != null) {
+      return _StatusCard(
+        icon: Icons.error_outline_rounded,
+        title: 'Something went wrong',
+        message: _error!,
+        isDark: isDark,
+        primary: primary,
+        actionLabel: 'Retry',
+        onAction: _loadMentors,
+      );
+    }
+
+    if (_mentors.isEmpty) {
+      return _StatusCard(
+        icon: Icons.people_outline_rounded,
+        title: 'Our mentor roster is growing',
+        message:
+            'Mentors appear on this page once they complete verification and publish a program. '
+            'If you are called to mentor, we would love to have you.',
+        isDark: isDark,
+        primary: primary,
+        actionLabel: 'Become a Mentor',
+        onAction: () => context.push(RouteNames.signup),
+      );
+    }
+
+    return GridView.count(
+      crossAxisCount: isDesktop ? 2 : 1,
+      crossAxisSpacing: 16,
+      mainAxisSpacing: 16,
+      shrinkWrap: true,
+      childAspectRatio: isDesktop ? 2.4 : 2.2,
+      physics: const NeverScrollableScrollPhysics(),
+      children: _mentors
+          .map((m) => _MentorDetailCard(
+                mentor: m,
+                isDark: isDark,
+                primary: primary,
+              ))
+          .toList(),
+    );
+  }
+}
+
+class _StatusCard extends StatelessWidget {
+  const _StatusCard({
+    required this.icon,
+    required this.title,
+    required this.message,
+    required this.isDark,
+    required this.primary,
+    this.actionLabel,
+    this.onAction,
+  });
+
+  final IconData icon;
+  final String title;
+  final String message;
+  final bool isDark;
+  final Color primary;
+  final String? actionLabel;
+  final VoidCallback? onAction;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(32),
+      decoration: BoxDecoration(
+        color: isDark ? AppTheme.surfaceDark : AppTheme.surfaceLight,
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+        border: Border.all(
+            color: isDark ? AppTheme.dividerDark : AppTheme.dividerLight),
+      ),
+      child: Column(
+        children: [
+          Icon(icon, size: 40, color: primary),
+          const SizedBox(height: 16),
+          Text(title,
+              textAlign: TextAlign.center,
+              style: GoogleFonts.fraunces(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700,
+                  color: isDark
+                      ? AppTheme.onBackgroundDark
+                      : AppTheme.onBackgroundLight)),
+          const SizedBox(height: 8),
+          Text(message,
+              textAlign: TextAlign.center,
+              style: GoogleFonts.manrope(
+                  fontSize: 13,
+                  height: 1.5,
+                  color: isDark
+                      ? AppTheme.onSurfaceDark
+                      : AppTheme.onSurfaceLight)),
+          if (actionLabel != null) ...[
+            const SizedBox(height: 20),
+            ECButton(
+              label: actionLabel!,
+              size: ECButtonSize.small,
+              variant: ECButtonVariant.ghost,
+              onPressed: onAction,
+            ),
+          ],
+        ],
+      ),
+    );
+  }
 }
 
 class _MentorDetailCard extends StatelessWidget {
-  const _MentorDetailCard({required this.m, required this.isDark, required this.primary});
-  final Map<String, dynamic> m;
+  const _MentorDetailCard({
+    required this.mentor,
+    required this.isDark,
+    required this.primary,
+  });
+
+  final _PublicMentorEntry mentor;
   final bool isDark;
   final Color primary;
 
   @override
   Widget build(BuildContext context) {
+    final priceFormatted = NumberFormat.simpleCurrency(name: mentor.currency)
+        .format(mentor.priceCents / 100);
+
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: isDark ? AppTheme.surfaceDark : AppTheme.surfaceLight,
         borderRadius: BorderRadius.circular(AppRadius.lg),
-        border: Border.all(color: isDark ? AppTheme.dividerDark : AppTheme.dividerLight),
+        border: Border.all(
+            color: isDark ? AppTheme.dividerDark : AppTheme.dividerLight),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -151,7 +303,11 @@ class _MentorDetailCard extends StatelessWidget {
               CircleAvatar(
                 radius: 22,
                 backgroundColor: primary.withValues(alpha: 0.2),
-                child: Text(m['initial'] as String, style: GoogleFonts.fraunces(fontWeight: FontWeight.w700, fontSize: 16, color: primary)),
+                child: Text(
+                  mentor.name.substring(0, 1).toUpperCase(),
+                  style: GoogleFonts.fraunces(
+                      fontWeight: FontWeight.w700, fontSize: 16, color: primary),
+                ),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -160,21 +316,54 @@ class _MentorDetailCard extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Expanded(child: Text(m['name'] as String, style: GoogleFonts.fraunces(fontSize: 15, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight), maxLines: 1, overflow: TextOverflow.ellipsis)),
-                        const Icon(Icons.verified_rounded, size: 16, color: Color(0xFF34D399)),
+                        Expanded(
+                          child: Text(mentor.name,
+                              style: GoogleFonts.fraunces(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w700,
+                                  color: isDark
+                                      ? AppTheme.onBackgroundDark
+                                      : AppTheme.onBackgroundLight),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis),
+                        ),
+                        const Icon(Icons.verified_rounded,
+                            size: 16, color: Color(0xFF34D399)),
                       ],
                     ),
-                    Text(m['role'] as String, style: GoogleFonts.manrope(fontSize: 11, fontWeight: FontWeight.w600, color: primary), maxLines: 1, overflow: TextOverflow.ellipsis),
+                    if (mentor.ministryName?.isNotEmpty ?? false)
+                      Text(mentor.ministryName!,
+                          style: GoogleFonts.manrope(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w600,
+                              color: primary),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis),
                   ],
                 ),
               ),
             ],
           ),
-          Text(m['domain'] as String, style: GoogleFonts.manrope(fontSize: 12, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight), maxLines: 2, overflow: TextOverflow.ellipsis),
+          Text(mentor.programTitle,
+              style: GoogleFonts.manrope(
+                  fontSize: 12,
+                  color: isDark
+                      ? AppTheme.onSurfaceDark
+                      : AppTheme.onSurfaceLight),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(m['cohorts'] as String, style: GoogleFonts.manrope(fontSize: 11, fontWeight: FontWeight.w600, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+              Text(
+                '$priceFormatted${mentor.programCount > 1 ? '+' : ''} per program',
+                style: GoogleFonts.manrope(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                    color: isDark
+                        ? AppTheme.onSurfaceDark
+                        : AppTheme.onSurfaceLight),
+              ),
               ECButton(
                 label: 'Get Mentorship',
                 size: ECButtonSize.small,

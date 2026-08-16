@@ -80,18 +80,18 @@ class _ContactScreenState extends State<ContactScreen> {
                     children: [
                       Icon(Icons.headset_mic_rounded, color: primary, size: 24),
                       const SizedBox(width: 10),
-                      Text('Institutional Inquiries & Support', style: GoogleFonts.fraunces(fontSize: 18, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                      Text('Contact & Support', style: GoogleFonts.fraunces(fontSize: 18, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                     ],
                   ),
                   const SizedBox(height: 6),
-                  Text('Direct channel to our platform operations team and mentor concierge.', style: GoogleFonts.manrope(fontSize: 12, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                  Text('Questions about mentorship, mentor verification, or the platform — we typically reply within 1-2 business days.', style: GoogleFonts.manrope(fontSize: 12, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                   const SizedBox(height: 20),
 
-                  ECTextField(controller: _nameCtrl, label: 'Full Name', hint: 'Dr. John Doe'),
+                  ECTextField(controller: _nameCtrl, label: 'Full Name', hint: 'Your name'),
                   const SizedBox(height: 14),
-                  ECTextField(controller: _emailCtrl, label: 'Corporate Email', hint: 'john@organization.com'),
+                  ECTextField(controller: _emailCtrl, label: 'Email Address', hint: 'you@email.com'),
                   const SizedBox(height: 14),
-                  ECTextField(controller: _msgCtrl, label: 'Inquiry Details', hint: 'Describe your cohort, corporate sponsorship, or platform questions...', maxLines: 4),
+                  ECTextField(controller: _msgCtrl, label: 'How Can We Help?', hint: 'Share your question about mentorship, programs, or the platform...', maxLines: 4),
                   const SizedBox(height: 20),
 
                   ECButton(

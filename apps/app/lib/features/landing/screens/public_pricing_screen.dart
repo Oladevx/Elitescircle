@@ -72,11 +72,13 @@ class _PublicPricingScreenState extends State<PublicPricingScreen> {
                     borderRadius: BorderRadius.circular(AppRadius.full),
                     border: Border.all(color: isDark ? AppTheme.dividerDark : AppTheme.dividerLight),
                   ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
+                  child: Wrap(
+                    alignment: WrapAlignment.center,
+                    spacing: 4,
+                    runSpacing: 4,
                     children: [
                       _TogglePill(label: 'Monthly Billing', isSelected: !_isAnnual, onTap: () => setState(() => _isAnnual = false)),
-                      _TogglePill(label: 'Annual Billing (2 Months Free)', isSelected: _isAnnual, onTap: () => setState(() => _isAnnual = true)),
+                      _TogglePill(label: 'Annual — 2 Months Free', isSelected: _isAnnual, onTap: () => setState(() => _isAnnual = true)),
                     ],
                   ),
                 ),
@@ -231,8 +233,8 @@ class _PublicPricingScreenState extends State<PublicPricingScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('256-Bit SSL Paystack Encrypted Checkout', style: GoogleFonts.fraunces(fontSize: 14, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
-                            Text('Supports Card, Bank Transfer, USSD, and Mobile Money. 14-day full refund guarantee.', style: GoogleFonts.manrope(fontSize: 12, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                            Text('Secure Hosted Checkout', style: GoogleFonts.fraunces(fontSize: 14, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                            Text('Payments run on PCI-compliant providers (Paystack / Stripe) with card, bank transfer, USSD, and mobile money support. 14-day refund guarantee — see Terms.', style: GoogleFonts.manrope(fontSize: 12, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                           ],
                         ),
                       ),

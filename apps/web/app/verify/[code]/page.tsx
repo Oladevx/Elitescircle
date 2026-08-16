@@ -122,7 +122,7 @@ function VerifiedCard({ cert }: { cert: CertData }) {
           </a>
         ) : null}
         <div style={{ fontSize: '12px', color: '#64748b', marginTop: '16px' }}>
-          Issued by {cert.issuer} • Publicly Authenticable
+          Issued by {cert.issuer} • Publicly Verifiable
         </div>
       </div>
 

@@ -42,7 +42,7 @@ class PrivacyScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 const Text(
-                  'Mentors uploaded teachings are processed into isolated vector spaces scoped strictly to their own account. Personal data is never used to train public foundational models.',
+                  'Mentors\' uploaded teachings are processed into isolated vector spaces scoped strictly to their own account. Personal data is never used to train public foundational models.',
                 ),
                 const SizedBox(height: AppSpacing.lg),
                 const Text(

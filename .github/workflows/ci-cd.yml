@@ -43,18 +43,19 @@ jobs:
         run: |
           cd apps/app
           # Use repository secrets when available; otherwise fall back to the
-          # public anon key and localhost defaults so CI still passes.
+          # public anon key and Render API defaults so CI still passes.
+          # Values are baked in at compile time via --dart-define — never a
+          # bundled .env file.
           SUPABASE_URL="${SUPABASE_URL:-https://zniczbbjktgvxshymfsu.supabase.co}"
           SUPABASE_ANON_KEY="${SUPABASE_ANON_KEY:-eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpuaWN6YmJqa3RndnhzaHltZnN1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ4OTU1MzYsImV4cCI6MjEwMDQ3MTUzNn0.vo4xAYZrAC1kxGzIt3k1F4M2YVShWW3971Aj78q0TyU}"
           API_BASE_URL="${API_BASE_URL:-https://elitescircle-api.onrender.com/api/v1}"
-          printf '%s\n' \
-            "SUPABASE_URL=$SUPABASE_URL" \
-            "SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY" \
-            "API_BASE_URL=$API_BASE_URL" \
-            "ENVIRONMENT=production" \
-            "PLATFORM_FEE_PERCENT=10" > .env
           flutter pub get
-          flutter build web --release --no-tree-shake-icons
+          flutter build web --release --no-tree-shake-icons \
+            --dart-define=SUPABASE_URL="$SUPABASE_URL" \
+            --dart-define=SUPABASE_ANON_KEY="$SUPABASE_ANON_KEY" \
+            --dart-define=API_BASE_URL="$API_BASE_URL" \
+            --dart-define=ENVIRONMENT=production \
+            --dart-define=PLATFORM_FEE_PERCENT=10
 
       - name: ⚡ Deploy to Firebase Hosting (elitescircle)
         uses: FirebaseExtended/action-hosting-deploy@v0
