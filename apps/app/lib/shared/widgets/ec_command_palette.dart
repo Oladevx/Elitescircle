@@ -101,11 +101,11 @@ class _ECCommandPaletteState extends State<ECCommandPalette> {
       badge: 'Events',
     ),
     CommandItem(
-      title: 'AI Disciple Assistant',
-      subtitle: 'Ask questions and search sermon transcript vectors',
-      icon: Icons.auto_awesome_rounded,
+      title: 'Search Mentor Teachings',
+      subtitle: 'Search your mentor\'s published lessons with sources',
+      icon: Icons.menu_book_rounded,
       route: '/ai-assistant',
-      badge: 'AI Vector',
+      badge: 'Search',
     ),
     CommandItem(
       title: 'My Enrolled Programs & Certificates',
