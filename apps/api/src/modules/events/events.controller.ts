@@ -5,13 +5,18 @@ import {
   Param,
   Post,
   Request,
+  UseGuards,
 } from '@nestjs/common';
+import { ApiBearerAuth } from '@nestjs/swagger';
 import { EventsService } from './events.service';
 import { CreateEventDto } from './dto/create-event.dto';
 import { PurchaseTicketDto } from './dto/purchase-ticket.dto';
 import { CheckinTicketDto } from './dto/checkin-ticket.dto';
+import { SupabaseJwtGuard } from '../auth/guards/supabase-jwt.guard';
 
 @Controller('events')
+@UseGuards(SupabaseJwtGuard)
+@ApiBearerAuth()
 export class EventsController {
   constructor(private readonly eventsService: EventsService) {}
 
@@ -20,8 +25,8 @@ export class EventsController {
     @Request() req: any,
     @Body() dto: CreateEventDto,
   ) {
-    const organizerId = req.user?.id || 'mentor-id';
-    const organizerRole = req.user?.role || 'mentor';
+    const organizerId = req.user.sub as string;
+    const organizerRole = (req.user.user_metadata?.role_primary as string) ?? 'student';
     return this.eventsService.createEvent(organizerId, organizerRole, dto);
   }
 
@@ -35,7 +40,7 @@ export class EventsController {
     @Request() req: any,
     @Body() dto: PurchaseTicketDto,
   ) {
-    const buyerId = req.user!.id;
+    const buyerId = req.user.sub as string;
     return this.eventsService.purchaseTicket(buyerId, dto);
   }
 
@@ -44,7 +49,7 @@ export class EventsController {
     @Request() req: any,
     @Body() dto: CheckinTicketDto,
   ) {
-    const organizerId = req.user?.id || 'mentor-id';
+    const organizerId = req.user.sub as string;
     return this.eventsService.checkInTicket(organizerId, dto.ticketCode);
   }
 
@@ -53,8 +58,8 @@ export class EventsController {
     @Param('id') id: string,
     @Request() req: any,
   ) {
-    const organizerId = req.user?.id || 'mentor-id';
-    const organizerRole = req.user?.role || 'mentor';
+    const organizerId = req.user.sub as string;
+    const organizerRole = (req.user.user_metadata?.role_primary as string) ?? 'student';
     return this.eventsService.cancelEvent(organizerId, organizerRole, id);
   }
 }

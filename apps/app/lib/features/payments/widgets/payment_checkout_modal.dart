@@ -1,224 +1,237 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import 'package:url_launcher/url_launcher.dart';
+
 import 'package:elites_circle_app/core/theme/app_theme.dart';
+import 'package:elites_circle_app/features/payments/repositories/payment_repository.dart';
 import 'package:elites_circle_app/shared/widgets/ec_button.dart';
 import 'package:elites_circle_app/shared/widgets/ec_snackbar.dart';
 
-/// Payment Checkout Modal (Loop 13)
-/// Provider-agnostic client checkout sheet displaying regional provider selection badge.
+/// Real checkout sheet: creates a payment intent via the API, then opens the
+/// provider's hosted checkout page (Paystack / Flutterwave / Stripe resolved
+/// server-side by the mentor's region). The app never marks a payment as
+/// successful — enrollment is activated by the verified provider webhook.
 class PaymentCheckoutModal extends StatefulWidget {
   const PaymentCheckoutModal({
+    required this.programId,
     required this.programTitle,
     required this.priceCents,
     required this.currency,
-    required this.mentorCountry,
-    this.onCheckoutSuccess,
+    required this.mentorName,
     super.key,
   });
 
+  final String programId;
   final String programTitle;
   final int priceCents;
   final String currency;
-  final String mentorCountry;
-  final VoidCallback? onCheckoutSuccess;
+  final String mentorName;
+
+  static Future<void> show(
+    BuildContext context, {
+    required String programId,
+    required String programTitle,
+    required int priceCents,
+    required String currency,
+    required String mentorName,
+  }) {
+    return showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      builder: (context) => Padding(
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.of(context).viewInsets.bottom,
+        ),
+        child: PaymentCheckoutModal(
+          programId: programId,
+          programTitle: programTitle,
+          priceCents: priceCents,
+          currency: currency,
+          mentorName: mentorName,
+        ),
+      ),
+    );
+  }
 
   @override
   State<PaymentCheckoutModal> createState() => _PaymentCheckoutModalState();
 }
 
 class _PaymentCheckoutModalState extends State<PaymentCheckoutModal> {
-  late String _selectedProvider;
-  bool _isLoading = false;
-  final TextEditingController _promoController = TextEditingController();
-  int _discountCents = 0;
-  String? _appliedCouponCode;
+  final PaymentRepository _repository = PaymentRepository();
 
-  @override
-  void initState() {
-    super.initState();
-    final africanCurrencies = ['NGN', 'GHS', 'KES', 'ZAR'];
-    if (africanCurrencies.contains(widget.currency.toUpperCase())) {
-      _selectedProvider = 'paystack';
-    } else {
-      _selectedProvider = 'stripe';
-    }
+  bool _isCreatingIntent = false;
+  PaymentIntentResult? _intent;
+  String? _error;
+
+  String get _priceStr {
+    final format = NumberFormat.simpleCurrency(name: widget.currency);
+    return format.format(widget.priceCents / 100);
   }
 
-  void _applyPromoCode() {
-    final code = _promoController.text.trim().toUpperCase();
-    if (code.isEmpty) return;
+  Future<void> _startCheckout() async {
+    setState(() {
+      _isCreatingIntent = true;
+      _error = null;
+    });
 
-    if (code == 'ELITES20') {
+    try {
+      final intent = await _repository.createProgramIntent(
+        programId: widget.programId,
+      );
+
+      final url = intent.checkoutUrl;
+      if (url == null || url.isEmpty) {
+        throw Exception(
+          'The payment provider is not configured for this program yet. '
+          'Please try again later.',
+        );
+      }
+
+      final launched = await launchUrl(
+        Uri.parse(url),
+        mode: LaunchMode.externalApplication,
+      );
+      if (!launched) {
+        throw Exception('Could not open the checkout page. Please try again.');
+      }
+
+      if (!mounted) return;
       setState(() {
-        _discountCents = (widget.priceCents * 0.20).round();
-        _appliedCouponCode = code;
+        _intent = intent;
+        _isCreatingIntent = false;
       });
-      ECSnackbar.show(context, message: 'Coupon ELITES20 applied! 20% OFF', type: ECSnackbarType.success);
-    } else {
-      ECSnackbar.show(context, message: 'Invalid or expired promo code.');
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _isCreatingIntent = false;
+        _error = e.toString().replaceFirst('Exception: ', '');
+      });
     }
   }
 
-  Future<void> _processCheckout() async {
-    setState(() => _isLoading = true);
-    await Future<void>.delayed(const Duration(milliseconds: 1200));
-
-    if (!mounted) return;
-    setState(() => _isLoading = false);
-
-    ECSnackbar.show(
-      context,
-      message: 'Checkout intent initialized with ${_selectedProvider.toUpperCase()}. Launching checkout...',
-      type: ECSnackbarType.success,
-    );
-
-    Navigator.of(context).pop();
-    widget.onCheckoutSuccess?.call();
+  Future<void> _reopenCheckout() async {
+    final url = _intent?.checkoutUrl;
+    if (url == null) return;
+    await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final finalPriceCents = (widget.priceCents - _discountCents).clamp(0, widget.priceCents);
-    final priceStr = '\$${(finalPriceCents / 100).toStringAsFixed(2)} ${widget.currency}';
-    final discountStr = '-\$${(_discountCents / 100).toStringAsFixed(2)}';
 
-    return Container(
-      padding: const EdgeInsets.all(AppSpacing.lg),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                'Enrollment Checkout',
-                style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
-              ),
-              IconButton(
-                icon: const Icon(Icons.close_rounded),
-                onPressed: () => Navigator.of(context).pop(),
-              ),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.md),
-          Text(
-            widget.programTitle,
-            style: theme.textTheme.titleMedium,
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          // Promo Code Row
-          Row(
-            children: [
-              Expanded(
-                child: TextField(
-                  controller: _promoController,
-                  textCapitalization: TextCapitalization.characters,
-                  decoration: const InputDecoration(
-                    hintText: 'Promo / Coupon Code',
-                    isDense: true,
-                    contentPadding: EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: AppSpacing.xs),
-                  ),
-                ),
-              ),
-              const SizedBox(width: AppSpacing.xs),
-              ECButton(
-                label: 'Apply',
-                size: ECButtonSize.small,
-                variant: ECButtonVariant.secondary,
-                onPressed: _applyPromoCode,
-              ),
-            ],
-          ),
-          if (_appliedCouponCode != null) ...[
-            const SizedBox(height: AppSpacing.xs),
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(AppSpacing.lg),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('Coupon Applied ($_appliedCouponCode):', style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.primary)),
-                Text(discountStr, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.primary, fontWeight: FontWeight.bold)),
+                Text(
+                  'Enrollment Checkout',
+                  style: theme.textTheme.titleLarge
+                      ?.copyWith(fontWeight: FontWeight.bold),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.close_rounded),
+                  onPressed: () => Navigator.of(context).pop(),
+                ),
               ],
             ),
-          ],
-          const SizedBox(height: AppSpacing.sm),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text('Total Price:', style: theme.textTheme.bodyMedium),
-              Text(
-                priceStr,
-                style: theme.textTheme.titleLarge?.copyWith(
-                  color: theme.colorScheme.primary,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.md),
-          const Divider(),
-          const SizedBox(height: AppSpacing.sm),
-          Text('Select Payment Gateway:', style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
-          const SizedBox(height: AppSpacing.sm),
-          Row(
-            children: [
-              Expanded(
-                child: ChoiceChip(
-                  label: const Text('Paystack'),
-                  selected: _selectedProvider == 'paystack',
-                  onSelected: (val) {
-                    if (val) setState(() => _selectedProvider = 'paystack');
-                  },
-                ),
-              ),
-              const SizedBox(width: AppSpacing.xs),
-              Expanded(
-                child: ChoiceChip(
-                  label: const Text('Flutterwave'),
-                  selected: _selectedProvider == 'flutterwave',
-                  onSelected: (val) {
-                    if (val) setState(() => _selectedProvider = 'flutterwave');
-                  },
-                ),
-              ),
-              const SizedBox(width: AppSpacing.xs),
-              Expanded(
-                child: ChoiceChip(
-                  label: const Text('Stripe'),
-                  selected: _selectedProvider == 'stripe',
-                  onSelected: (val) {
-                    if (val) setState(() => _selectedProvider = 'stripe');
-                  },
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.md),
-          Container(
-            padding: const EdgeInsets.all(AppSpacing.sm),
-            decoration: BoxDecoration(
-              color: theme.colorScheme.primary.withValues(alpha: 0.06),
-              borderRadius: BorderRadius.circular(8),
+            const SizedBox(height: AppSpacing.md),
+            Text(widget.programTitle, style: theme.textTheme.titleMedium),
+            const SizedBox(height: AppSpacing.xs),
+            Text(
+              'Mentor: ${widget.mentorName}',
+              style: theme.textTheme.bodySmall,
             ),
-            child: Row(
+            const SizedBox(height: AppSpacing.md),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Icon(Icons.lock_outline_rounded, size: 16, color: theme.colorScheme.primary),
-                const SizedBox(width: AppSpacing.xs),
-                Expanded(
-                  child: Text(
-                    '256-bit SSL encrypted. Secret keys isolated server-side.',
-                    style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.primary),
+                Text('Total Price:', style: theme.textTheme.bodyMedium),
+                Text(
+                  _priceStr,
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    color: theme.colorScheme.primary,
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
               ],
             ),
-          ),
-          const SizedBox(height: AppSpacing.lg),
-          ECButton(
-            label: _isLoading ? 'Processing...' : 'Proceed to Checkout ($priceStr)',
-            isLoading: _isLoading,
-            onPressed: _processCheckout,
-          ),
-        ],
+            const SizedBox(height: AppSpacing.md),
+            const Divider(),
+            const SizedBox(height: AppSpacing.md),
+            if (_intent != null) ...[
+              Icon(
+                Icons.open_in_new_rounded,
+                color: theme.colorScheme.primary,
+                size: 32,
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              Text(
+                'Checkout opened in your browser',
+                style: theme.textTheme.titleMedium
+                    ?.copyWith(fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: AppSpacing.xs),
+              Text(
+                'Complete your payment with ${_intent!.provider.toUpperCase()} '
+                'in the page we just opened. Your enrollment is activated '
+                'automatically once the payment is confirmed — usually within '
+                'a minute.',
+                style: theme.textTheme.bodyMedium,
+              ),
+              const SizedBox(height: AppSpacing.lg),
+              ECButton(
+                label: 'Open checkout page again',
+                variant: ECButtonVariant.secondary,
+                onPressed: _reopenCheckout,
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              ECButton(
+                label: 'Done',
+                onPressed: () {
+                  ECSnackbar.show(
+                    context,
+                    message:
+                        'If you completed the payment, your enrollment will appear in My Programs shortly.',
+                    type: ECSnackbarType.info,
+                  );
+                  Navigator.of(context).pop();
+                },
+              ),
+            ] else ...[
+              Text(
+                'You will be redirected to a secure hosted checkout page. The '
+                'payment provider is selected automatically based on the '
+                'mentor\'s region and your currency.',
+                style: theme.textTheme.bodyMedium
+                    ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+              ),
+              if (_error != null) ...[
+                const SizedBox(height: AppSpacing.sm),
+                Text(
+                  _error!,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.error,
+                  ),
+                ),
+              ],
+              const SizedBox(height: AppSpacing.lg),
+              ECButton(
+                label: _isCreatingIntent
+                    ? 'Starting checkout...'
+                    : 'Proceed to Secure Checkout ($_priceStr)',
+                isLoading: _isCreatingIntent,
+                onPressed: _isCreatingIntent ? null : _startCheckout,
+              ),
+            ],
+          ],
+        ),
       ),
     );
   }

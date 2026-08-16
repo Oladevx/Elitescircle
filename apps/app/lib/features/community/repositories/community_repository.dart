@@ -18,7 +18,7 @@ class CommunityRepository {
     _fetchInitialPosts(mentorshipId).then((posts) {
       currentPosts.addAll(posts);
       controller.add(List.from(currentPosts));
-    }).catchError((e) {
+    }).catchError((Object e) {
       controller.addError(e);
     });
 

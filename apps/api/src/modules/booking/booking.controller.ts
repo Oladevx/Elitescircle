@@ -5,13 +5,18 @@ import {
   Param,
   Post,
   Request,
+  UseGuards,
 } from '@nestjs/common';
+import { ApiBearerAuth } from '@nestjs/swagger';
 import { BookingService } from './booking.service';
 import { CreateAvailabilitySlotDto } from './dto/create-availability-slot.dto';
 import { BookSlotDto } from './dto/book-slot.dto';
 import { CancelBookingDto } from './dto/cancel-booking.dto';
+import { SupabaseJwtGuard } from '../auth/guards/supabase-jwt.guard';
 
 @Controller('booking')
+@UseGuards(SupabaseJwtGuard)
+@ApiBearerAuth()
 export class BookingController {
   constructor(private readonly bookingService: BookingService) {}
 
@@ -20,8 +25,8 @@ export class BookingController {
     @Request() req: any,
     @Body() dto: CreateAvailabilitySlotDto,
   ) {
-    const mentorId = req.user?.id || 'mentor-id';
-    const mentorRole = req.user?.role || 'mentor';
+    const mentorId = req.user.sub as string;
+    const mentorRole = (req.user.user_metadata?.role_primary as string) ?? 'student';
     return this.bookingService.createAvailabilitySlot(mentorId, mentorRole, dto);
   }
 
@@ -32,7 +37,7 @@ export class BookingController {
 
   @Post('book')
   async bookSlot(@Request() req: any, @Body() dto: BookSlotDto) {
-    const studentId = req.user!.id;
+    const studentId = req.user.sub as string;
     return this.bookingService.bookSlot(studentId, dto);
   }
 
@@ -42,7 +47,7 @@ export class BookingController {
     @Request() req: any,
     @Body() dto: CancelBookingDto,
   ) {
-    const userId = req.user!.id;
+    const userId = req.user.sub as string;
     return this.bookingService.cancelBooking(userId, id, dto);
   }
 }

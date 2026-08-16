@@ -5,12 +5,17 @@ import {
   Param,
   Post,
   Request,
+  UseGuards,
 } from '@nestjs/common';
+import { ApiBearerAuth } from '@nestjs/swagger';
 import { LiveSessionsService } from './live-sessions.service';
 import { CreateLiveSessionDto } from './dto/create-live-session.dto';
 import { SetOverrideUrlDto } from './dto/set-override-url.dto';
+import { SupabaseJwtGuard } from '../auth/guards/supabase-jwt.guard';
 
 @Controller('live-sessions')
+@UseGuards(SupabaseJwtGuard)
+@ApiBearerAuth()
 export class LiveSessionsController {
   constructor(private readonly liveSessionsService: LiveSessionsService) {}
 
@@ -19,15 +24,15 @@ export class LiveSessionsController {
     @Request() req: any,
     @Body() dto: CreateLiveSessionDto,
   ) {
-    const hostId = req.user?.id || 'mentor-id';
-    const hostRole = req.user?.role || 'mentor';
+    const hostId = req.user.sub as string;
+    const hostRole = (req.user.user_metadata?.role_primary as string) ?? 'student';
     return this.liveSessionsService.createSession(hostId, hostRole, dto);
   }
 
   @Get(':id/join')
   async joinSession(@Param('id') id: string, @Request() req: any) {
-    const userId = req.user!.id;
-    const userRole = req.user?.role || 'student';
+    const userId = req.user.sub as string;
+    const userRole = (req.user.user_metadata?.role_primary as string) ?? 'student';
     return this.liveSessionsService.joinSession(userId, userRole, id);
   }
 
@@ -37,15 +42,15 @@ export class LiveSessionsController {
     @Request() req: any,
     @Body() dto: SetOverrideUrlDto,
   ) {
-    const hostId = req.user?.id || 'mentor-id';
-    const hostRole = req.user?.role || 'mentor';
+    const hostId = req.user.sub as string;
+    const hostRole = (req.user.user_metadata?.role_primary as string) ?? 'student';
     return this.liveSessionsService.setOverrideUrl(hostId, hostRole, id, dto);
   }
 
   @Post(':id/end')
   async endSession(@Param('id') id: string, @Request() req: any) {
-    const hostId = req.user?.id || 'mentor-id';
-    const hostRole = req.user?.role || 'mentor';
+    const hostId = req.user.sub as string;
+    const hostRole = (req.user.user_metadata?.role_primary as string) ?? 'student';
     return this.liveSessionsService.endSession(hostId, hostRole, id);
   }
 }

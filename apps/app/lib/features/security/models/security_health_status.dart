@@ -1,12 +1,12 @@
 class SecurityHealthStatus {
   final String status;
-  final String rbacGuardCoverage;
-  final String globalValidationPipe;
+  final String? rbacGuardCoverage;
+  final String? globalValidationPipe;
   final Map<String, dynamic> rateLimitingRules;
   final int securityEventsCount;
   final String auditTimestamp;
 
-  SecurityHealthStatus({
+  const SecurityHealthStatus({
     required this.status,
     required this.rbacGuardCoverage,
     required this.globalValidationPipe,

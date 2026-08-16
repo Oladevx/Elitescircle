@@ -29,7 +29,7 @@ class PerformanceSummary {
   final int compositeIndexesCreated;
   final List<PerformanceBenchmarkItem> benchmarks;
 
-  PerformanceSummary({
+  const PerformanceSummary({
     required this.n1QueriesEliminated,
     required this.compositeIndexesCreated,
     required this.benchmarks,
