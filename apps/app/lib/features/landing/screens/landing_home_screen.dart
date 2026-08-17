@@ -16,6 +16,9 @@ class LandingHomeScreen extends StatefulWidget {
 
 class _LandingHomeScreenState extends State<LandingHomeScreen> {
   final ScrollController _scrollController = ScrollController();
+  final GlobalKey _visionKey = GlobalKey();
+  final GlobalKey _howItWorksKey = GlobalKey();
+  final GlobalKey _pricingKey = GlobalKey();
   bool _isScrolled = false;
 
   @override
@@ -28,6 +31,17 @@ class _LandingHomeScreenState extends State<LandingHomeScreen> {
         setState(() => _isScrolled = false);
       }
     });
+  }
+
+  void _scrollTo(GlobalKey key) {
+    final targetContext = key.currentContext;
+    if (targetContext != null) {
+      Scrollable.ensureVisible(
+        targetContext,
+        duration: const Duration(milliseconds: 600),
+        curve: Curves.easeInOutCubic,
+      );
+    }
   }
 
   @override
@@ -50,10 +64,14 @@ class _LandingHomeScreenState extends State<LandingHomeScreen> {
           isDark ? const Color(0xFF07060D) : const Color(0xFFFAF9FF),
       extendBodyBehindAppBar: true,
       appBar: _LandingTopNav(
-          isScrolled: _isScrolled,
-          isDark: isDark,
-          primary: primary,
-          isMobile: isMobile),
+        isScrolled: _isScrolled,
+        isDark: isDark,
+        primary: primary,
+        isMobile: isMobile,
+        onVisionTap: () => _scrollTo(_visionKey),
+        onHowItWorksTap: () => _scrollTo(_howItWorksKey),
+        onPricingTap: () => _scrollTo(_pricingKey),
+      ),
       body: SingleChildScrollView(
         controller: _scrollController,
         physics: const BouncingScrollPhysics(),
@@ -71,20 +89,29 @@ class _LandingHomeScreenState extends State<LandingHomeScreen> {
             const SizedBox(height: 56),
 
             // ── 2. VISION ───────────────────────────────────────────────────
-            _LandingVisionSection(
-                isDark: isDark, primary: primary, isDesktop: isDesktop),
+            Container(
+              key: _visionKey,
+              child: _LandingVisionSection(
+                  isDark: isDark, primary: primary, isDesktop: isDesktop),
+            ),
 
             const SizedBox(height: 64),
 
             // ── 3. HOW IT WORKS ─────────────────────────────────────────────
-            _HowItWorksSection(
-                isDark: isDark, primary: primary, isDesktop: isDesktop),
+            Container(
+              key: _howItWorksKey,
+              child: _HowItWorksSection(
+                  isDark: isDark, primary: primary, isDesktop: isDesktop),
+            ),
 
             const SizedBox(height: 64),
 
             // ── 4. PRICING ──────────────────────────────────────────────────
-            _LandingPricingSection(
-                isDark: isDark, primary: primary, isDesktop: isDesktop),
+            Container(
+              key: _pricingKey,
+              child: _LandingPricingSection(
+                  isDark: isDark, primary: primary, isDesktop: isDesktop),
+            ),
 
             const SizedBox(height: 64),
 
@@ -107,15 +134,22 @@ class _LandingHomeScreenState extends State<LandingHomeScreen> {
 // Top Navigation Bar
 // ─────────────────────────────────────────────────────────────────────────────
 class _LandingTopNav extends StatelessWidget implements PreferredSizeWidget {
-  const _LandingTopNav(
-      {required this.isScrolled,
-      required this.isDark,
-      required this.primary,
-      required this.isMobile});
+  const _LandingTopNav({
+    required this.isScrolled,
+    required this.isDark,
+    required this.primary,
+    required this.isMobile,
+    this.onVisionTap,
+    this.onHowItWorksTap,
+    this.onPricingTap,
+  });
   final bool isScrolled;
   final bool isDark;
   final Color primary;
   final bool isMobile;
+  final VoidCallback? onVisionTap;
+  final VoidCallback? onHowItWorksTap;
+  final VoidCallback? onPricingTap;
 
   @override
   Size get preferredSize => const Size.fromHeight(64);
@@ -169,7 +203,11 @@ class _LandingTopNav extends StatelessWidget implements PreferredSizeWidget {
                           : AppTheme.onBackgroundLight)),
               onTap: () {
                 Navigator.pop(context);
-                context.push('/landing/about');
+                if (onHowItWorksTap != null) {
+                  onHowItWorksTap!();
+                } else {
+                  context.push('/landing/about');
+                }
               },
             ),
             ListTile(
@@ -182,7 +220,11 @@ class _LandingTopNav extends StatelessWidget implements PreferredSizeWidget {
                           : AppTheme.onBackgroundLight)),
               onTap: () {
                 Navigator.pop(context);
-                context.push('/landing/pricing');
+                if (onPricingTap != null) {
+                  onPricingTap!();
+                } else {
+                  context.push('/landing/pricing');
+                }
               },
             ),
             ListTile(
@@ -195,7 +237,11 @@ class _LandingTopNav extends StatelessWidget implements PreferredSizeWidget {
                           : AppTheme.onBackgroundLight)),
               onTap: () {
                 Navigator.pop(context);
-                context.push('/landing/about');
+                if (onVisionTap != null) {
+                  onVisionTap!();
+                } else {
+                  context.push('/landing/about');
+                }
               },
             ),
             const Divider(height: 24),
@@ -279,13 +325,13 @@ class _LandingTopNav extends StatelessWidget implements PreferredSizeWidget {
               if (!isMobile) ...[
                 _NavTextButton(
                     label: 'Our Vision',
-                    onTap: () => context.push('/landing/about')),
+                    onTap: onVisionTap ?? () => context.push('/landing/about')),
                 _NavTextButton(
                     label: 'How It Works',
-                    onTap: () => context.push('/landing/about')),
+                    onTap: onHowItWorksTap ?? () => context.push('/landing/about')),
                 _NavTextButton(
                     label: 'Mentor Plans',
-                    onTap: () => context.push('/landing/pricing')),
+                    onTap: onPricingTap ?? () => context.push('/landing/pricing')),
                 const SizedBox(width: 16),
                 ECButton(
                   label: 'Sign In',
