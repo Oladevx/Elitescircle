@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:elites_circle_app/core/router/route_names.dart';
 import 'package:elites_circle_app/core/theme/app_theme.dart';
 import 'package:elites_circle_app/shared/widgets/ec_avatar.dart';
 import 'package:elites_circle_app/shared/widgets/ec_button.dart';
@@ -131,6 +133,28 @@ class _StudentProfileScreenState extends ConsumerState<StudentProfileScreen> {
                     label: 'Save Profile',
                     fullWidth: true,
                     onPressed: _save,
+                  ),
+
+                  // ── Become a Mentor section ──────────────────────
+                  const SizedBox(height: AppSpacing.xl),
+                  const Divider(),
+                  const SizedBox(height: AppSpacing.md),
+                  Text('Want to mentor others?',
+                      style: theme.textTheme.titleSmall),
+                  const SizedBox(height: AppSpacing.xs),
+                  Text(
+                    'Apply to become a verified mentor on ElitesCircle. '
+                    'Your application will be reviewed by our admin team.',
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                  ECButton(
+                    label: 'Apply to Become a Mentor',
+                    variant: ECButtonVariant.secondary,
+                    fullWidth: true,
+                    onPressed: () => context.go(RouteNames.mentorApplication),
                   ),
                 ],
               ),

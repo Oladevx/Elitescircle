@@ -430,7 +430,7 @@ class _LandingHeroSection extends StatelessWidget {
                         decoration: BoxDecoration(
                             color: primary, shape: BoxShape.circle)),
                     const SizedBox(width: 8),
-                    Text('EQUIPPING & CONNECTING DISCIPLES',
+                    Text('CHRISTIAN MENTORSHIP & DISCIPLESHIP PLATFORM',
                         style: GoogleFonts.manrope(
                             fontSize: 10,
                             fontWeight: FontWeight.w700,
@@ -444,7 +444,7 @@ class _LandingHeroSection extends StatelessWidget {
 
               // Title
               Text(
-                'Grow in Faith with\nVerified Christian Mentors',
+                'Equip Disciples. Build Cohorts.\nMultiply Your Ministry Impact.',
                 textAlign: TextAlign.center,
                 style: GoogleFonts.fraunces(
                   fontSize: isMobile ? 30 : (isDesktop ? 52 : 40),
@@ -461,9 +461,9 @@ class _LandingHeroSection extends StatelessWidget {
 
               // Subtitle
               ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 720),
+                constraints: const BoxConstraints(maxWidth: 740),
                 child: Text(
-                  'Connect with verified pastors, teachers, and Christian leaders in trusted mentorship cohorts. Receive 1-on-1 guidance, structured study, and a supportive community as you grow.',
+                  'A sacred, structured sanctuary for verified Christian mentors, pastors, and teachers to host transformational cohorts, lead live fellowships, and walk closely with disciples in faith and calling.',
                   textAlign: TextAlign.center,
                   style: GoogleFonts.manrope(
                     fontSize: isMobile ? 15 : 18,
@@ -484,7 +484,7 @@ class _LandingHeroSection extends StatelessWidget {
                 runSpacing: 12,
                 children: [
                   ECButton(
-                    label: 'Join as a Student',
+                    label: 'Join as a Disciple',
                     icon: Icons.arrow_forward_rounded,
                     size: ECButtonSize.large,
                     onPressed: () => context.go(RouteNames.signup),
@@ -543,7 +543,7 @@ class _LandingVisionSection extends StatelessWidget {
                         size: 40, color: primary),
                     const SizedBox(height: 16),
                     Text(
-                      'Our Vision',
+                      'OUR KINGDOM VISION',
                       style: GoogleFonts.manrope(
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
@@ -552,7 +552,7 @@ class _LandingVisionSection extends StatelessWidget {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'Equipping & Connecting Disciples',
+                      'Equipping the Saints for Spiritual Maturity',
                       textAlign: TextAlign.center,
                       style: GoogleFonts.fraunces(
                           fontSize: isDesktop ? 30 : 24,
@@ -564,9 +564,9 @@ class _LandingVisionSection extends StatelessWidget {
                     ),
                     const SizedBox(height: 12),
                     ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 720),
+                      constraints: const BoxConstraints(maxWidth: 740),
                       child: Text(
-                        'Every believer should be discipled by mature, verified leaders. ElitesCircle exists to connect disciples with mentors who will walk with them in faith, character, and calling — and to equip mentors to build schools of discipleship that last.',
+                        'True discipleship is relational, structured, and rooted in the Word. ElitesCircle brings your teachings, live meetings, assignments, and prayer requests into one focused sanctuary — empowering mentors to equip faithful leaders who will equip others (2 Timothy 2:2).',
                         textAlign: TextAlign.center,
                         style: GoogleFonts.manrope(
                             fontSize: 15,
@@ -603,35 +603,35 @@ class _HowItWorksSection extends StatelessWidget {
       (
         Icons.search_rounded,
         'Find a Verified Mentor',
-        'Browse mentors who have passed identity, ministry, and character verification.'
+        'Browse vetted pastors, teachers, and marketplace Christian leaders with verified ministry fruit.'
       ),
       (
         Icons.groups_rounded,
-        'Learn in Structured Cohorts',
-        'Join paid or free programs with lessons, live sessions, and assignments.'
+        'Join a Transformative Cohort',
+        'Learn in structured 4-to-12 week cohorts with weekly live sessions, biblical curriculum, and assignments.'
       ),
       (
         Icons.favorite_rounded,
-        'Grow in Community',
-        'Prayer room, 1-on-1 consultations, events, and fellow disciples who encourage you.'
+        'Grow in Fellowship & Prayer',
+        'Submit prayer requests, receive pastoral guidance, and build lifelong kingdom relationships with fellow disciples.'
       ),
     ];
 
     final mentorSteps = [
       (
         Icons.menu_book_rounded,
-        'Publish Your Program',
-        'Create structured programs, cohorts, and digital resources in minutes.'
+        'Launch Your Cohort',
+        'Define your discipleship syllabus, live meeting schedule, and curriculum in minutes.'
       ),
       (
         Icons.people_alt_rounded,
-        'Enroll Students',
-        'Invite your church, network, and disciples into cohorts you lead.'
+        'Gather & Disciple Believers',
+        'Invite serious believers into an intimate, structured learning community that you shepherd.'
       ),
       (
         Icons.verified_rounded,
-        'Serve, Earn & Steward',
-        'Charge for enrollment at your discretion; the platform takes a transparent 10% fee.'
+        'Sustainable Ministry Steward',
+        'Offer free access or set paid enrollment with seamless, automated dual-currency payouts (NGN & USD).'
       ),
     ];
 
@@ -814,14 +814,14 @@ class _LandingPricingSection extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 24),
           child: Column(
             children: [
-              Text('Mentor Plans',
-                  style: GoogleFonts.fraunces(
-                      fontSize: 14,
+              Text('MENTOR PLANS',
+                  style: GoogleFonts.manrope(
+                      fontSize: 12,
                       fontWeight: FontWeight.w700,
                       color: primary,
-                      letterSpacing: 1.0)),
+                      letterSpacing: 1.2)),
               const SizedBox(height: 8),
-              Text('Students Join Free. Mentors Grow With the Right Plan.',
+              Text('Disciples Learn Free. Mentors Grow With the Right Plan.',
                   textAlign: TextAlign.center,
                   style: GoogleFonts.fraunces(
                       fontSize: isDesktop ? 34 : 26,
@@ -832,7 +832,7 @@ class _LandingPricingSection extends StatelessWidget {
                           : AppTheme.onBackgroundLight)),
               const SizedBox(height: 12),
               Text(
-                  'Students only pay when enrolling in a mentor\'s paid cohort or session. Mentors choose a plan to create programs, host sessions, and earn.',
+                  'Students join and access free cohorts at zero platform cost. Mentors choose a subscription tier to launch cohorts, host live sessions, and steward disciples.',
                   textAlign: TextAlign.center,
                   style: GoogleFonts.manrope(
                       fontSize: 14,
@@ -849,17 +849,17 @@ class _LandingPricingSection extends StatelessWidget {
                           children: [
                             Expanded(
                                 child: _PricingTierCard(
-                                    title: 'Mentor Starter',
+                                    title: 'Seed Mentor',
                                     price: 'Free',
                                     period: '',
                                     desc:
-                                        'Start mentoring at no cost. Public profile, 1 active program, live sessions, and basic analytics.',
+                                        'Start discipling at zero cost. Public profile, 1 active cohort, live rooms, and prayer wall.',
                                     features: const [
-                                      'Public mentor profile',
-                                      '1 active program/cohort',
-                                      'Host live sessions',
-                                      'Basic analytics',
-                                      'Student payments to your account'
+                                      'Verified mentor profile',
+                                      '1 active cohort (up to 15 disciples)',
+                                      'Host HD live sessions',
+                                      'Prayer wall & community',
+                                      'Direct student enrollment'
                                     ],
                                     isPopular: false,
                                     isDark: isDark,
@@ -867,17 +867,17 @@ class _LandingPricingSection extends StatelessWidget {
                             const SizedBox(width: 12),
                             Expanded(
                                 child: _PricingTierCard(
-                                    title: 'Mentor Premium',
+                                    title: 'Kingdom Builder',
                                     price: '\$9',
                                     period: '/month',
                                     desc:
-                                        'For growing mentors who want more programs, a store, events, and richer insights.',
+                                        'For active pastors and ministry teachers building multiple discipleship cohorts.',
                                     features: const [
-                                      'Everything in Starter',
-                                      'Up to 10 active programs',
-                                      'Digital store & products',
-                                      'Host paid events',
-                                      'Advanced analytics'
+                                      'Everything in Seed',
+                                      'Up to 5 active cohorts',
+                                      'Unlimited enrolled disciples',
+                                      'Session recording archives',
+                                      'Priority verification review'
                                     ],
                                     isPopular: true,
                                     isDark: isDark,
@@ -885,17 +885,17 @@ class _LandingPricingSection extends StatelessWidget {
                             const SizedBox(width: 12),
                             Expanded(
                                 child: _PricingTierCard(
-                                    title: 'Mentor Pro',
+                                    title: 'Ministry Leader',
                                     price: '\$19',
                                     period: '/month',
                                     desc:
-                                        'For ministries and organizations running multiple leaders and high-touch mentorship.',
+                                        'For churches, ministries, and networks running multiple tracks and leaders.',
                                     features: const [
-                                      'Everything in Premium',
-                                      'Unlimited programs',
-                                      'Multi-leader ministry team',
-                                      'Priority verification',
-                                      'Dedicated support'
+                                      'Everything in Kingdom Builder',
+                                      'Unlimited active cohorts',
+                                      'Multi-leader team access',
+                                      'Custom discipleship certificates',
+                                      'Dedicated priority support'
                                     ],
                                     isPopular: false,
                                     isDark: isDark,
@@ -905,51 +905,51 @@ class _LandingPricingSection extends StatelessWidget {
                       : Column(
                           children: [
                             _PricingTierCard(
-                                title: 'Mentor Starter',
+                                title: 'Seed Mentor',
                                 price: 'Free',
                                 period: '',
                                 desc:
-                                    'Start mentoring at no cost. Public profile, 1 active program, live sessions, and basic analytics.',
+                                    'Start discipling at zero cost. Public profile, 1 active cohort, live rooms, and prayer wall.',
                                 features: const [
-                                  'Public mentor profile',
-                                  '1 active program/cohort',
-                                  'Host live sessions',
-                                  'Basic analytics',
-                                  'Student payments to your account'
+                                  'Verified mentor profile',
+                                  '1 active cohort (up to 15 disciples)',
+                                  'Host HD live sessions',
+                                  'Prayer wall & community',
+                                  'Direct student enrollment'
                                 ],
                                 isPopular: false,
                                 isDark: isDark,
                                 primary: primary),
                             const SizedBox(height: 16),
                             _PricingTierCard(
-                                title: 'Mentor Premium',
+                                title: 'Kingdom Builder',
                                 price: '\$9',
                                 period: '/month',
                                 desc:
-                                    'For growing mentors who want more programs, a store, events, and richer insights.',
+                                    'For active pastors and ministry teachers building multiple discipleship cohorts.',
                                 features: const [
-                                  'Everything in Starter',
-                                  'Up to 10 active programs',
-                                  'Digital store & products',
-                                  'Host paid events',
-                                  'Advanced analytics'
+                                  'Everything in Seed',
+                                  'Up to 5 active cohorts',
+                                  'Unlimited enrolled disciples',
+                                  'Session recording archives',
+                                  'Priority verification review'
                                 ],
                                 isPopular: true,
                                 isDark: isDark,
                                 primary: primary),
                             const SizedBox(height: 16),
                             _PricingTierCard(
-                                title: 'Mentor Pro',
+                                title: 'Ministry Leader',
                                 price: '\$19',
                                 period: '/month',
                                 desc:
-                                    'For ministries and organizations running multiple leaders and high-touch mentorship.',
+                                    'For churches, ministries, and networks running multiple tracks and leaders.',
                                 features: const [
-                                  'Everything in Premium',
-                                  'Unlimited programs',
-                                  'Multi-leader ministry team',
-                                  'Priority verification',
-                                  'Dedicated support'
+                                  'Everything in Kingdom Builder',
+                                  'Unlimited active cohorts',
+                                  'Multi-leader team access',
+                                  'Custom discipleship certificates',
+                                  'Dedicated priority support'
                                 ],
                                 isPopular: false,
                                 isDark: isDark,

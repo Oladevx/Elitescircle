@@ -8,6 +8,8 @@ abstract class RouteNames {
   static const String signup = '/signup';
   static const String verifyEmail = '/verify-email';
   static const String forgotPassword = '/forgot-password';
+  static const String authCallback = '/auth/callback';
+  static const String mentorApplication = '/mentor-application';
   static const String pending = '/pending';
 
   // ── Student Shell ─────────────────────────────────────────

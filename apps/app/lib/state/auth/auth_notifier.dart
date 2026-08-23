@@ -4,13 +4,36 @@ import 'package:elites_circle_app/data/repositories/auth_repository.dart';
 import 'package:elites_circle_app/state/auth/auth_state.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' as supabase;
 
+/// Repository for Supabase RPC calls that fetch profile data
+/// (kept separate from auth tokens).
+class _ProfileClient {
+  final supabase.SupabaseClient _client;
+
+  _ProfileClient(this._client);
+
+  /// Fetch the active role from the profiles table via RPC.
+  /// Falls back to the metadata value if the RPC fails (e.g. profile
+  /// row doesn't exist yet, or the function hasn't been deployed).
+  Future<String?> fetchActiveRole() async {
+    try {
+      final result = await _client.rpc<dynamic>('read_active_role');
+      return result as String?;
+    } catch (_) {
+      return null;
+    }
+  }
+}
+
 /// Riverpod StateNotifier managing authentication session and user role state.
 class AuthNotifier extends StateNotifier<AuthState> {
-  AuthNotifier(this._authRepository) : super(const AuthInitial()) {
+  AuthNotifier(this._authRepository)
+      : super(const AuthInitial()) {
+    _profileClient = _ProfileClient(supabase.Supabase.instance.client);
     _init();
   }
 
   final AuthRepository _authRepository;
+  late final _ProfileClient _profileClient;
   StreamSubscription<supabase.AuthState>? _subscription;
 
   void _init() {
@@ -40,7 +63,17 @@ class AuthNotifier extends StateNotifier<AuthState> {
   }
 
   void _setAuthenticatedUser(supabase.User user) {
-    final role = (user.userMetadata?['role_primary'] as String?) ?? 'student';
+    // Fire-and-forget: try to fetch the authoritative role from the
+    // profiles table (which admin may have updated after approval).
+    // Use metadata as a synchronous fallback so the redirect isn't blocked.
+    _resolveRole(user);
+  }
+
+  Future<void> _resolveRole(supabase.User user) async {
+    final metadataRole =
+        (user.userMetadata?['role_primary'] as String?) ?? 'student';
+    final profileRole = await _profileClient.fetchActiveRole();
+    final role = profileRole ?? metadataRole;
 
     state = Authenticated(
       user: user,

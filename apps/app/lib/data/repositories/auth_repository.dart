@@ -7,6 +7,10 @@ class AuthRepository {
 
   final SupabaseClient _client;
 
+  /// Production URL used for OAuth redirects and email confirmation links.
+  /// Must match the "Site URL" in Supabase Dashboard → Auth → URL Configuration.
+  static const _siteUrl = 'https://elitescircle.web.app';
+
   User? get currentUser => _client.auth.currentUser;
   Session? get currentSession => _client.auth.currentSession;
   Stream<AuthState> get authStateChanges => _client.auth.onAuthStateChange;
@@ -25,6 +29,7 @@ class AuthRepository {
         'display_name': displayName,
         'role_primary': role,
       },
+      emailRedirectTo: '$_siteUrl/#/verify-email',
     );
     return response;
   }
@@ -46,24 +51,37 @@ class AuthRepository {
     await _client.auth.signOut();
   }
 
-  /// Send password reset link to email
+  /// Send password reset link to email.
+  /// The link in the email will redirect back to the production site.
   Future<void> resetPassword(String email) async {
-    await _client.auth.resetPasswordForEmail(email);
+    await _client.auth.resetPasswordForEmail(
+      email,
+      redirectTo: '$_siteUrl/#/verify-email',
+    );
   }
 
-  /// Resend email verification
+  /// Resend email verification.
+  /// The link in the email will redirect back to the production site.
   Future<void> resendVerificationEmail(String email) async {
     await _client.auth.resend(
       type: OtpType.signup,
       email: email,
+      emailRedirectTo: '$_siteUrl/#/verify-email',
     );
   }
 
-  /// Sign in with Google OAuth
+  /// Sign in with Google OAuth.
+  ///
+  /// The [redirectTo] must be the **root** of the production site — not a
+  /// hash route like `/#/auth/callback`. With Flutter's default hash-based
+  /// URL strategy, Supabase replaces everything after `#` with the OAuth
+  /// token fragment, so any hash route path would be lost. The Supabase
+  /// client automatically detects and exchanges the tokens from the URL
+  /// during initialization, so we only need the root URL here.
   Future<bool> signInWithGoogle() async {
     return await _client.auth.signInWithOAuth(
       OAuthProvider.google,
-      redirectTo: 'https://elitescircle.web.app/#/auth/callback',
+      redirectTo: _siteUrl,
     );
   }
 }

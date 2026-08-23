@@ -151,9 +151,9 @@ class AboutScreen extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('Join Our Growing Christian Community', style: GoogleFonts.fraunces(fontSize: 18, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                            Text('Join Our Christian Mentorship Community', style: GoogleFonts.fraunces(fontSize: 18, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                             const SizedBox(height: 4),
-                            Text('Begin with an affordable membership from \$9/month.', style: GoogleFonts.manrope(fontSize: 13, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                            Text('Join free as a disciple or apply to mentor others.', style: GoogleFonts.manrope(fontSize: 13, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                           ],
                         ),
                       ),
@@ -161,7 +161,7 @@ class AboutScreen extends StatelessWidget {
                       ECButton(
                         label: 'Get Started',
                         size: ECButtonSize.large,
-                        onPressed: () => context.push(RouteNames.signup),
+                        onPressed: () => context.go(RouteNames.signup),
                       ),
                     ],
                   ),

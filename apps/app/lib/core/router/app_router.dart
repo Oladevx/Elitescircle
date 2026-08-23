@@ -7,8 +7,10 @@ import 'package:elites_circle_app/core/router/route_names.dart';
 import 'package:elites_circle_app/features/admin/screens/admin_payouts_screen.dart';
 import 'package:elites_circle_app/features/admin/screens/admin_user_management_screen.dart';
 import 'package:elites_circle_app/features/admin/screens/admin_verification_queue_screen.dart';
+import 'package:elites_circle_app/features/auth/screens/auth_callback_screen.dart';
 import 'package:elites_circle_app/features/auth/screens/forgot_password_screen.dart';
 import 'package:elites_circle_app/features/auth/screens/login_screen.dart';
+import 'package:elites_circle_app/features/auth/screens/mentor_application_screen.dart';
 import 'package:elites_circle_app/features/auth/screens/signup_screen.dart';
 import 'package:elites_circle_app/features/auth/screens/splash_screen.dart';
 import 'package:elites_circle_app/features/auth/screens/verify_email_screen.dart';
@@ -87,6 +89,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           loc == RouteNames.signup ||
           loc == RouteNames.forgotPassword;
 
+      final isAllowedUnauthRoute = isAuthRoute ||
+          isPublicLanding ||
+          loc == RouteNames.authCallback ||
+          loc == RouteNames.devStyleGuide;
+
       // Initial app load: resolve the session on the splash screen.
       if (auth is AuthInitial) {
         return loc == RouteNames.splash ? null : RouteNames.splash;
@@ -109,10 +116,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         if (loc == RouteNames.verifyEmail || loc == RouteNames.splash) {
           return '/landing';
         }
-        final isAuthFlowRoute = isAuthRoute ||
-            isPublicLanding ||
-            loc == RouteNames.devStyleGuide;
-        return isAuthFlowRoute ? null : '/landing';
+        return isAllowedUnauthRoute ? null : '/landing';
       }
 
       if (auth is Authenticated) {
@@ -123,7 +127,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         if (loc == RouteNames.verifyEmail ||
             isAuthRoute ||
             loc == RouteNames.splash ||
-            isPublicLanding) {
+            isPublicLanding ||
+            loc == RouteNames.authCallback) {
           switch (auth.role) {
             case 'mentor':
               return RouteNames.mentorDashboard;
@@ -212,6 +217,22 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: RouteNames.forgotPassword,
         name: 'forgot-password',
         builder: (context, state) => const ForgotPasswordScreen(),
+      ),
+      // OAuth callback — catches the return from Google/other providers.
+      // The Supabase client auto-exchanges tokens from the URL during init;
+      // this route exists so GoRouter has a valid landing page while the
+      // auth state resolves.
+      GoRoute(
+        path: RouteNames.authCallback,
+        name: 'auth-callback',
+        builder: (context, state) => const AuthCallbackScreen(),
+      ),
+      // Mentor application form — accessible to authenticated students
+      // who want to apply for the mentor role.
+      GoRoute(
+        path: RouteNames.mentorApplication,
+        name: 'mentor-application',
+        builder: (context, state) => const MentorApplicationScreen(),
       ),
       GoRoute(
         path: RouteNames.pending,
