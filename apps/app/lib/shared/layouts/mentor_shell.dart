@@ -21,44 +21,26 @@ class MentorShell extends ConsumerWidget {
       label: 'Dashboard',
       icon: Icons.dashboard_outlined,
       selectedIcon: Icons.dashboard_rounded,
-      sectionHeader: 'Main Operations',
+      sectionHeader: 'Core Discipleship',
     ),
     NavDestinationItem(
       route: RouteNames.mentorPrograms,
-      label: 'Programs',
+      label: 'Cohorts & Curriculum',
       icon: Icons.auto_stories_outlined,
       selectedIcon: Icons.auto_stories_rounded,
-    ),
-    NavDestinationItem(
-      route: RouteNames.mentorCohorts,
-      label: 'Cohorts',
-      icon: Icons.date_range_outlined,
-      selectedIcon: Icons.date_range_rounded,
-    ),
-    NavDestinationItem(
-      route: RouteNames.mentorStudents,
-      label: 'Students',
-      icon: Icons.groups_outlined,
-      selectedIcon: Icons.groups_rounded,
-    ),
-    NavDestinationItem(
-      route: RouteNames.mentorLearning,
-      label: 'Curriculum',
-      icon: Icons.menu_book_outlined,
-      selectedIcon: Icons.menu_book_rounded,
     ),
     NavDestinationItem(
       route: RouteNames.mentorLiveSessions,
       label: 'Live Rooms',
       icon: Icons.video_camera_front_outlined,
       selectedIcon: Icons.video_camera_front_rounded,
-      sectionHeader: 'Live Engagement',
     ),
     NavDestinationItem(
-      route: RouteNames.mentorBooking,
-      label: '1-on-1 Sessions',
-      icon: Icons.event_available_outlined,
-      selectedIcon: Icons.event_available_rounded,
+      route: RouteNames.mentorStudents,
+      label: 'Disciples & Roster',
+      icon: Icons.groups_outlined,
+      selectedIcon: Icons.groups_rounded,
+      sectionHeader: 'Shepherding & Community',
     ),
     NavDestinationItem(
       route: RouteNames.mentorPrayerRoom,
@@ -68,45 +50,54 @@ class MentorShell extends ConsumerWidget {
     ),
     NavDestinationItem(
       route: RouteNames.mentorCommunity,
-      label: 'Community',
+      label: 'Community Fellowship',
       icon: Icons.forum_outlined,
       selectedIcon: Icons.forum_rounded,
     ),
     NavDestinationItem(
       route: RouteNames.mentorPayouts,
-      label: 'Payouts',
+      label: 'Giving & Payouts',
       icon: Icons.payments_outlined,
       selectedIcon: Icons.payments_rounded,
-      sectionHeader: 'Finance & Analytics',
-    ),
-    NavDestinationItem(
-      route: RouteNames.mentorAnalytics,
-      label: 'Analytics',
-      icon: Icons.insights_outlined,
-      selectedIcon: Icons.insights_rounded,
+      sectionHeader: 'Ministry Operations',
     ),
     NavDestinationItem(
       route: RouteNames.mentorProfile,
-      label: 'Profile',
+      label: 'Mentor Profile',
       icon: Icons.person_outline,
       selectedIcon: Icons.person_rounded,
     ),
   ];
 
   static const _mobileTabs = [
-    (RouteNames.mentorDashboard, 'Console', Icons.dashboard_outlined, Icons.dashboard_rounded),
-    (RouteNames.mentorPrograms, 'Programs', Icons.auto_stories_outlined, Icons.auto_stories_rounded),
-    (RouteNames.mentorStudents, 'Students', Icons.groups_outlined, Icons.groups_rounded),
-    (RouteNames.mentorPayouts, 'Payouts', Icons.payments_outlined, Icons.payments_rounded),
+    (RouteNames.mentorDashboard, 'Dashboard', Icons.dashboard_outlined, Icons.dashboard_rounded),
+    (RouteNames.mentorPrograms, 'Cohorts', Icons.auto_stories_outlined, Icons.auto_stories_rounded),
+    (RouteNames.mentorStudents, 'Disciples', Icons.groups_outlined, Icons.groups_rounded),
+    (RouteNames.mentorPrayerRoom, 'Prayer', Icons.volunteer_activism_outlined, Icons.volunteer_activism_rounded),
     (RouteNames.mentorProfile, 'Profile', Icons.person_outline, Icons.person_rounded),
   ];
 
   int _calculateBottomNavIndex(BuildContext context) {
     final location = GoRouterState.of(context).matchedLocation;
-    if (location.startsWith(RouteNames.mentorPrograms)) return 1;
-    if (location.startsWith(RouteNames.mentorStudents)) return 2;
-    if (location.startsWith(RouteNames.mentorPayouts)) return 3;
-    if (location.startsWith(RouteNames.mentorProfile)) return 4;
+    if (location.startsWith(RouteNames.mentorPrograms) ||
+        location.startsWith(RouteNames.mentorCohorts) ||
+        location.startsWith(RouteNames.mentorLearning)) {
+      return 1;
+    }
+    if (location.startsWith(RouteNames.mentorStudents) ||
+        location.startsWith(RouteNames.mentorBooking)) {
+      return 2;
+    }
+    if (location.startsWith(RouteNames.mentorPrayerRoom) ||
+        location.startsWith(RouteNames.mentorCommunity) ||
+        location.startsWith(RouteNames.mentorLiveSessions)) {
+      return 3;
+    }
+    if (location.startsWith(RouteNames.mentorProfile) ||
+        location.startsWith(RouteNames.mentorPayouts) ||
+        location.startsWith(RouteNames.mentorAnalytics)) {
+      return 4;
+    }
     return 0;
   }
 

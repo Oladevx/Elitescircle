@@ -25,21 +25,18 @@ class _StudentShellState extends ConsumerState<StudentShell>
   static const _mobileDestinations = [
     (RouteNames.studentHome, 'Home', Icons.home_outlined, Icons.home_rounded),
     (RouteNames.studentMentors, 'Mentors', Icons.people_outline, Icons.people_rounded),
-    (RouteNames.studentPrograms, 'Learning', Icons.school_outlined, Icons.school_rounded),
+    (RouteNames.studentPrograms, 'Cohorts', Icons.school_outlined, Icons.school_rounded),
     (RouteNames.studentPrayerRoom, 'Prayer', Icons.volunteer_activism_outlined, Icons.volunteer_activism_rounded),
     (RouteNames.studentProfile, 'Profile', Icons.person_outline, Icons.person_rounded),
   ];
 
   static const _allDestinations = [
-    (RouteNames.studentHome, 'Overview', Icons.home_outlined, Icons.home_rounded),
-    (RouteNames.studentMentors, 'Find Mentors', Icons.people_outline, Icons.people_rounded),
-    (RouteNames.studentPrograms, 'My Programs', Icons.school_outlined, Icons.school_rounded),
-    (RouteNames.studentPrayerRoom, 'Prayer Room', Icons.volunteer_activism_outlined, Icons.volunteer_activism_rounded),
-    (RouteNames.studentBookings, 'Consultations', Icons.calendar_month_outlined, Icons.calendar_month_rounded),
-    (RouteNames.studentStore, 'Digital Store', Icons.storefront_outlined, Icons.storefront_rounded),
-    (RouteNames.studentEvents, 'Events', Icons.event_outlined, Icons.event_rounded),
+    (RouteNames.studentHome, 'Discipleship Home', Icons.home_outlined, Icons.home_rounded),
+    (RouteNames.studentMentors, 'Explore Mentors', Icons.people_outline, Icons.people_rounded),
+    (RouteNames.studentPrograms, 'My Cohorts', Icons.school_outlined, Icons.school_rounded),
+    (RouteNames.studentPrayerRoom, 'Prayer & Fellowship', Icons.volunteer_activism_outlined, Icons.volunteer_activism_rounded),
     (RouteNames.studentNotifications, 'Notifications', Icons.notifications_outlined, Icons.notifications_rounded),
-    (RouteNames.studentProfile, 'My Profile', Icons.person_outline, Icons.person_rounded),
+    (RouteNames.studentProfile, 'My Profile & Growth', Icons.person_outline, Icons.person_rounded),
   ];
 
   int _calculateSelectedIndex(BuildContext context) {
