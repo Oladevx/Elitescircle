@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:elites_circle_app/core/router/route_names.dart';
 import 'package:elites_circle_app/core/theme/app_theme.dart';
 import 'package:elites_circle_app/shared/widgets/ec_badge.dart';
 import 'package:elites_circle_app/shared/widgets/ec_button.dart';
@@ -16,28 +17,7 @@ class StudentMyProgramsScreen extends StatefulWidget {
 }
 
 class _StudentMyProgramsScreenState extends State<StudentMyProgramsScreen> {
-  final List<Map<String, dynamic>> _myPrograms = [
-    {
-      'id': 'p1',
-      'title': 'Christian Leadership & Ministry Foundations',
-      'mentorName': 'Pastor David Okon',
-      'type': 'cohort',
-      'status': 'active',
-      'cohortName': 'Fall 2026 Cohort',
-      'meetingSchedule': 'Mondays • 19:00 - 20:30 WAT',
-      'progressPercent': 0.35,
-    },
-    {
-      'id': 'p2',
-      'title': 'Personal Discipleship & Biblical Ethics',
-      'mentorName': 'Dr. Elizabeth Mensah',
-      'type': 'self_paced',
-      'status': 'active',
-      'cohortName': null,
-      'meetingSchedule': 'Self-paced downloads',
-      'progressPercent': 0.70,
-    },
-  ];
+  final List<Map<String, dynamic>> _myPrograms = [];
 
   @override
   Widget build(BuildContext context) {
@@ -50,9 +30,9 @@ class _StudentMyProgramsScreenState extends State<StudentMyProgramsScreen> {
       body: _myPrograms.isEmpty
           ? ECEmptyState(
               title: 'No Enrolled Programs',
-              message: 'Browse verified mentors and enroll in a cohort or self-paced course.',
-              actionLabel: 'Browse Mentors',
-              onAction: () {},
+              message: 'Browse verified Christian mentors and join a structured discipleship cohort.',
+              actionLabel: 'Explore Mentors & Cohorts',
+              onAction: () => context.go(RouteNames.studentMentors),
             )
           : ListView.builder(
               padding: const EdgeInsets.all(AppSpacing.lg),

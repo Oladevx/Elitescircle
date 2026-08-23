@@ -3,6 +3,7 @@ import 'package:elites_circle_app/core/theme/app_theme.dart';
 import 'package:elites_circle_app/shared/widgets/ec_badge.dart';
 import 'package:elites_circle_app/shared/widgets/ec_button.dart';
 import 'package:elites_circle_app/shared/widgets/ec_card.dart';
+import 'package:elites_circle_app/shared/widgets/ec_empty_state.dart';
 import 'package:elites_circle_app/shared/widgets/ec_modal.dart';
 import 'package:elites_circle_app/shared/widgets/ec_snackbar.dart';
 
@@ -15,28 +16,7 @@ class MentorCouponsScreen extends StatefulWidget {
 }
 
 class _MentorCouponsScreenState extends State<MentorCouponsScreen> {
-  final List<Map<String, dynamic>> _coupons = [
-    {
-      'id': 'c1',
-      'code': 'ELITES20',
-      'discountType': 'percentage',
-      'discountValue': 20, // 20%
-      'maxRedemptions': 50,
-      'redemptionCount': 12,
-      'isActive': true,
-      'expiresAt': '2026-12-31',
-    },
-    {
-      'id': 'c2',
-      'code': 'EARLYBIRD15',
-      'discountType': 'fixed_cents',
-      'discountValue': 1500, // $15.00
-      'maxRedemptions': 10,
-      'redemptionCount': 10, // Max reached
-      'isActive': false,
-      'expiresAt': '2026-06-30',
-    },
-  ];
+  final List<Map<String, dynamic>> _coupons = [];
 
   void _showCreateCouponModal() {
     final codeController = TextEditingController();
@@ -137,7 +117,15 @@ class _MentorCouponsScreenState extends State<MentorCouponsScreen> {
           ),
         ],
       ),
-      body: ListView.builder(
+      body: _coupons.isEmpty
+          ? ECEmptyState(
+              title: 'No Promotional Coupons',
+              message:
+                  'Create discount coupon codes for discipleship scholarships and early enrollments.',
+              actionLabel: '+ Create First Coupon',
+              onAction: _showCreateCouponModal,
+            )
+          : ListView.builder(
         padding: const EdgeInsets.all(AppSpacing.lg),
         itemCount: _coupons.length,
         itemBuilder: (context, index) {

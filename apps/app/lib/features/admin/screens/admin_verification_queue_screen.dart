@@ -22,24 +22,7 @@ class _AdminVerificationQueueScreenState
     extends ConsumerState<AdminVerificationQueueScreen> {
   final _rejectReasonController = TextEditingController();
 
-  final List<Map<String, String>> _pendingQueue = [
-    {
-      'id': 'm1',
-      'name': 'Pastor David Okon',
-      'email': 'david.okon@gracechurch.org',
-      'ministry': 'Grace Discipleship Ministries',
-      'details': 'Ordained pastor for 12 years at Grace Tabernacle, Lagos. Ref: Bishop Samuel (samuel@gracetabernacle.org). Website: gracetabernacle.org',
-      'date': '2026-07-23 18:30',
-    },
-    {
-      'id': 'm2',
-      'name': 'Dr. Elizabeth Mensah',
-      'email': 'elizabeth.m@eliteslead.org',
-      'ministry': 'Elites Leadership Academy',
-      'details': 'Author & leadership coach. Former Dean of Theology at Accra Bible College. Reference: info@accrabible.edu.gh',
-      'date': '2026-07-23 21:15',
-    },
-  ];
+  final List<Map<String, String>> _pendingQueue = [];
 
   @override
   void dispose() {

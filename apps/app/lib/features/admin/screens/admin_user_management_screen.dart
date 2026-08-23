@@ -8,6 +8,8 @@ import 'package:elites_circle_app/shared/widgets/ec_snackbar.dart';
 import 'package:elites_circle_app/shared/widgets/ec_text_field.dart';
 
 /// Admin User Management & Suspension Screen (Loop 9)
+import 'package:elites_circle_app/shared/widgets/ec_empty_state.dart';
+
 class AdminUserManagementScreen extends ConsumerStatefulWidget {
   const AdminUserManagementScreen({super.key});
 
@@ -20,29 +22,7 @@ class _AdminUserManagementScreenState
     extends ConsumerState<AdminUserManagementScreen> {
   final _searchController = TextEditingController();
 
-  final List<Map<String, dynamic>> _users = [
-    {
-      'id': 'u1',
-      'email': 'david.okon@gracechurch.org',
-      'role': 'mentor',
-      'status': 'verified',
-      'isSuspended': false,
-    },
-    {
-      'id': 'u2',
-      'email': 'sarah.k@gmail.com',
-      'role': 'student',
-      'status': 'active',
-      'isSuspended': false,
-    },
-    {
-      'id': 'u3',
-      'email': 'john.suspicious@temp.org',
-      'role': 'mentor',
-      'status': 'unverified',
-      'isSuspended': true,
-    },
-  ];
+  final List<Map<String, dynamic>> _users = [];
 
   @override
   void dispose() {
@@ -113,48 +93,54 @@ class _AdminUserManagementScreenState
             ),
           ),
           Expanded(
-            child: ListView.separated(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-              itemCount: _users.length,
-              separatorBuilder: (context, index) => const Divider(),
-              itemBuilder: (context, index) {
-                final user = _users[index];
-                final isSuspended = user['isSuspended'] as bool;
+            child: _users.isEmpty
+                ? const ECEmptyState(
+                    title: 'No Registered Users',
+                    message:
+                        'No user accounts match the current query or have registered yet.',
+                  )
+                : ListView.separated(
+                    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+                    itemCount: _users.length,
+                    separatorBuilder: (context, index) => const Divider(),
+                    itemBuilder: (context, index) {
+                      final user = _users[index];
+                      final isSuspended = user['isSuspended'] as bool;
 
-                return ListTile(
-                  leading: CircleAvatar(
-                    child: Icon(
-                      user['role'] == 'mentor'
-                          ? Icons.workspace_premium_rounded
-                          : Icons.person_outline_rounded,
-                    ),
-                  ),
-                  title: Text(user['email'] as String),
-                  subtitle: Row(
-                    children: [
-                      ECBadge(
-                        label: (user['role'] as String).toUpperCase(),
-                        variant: ECBadgeVariant.outline,
-                      ),
-                      const SizedBox(width: AppSpacing.xs),
-                      if (isSuspended)
-                        const ECBadge(
-                          label: 'SUSPENDED',
-                          variant: ECBadgeVariant.error,
+                      return ListTile(
+                        leading: CircleAvatar(
+                          child: Icon(
+                            user['role'] == 'mentor'
+                                ? Icons.workspace_premium_rounded
+                                : Icons.person_outline_rounded,
+                          ),
                         ),
-                    ],
+                        title: Text(user['email'] as String),
+                        subtitle: Row(
+                          children: [
+                            ECBadge(
+                              label: (user['role'] as String).toUpperCase(),
+                              variant: ECBadgeVariant.outline,
+                            ),
+                            const SizedBox(width: AppSpacing.xs),
+                            if (isSuspended)
+                              const ECBadge(
+                                label: 'SUSPENDED',
+                                variant: ECBadgeVariant.error,
+                              ),
+                          ],
+                        ),
+                        trailing: ECButton(
+                          label: isSuspended ? 'Reinstate' : 'Suspend',
+                          variant: isSuspended
+                              ? ECButtonVariant.ghost
+                              : ECButtonVariant.danger,
+                          size: ECButtonSize.small,
+                          onPressed: () => _toggleSuspension(user),
+                        ),
+                      );
+                    },
                   ),
-                  trailing: ECButton(
-                    label: isSuspended ? 'Reinstate' : 'Suspend',
-                    variant: isSuspended
-                        ? ECButtonVariant.ghost
-                        : ECButtonVariant.danger,
-                    size: ECButtonSize.small,
-                    onPressed: () => _toggleSuspension(user),
-                  ),
-                );
-              },
-            ),
           ),
         ],
       ),

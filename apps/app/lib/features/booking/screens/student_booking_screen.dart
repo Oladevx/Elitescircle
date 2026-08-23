@@ -20,8 +20,8 @@ final studentBookingsProvider = FutureProvider<List<ConsultationBooking>>((ref) 
 
 class StudentBookingScreen extends ConsumerStatefulWidget {
   const StudentBookingScreen({
-    this.mentorId = 'mentor-1',
-    this.mentorName = 'Dr. Sarah Vance',
+    this.mentorId = '',
+    this.mentorName = 'Mentor',
     super.key,
   });
 

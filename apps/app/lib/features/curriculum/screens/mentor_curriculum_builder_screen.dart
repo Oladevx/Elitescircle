@@ -10,50 +10,7 @@ class MentorCurriculumBuilderScreen extends StatefulWidget {
 }
 
 class _MentorCurriculumBuilderScreenState extends State<MentorCurriculumBuilderScreen> {
-  final List<Map<String, dynamic>> _modules = [
-    {
-      'id': 'm1',
-      'title': 'Module 1: Foundations of Discipleship',
-      'description': 'Core principles, biblical alignment, and setting expectations.',
-      'orderIndex': 0,
-      'isArchived': false,
-      'lessons': [
-        {
-          'id': 'l1',
-          'title': 'Lesson 1.1: Biblical Foundations & Calling',
-          'contentType': 'video',
-          'durationSeconds': 1200,
-          'dripAvailableAt': null,
-          'orderIndex': 0,
-        },
-        {
-          'id': 'l2',
-          'title': 'Lesson 1.2: Mentor-Mentee Covenant PDF',
-          'contentType': 'pdf',
-          'durationSeconds': 0,
-          'dripAvailableAt': '2026-08-01',
-          'orderIndex': 1,
-        },
-      ],
-    },
-    {
-      'id': 'm2',
-      'title': 'Module 2: Advanced Discipleship & Growth',
-      'description': 'Practical frameworks for 1-on-1 spiritual formation.',
-      'orderIndex': 1,
-      'isArchived': false,
-      'lessons': [
-        {
-          'id': 'l3',
-          'title': 'Lesson 2.1: Spiritual Formation Audio Session',
-          'contentType': 'audio',
-          'durationSeconds': 1800,
-          'dripAvailableAt': '2026-08-07',
-          'orderIndex': 0,
-        },
-      ],
-    },
-  ];
+  final List<Map<String, dynamic>> _modules = [];
 
   void _showAddModuleDialog() {
     final titleController = TextEditingController();

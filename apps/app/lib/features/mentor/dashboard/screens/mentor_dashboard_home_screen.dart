@@ -317,9 +317,9 @@ class _MentorDashboardHomeScreenState extends ConsumerState<MentorDashboardHomeS
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Monthly Payout Readiness', style: GoogleFonts.manrope(fontSize: 13, fontWeight: FontWeight.w600,
+                        Text('Ministry Payout Readiness', style: GoogleFonts.manrope(fontSize: 13, fontWeight: FontWeight.w600,
                           color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
-                        Text('Next transfer scheduled for Aug 1st • \$14,850.00 Net',
+                        Text('Payouts transfer automatically to your bank upon enrollment.',
                           style: GoogleFonts.manrope(fontSize: 11, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight),
                           maxLines: 1, overflow: TextOverflow.ellipsis),
                       ],
@@ -352,10 +352,10 @@ class _MentorKpiRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final items = [
-      (14850, '\$14,850', 'Gross Revenue', Icons.payments_outlined, AppTheme.secondaryDark, true),
-      (48, '48', 'Active Students', Icons.groups_outlined, primary, false),
-      (3, '3', 'Programs Live', Icons.auto_stories_outlined, const Color(0xFF34D399), false),
-      (12, '12h', 'Hours Streamed', Icons.timer_outlined, const Color(0xFF8B5CF6), false),
+      (0, '\$0.00', 'Gross Revenue', Icons.payments_outlined, AppTheme.secondaryDark, true),
+      (0, '0', 'Active Disciples', Icons.groups_outlined, primary, false),
+      (0, '0', 'Cohorts Live', Icons.auto_stories_outlined, const Color(0xFF34D399), false),
+      (0, '0h', 'Hours Streamed', Icons.timer_outlined, const Color(0xFF8B5CF6), false),
     ];
 
     return LayoutBuilder(
@@ -393,13 +393,13 @@ class _MentorKpiRow extends StatelessWidget {
                           color: const Color(0xFF34D399).withValues(alpha: 0.12),
                           borderRadius: BorderRadius.circular(AppRadius.full),
                         ),
-                        child: Text('+18.4%', style: GoogleFonts.manrope(fontSize: 9, fontWeight: FontWeight.w700, color: const Color(0xFF34D399))),
+                        child: Text('LIVE', style: GoogleFonts.manrope(fontSize: 9, fontWeight: FontWeight.w700, color: const Color(0xFF34D399))),
                       ),
                     ],
                   ),
                   const SizedBox(height: 10),
                   if (item.$6)
-                    Text('\$14,850', style: GoogleFonts.fraunces(
+                    Text('\$0.00', style: GoogleFonts.fraunces(
                       fontSize: 22, fontWeight: FontWeight.w800, letterSpacing: -0.5,
                       color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight,
                     ))

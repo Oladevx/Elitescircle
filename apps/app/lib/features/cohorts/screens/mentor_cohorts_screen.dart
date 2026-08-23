@@ -3,9 +3,17 @@ import 'package:go_router/go_router.dart';
 import 'package:elites_circle_app/core/router/route_names.dart';
 import 'package:elites_circle_app/core/theme/app_theme.dart';
 import 'package:elites_circle_app/shared/widgets/ec_button.dart';
+import 'package:elites_circle_app/shared/widgets/ec_empty_state.dart';
 
-class MentorCohortsScreen extends StatelessWidget {
+class MentorCohortsScreen extends StatefulWidget {
   const MentorCohortsScreen({super.key});
+
+  @override
+  State<MentorCohortsScreen> createState() => _MentorCohortsScreenState();
+}
+
+class _MentorCohortsScreenState extends State<MentorCohortsScreen> {
+  final List<Map<String, dynamic>> _cohorts = [];
 
   @override
   Widget build(BuildContext context) {
@@ -46,85 +54,21 @@ class MentorCohortsScreen extends StatelessWidget {
                     ECButton(
                       label: 'Schedule New Cohort',
                       icon: Icons.add,
-                      onPressed: () {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                              content: Text(
-                                  'Opening new cohort schedule wizard...')),
-                        );
-                      },
+                      onPressed: () => context.go(RouteNames.mentorPrograms),
                     ),
                   ],
                 ),
                 const SizedBox(height: AppSpacing.xl),
-                Card(
-                  elevation: 0,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(AppRadius.md),
-                    side: BorderSide(
-                      color: Theme.of(context)
-                          .colorScheme
-                          .outlineVariant
-                          .withValues(alpha: 0.5),
-                    ),
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(AppSpacing.lg),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Expanded(
-                              child: Text(
-                                  'Christian Leadership Fall 2026 Cohort',
-                                  style: TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 16)),
-                            ),
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 8, vertical: 4),
-                              decoration: BoxDecoration(
-                                  color: Colors.green.shade50,
-                                  borderRadius: BorderRadius.circular(4)),
-                              child: const Text('ACTIVE (20/25 Enrolled)',
-                                  style: TextStyle(
-                                      fontSize: 10,
-                                      color: Colors.green,
-                                      fontWeight: FontWeight.bold)),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: AppSpacing.md),
-                        const Text(
-                            'Schedule: Every Tuesday at 4:00 PM EST via Jitsi Meet'),
-                        const SizedBox(height: 4),
-                        const Text('Co-Facilitators: Pastor Marcus Vance'),
-                        const SizedBox(height: AppSpacing.lg),
-                        Row(
-                          children: [
-                            ECButton(
-                              label: 'Manage Enrolled Students',
-                              size: ECButtonSize.small,
-                              variant: ECButtonVariant.secondary,
-                              onPressed: () =>
-                                  context.go(RouteNames.mentorStudents),
-                            ),
-                            const SizedBox(width: AppSpacing.md),
-                            ECButton(
-                              label: 'Join Live Room',
-                              size: ECButtonSize.small,
-                              onPressed: () =>
-                                  context.go(RouteNames.mentorLiveSessions),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
+                if (_cohorts.isEmpty)
+                  ECEmptyState(
+                    title: 'No Cohorts Scheduled Yet',
+                    message:
+                        'Create your first discipleship cohort schedule to start gathering and shepherding believers.',
+                    actionLabel: '+ Create First Cohort',
+                    onAction: () => context.go(RouteNames.mentorPrograms),
+                  )
+                else
+                  ..._cohorts.map((c) => const SizedBox.shrink()),
               ],
             ),
           ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:elites_circle_app/core/theme/app_theme.dart';
+import 'package:elites_circle_app/shared/widgets/ec_empty_state.dart';
 
 class AdminEventsScreen extends StatelessWidget {
   const AdminEventsScreen({super.key});
@@ -28,40 +29,10 @@ class AdminEventsScreen extends StatelessWidget {
                 const Text(
                     'Monitor ticket sales volume, tier capacity enforcement, and bulk cancellation refunds.'),
                 const SizedBox(height: AppSpacing.xl),
-                Card(
-                  elevation: 0,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(AppRadius.md),
-                    side: BorderSide(
-                      color: Theme.of(context)
-                          .colorScheme
-                          .outlineVariant
-                          .withValues(alpha: 0.5),
-                    ),
-                  ),
-                  child: ListView(
-                    shrinkWrap: true,
-                    children: [
-                      ListTile(
-                        leading: const Icon(Icons.event, color: Colors.purple),
-                        title: const Text('Kingdom Leadership Summit 2026'),
-                        subtitle: const Text(
-                            'Organizer: Dr. Sarah Vance • 142/200 Tickets Sold • Revenue: \$14,200'),
-                        trailing: Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 8, vertical: 4),
-                          decoration: BoxDecoration(
-                              color: Colors.green.shade50,
-                              borderRadius: BorderRadius.circular(4)),
-                          child: const Text('ACTIVE',
-                              style: TextStyle(
-                                  fontSize: 10,
-                                  color: Colors.green,
-                                  fontWeight: FontWeight.bold)),
-                        ),
-                      ),
-                    ],
-                  ),
+                ECEmptyState(
+                  title: 'No Live Events Published',
+                  message:
+                      'Platform mentors have not published any ticketed conferences or summit events yet.',
                 ),
               ],
             ),

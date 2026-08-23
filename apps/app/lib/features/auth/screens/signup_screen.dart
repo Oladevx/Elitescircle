@@ -140,7 +140,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                     ECTextField(
                       controller: _nameController,
                       label: 'Full Name / Display Name',
-                      hint: 'e.g. Grace Okon',
+                      hint: 'Enter your full name',
                       prefixIcon: const Icon(Icons.person_outline),
                       validator: (val) {
                         if (val == null || val.trim().isEmpty) {
