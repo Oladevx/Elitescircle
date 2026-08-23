@@ -187,16 +187,6 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                       onPressed: _submit,
                       fullWidth: true,
                     ),
-                    const SizedBox(height: AppSpacing.md),
-                    ECButton(
-                      label: 'Sign up with Google',
-                      icon: Icons.g_mobiledata_rounded,
-                      variant: ECButtonVariant.ghost,
-                      fullWidth: true,
-                      onPressed: () {
-                        ref.read(authStateNotifierProvider.notifier).signInWithGoogle();
-                      },
-                    ),
                     const SizedBox(height: AppSpacing.lg),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,

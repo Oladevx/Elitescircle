@@ -278,11 +278,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
                                     ),
 
                                     const SizedBox(height: 12),
-
-                                    // Google
-                                    _GoogleSignInButton(onPressed: _signInWithGoogle),
-
-                                    const SizedBox(height: 20),
                                   ],
                                 ),
                               ),
@@ -315,39 +310,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _GoogleSignInButton extends StatelessWidget {
-  const _GoogleSignInButton({required this.onPressed});
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onPressed,
-      child: Container(
-        height: 44,
-        decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.08),
-          borderRadius: BorderRadius.circular(AppRadius.md),
-          border: Border.all(color: Colors.white.withValues(alpha: 0.15), width: 1),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            // Google G icon
-            Container(
-              width: 18, height: 18,
-              decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.white),
-              child: const Center(child: Text('G', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w900, color: Color(0xFF4285F4)))),
-            ),
-            const SizedBox(width: 10),
-            Text('Continue with Google', style: GoogleFonts.manrope(fontSize: 14, fontWeight: FontWeight.w500, color: Colors.white.withValues(alpha: 0.85))),
-          ],
-        ),
       ),
     );
   }
