@@ -95,7 +95,7 @@ class _AiPrayerSermonScreenState extends State<AiPrayerSermonScreen>
               child: const Icon(Icons.menu_book_rounded, color: Colors.white, size: 15),
             ),
             const SizedBox(width: 10),
-            Text('AI Prayer & Sermon Engine', style: GoogleFonts.fraunces(fontWeight: FontWeight.w700, fontSize: 16)),
+            Text('Biblical Study & Exegesis Companion', style: GoogleFonts.fraunces(fontWeight: FontWeight.w700, fontSize: 16)),
           ],
         ),
         bottom: TabBar(
@@ -105,25 +105,25 @@ class _AiPrayerSermonScreenState extends State<AiPrayerSermonScreen>
           unselectedLabelColor: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight,
           labelStyle: GoogleFonts.manrope(fontWeight: FontWeight.w600, fontSize: 12),
           tabs: const [
-            Tab(text: 'Scriptural Prayer Generator', icon: Icon(Icons.volunteer_activism_rounded, size: 18)),
-            Tab(text: 'Sermon Vector Search', icon: Icon(Icons.travel_explore_rounded, size: 18)),
+            Tab(text: 'Scripture Concordance', icon: Icon(Icons.menu_book_rounded, size: 18)),
+            Tab(text: 'Teaching Archives Search', icon: Icon(Icons.travel_explore_rounded, size: 18)),
           ],
         ),
       ),
       body: TabBarView(
         controller: _tabController,
         children: [
-          // Tab 1: Prayer Generator
+          // Tab 1: Scripture Concordance
           SingleChildScrollView(
             padding: const EdgeInsets.all(20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Generate Contextual Prayer Points',
+                Text('Scriptural Concordance & Cross-References',
                   style: GoogleFonts.fraunces(fontSize: 18, fontWeight: FontWeight.w800,
                     color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                 const SizedBox(height: 4),
-                Text('Powered by RAG over biblical concordances and leadership themes.',
+                Text('Explore anchor scriptures, original context, and foundational biblical promises for your study.',
                   style: GoogleFonts.manrope(fontSize: 12, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                 const SizedBox(height: 16),
 
@@ -132,14 +132,14 @@ class _AiPrayerSermonScreenState extends State<AiPrayerSermonScreen>
                     Expanded(
                       child: ECTextField(
                         controller: _topicController,
-                        hint: 'e.g. Breakthrough in Market Expansion',
+                        hint: 'e.g. Faithful Stewardship in Difficult Times',
                         onFieldSubmitted: (_) => _generatePrayerPoints(),
                       ),
                     ),
                     const SizedBox(width: 10),
                     ECButton(
-                      label: 'Generate',
-                      icon: Icons.bolt_rounded,
+                      label: 'Explore',
+                      icon: Icons.menu_book_rounded,
                       isLoading: _isGenerating,
                       onPressed: _generatePrayerPoints,
                     ),
