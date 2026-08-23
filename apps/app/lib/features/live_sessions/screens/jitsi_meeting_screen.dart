@@ -128,7 +128,7 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: Text(
-                    'Hosted Jitsi Video Room',
+                    'LiveKit & WebRTC Fellowship Rooms',
                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
@@ -138,7 +138,7 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
             ),
             const SizedBox(height: AppSpacing.xs),
             Text(
-              'Config-driven Jitsi server integration (${_activeSession?.serverUrl ?? 'https://meet.jit.si'}) with server-side enrollment access gating.',
+              'Adaptive WebRTC architecture with low-latency audio, active speaker detection, and instant emergency fallback.',
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: Theme.of(context)
                         .colorScheme
@@ -146,10 +146,10 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
                         .withValues(alpha: 0.7),
                   ),
             ),
-            // Mentor Moderator & Google Meet Helper Banner
+            // Mentor Moderator Instructions Banner
             Container(
               width: double.infinity,
-              margin: const EdgeInsets.only(bottom: AppSpacing.md),
+              margin: const EdgeInsets.only(bottom: AppSpacing.md, top: AppSpacing.md),
               padding: const EdgeInsets.all(AppSpacing.md),
               decoration: BoxDecoration(
                 color: primary.withValues(alpha: isDark ? 0.16 : 0.06),
@@ -164,7 +164,7 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
                       Icon(Icons.info_outline_rounded,
                           color: primary, size: 20),
                       const SizedBox(width: 8),
-                      Text('Mentor Moderator Instructions',
+                      Text('Live Classroom Instructions',
                           style: GoogleFonts.fraunces(
                               fontSize: 14,
                               fontWeight: FontWeight.w700,
@@ -175,10 +175,9 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    '1. Click "Launch HD Video Call" below.\n'
-                    '2. If prompted by Jitsi with "Asking to join meeting", click the blue "Log-in" button to authenticate as Moderator (Sign in with Google).\n'
-                    '3. Once authenticated, the room unlocks for all your students.\n'
-                    '4. Prefer Google Meet or Zoom? Use "Set Zoom/Meet Fallback" below to paste a direct Google Meet link!',
+                    '1. Click "Launch HD Video Call" below to join your live cohort session.\n'
+                    '2. Adaptive Dynacast automatically prioritizes crystal-clear audio even on fluctuating 3G/4G networks.\n'
+                    '3. Prefer Google Meet or Zoom? Use "Set Zoom/Meet Fallback" below to broadcast a direct meeting link to all disciples instantly!',
                     style: GoogleFonts.manrope(
                         fontSize: 12,
                         height: 1.5,

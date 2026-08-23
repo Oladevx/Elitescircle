@@ -1,11 +1,37 @@
+import 'package:dio/dio.dart';
 import 'package:elites_circle_app/features/live_sessions/models/live_session.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class LiveSessionsRepository {
-  LiveSessionsRepository({SupabaseClient? client})
-      : _client = client ?? Supabase.instance.client;
+  LiveSessionsRepository({SupabaseClient? client, Dio? dio})
+      : _client = client ?? Supabase.instance.client,
+        _dio = dio ?? Dio();
 
   final SupabaseClient _client;
+  final Dio _dio;
+
+  Future<Map<String, dynamic>?> fetchLiveKitToken(String sessionId) async {
+    try {
+      final session = _client.auth.currentSession;
+      if (session == null) return null;
+
+      final res = await _dio.post(
+        'https://elitescircle-api.onrender.com/api/v1/live-sessions/$sessionId/livekit-token',
+        options: Options(
+          headers: {
+            'Authorization': 'Bearer ${session.accessToken}',
+          },
+        ),
+      );
+
+      if (res.statusCode == 200 || res.statusCode == 201) {
+        return res.data as Map<String, dynamic>;
+      }
+      return null;
+    } catch (_) {
+      return null;
+    }
+  }
 
   Future<List<LiveSession>> fetchLiveSessions() async {
     final response = await _client

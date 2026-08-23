@@ -36,6 +36,16 @@ export class LiveSessionsController {
     return this.liveSessionsService.joinSession(userId, userRole, id);
   }
 
+  @Post(':id/livekit-token')
+  async getLiveKitToken(@Param('id') id: string, @Request() req: any) {
+    const userId = req.user.sub as string;
+    const userRole = (req.user.user_metadata?.role_primary as string) ?? 'student';
+    const userName = (req.user.user_metadata?.display_name as string) ??
+      (req.user.user_metadata?.full_name as string) ??
+      'Participant';
+    return this.liveSessionsService.getLiveKitToken(userId, userName, userRole, id);
+  }
+
   @Post(':id/override')
   async setOverrideUrl(
     @Param('id') id: string,

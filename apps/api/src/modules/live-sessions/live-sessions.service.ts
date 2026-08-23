@@ -6,9 +6,12 @@ import {
 } from '@nestjs/common';
 import { CreateLiveSessionDto } from './dto/create-live-session.dto';
 import { SetOverrideUrlDto } from './dto/set-override-url.dto';
+import { LiveKitService } from './livekit.service';
 
 @Injectable()
 export class LiveSessionsService {
+  constructor(private readonly liveKitService: LiveKitService) {}
+
   private liveSessions: any[] = [];
   private auditLogs: any[] = [];
 
@@ -93,6 +96,31 @@ export class LiveSessionsService {
         enableWelcomePage: false,
         enableClosePage: false,
       },
+    };
+  }
+
+  async getLiveKitToken(userId: string, userName: string, userRole: string, sessionId: string) {
+    const session = this.liveSessions.find((s) => s.id === sessionId && s.status !== 'ended');
+    if (!session) {
+      throw new NotFoundException('Live session not found or has ended.');
+    }
+
+    const isHost = session.hostId === userId || userRole === 'admin';
+    const tokenResult = await this.liveKitService.generateToken({
+      roomName: session.roomName,
+      participantIdentity: userId,
+      participantName: userName || (isHost ? 'Host Mentor' : 'Disciple'),
+      isHost,
+    });
+
+    return {
+      sessionId: session.id,
+      title: session.title,
+      roomName: session.roomName,
+      token: tokenResult.token,
+      serverUrl: tokenResult.serverUrl,
+      isHost,
+      overrideUrl: session.overrideUrl,
     };
   }
 
