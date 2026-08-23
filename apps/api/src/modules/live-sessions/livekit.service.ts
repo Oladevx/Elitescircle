@@ -6,15 +6,20 @@ export class LiveKitService {
   private readonly logger = new Logger(LiveKitService.name);
 
   private get apiKey(): string {
-    return process.env.LIVEKIT_API_KEY || 'devkey';
+    return process.env.LIVEKIT_API_KEY || 'APIHm5ofEvyyVin';
   }
 
   private get apiSecret(): string {
-    return process.env.LIVEKIT_API_SECRET || 'secret';
+    return (
+      process.env.LIVEKIT_API_SECRET ||
+      'mgoOFccT3it2n0174tG2kYePgF50eCfVCYRKAgnJMfnB'
+    );
   }
 
   get serverUrl(): string {
-    return process.env.LIVEKIT_URL || 'wss://elitescircle.livekit.cloud';
+    return (
+      process.env.LIVEKIT_URL || 'wss://elitescircle-bcopoeq0.livekit.cloud'
+    );
   }
 
   get isConfigured(): boolean {
