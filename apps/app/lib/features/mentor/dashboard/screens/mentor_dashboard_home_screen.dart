@@ -1,23 +1,26 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:elites_circle_app/core/router/route_names.dart';
 import 'package:elites_circle_app/core/theme/app_theme.dart';
 import 'package:elites_circle_app/features/live_sessions/widgets/create_live_class_modal.dart';
+import 'package:elites_circle_app/features/mentor/dashboard/widgets/mentor_onboarding_wizard.dart';
 import 'package:elites_circle_app/shared/widgets/ec_animated_counter.dart';
 import 'package:elites_circle_app/shared/widgets/ec_badge.dart';
 import 'package:elites_circle_app/shared/widgets/ec_button.dart';
+import 'package:elites_circle_app/state/auth/auth_providers.dart';
 
 /// Premium 2026 SaaS Mentor Dashboard (Raycast / Stripe / Linear Aesthetic)
 /// Designed for high performance, smooth animations, and responsive layouts.
-class MentorDashboardHomeScreen extends StatefulWidget {
+class MentorDashboardHomeScreen extends ConsumerStatefulWidget {
   const MentorDashboardHomeScreen({super.key});
 
   @override
-  State<MentorDashboardHomeScreen> createState() => _MentorDashboardHomeScreenState();
+  ConsumerState<MentorDashboardHomeScreen> createState() => _MentorDashboardHomeScreenState();
 }
 
-class _MentorDashboardHomeScreenState extends State<MentorDashboardHomeScreen>
+class _MentorDashboardHomeScreenState extends ConsumerState<MentorDashboardHomeScreen>
     with TickerProviderStateMixin {
   late final AnimationController _staggerCtrl;
   late final List<Animation<double>> _itemFades;
@@ -55,6 +58,11 @@ class _MentorDashboardHomeScreenState extends State<MentorDashboardHomeScreen>
     final screenWidth = MediaQuery.of(context).size.width;
     final isDesktop = screenWidth > 900;
     final bottomPad = MediaQuery.of(context).padding.bottom;
+    final user = ref.watch(currentUserProvider);
+    final rawName = (user?.userMetadata?['display_name'] as String?)?.trim();
+    final displayName = (rawName != null && rawName.isNotEmpty)
+        ? rawName
+        : ((user?.email?.split('@').first) ?? 'Mentor');
 
     return CustomScrollView(
       physics: const BouncingScrollPhysics(),
@@ -97,11 +105,11 @@ class _MentorDashboardHomeScreenState extends State<MentorDashboardHomeScreen>
                     ],
                   ),
                   const SizedBox(height: 12),
-                  Text('Good afternoon, Dr. Emmanuel Vance',
+                  Text('Welcome, $displayName',
                     style: GoogleFonts.fraunces(fontSize: isDesktop ? 22 : 18, fontWeight: FontWeight.w800, letterSpacing: -0.5,
                       color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                   const SizedBox(height: 4),
-                  Text('You have 1 live session scheduled today and 3 pending student reviews.',
+                  Text('Shepherd your cohorts, host live fellowship, and disciple faithful leaders.',
                     style: GoogleFonts.manrope(fontSize: 13, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                   const SizedBox(height: 16),
                   Wrap(
@@ -129,9 +137,23 @@ class _MentorDashboardHomeScreenState extends State<MentorDashboardHomeScreen>
           )),
         ),
 
-        // ── 2. KPI Metrics Grid ──────────────────────────────────────────────
+        // ── 2. Onboarding Setup Wizard ───────────────────────────────────────
         SliverToBoxAdapter(
           child: _fadeItem(1, Padding(
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+            child: MentorOnboardingWizard(
+              isDark: isDark,
+              primary: primary,
+              isProfileComplete: true,
+              hasCohorts: false,
+              hasSharedLink: false,
+            ),
+          )),
+        ),
+
+        // ── 3. KPI Metrics Grid ──────────────────────────────────────────────
+        SliverToBoxAdapter(
+          child: _fadeItem(2, Padding(
             padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
             child: _MentorKpiRow(isDark: isDark, primary: primary),
           )),
