@@ -20,8 +20,8 @@ CREATE POLICY "student_profiles: cohort, mentor, admin or self read"
     OR
     -- 2. Admin access
     EXISTS (
-      SELECT 1 FROM public.users u
-      WHERE u.id = auth.uid() AND u.role_primary = 'admin'
+      SELECT 1 FROM public.profiles u
+      WHERE u.id = auth.uid() AND 'admin' = ANY (u.roles)
     )
     OR
     -- 3. Mentor access (student is enrolled in mentor's program)
