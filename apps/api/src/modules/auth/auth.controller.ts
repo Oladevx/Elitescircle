@@ -36,7 +36,7 @@ export class AuthController {
       '',
     );
 
-    if (expectedSecret && webhookSecret !== expectedSecret) {
+    if (!expectedSecret || webhookSecret !== expectedSecret) {
       throw new UnauthorizedException('Invalid webhook secret header');
     }
 

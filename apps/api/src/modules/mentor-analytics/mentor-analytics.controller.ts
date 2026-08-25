@@ -4,10 +4,16 @@ import {
   Post,
   Query,
   Request,
+  UseGuards,
 } from '@nestjs/common';
+import { ApiTags, ApiBearerAuth } from '@nestjs/swagger';
 import { MentorAnalyticsService } from './mentor-analytics.service';
 import { GetAnalyticsDto } from './dto/get-analytics.dto';
+import { SupabaseJwtGuard } from '../auth/guards/supabase-jwt.guard';
 
+@ApiTags('mentor-analytics')
+@ApiBearerAuth()
+@UseGuards(SupabaseJwtGuard)
 @Controller('analytics/mentor')
 export class MentorAnalyticsController {
   constructor(private readonly mentorAnalyticsService: MentorAnalyticsService) {}

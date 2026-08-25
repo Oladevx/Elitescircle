@@ -41,8 +41,8 @@ class _StudentShellState extends ConsumerState<StudentShell>
 
   int _calculateSelectedIndex(BuildContext context) {
     final location = GoRouterState.of(context).matchedLocation;
-    final index = _mobileDestinations.indexWhere((d) => location.startsWith(d.$1));
-    return index < 0 ? 0 : index;
+    final index = _mobileDestinations.indexWhere((d) => location == d.$1 || (d.$1 != RouteNames.studentHome && location.startsWith(d.$1)));
+    return index;
   }
 
   @override

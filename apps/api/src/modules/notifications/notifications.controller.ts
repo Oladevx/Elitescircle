@@ -6,10 +6,16 @@ import {
   Patch,
   Post,
   Request,
+  UseGuards,
 } from '@nestjs/common';
+import { ApiTags, ApiBearerAuth } from '@nestjs/swagger';
 import { NotificationsService } from './notifications.service';
 import { RegisterFcmTokenDto } from './dto/register-fcm-token.dto';
+import { SupabaseJwtGuard } from '../auth/guards/supabase-jwt.guard';
 
+@ApiTags('notifications')
+@ApiBearerAuth()
+@UseGuards(SupabaseJwtGuard)
 @Controller('notifications')
 export class NotificationsController {
   constructor(private readonly notificationsService: NotificationsService) {}

@@ -24,9 +24,6 @@ class _StudentMyProgramsScreenState extends State<StudentMyProgramsScreen> {
     final theme = Theme.of(context);
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('My Enrolled Programs'),
-      ),
       body: _myPrograms.isEmpty
           ? ECEmptyState(
               title: 'No Enrolled Programs',

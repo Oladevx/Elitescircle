@@ -95,7 +95,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
     final isMobile = size.width < AppBreakpoints.tablet;
 
     ref.listen<AuthState>(authStateNotifierProvider, (_, next) {
-      if (next is AuthError && mounted) {
+      if (next is AwaitingVerification && mounted) {
+        ECSnackbar.show(context, message: 'Please confirm your email address before signing in.', type: ECSnackbarType.warning);
+      } else if (next is AuthError && mounted) {
         ECSnackbar.show(context, message: next.message, type: ECSnackbarType.error);
       }
     });

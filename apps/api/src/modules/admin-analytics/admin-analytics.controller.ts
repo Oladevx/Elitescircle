@@ -3,9 +3,15 @@ import {
   Get,
   Post,
   Request,
+  UseGuards,
 } from '@nestjs/common';
+import { ApiTags, ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
 import { AdminAnalyticsService } from './admin-analytics.service';
+import { SupabaseJwtGuard } from '../auth/guards/supabase-jwt.guard';
 
+@ApiTags('admin-analytics')
+@ApiBearerAuth()
+@UseGuards(SupabaseJwtGuard)
 @Controller('analytics/admin')
 export class AdminAnalyticsController {
   constructor(private readonly adminAnalyticsService: AdminAnalyticsService) {}

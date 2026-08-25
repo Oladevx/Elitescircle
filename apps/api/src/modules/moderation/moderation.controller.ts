@@ -7,11 +7,17 @@ import {
   Patch,
   Post,
   Request,
+  UseGuards,
 } from '@nestjs/common';
+import { ApiTags, ApiBearerAuth } from '@nestjs/swagger';
 import { ModerationService } from './moderation.service';
 import { CreateReportDto } from './dto/create-report.dto';
 import { ResolveReportDto } from './dto/resolve-report.dto';
+import { SupabaseJwtGuard } from '../auth/guards/supabase-jwt.guard';
 
+@ApiTags('moderation')
+@ApiBearerAuth()
+@UseGuards(SupabaseJwtGuard)
 @Controller()
 export class ModerationController {
   constructor(private readonly moderationService: ModerationService) {}

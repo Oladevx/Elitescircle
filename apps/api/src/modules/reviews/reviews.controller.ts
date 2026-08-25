@@ -5,15 +5,21 @@ import {
   Param,
   Post,
   Request,
+  UseGuards,
 } from '@nestjs/common';
+import { ApiTags, ApiBearerAuth } from '@nestjs/swagger';
 import { ReviewsService } from './reviews.service';
 import { CreateReviewDto } from './dto/create-review.dto';
+import { SupabaseJwtGuard } from '../auth/guards/supabase-jwt.guard';
 
+@ApiTags('reviews')
 @Controller('reviews')
 export class ReviewsController {
   constructor(private readonly reviewsService: ReviewsService) {}
 
   @Post()
+  @UseGuards(SupabaseJwtGuard)
+  @ApiBearerAuth()
   async createReview(
     @Request() req: any,
     @Body() dto: CreateReviewDto,

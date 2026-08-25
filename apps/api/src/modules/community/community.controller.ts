@@ -8,10 +8,15 @@ import {
   UseGuards,
   Request,
 } from '@nestjs/common';
+import { ApiTags, ApiBearerAuth } from '@nestjs/swagger';
 import { CommunityService } from './community.service';
 import { CreateDiscussionDto } from './dto/create-discussion.dto';
 import { CreateCommentDto } from './dto/create-comment.dto';
+import { SupabaseJwtGuard } from '../auth/guards/supabase-jwt.guard';
 
+@ApiTags('community')
+@ApiBearerAuth()
+@UseGuards(SupabaseJwtGuard)
 @Controller('community')
 export class CommunityController {
   constructor(private readonly communityService: CommunityService) {}

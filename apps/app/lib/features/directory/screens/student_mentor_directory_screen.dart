@@ -160,9 +160,6 @@ class _StudentMentorDirectoryScreenState
     }).toList();
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Mentor Directory'),
-      ),
       body: Center(
         child: Container(
           constraints: const BoxConstraints(maxWidth: 1200),

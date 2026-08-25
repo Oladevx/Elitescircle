@@ -128,13 +128,27 @@ export class MediaStorageService {
     // Check mentor ownership or student enrollment access
     if (asset.mentor_id !== userId) {
       if (asset.lesson_id) {
-        // Verify active enrollment
-        const { data: enrollment } = await this.supabase
+        // Resolve lesson's module and program ID
+        const { data: lessonData } = await this.supabase
+          .from('lessons')
+          .select('module_id, modules(program_id)')
+          .eq('id', asset.lesson_id)
+          .single();
+
+        const programId = (lessonData as any)?.modules?.program_id;
+
+        // Verify active enrollment for this specific program
+        const query = this.supabase
           .from('enrollments')
           .select('id')
           .eq('student_id', userId)
-          .eq('status', 'active')
-          .limit(1);
+          .eq('status', 'active');
+
+        if (programId) {
+          query.eq('program_id', programId);
+        }
+
+        const { data: enrollment } = await query.limit(1);
 
         if (!enrollment || enrollment.length === 0) {
           throw new ForbiddenException('You must be enrolled in this program to access lesson media');

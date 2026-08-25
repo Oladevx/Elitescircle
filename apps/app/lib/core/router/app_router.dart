@@ -257,8 +257,18 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             builder: (context, state) => const StudentMyProgramsScreen(),
           ),
           GoRoute(
+            path: RouteNames.studentLearning,
+            builder: (context, state) {
+              final programId = state.pathParameters['programId'] ?? '';
+              return AiStudyCompanionScreen(lessonId: programId.isNotEmpty ? programId : 'les-101');
+            },
+          ),
+          GoRoute(
             path: RouteNames.studentCommunity,
-            builder: (context, state) => const CommunityFeedScreen(),
+            builder: (context, state) {
+              final programId = state.pathParameters['programId'] ?? '';
+              return CommunityFeedScreen(mentorshipId: programId);
+            },
           ),
           GoRoute(
             path: RouteNames.studentPrayerRoom,

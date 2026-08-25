@@ -4,10 +4,16 @@ import {
   Get,
   Put,
   Request,
+  UseGuards,
 } from '@nestjs/common';
+import { ApiTags, ApiBearerAuth } from '@nestjs/swagger';
 import { NotificationPreferencesService } from './notification-preferences.service';
 import { UpdatePreferencesDto } from './dto/update-preferences.dto';
+import { SupabaseJwtGuard } from '../auth/guards/supabase-jwt.guard';
 
+@ApiTags('notification-preferences')
+@ApiBearerAuth()
+@UseGuards(SupabaseJwtGuard)
 @Controller('notifications/preferences')
 export class NotificationPreferencesController {
   constructor(

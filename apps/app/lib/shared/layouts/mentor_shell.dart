@@ -79,6 +79,9 @@ class MentorShell extends ConsumerWidget {
 
   int _calculateBottomNavIndex(BuildContext context) {
     final location = GoRouterState.of(context).matchedLocation;
+    if (location.startsWith(RouteNames.mentorDashboard)) {
+      return 0;
+    }
     if (location.startsWith(RouteNames.mentorPrograms) ||
         location.startsWith(RouteNames.mentorCohorts) ||
         location.startsWith(RouteNames.mentorLearning)) {
@@ -98,7 +101,7 @@ class MentorShell extends ConsumerWidget {
         location.startsWith(RouteNames.mentorAnalytics)) {
       return 4;
     }
-    return 0;
+    return -1;
   }
 
   @override

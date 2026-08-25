@@ -49,13 +49,17 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
     final isLoading = authState is AuthLoading;
 
     ref.listen<AuthState>(authStateNotifierProvider, (previous, next) {
-      if (next is AuthError) {
+      if (next is AwaitingVerification) {
+        ECSnackbar.show(
+          context,
+          message: 'Account created! Please check ${next.email} to confirm your account.',
+          type: ECSnackbarType.success,
+        );
+      } else if (next is AuthError) {
         ECSnackbar.show(
           context,
           message: next.message,
-          type: next.message.startsWith('Account created')
-              ? ECSnackbarType.success
-              : ECSnackbarType.error,
+          type: ECSnackbarType.error,
         );
       }
     });
