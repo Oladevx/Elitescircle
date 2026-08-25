@@ -16,7 +16,7 @@ CREATE POLICY "student_profiles: cohort, mentor, admin or self read"
   ON public.student_profiles FOR SELECT
   USING (
     -- 1. Self access
-    auth.uid() = user_id
+    auth.uid() = id
     OR
     -- 2. Admin access
     EXISTS (
@@ -28,7 +28,7 @@ CREATE POLICY "student_profiles: cohort, mentor, admin or self read"
     EXISTS (
       SELECT 1 FROM public.enrollments e
       JOIN public.programs p ON p.id = e.program_id
-      WHERE e.student_id = public.student_profiles.user_id
+      WHERE e.student_id = public.student_profiles.id
         AND p.mentor_id = auth.uid()
         AND e.status = 'active'
     )
@@ -38,7 +38,7 @@ CREATE POLICY "student_profiles: cohort, mentor, admin or self read"
       SELECT 1 FROM public.enrollments e1
       JOIN public.enrollments e2 ON e1.program_id = e2.program_id
       WHERE e1.student_id = auth.uid()
-        AND e2.student_id = public.student_profiles.user_id
+        AND e2.student_id = public.student_profiles.id
         AND e1.status = 'active'
         AND e2.status = 'active'
     )
