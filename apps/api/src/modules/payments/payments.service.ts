@@ -139,18 +139,43 @@ export class PaymentsService {
     // Check payment record by provider_tx_id
     const { data: payment } = await this.supabase
       .from('payments')
-      .select('id, status')
+      .select('id, status, amount_cents, currency')
       .eq('provider_tx_id', event.providerTxId)
       .single();
 
     if (payment) {
-      // Idempotency check: if already processed, return 200 no-op
-      if (payment.status === 'succeeded' && event.eventType === 'payment_succeeded') {
-        this.logger.log(`Duplicate webhook event for payment ${payment.id}. No-op returned.`);
+      // Idempotency: no-op when the payment is already in the terminal state
+      // the incoming event describes (duplicate deliveries are common).
+      const terminalStates: Record<string, string[]> = {
+        payment_succeeded: ['succeeded'],
+        refund_created: ['refunded'],
+        payment_failed: ['failed'],
+      };
+      if (terminalStates[event.eventType]?.includes(payment.status)) {
+        this.logger.log(`Duplicate webhook event [${event.eventType}] for payment ${payment.id}. No-op returned.`);
         return { received: true, isDuplicate: true };
       }
 
       if (event.eventType === 'payment_succeeded') {
+        // Amount reconciliation: never trust the webhook amount blindly.
+        const expectedCents = payment.amount_cents;
+        const receivedCents = event.amountCents;
+        const currencyMatches =
+          !event.currency ||
+          !payment.currency ||
+          String(event.currency).toUpperCase() === String(payment.currency).toUpperCase();
+
+        if (expectedCents != null && receivedCents > 0 && (receivedCents !== expectedCents || !currencyMatches)) {
+          this.logger.error(
+            `Webhook amount/currency mismatch for payment ${payment.id}: expected ${expectedCents} ${payment.currency}, got ${receivedCents} ${event.currency}. Enrollment NOT finalized.`,
+          );
+          await this.supabase
+            .from('payments')
+            .update({ status: 'failed' })
+            .eq('id', payment.id);
+          return { received: true, isDuplicate: false };
+        }
+
         await this.supabase.rpc('finalize_paid_enrollment_atomic', {
           p_payment_id: payment.id,
           p_provider_tx_id: event.providerTxId,
@@ -159,6 +184,11 @@ export class PaymentsService {
         await this.supabase.rpc('revoke_refunded_enrollment_atomic', {
           p_payment_id: payment.id,
         });
+      } else if (event.eventType === 'payment_failed') {
+        await this.supabase
+          .from('payments')
+          .update({ status: 'failed' })
+          .eq('id', payment.id);
       }
 
       return { received: true };

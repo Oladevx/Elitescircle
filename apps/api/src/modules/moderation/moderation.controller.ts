@@ -7,6 +7,7 @@ import {
   Patch,
   Post,
   Request,
+  UnauthorizedException,
   UseGuards,
 } from '@nestjs/common';
 import { ApiTags, ApiBearerAuth } from '@nestjs/swagger';
@@ -14,6 +15,9 @@ import { ModerationService } from './moderation.service';
 import { CreateReportDto } from './dto/create-report.dto';
 import { ResolveReportDto } from './dto/resolve-report.dto';
 import { SupabaseJwtGuard } from '../auth/guards/supabase-jwt.guard';
+import { RolesGuard } from '../../shared/guards/roles.guard';
+import { Roles } from '../../shared/decorators/roles.decorator';
+import { extractUserRole } from '../../shared/auth/get-user-role';
 
 @ApiTags('moderation')
 @ApiBearerAuth()
@@ -29,40 +33,48 @@ export class ModerationController {
   }
 
   @Post('moderation/posts/:id/pin')
+  @UseGuards(RolesGuard)
+  @Roles('mentor', 'admin')
   async pinPost(@Param('id') id: string, @Request() req: any) {
     const userId = req.user!.id;
-    const userRole = req.user?.role || 'mentor';
-    return this.moderationService.moderatePost(userId, userRole, id, 'pin');
+    return this.moderationService.moderatePost(userId, extractUserRole(req.user), id, 'pin');
   }
 
   @Post('moderation/posts/:id/unpin')
+  @UseGuards(RolesGuard)
+  @Roles('mentor', 'admin')
   async unpinPost(@Param('id') id: string, @Request() req: any) {
     const userId = req.user!.id;
-    const userRole = req.user?.role || 'mentor';
-    return this.moderationService.moderatePost(userId, userRole, id, 'unpin');
+    return this.moderationService.moderatePost(userId, extractUserRole(req.user), id, 'unpin');
   }
 
   @Delete('moderation/posts/:id')
+  @UseGuards(RolesGuard)
+  @Roles('mentor', 'admin')
   async deletePost(@Param('id') id: string, @Request() req: any) {
     const userId = req.user!.id;
-    const userRole = req.user?.role || 'mentor';
-    return this.moderationService.moderatePost(userId, userRole, id, 'delete');
+    return this.moderationService.moderatePost(userId, extractUserRole(req.user), id, 'delete');
   }
 
   @Get('admin/reports')
+  @UseGuards(RolesGuard)
+  @Roles('admin')
   async getAdminReportQueue(@Request() req: any) {
-    const userRole = req.user?.role || 'admin';
-    return this.moderationService.getAdminReportQueue(userRole);
+    return this.moderationService.getAdminReportQueue(extractUserRole(req.user));
   }
 
   @Patch('admin/reports/:id/resolve')
+  @UseGuards(RolesGuard)
+  @Roles('admin')
   async resolveReport(
     @Param('id') id: string,
     @Request() req: any,
     @Body() dto: ResolveReportDto,
   ) {
-    const adminId = req.user?.id || 'admin-id';
-    const userRole = req.user?.role || 'admin';
-    return this.moderationService.resolveReport(adminId, userRole, id, dto);
+    const adminId = req.user?.id;
+    if (!adminId) {
+      throw new UnauthorizedException('Authenticated user required.');
+    }
+    return this.moderationService.resolveReport(adminId, extractUserRole(req.user), id, dto);
   }
 }

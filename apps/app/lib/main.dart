@@ -1,25 +1,79 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:elites_circle_app/core/router/app_router.dart';
 import 'package:elites_circle_app/core/theme/app_theme.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-// Public, client-safe defaults (anon key only — never a service-role key).
-// Override at build time with:
-//   flutter run --dart-define=SUPABASE_URL=... --dart-define=SUPABASE_ANON_KEY=...
-const String kDefaultSupabaseUrl = 'https://zniczbbjktgvxshymfsu.supabase.co';
-const String kDefaultSupabaseAnonKey =
-    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpuaWN6YmJqa3RndnhzaHltZnN1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ4OTU1MzYsImV4cCI6MjEwMDQ3MTUzNn0.vo4xAYZrAC1kxGzIt3k1F4M2YVShWW3971Aj78q0TyU';
+/// Persists the Supabase session in the device's encrypted keystore
+/// (Keychain on iOS, EncryptedSharedPreferences/Keystore on Android)
+/// instead of plain-text SharedPreferences.
+///
+/// On web this is not used (flutter_secure_storage has no web backend);
+/// the platform default applies there.
+class SecureSessionStorage extends LocalStorage {
+  static const _persistSessionKey = 'elites_circle_supabase_session';
+
+  final FlutterSecureStorage _storage = const FlutterSecureStorage(
+    aOptions: AndroidOptions(encryptedSharedPreferences: true),
+  );
+
+  bool _isMobile = !kIsWeb &&
+      (defaultTargetPlatform == TargetPlatform.android ||
+          defaultTargetPlatform == TargetPlatform.iOS);
+
+  @override
+  Future<void> initialize() async {}
+
+  @override
+  Future<bool> hasAccessToken() async {
+    if (!_isMobile) return false;
+    return await _storage.read(key: _persistSessionKey) != null;
+  }
+
+  @override
+  Future<String?> accessToken() async {
+    if (!_isMobile) return null;
+    return _storage.read(key: _persistSessionKey);
+  }
+
+  @override
+  Future<void> removePersistedSession() async {
+    if (!_isMobile) return;
+    await _storage.delete(key: _persistSessionKey);
+  }
+
+  @override
+  Future<void> persistSession(String persistSessionString) async {
+    if (!_isMobile) return;
+    await _storage.write(key: _persistSessionKey, value: persistSessionString);
+  }
+}
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  const url = String.fromEnvironment('SUPABASE_URL', defaultValue: kDefaultSupabaseUrl);
-  const anonKey = String.fromEnvironment('SUPABASE_ANON_KEY', defaultValue: kDefaultSupabaseAnonKey);
+  // Supabase credentials are injected at build time — never committed.
+  //   flutter run \
+  //     --dart-define=SUPABASE_URL=https://your-project.supabase.co \
+  //     --dart-define=SUPABASE_ANON_KEY=your-anon-key
+  const url = String.fromEnvironment('SUPABASE_URL');
+  const anonKey = String.fromEnvironment('SUPABASE_ANON_KEY');
+
+  if (url.isEmpty || anonKey.isEmpty) {
+    throw StateError(
+      'Missing Supabase configuration. Supply SUPABASE_URL and '
+      'SUPABASE_ANON_KEY via --dart-define (see README).',
+    );
+  }
 
   await Supabase.initialize(
     url: url,
     anonKey: anonKey,
+    authOptions: FlutterAuthClientOptions(
+      localStorage: SecureSessionStorage(),
+    ),
   );
 
   runApp(

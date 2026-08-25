@@ -54,6 +54,28 @@ cd apps/app && flutter run -d ios
 Copy `.env.example` to `.env` in each app directory and fill in your values.
 **Never commit `.env` files.**
 
+### Flutter app
+
+Supabase credentials are injected at build time — there are no baked-in defaults:
+
+```bash
+flutter run \
+  --dart-define=SUPABASE_URL=https://your-project.supabase.co \
+  --dart-define=SUPABASE_ANON_KEY=your-anon-key
+```
+
+## Security Notes
+
+- Payment webhooks (Paystack HMAC-SHA512, Stripe v1 signatures) are verified against
+  the **raw request body bytes**; set `PAYSTACK_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`,
+  and `FLUTTERWAVE_SECRET_HASH` or those providers' webhooks fail closed.
+- Admin routes (`analytics/admin`, `audit-logs`, `admin/reports`, `security/events`)
+  require both a valid JWT and an admin role re-verified against `users.role_primary`.
+- Mobile sessions persist via `flutter_secure_storage` (Keychain / Keystore),
+  not plain SharedPreferences.
+- If you have deployed earlier versions: rotate the LiveKit API credentials that were
+  previously hardcoded in `livekit.service.ts`.
+
 ## Architecture
 
 See [docs/architecture.md](docs/architecture.md) for the full engineering blueprint, including:
@@ -115,7 +137,7 @@ See [docs/architecture.md](docs/architecture.md) for the full engineering bluepr
 - [x] Loop 39 — AI Disciple Assistant (RAG)
 - [x] Loop 40 — AI Study Companion
 - [x] Loop 41 — AI Prayer Assistant + Sermon Search
-- [ ] Loop 42 — Security Hardening ← NEXT
+- [ ] Loop 42 — Security Hardening ← IN PROGRESS (webhook signature verification, RBAC guards, secure session storage, env validation landed)
 - [ ] Loop 43 — Performance Pass
 - [ ] Loop 44 — Accessibility Pass
 - [x] Loop 45 — SEO Pass

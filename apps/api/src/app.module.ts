@@ -24,6 +24,7 @@ import { ModerationModule } from './modules/moderation/moderation.module';
 import { AiModule } from './modules/ai/ai.module';
 import { ContactModule } from './modules/contact/contact.module';
 import { MentorSubscriptionsModule } from './modules/mentor-subscriptions/mentor-subscriptions.module';
+import { validateEnv } from './shared/config/env.validation';
 
 @Module({
   imports: [
@@ -31,6 +32,7 @@ import { MentorSubscriptionsModule } from './modules/mentor-subscriptions/mentor
     ConfigModule.forRoot({
       isGlobal: true,
       envFilePath: '.env',
+      validate: validateEnv,
     }),
 
     // ── Rate Limiting ───────────────────────────────────────

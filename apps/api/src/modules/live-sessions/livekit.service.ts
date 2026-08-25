@@ -1,29 +1,27 @@
 import { Injectable, Logger } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { AccessToken } from 'livekit-server-sdk';
 
 @Injectable()
 export class LiveKitService {
   private readonly logger = new Logger(LiveKitService.name);
 
+  constructor(private readonly configService: ConfigService) {}
+
   private get apiKey(): string {
-    return process.env.LIVEKIT_API_KEY || 'APIHm5ofEvyyVin';
+    return this.configService.get<string>('LIVEKIT_API_KEY', '');
   }
 
   private get apiSecret(): string {
-    return (
-      process.env.LIVEKIT_API_SECRET ||
-      'mgoOFccT3it2n0174tG2kYePgF50eCfVCYRKAgnJMfnB'
-    );
+    return this.configService.get<string>('LIVEKIT_API_SECRET', '');
   }
 
   get serverUrl(): string {
-    return (
-      process.env.LIVEKIT_URL || 'wss://elitescircle-bcopoeq0.livekit.cloud'
-    );
+    return this.configService.get<string>('LIVEKIT_URL', '');
   }
 
   get isConfigured(): boolean {
-    return !!process.env.LIVEKIT_API_KEY && !!process.env.LIVEKIT_API_SECRET;
+    return !!this.apiKey && !!this.apiSecret;
   }
 
   async generateToken(params: {
@@ -32,6 +30,10 @@ export class LiveKitService {
     participantName: string;
     isHost?: boolean;
   }): Promise<{ token: string; serverUrl: string; roomName: string }> {
+    if (!this.isConfigured) {
+      throw new Error('LIVEKIT_API_KEY and LIVEKIT_API_SECRET must be configured.');
+    }
+
     try {
       const at = new AccessToken(this.apiKey, this.apiSecret, {
         identity: params.participantIdentity,

@@ -33,8 +33,11 @@ export class PaymentsController {
   async handleWebhook(
     @Param('provider') provider: string,
     @Headers() headers: any,
+    @Req() req: any,
     @Body() body: any,
   ) {
-    return this.paymentsService.handleWebhook(provider, headers, body);
+    // Signature verification must use the exact bytes sent by the provider.
+    const rawBody = req.rawBody ?? body;
+    return this.paymentsService.handleWebhook(provider, headers, rawBody);
   }
 }

@@ -69,16 +69,30 @@ export class PaystackPaymentAdapter implements PaymentProvider {
     }
   }
 
-  verifyWebhookSignature(headers: Record<string, any>, rawBody: any): boolean {
+  verifyWebhookSignature(headers: Record<string, any>, rawBody: string | Buffer | any): boolean {
     const signature = headers['x-paystack-signature'];
     if (!signature || !this.secretKey) return false;
+    if (typeof signature !== 'string') return false;
+
+    // Paystack signs the exact bytes it sent. Only accept a real raw body —
+    // re-serializing parsed JSON can change key order/whitespace and break the hash.
+    if (typeof rawBody !== 'string' && !Buffer.isBuffer(rawBody)) {
+      this.logger.warn('Paystack webhook verification called without a raw request body.');
+      return false;
+    }
+
+    const payload = Buffer.isBuffer(rawBody) ? rawBody.toString('utf8') : rawBody;
 
     const hash = crypto
       .createHmac('sha512', this.secretKey)
-      .update(typeof rawBody === 'string' ? rawBody : JSON.stringify(rawBody))
+      .update(payload, 'utf8')
       .digest('hex');
 
-    return hash === signature;
+    const expectedBuf = Buffer.from(hash, 'utf8');
+    const sigBuf = Buffer.from(signature, 'utf8');
+    if (sigBuf.length !== expectedBuf.length) return false;
+
+    return crypto.timingSafeEqual(sigBuf, expectedBuf);
   }
 
   parseWebhookEvent(body: any): WebhookEvent {

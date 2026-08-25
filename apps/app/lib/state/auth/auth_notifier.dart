@@ -78,7 +78,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
     state = Authenticated(
       user: user,
       role: role,
-      isEmailVerified: true,
+      isEmailVerified: user.emailConfirmedAt != null,
     );
   }
 

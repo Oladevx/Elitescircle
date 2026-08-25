@@ -9,6 +9,9 @@ import { AppModule } from './app.module';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
     logger: ['error', 'warn', 'log', 'debug'],
+    // Required so payment webhook signatures (Paystack HMAC-SHA512, Stripe)
+    // are verified against the exact bytes the provider sent.
+    rawBody: true,
   });
 
   const configService = app.get(ConfigService);

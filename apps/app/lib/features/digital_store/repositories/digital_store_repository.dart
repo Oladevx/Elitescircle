@@ -1,11 +1,15 @@
+import 'package:dio/dio.dart';
+import 'package:elites_circle_app/core/config/app_config.dart';
 import 'package:elites_circle_app/features/digital_store/models/digital_product.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class DigitalStoreRepository {
-  DigitalStoreRepository({SupabaseClient? client})
-      : _client = client ?? Supabase.instance.client;
+  DigitalStoreRepository({SupabaseClient? client, Dio? dio})
+      : _client = client ?? Supabase.instance.client,
+        _dio = dio ?? Dio();
 
   final SupabaseClient _client;
+  final Dio _dio;
 
   Future<List<DigitalProduct>> fetchCatalog() async {
     final response = await _client
@@ -61,7 +65,41 @@ class DigitalStoreRepository {
     });
   }
 
+  /// Requests a short-lived signed download URL from the NestJS API, which
+  /// verifies the buyer's paid entitlement server-side before signing.
   Future<String> fetchSignedDownloadUrl(String productId) async {
-    throw UnimplementedError('Signed storage URLs require the backend R2 service to be wired.');
+    final session = _client.auth.currentSession;
+    if (session == null) {
+      throw Exception('Please sign in to download your purchase.');
+    }
+
+    try {
+      final response = await _dio.get<Map<String, dynamic>>(
+        '${AppConfig.apiBaseUrl}/downloads/digital-products/$productId',
+        options: Options(
+          headers: {'Authorization': 'Bearer ${session.accessToken}'},
+        ),
+      );
+
+      final data = response.data;
+      final download = data?['downloadUrl'];
+      if (download is Map && download['url'] is String) {
+        return download['url'] as String;
+      }
+      if (data?['downloadUrl'] is String) {
+        return data!['downloadUrl'] as String;
+      }
+
+      throw Exception('Download service returned an unexpected response.');
+    } on DioException catch (e) {
+      final data = e.response?.data;
+      if (data is Map && data['message'] is String) {
+        throw Exception(data['message'] as String);
+      }
+      if (e.response?.statusCode == 403) {
+        throw Exception('You must purchase this product before downloading it.');
+      }
+      throw Exception('Could not start the download. Check your connection and try again.');
+    }
   }
 }

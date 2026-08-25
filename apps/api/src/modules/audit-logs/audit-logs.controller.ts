@@ -12,10 +12,14 @@ import { ApiTags, ApiBearerAuth } from '@nestjs/swagger';
 import { AuditLogsService } from './audit-logs.service';
 import { GetAuditLogsDto } from './dto/get-audit-logs.dto';
 import { SupabaseJwtGuard } from '../auth/guards/supabase-jwt.guard';
+import { RolesGuard } from '../../shared/guards/roles.guard';
+import { Roles } from '../../shared/decorators/roles.decorator';
+import { extractUserRole } from '../../shared/auth/get-user-role';
 
 @ApiTags('audit-logs')
 @ApiBearerAuth()
-@UseGuards(SupabaseJwtGuard)
+@UseGuards(SupabaseJwtGuard, RolesGuard)
+@Roles('admin')
 @Controller('audit-logs')
 export class AuditLogsController {
   constructor(private readonly auditLogsService: AuditLogsService) {}
@@ -26,7 +30,7 @@ export class AuditLogsController {
     @Query() dto: GetAuditLogsDto,
   ) {
     const userId = req.user!.id;
-    const userRole = req.user!.role;
+    const userRole = extractUserRole(req.user);
     return this.auditLogsService.getAuditLogs(userId, userRole, dto);
   }
 

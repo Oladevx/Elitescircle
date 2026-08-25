@@ -1,5 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import * as crypto from 'crypto';
 import {
   PaymentProvider,
   CreateIntentOptions,
@@ -30,7 +31,13 @@ export class FlutterwavePaymentAdapter implements PaymentProvider {
 
   verifyWebhookSignature(headers: Record<string, any>, rawBody: any): boolean {
     const signature = headers['verif-hash'];
-    return signature === this.secretHash;
+    if (!signature || typeof signature !== 'string' || !this.secretHash) return false;
+
+    const expectedBuf = Buffer.from(this.secretHash, 'utf8');
+    const sigBuf = Buffer.from(signature, 'utf8');
+    if (sigBuf.length !== expectedBuf.length) return false;
+
+    return crypto.timingSafeEqual(sigBuf, expectedBuf);
   }
 
   parseWebhookEvent(body: any): WebhookEvent {
