@@ -2,7 +2,7 @@
 -- ElitesCircle Migration 00057: Secure Scoped RLS for student_profiles
 -- Drops open public read and restricts reading student_profiles to:
 -- 1. Self (auth.uid() = id)
--- 2. Administrators (users.role_primary = 'admin')
+-- 2. Administrators (via JWT app_metadata / user_metadata)
 -- 3. Program Mentors who shepherd this student
 -- 4. Fellow students in the same active cohort
 -- ============================================================
@@ -19,11 +19,12 @@ CREATE POLICY "student_profiles: cohort, mentor, admin or self read"
     -- 1. Self access
     auth.uid() = id
     OR
-    -- 2. Admin access
-    EXISTS (
-      SELECT 1 FROM public.users u
-      WHERE u.id = auth.uid() AND u.role_primary = 'admin'
-    )
+    -- 2. Admin access (evaluated securely directly from JWT token - zero table dependencies)
+    (auth.jwt() -> 'app_metadata' ->> 'role' = 'admin')
+    OR
+    (auth.jwt() -> 'user_metadata' ->> 'role_primary' = 'admin')
+    OR
+    (auth.jwt() -> 'user_metadata' ->> 'role' = 'admin')
     OR
     -- 3. Mentor access (student is enrolled in mentor's program)
     EXISTS (
