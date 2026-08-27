@@ -1,5 +1,6 @@
 # ============================================================
 # ElitesCircle Production CI/CD Pipeline
+# Automated Tests (NestJS + Flutter) & Deployment
 # ============================================================
 
 name: Production CI/CD Pipeline
@@ -11,23 +12,32 @@ on:
     branches: [ main ]
 
 jobs:
-  build-and-verify:
-    name: 🧪 Build NestJS API & Flutter Web
+  build-test-and-deploy:
+    name: 🧪 Automated Tests & Deployment
     runs-on: ubuntu-latest
 
     steps:
       - name: 📥 Checkout Code
         uses: actions/checkout@v4
 
-      - name: 🟢 Setup Node.js 20
+      - name: 🟢 Setup Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
-      - name: 📦 Build NestJS API
+      - name: 📦 Install NestJS API Dependencies
         run: |
           cd apps/api
           npm install --legacy-peer-deps --no-audit
+
+      - name: 🧪 Run Backend Unit & Security Tests
+        run: |
+          cd apps/api
+          npm run test
+
+      - name: 🏗️ Build NestJS API
+        run: |
+          cd apps/api
           npm run build
 
       - name: 💙 Setup Flutter SDK
@@ -35,21 +45,26 @@ jobs:
         with:
           channel: 'stable'
 
-      - name: 🚀 Build Flutter Web
+      - name: 📥 Install Flutter Dependencies
+        run: |
+          cd apps/app
+          flutter pub get
+
+      - name: 🧪 Run Flutter Unit & Widget Tests
+        run: |
+          cd apps/app
+          flutter test
+
+      - name: 🚀 Build Flutter Web Release
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
           API_BASE_URL: ${{ secrets.API_BASE_URL }}
         run: |
           cd apps/app
-          # Use repository secrets when available; otherwise fall back to the
-          # public anon key and Render API defaults so CI still passes.
-          # Values are baked in at compile time via --dart-define — never a
-          # bundled .env file.
           SUPABASE_URL="${SUPABASE_URL:-https://zniczbbjktgvxshymfsu.supabase.co}"
           SUPABASE_ANON_KEY="${SUPABASE_ANON_KEY:-eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpuaWN6YmJqa3RndnhzaHltZnN1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ4OTU1MzYsImV4cCI6MjEwMDQ3MTUzNn0.vo4xAYZrAC1kxGzIt3k1F4M2YVShWW3971Aj78q0TyU}"
           API_BASE_URL="${API_BASE_URL:-https://elitescircle-api.onrender.com/api/v1}"
-          flutter pub get
           flutter build web --release --no-tree-shake-icons \
             --dart-define=SUPABASE_URL="$SUPABASE_URL" \
             --dart-define=SUPABASE_ANON_KEY="$SUPABASE_ANON_KEY" \
