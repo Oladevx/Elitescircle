@@ -14,6 +14,7 @@ import 'package:elites_circle_app/features/auth/screens/mentor_application_scree
 import 'package:elites_circle_app/features/auth/screens/signup_screen.dart';
 import 'package:elites_circle_app/features/auth/screens/splash_screen.dart';
 import 'package:elites_circle_app/features/auth/screens/verify_email_screen.dart';
+import 'package:elites_circle_app/features/certificates/screens/public_verify_certificate_screen.dart';
 import 'package:elites_circle_app/features/booking/screens/mentor_availability_screen.dart';
 import 'package:elites_circle_app/features/booking/screens/student_booking_screen.dart';
 import 'package:elites_circle_app/features/live_sessions/screens/jitsi_meeting_screen.dart';
@@ -164,6 +165,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: RouteNames.deleteAccount,
         builder: (context, state) => const DeleteAccountScreen(),
+      ),
+      GoRoute(
+        path: RouteNames.publicVerifyCertificate,
+        name: 'verify-certificate',
+        builder: (context, state) => PublicVerifyCertificateScreen(
+          certId: state.pathParameters['certId'] ?? '',
+        ),
       ),
       // ── Public Marketing & Landing Page Routes ─────────────
       GoRoute(

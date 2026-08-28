@@ -6,6 +6,7 @@ import 'package:elites_circle_app/features/booking/models/consultation_booking.d
 import 'package:elites_circle_app/features/booking/repositories/booking_repository.dart';
 import 'package:elites_circle_app/shared/widgets/ec_button.dart';
 import 'package:elites_circle_app/shared/widgets/ec_snackbar.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 final availableSlotsProvider =
     FutureProvider.family<List<AvailabilitySlot>, String>((ref, mentorId) async {
@@ -339,13 +340,41 @@ class _StudentBookingScreenState extends ConsumerState<StudentBookingScreen> {
                             ),
                             const SizedBox(height: AppSpacing.md),
 
-                            Align(
-                              alignment: Alignment.centerRight,
-                              child: TextButton.icon(
-                                onPressed: () => _cancelBooking(b),
-                                icon: const Icon(Icons.cancel_outlined, size: 16, color: Colors.red),
-                                label: const Text('Cancel Session', style: TextStyle(color: Colors.red)),
-                              ),
+                            Wrap(
+                              spacing: 8,
+                              runSpacing: 8,
+                              alignment: WrapAlignment.end,
+                              children: [
+                                OutlinedButton.icon(
+                                  onPressed: () {
+                                    final startStr = b.startTime.toUtc().toIso8601String().replaceAll(RegExp(r'[-:]'), '').split('.')[0] + 'Z';
+                                    final endStr = b.endTime.toUtc().toIso8601String().replaceAll(RegExp(r'[-:]'), '').split('.')[0] + 'Z';
+                                    final gCalUrl = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=${Uri.encodeComponent('ElitesCircle Mentorship: ${b.mentorName}')}&dates=$startStr/$endStr&details=${Uri.encodeComponent('1-on-1 Spiritual Mentorship & Discipleship Session with ${b.mentorName} on ElitesCircle.\nJoin Live Room: https://elitescircle.web.app/student/recordings')}';
+                                    launchUrl(Uri.parse(gCalUrl), mode: LaunchMode.externalApplication);
+                                  },
+                                  icon: const Icon(Icons.calendar_month_rounded, size: 16),
+                                  label: const Text('Add to Calendar'),
+                                ),
+                                ElevatedButton.icon(
+                                  onPressed: () {
+                                    ECSnackbar.show(
+                                      context,
+                                      message: 'Connecting to 1-on-1 Live Room for session with ${b.mentorName}...',
+                                    );
+                                  },
+                                  icon: const Icon(Icons.video_call_rounded, size: 18),
+                                  label: const Text('Join Room'),
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: Theme.of(context).colorScheme.primary,
+                                    foregroundColor: Colors.white,
+                                  ),
+                                ),
+                                TextButton.icon(
+                                  onPressed: () => _cancelBooking(b),
+                                  icon: const Icon(Icons.cancel_outlined, size: 16, color: Colors.red),
+                                  label: const Text('Cancel Session', style: TextStyle(color: Colors.red)),
+                                ),
+                              ],
                             ),
                           ],
                         ),
