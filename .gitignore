@@ -29,7 +29,11 @@ apps/app/build/
 apps/app/ios/Pods/
 apps/app/android/.gradle/
 apps/app/android/local.properties
+apps/app/android/key.properties
 apps/app/android/app/google-services.json
+apps/app/android/app/key.properties
+*.jks
+*.keystore
 apps/app/ios/GoogleService-Info.plist
 apps/app/web/firebase-config.js
 
