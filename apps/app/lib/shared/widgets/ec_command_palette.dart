@@ -101,13 +101,6 @@ class _ECCommandPaletteState extends State<ECCommandPalette> {
       badge: 'Events',
     ),
     CommandItem(
-      title: 'Search Mentor Teachings',
-      subtitle: 'Search your mentor\'s published lessons with sources',
-      icon: Icons.menu_book_rounded,
-      route: '/ai-assistant',
-      badge: 'Search',
-    ),
-    CommandItem(
       title: 'My Enrolled Programs & Certificates',
       subtitle: 'View course progress and verify earned certificates',
       icon: Icons.workspace_premium_rounded,

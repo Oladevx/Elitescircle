@@ -22,10 +22,6 @@ class _HelpFaqScreenState extends State<HelpFaqScreen> {
       'answer': 'Refund requests submitted prior to the cohort start date are processed automatically back to the original payment method.',
     },
     {
-      'question': 'How does the AI Disciple Assistant work?',
-      'answer': 'The AI Disciple assistant answers questions strictly using your mentor uploaded teachings with exact source citations.',
-    },
-    {
       'question': 'How are mentor earnings paid out?',
       'answer': 'Earnings are transferred weekly to your connected Stripe account after the standard 10% platform fee deduction.',
     },
@@ -57,7 +53,7 @@ class _HelpFaqScreenState extends State<HelpFaqScreen> {
               ECTextField(
                 controller: _searchController,
                 label: 'Search Knowledge Base & Frequently Asked Questions',
-                hint: 'e.g. Refunds, Bookings, AI Assistant...',
+                hint: 'e.g. Refunds, Bookings, Certificates...',
                 onChanged: (_) => setState(() {}),
               ),
               const SizedBox(height: AppSpacing.xl),

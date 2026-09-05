@@ -80,7 +80,7 @@ class _StudentMyProgramsScreenState extends State<StudentMyProgramsScreen> {
                             ECButton(
                               label: 'Go to Classroom',
                               size: ECButtonSize.small,
-                              onPressed: () => context.go('/student/ai-study'),
+                              onPressed: () => context.go(RouteNames.studentPrograms),
                             ),
                           ],
                         ),

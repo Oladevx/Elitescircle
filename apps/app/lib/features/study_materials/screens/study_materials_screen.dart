@@ -2,25 +2,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:elites_circle_app/core/theme/app_theme.dart';
-import 'package:elites_circle_app/features/ai_study_companion/models/study_materials.dart';
-import 'package:elites_circle_app/features/ai_study_companion/repositories/ai_study_repository.dart';
+import 'package:elites_circle_app/features/study_materials/models/study_materials.dart';
+import 'package:elites_circle_app/features/study_materials/repositories/study_materials_repository.dart';
 
-final studyMaterialsProvider = FutureProvider.family<StudyMaterials, String>((ref, lessonId) async {
-  final repo = AiStudyRepository();
+final lessonStudyMaterialsProvider = FutureProvider.family<StudyMaterials, String>((ref, lessonId) async {
+  final repo = StudyMaterialsRepository();
   return repo.fetchStudyMaterials(lessonId);
 });
 
-/// Premium 2026 AI Study Companion Screen — Raycast / Claude Aesthetic.
-class AiStudyCompanionScreen extends ConsumerStatefulWidget {
-  const AiStudyCompanionScreen({this.lessonId = 'les-101', super.key});
+/// Premium 2026 Lesson Study Materials Screen — Raycast / Claude Aesthetic.
+class StudyMaterialsScreen extends ConsumerStatefulWidget {
+  const StudyMaterialsScreen({this.lessonId = 'les-101', super.key});
 
   final String lessonId;
 
   @override
-  ConsumerState<AiStudyCompanionScreen> createState() => _AiStudyCompanionScreenState();
+  ConsumerState<StudyMaterialsScreen> createState() => _StudyMaterialsScreenState();
 }
 
-class _AiStudyCompanionScreenState extends ConsumerState<AiStudyCompanionScreen>
+class _StudyMaterialsScreenState extends ConsumerState<StudyMaterialsScreen>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
   final Map<String, bool> _flippedCards = {};
@@ -43,7 +43,7 @@ class _AiStudyCompanionScreenState extends ConsumerState<AiStudyCompanionScreen>
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final primary = isDark ? AppTheme.primaryDark : AppTheme.primaryLight;
-    final materialsAsync = ref.watch(studyMaterialsProvider(widget.lessonId));
+    final materialsAsync = ref.watch(lessonStudyMaterialsProvider(widget.lessonId));
 
     return Scaffold(
       appBar: AppBar(
@@ -55,7 +55,7 @@ class _AiStudyCompanionScreenState extends ConsumerState<AiStudyCompanionScreen>
               child: const Icon(Icons.auto_awesome_rounded, color: Colors.white, size: 15),
             ),
             const SizedBox(width: 10),
-            Text('AI Study Companion', style: GoogleFonts.fraunces(fontWeight: FontWeight.w700, fontSize: 16)),
+            Text('Lesson Study Materials', style: GoogleFonts.fraunces(fontWeight: FontWeight.w700, fontSize: 16)),
           ],
         ),
         bottom: TabBar(

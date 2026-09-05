@@ -2,14 +2,13 @@
 
 A full-stack Christian discipleship and mentorship platform.
 
-**Stack:** Flutter (Android/iOS/Web) · NestJS · Next.js · Supabase · Cloudflare R2 · Paystack/Flutterwave/Stripe
+**Stack:** Flutter (Android/iOS/Web) · NestJS · Supabase · Cloudflare R2 · Paystack/Flutterwave/Stripe · LiveKit (audio calls)
 
 ## Repository Structure
 
 ```
 apps/
   api/          ← NestJS modular monolith (backend API)
-  web/          ← Next.js (marketing site, SEO, public mentor profiles)
   app/          ← Flutter (Android + iOS + Web — the product)
 packages/
   shared_models/ ← TypeScript + Dart model types kept in sync

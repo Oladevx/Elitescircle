@@ -21,8 +21,8 @@ import { AdminModule } from './modules/admin/admin.module';
 import { ProgramsModule } from './modules/programs/programs.module';
 import { EnrollmentsModule } from './modules/enrollments/enrollments.module';
 import { ModerationModule } from './modules/moderation/moderation.module';
-import { AiModule } from './modules/ai/ai.module';
 import { ContactModule } from './modules/contact/contact.module';
+import { CallsModule } from './modules/calls/calls.module';
 import { MentorSubscriptionsModule } from './modules/mentor-subscriptions/mentor-subscriptions.module';
 import { validateEnv } from './shared/config/env.validation';
 
@@ -82,8 +82,8 @@ import { validateEnv } from './shared/config/env.validation';
     AnalyticsModule,
     AdminModule,
     ModerationModule,
-    AiModule,
     ContactModule,
+    CallsModule,
     MentorSubscriptionsModule,
   ],
 })

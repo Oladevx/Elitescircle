@@ -1,7 +1,7 @@
 ﻿import 'package:flutter_test/flutter_test.dart';
 import 'package:elites_circle_app/features/community/models/discussion_post.dart';
 import 'package:elites_circle_app/features/mentor_analytics/models/mentor_analytics_summary.dart';
-import 'package:elites_circle_app/features/ai_study_companion/models/study_materials.dart';
+import 'package:elites_circle_app/features/study_materials/models/study_materials.dart';
 
 void main() {
   group('Domain Models & JSON Serialization Tests', () {

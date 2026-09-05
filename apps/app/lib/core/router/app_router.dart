@@ -25,9 +25,9 @@ import 'package:elites_circle_app/features/notification_preferences/screens/noti
 import 'package:elites_circle_app/features/mentor_analytics/screens/mentor_analytics_dashboard_screen.dart';
 import 'package:elites_circle_app/features/admin_analytics/screens/admin_analytics_dashboard_screen.dart';
 import 'package:elites_circle_app/features/audit_logs/screens/admin_audit_logs_screen.dart';
-import 'package:elites_circle_app/features/ai_assistant/screens/ai_disciple_assistant_screen.dart';
-import 'package:elites_circle_app/features/ai_study_companion/screens/ai_study_companion_screen.dart';
-import 'package:elites_circle_app/features/ai_prayer_sermon/screens/ai_prayer_sermon_screen.dart';
+import 'package:elites_circle_app/features/study_materials/screens/study_materials_screen.dart';
+import 'package:elites_circle_app/features/calls/screens/audio_call_screen.dart';
+import 'package:elites_circle_app/features/calls/screens/call_history_screen.dart';
 import 'package:elites_circle_app/features/security/screens/admin_security_dashboard_screen.dart';
 import 'package:elites_circle_app/features/performance/screens/admin_performance_dashboard_screen.dart';
 import 'package:elites_circle_app/features/accessibility/screens/admin_accessibility_dashboard_screen.dart';
@@ -268,7 +268,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             path: RouteNames.studentLearning,
             builder: (context, state) {
               final programId = state.pathParameters['programId'] ?? '';
-              return AiStudyCompanionScreen(lessonId: programId.isNotEmpty ? programId : 'les-101');
+              return StudyMaterialsScreen(lessonId: programId.isNotEmpty ? programId : 'les-101');
             },
           ),
           GoRoute(
@@ -307,20 +307,17 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             builder: (context, state) => const NotificationPreferencesScreen(),
           ),
           GoRoute(
-            path: '/student/ai-assistant',
-            builder: (context, state) => const AiDiscipleAssistantScreen(),
-          ),
-          GoRoute(
-            path: '/student/ai-study',
-            builder: (context, state) => const AiStudyCompanionScreen(),
-          ),
-          GoRoute(
-            path: '/student/ai-prayer',
-            builder: (context, state) => const AiPrayerSermonScreen(),
-          ),
-          GoRoute(
             path: RouteNames.studentProfile,
             builder: (context, state) => const StudentProfileScreen(),
+          ),
+          GoRoute(
+            path: '/student/calls',
+            builder: (context, state) => const CallHistoryScreen(),
+          ),
+          GoRoute(
+            path: '/calls/:id',
+            builder: (context, state) =>
+                AudioCallScreen(callId: state.pathParameters['id']!),
           ),
         ],
       ),
