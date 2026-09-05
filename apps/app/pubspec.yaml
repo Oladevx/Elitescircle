@@ -47,12 +47,12 @@ dependencies:
   url_launcher: ^6.3.1
   share_plus: ^10.1.4
   package_info_plus: ^8.3.0
-  connectivity_plus: ^6.1.4
+  connectivity_plus: ^7.0.0
   local_auth: ^2.3.0
   shimmer: ^3.0.0
 
   # ── Audio Calls (LiveKit, audio-only) ─────────────────────
-  livekit_client: ^2.3.0
+  livekit_client: 2.6.1
 
   # ── Notifications ─────────────────────────────────────────
   firebase_core: ^3.13.1
