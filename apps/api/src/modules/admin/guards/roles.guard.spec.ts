@@ -33,7 +33,7 @@ describe('RolesGuard', () => {
 
   const singleEqMock = (dbRole: string | null) => ({
     single: jest.fn().mockResolvedValue(
-      dbRole === null ? { data: null, error: { message: 'not found' } } : { data: { role_primary: dbRole }, error: null },
+      dbRole === null ? { data: null, error: { message: 'not found' } } : { data: { active_role: dbRole }, error: null },
     ),
   });
 
