@@ -62,8 +62,10 @@ jobs:
           API_BASE_URL: ${{ secrets.API_BASE_URL }}
         run: |
           cd apps/app
-          SUPABASE_URL="${SUPABASE_URL:-https://zniczbbjktgvxshymfsu.supabase.co}"
-          SUPABASE_ANON_KEY="${SUPABASE_ANON_KEY:-eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpuaWN6YmJqa3RndnhzaHltZnN1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ4OTU1MzYsImV4cCI6MjEwMDQ3MTUzNn0.vo4xAYZrAC1kxGzIt3k1F4M2YVShWW3971Aj78q0TyU}"
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "::error::SUPABASE_URL and SUPABASE_ANON_KEY secrets must be configured."
+            exit 1
+          fi
           API_BASE_URL="${API_BASE_URL:-https://elitescircle-api.onrender.com/api/v1}"
           flutter build web --release --no-tree-shake-icons \
             --dart-define=SUPABASE_URL="$SUPABASE_URL" \
