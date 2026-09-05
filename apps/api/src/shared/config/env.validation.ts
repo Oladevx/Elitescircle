@@ -38,6 +38,16 @@ export function validateEnv(config: Record<string, any>): Record<string, any> {
     }
   }
 
+  // Live sessions & calls (LiveKit tokens + Jitsi fallback) — warn, not fail,
+  // so deployments that don't use live features can still boot.
+  const livekitVars = ['LIVEKIT_API_KEY', 'LIVEKIT_API_SECRET', 'LIVEKIT_URL'];
+  const missingLivekit = livekitVars.filter((k) => !config[k] || String(config[k]).trim() === '');
+  if (missingLivekit.length > 0) {
+    console.warn(
+      `[env] Missing LiveKit configuration: ${missingLivekit.join(', ')} — live sessions and voice calls will be unavailable.`,
+    );
+  }
+
   if (errors.length > 0) {
     throw new Error(
       `Environment validation failed:\n  - ${errors.join('\n  - ')}`,

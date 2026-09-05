@@ -1,11 +1,12 @@
 import 'package:dio/dio.dart';
+import 'package:elites_circle_app/core/config/app_config.dart';
 import 'package:elites_circle_app/features/live_sessions/models/live_session.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class LiveSessionsRepository {
   LiveSessionsRepository({SupabaseClient? client, Dio? dio})
       : _client = client ?? Supabase.instance.client,
-        _dio = dio ?? Dio();
+        _dio = dio ?? Dio(BaseOptions(baseUrl: AppConfig.apiBaseUrl));
 
   final SupabaseClient _client;
   final Dio _dio;
@@ -16,7 +17,7 @@ class LiveSessionsRepository {
       if (session == null) return null;
 
       final res = await _dio.post(
-        'https://elitescircle-api.onrender.com/api/v1/live-sessions/$sessionId/livekit-token',
+                '/live-sessions/$sessionId/livekit-token',
         options: Options(
           headers: {
             'Authorization': 'Bearer ${session.accessToken}',

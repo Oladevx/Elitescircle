@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:elites_circle_app/core/router/app_router.dart';
 import 'package:elites_circle_app/core/theme/app_theme.dart';
+import 'package:elites_circle_app/features/calls/widgets/incoming_call_listener.dart';
+import 'package:elites_circle_app/core/services/push_notification_service.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -76,6 +79,10 @@ Future<void> main() async {
     ),
   );
 
+  // FCM push (safe no-op when FIREBASE_* dart-defines are absent or on web).
+  await PushNotificationService.initialize();
+  FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+
   runApp(
     const ProviderScope(
       child: ElitesCircleApp(),
@@ -90,12 +97,14 @@ class ElitesCircleApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(appRouterProvider);
 
-    return MaterialApp.router(
-      title: 'ElitesCircle',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
-      routerConfig: router,
+    return IncomingCallListener(
+      child: MaterialApp.router(
+        title: 'ElitesCircle',
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.light,
+        darkTheme: AppTheme.dark,
+        routerConfig: router,
+      ),
     );
   }
 }
