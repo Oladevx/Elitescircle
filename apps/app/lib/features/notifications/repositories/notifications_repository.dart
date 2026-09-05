@@ -1,4 +1,5 @@
 import 'package:elites_circle_app/features/notifications/models/app_notification.dart';
+import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class NotificationsRepository {
@@ -42,7 +43,11 @@ class NotificationsRepository {
     await _client.from('fcm_tokens').upsert({
       'user_id': userId,
       'fcm_token': fcmToken,
-      'device_type': 'web',
+      'device_type': kIsWeb
+          ? 'web'
+          : defaultTargetPlatform == TargetPlatform.android
+              ? 'android'
+              : 'ios',
       'updated_at': DateTime.now().toIso8601String(),
     });
   }

@@ -26,6 +26,21 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>ElitesCircle uses the camera for profile photos and optional video in live mentor sessions.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>ElitesCircle uses the microphone for voice calls with your mentor and live sessions.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>ElitesCircle accesses your photo library so you can choose profile and lesson images.</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+		<string>voip</string>
+		<string>remote-notification</string>
+		<string>fetch</string>
+	</array>
+	<key>FirebaseAppDelegateProxyEnabled</key>
+	<false/>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
