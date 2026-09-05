@@ -42,9 +42,9 @@ export class PerformanceService {
     }
 
     const { data, error } = await this.supabase
-      .from('users')
+      .from('profiles')
       .select('id, full_name, email, avatar_url')
-      .eq('role_primary', 'mentor')
+      .eq('active_role', 'mentor')
       .limit(200);
 
     if (error) {

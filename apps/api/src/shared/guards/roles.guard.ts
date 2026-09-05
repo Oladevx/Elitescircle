@@ -51,13 +51,13 @@ export class RolesGuard implements CanActivate {
     if (userId) {
       try {
         const { data, error } = await this.supabase
-          .from('users')
-          .select('role_primary')
+          .from('profiles')
+          .select('active_role')
           .eq('id', userId)
           .single();
 
-        if (!error && data?.role_primary) {
-          userRole = data.role_primary;
+        if (!error && data?.active_role) {
+          userRole = data.active_role;
         }
       } catch {
         // Fall back to the token claim; never fail open on transport errors.

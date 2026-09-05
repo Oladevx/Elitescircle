@@ -67,9 +67,9 @@ export class AdminAnalyticsService {
       pendingVerifications,
       approvedVerifications,
     ] = await Promise.all([
-      this.count('users'),
-      this.count('users', { role_primary: 'mentor' }),
-      this.count('users', { role_primary: 'student' }),
+      this.count('profiles'),
+      this.count('profiles', { active_role: 'mentor' }),
+      this.count('profiles', { active_role: 'student' }),
       this.grossRevenueCents(),
       this.verificationQueuePending(),
       this.verificationThroughputApproved(),

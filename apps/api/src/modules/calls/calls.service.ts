@@ -75,7 +75,7 @@ export class CallsService {
 
     // Callee must exist
     const { data: callee } = await this.supabase
-      .from('users')
+      .from('profiles')
       .select('id')
       .eq('id', dto.calleeId)
       .maybeSingle();
