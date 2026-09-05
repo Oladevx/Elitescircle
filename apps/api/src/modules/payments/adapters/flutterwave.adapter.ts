@@ -25,8 +25,56 @@ export class FlutterwavePaymentAdapter implements PaymentProvider {
       throw new Error('FLUTTERWAVE_SECRET_HASH is not configured for this deployment.');
     }
 
-    // Live Flutterwave API integration is not yet wired; refuse to fabricate checkout links.
-    throw new Error('Flutterwave live payment integration is not yet configured.');
+    const secretKey = this.configService.get<string>('FLUTTERWAVE_SECRET_KEY', '');
+    if (!secretKey) {
+      throw new Error('FLUTTERWAVE_SECRET_KEY is not configured for this deployment.');
+    }
+    if (!options.userEmail) {
+      throw new Error('A customer email is required to create a Flutterwave payment link.');
+    }
+
+    const reference = `km_fw_${options.paymentId}_${Date.now()}`;
+
+    try {
+      const response = await fetch('https://api.flutterwave.com/v3/payments', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${secretKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          tx_ref: reference,
+          amount: options.amountCents / 100,
+          currency: options.currency || 'USD',
+          redirect_url: options.callbackUrl || 'https://elitescircle.web.app/#/student/checkout-success',
+          customer: {
+            email: options.userEmail,
+            name: options.userName,
+          },
+          customizations: {
+            description: options.metadata?.description || 'ElitesCircle Enrollment',
+          },
+          meta: options.metadata || { paymentId: options.paymentId },
+        }),
+      });
+
+      const resData: any = await response.json();
+
+      if (resData?.status === 'success' && resData?.data?.link) {
+        this.logger.log(`[Flutterwave] Checkout link created for ${options.paymentId}`);
+        return {
+          providerTxId: reference,
+          checkoutUrl: resData.data.link,
+          provider: 'flutterwave',
+          rawResponse: { reference, link: resData.data.link },
+        };
+      }
+
+      throw new Error(`Flutterwave initialization failed: ${resData?.message || 'Unknown provider error'}`);
+    } catch (error: any) {
+      this.logger.warn(`[Flutterwave] Initialization error: ${error?.message || error}`);
+      throw new Error(`Flutterwave live payment integration failed: ${error?.message || error}`);
+    }
   }
 
   verifyWebhookSignature(headers: Record<string, any>, rawBody: any): boolean {

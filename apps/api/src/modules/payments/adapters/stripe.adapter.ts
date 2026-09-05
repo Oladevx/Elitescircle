@@ -21,15 +21,60 @@ export class StripePaymentAdapter implements PaymentProvider {
   }
 
   async createIntent(options: CreateIntentOptions): Promise<PaymentIntentResult> {
-    this.logger.log(`[Stripe] Creating PaymentIntent for ${options.paymentId} (${options.amountCents} ${options.currency})`);
+    this.logger.log(`[Stripe] Creating Checkout Session for ${options.paymentId} (${options.amountCents} ${options.currency})`);
 
     const secretKey = this.configService.get<string>('STRIPE_SECRET_KEY', '');
     if (!secretKey) {
       throw new Error('STRIPE_SECRET_KEY is not configured for this deployment.');
     }
+    if (!options.userEmail) {
+      throw new Error('A customer email is required to create a Stripe Checkout Session.');
+    }
 
-    // Live Stripe API integration is not yet wired; refuse to fabricate payment intents.
-    throw new Error('Stripe live payment integration is not yet configured.');
+    const reference = `km_st_${options.paymentId}_${Date.now()}`;
+
+    // Hosted Checkout Session — form-encoded REST call, no SDK needed.
+    const params = new URLSearchParams();
+    params.set('mode', 'payment');
+    params.set('customer_email', options.userEmail);
+    params.set('client_reference_id', options.paymentId);
+    params.set('success_url', options.callbackUrl || 'https://elitescircle.web.app/#/student/checkout-success');
+    params.set('cancel_url', options.callbackUrl ? `${options.callbackUrl}?cancelled=1` : 'https://elitescircle.web.app/#/student/checkout-cancelled');
+    params.set('metadata[paymentId]', options.paymentId);
+    params.set('metadata[reference]', reference);
+    params.set('line_items[0][quantity]', '1');
+    params.set('line_items[0][price_data][currency]', (options.currency || 'USD').toLowerCase());
+    params.set('line_items[0][price_data][unit_amount]', String(options.amountCents));
+    params.set('line_items[0][price_data][product_data][name]', options.metadata?.description || 'ElitesCircle Enrollment');
+
+    try {
+      const response = await fetch('https://api.stripe.com/v1/checkout/sessions', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${secretKey}`,
+          'Content-Type': 'application/x-www-form-urlencoded',
+          'Idempotency-Key': options.idempotencyKey || reference,
+        },
+        body: params.toString(),
+      });
+
+      const session: any = await response.json();
+
+      if (response.ok && session?.id && session?.url) {
+        this.logger.log(`[Stripe] Checkout Session created: ${session.id}`);
+        return {
+          providerTxId: session.id,
+          checkoutUrl: session.url,
+          provider: 'stripe',
+          rawResponse: { sessionId: session.id, url: session.url, reference },
+        };
+      }
+
+      throw new Error(`Stripe session creation failed: ${session?.error?.message || 'Unknown provider error'}`);
+    } catch (error: any) {
+      this.logger.warn(`[Stripe] Initialization error: ${error?.message || error}`);
+      throw new Error(`Stripe live payment integration failed: ${error?.message || error}`);
+    }
   }
 
   verifyWebhookSignature(headers: Record<string, any>, rawBody: string | Buffer | any): boolean {
