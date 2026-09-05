@@ -5,73 +5,195 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { CreateEventDto } from './dto/create-event.dto';
 import { PurchaseTicketDto } from './dto/purchase-ticket.dto';
-import { CheckinTicketDto } from './dto/checkin-ticket.dto';
+
+interface EventRow {
+  id: string;
+  organizer_id: string;
+  title: string;
+  description: string | null;
+  location: string;
+  start_time: string;
+  end_time: string;
+  status: string;
+  created_at: string;
+}
+
+interface TicketTierRow {
+  id: string;
+  event_id: string;
+  tier_name: string;
+  price_cents: number;
+  total_capacity: number;
+  tickets_sold: number;
+  created_at: string;
+}
+
+interface TicketRow {
+  id: string;
+  event_id: string;
+  tier_id: string;
+  buyer_id: string;
+  ticket_code: string;
+  qr_code_data: string;
+  checked_in_at: string | null;
+  checked_in_by: string | null;
+  status: string;
+  created_at: string;
+}
 
 @Injectable()
 export class EventsService {
-  private events: any[] = [];
-  private ticketTiers: any[] = [];
-  private tickets: any[] = [];
-  private auditLogs: any[] = [];
+  private supabase: SupabaseClient;
 
-  async createEvent(organizerId: string, organizerRole: string, dto: CreateEventDto) {
+  constructor(private readonly configService: ConfigService) {
+    const supabaseUrl = this.configService.get<string>('SUPABASE_URL', '');
+    const serviceRoleKey = this.configService.get<string>(
+      'SUPABASE_SERVICE_ROLE_KEY',
+      '',
+    );
+    this.supabase = createClient(supabaseUrl, serviceRoleKey);
+  }
+
+  private mapEvent(row: EventRow) {
+    return {
+      id: row.id,
+      organizerId: row.organizer_id,
+      title: row.title,
+      description: row.description ?? '',
+      location: row.location,
+      startTime: row.start_time,
+      endTime: row.end_time,
+      status: row.status,
+      createdAt: row.created_at,
+    };
+  }
+
+  private mapTier(row: TicketTierRow) {
+    return {
+      id: row.id,
+      eventId: row.event_id,
+      tierName: row.tier_name,
+      priceCents: row.price_cents,
+      totalCapacity: row.total_capacity,
+      ticketsSold: row.tickets_sold,
+      createdAt: row.created_at,
+    };
+  }
+
+  private mapTicket(row: TicketRow) {
+    return {
+      id: row.id,
+      eventId: row.event_id,
+      tierId: row.tier_id,
+      buyerId: row.buyer_id,
+      ticketCode: row.ticket_code,
+      qrCodeData: row.qr_code_data,
+      checkedInAt: row.checked_in_at,
+      checkedInBy: row.checked_in_by,
+      status: row.status,
+      createdAt: row.created_at,
+    };
+  }
+
+  async createEvent(
+    organizerId: string,
+    organizerRole: string,
+    dto: CreateEventDto,
+  ) {
     if (organizerRole !== 'mentor' && organizerRole !== 'admin') {
-      throw new ForbiddenException('Only mentors or admins can organize events.');
+      throw new ForbiddenException(
+        'Only mentors or admins can organize events.',
+      );
     }
 
-    const event = {
-      id: `evt-${Date.now()}`,
-      organizerId,
-      title: dto.title,
-      description: dto.description || '',
-      location: dto.location,
-      startTime: dto.startTime,
-      endTime: dto.endTime,
-      status: 'upcoming',
-      createdAt: new Date().toISOString(),
+    const { data: event, error: eventError } = await this.supabase
+      .from('events')
+      .insert({
+        organizer_id: organizerId,
+        title: dto.title,
+        description: dto.description || '',
+        location: dto.location,
+        start_time: dto.startTime,
+        end_time: dto.endTime,
+        status: 'upcoming',
+      })
+      .select('*')
+      .single();
+
+    if (eventError) {
+      throw new BadRequestException(
+        `Failed to create event: ${eventError.message}`,
+      );
+    }
+
+    const { data: tiers, error: tiersError } = await this.supabase
+      .from('ticket_tiers')
+      .insert(
+        dto.tiers.map((t) => ({
+          event_id: event.id,
+          tier_name: t.tierName,
+          price_cents: t.priceCents,
+          total_capacity: t.totalCapacity,
+          tickets_sold: 0,
+        })),
+      )
+      .select('*');
+
+    if (tiersError) {
+      throw new BadRequestException(
+        `Failed to create ticket tiers: ${tiersError.message}`,
+      );
+    }
+
+    return {
+      event: this.mapEvent(event as EventRow),
+      tiers: (tiers || []).map((row: TicketTierRow) => this.mapTier(row)),
     };
-
-    this.events.push(event);
-
-    const createdTiers = dto.tiers.map((t, idx) => {
-      const tier = {
-        id: `tier-${Date.now()}-${idx}`,
-        eventId: event.id,
-        tierName: t.tierName,
-        priceCents: t.priceCents,
-        totalCapacity: t.totalCapacity,
-        ticketsSold: 0,
-        createdAt: new Date().toISOString(),
-      };
-      this.ticketTiers.push(tier);
-      return tier;
-    });
-
-    return { event, tiers: createdTiers };
   }
 
   async getEvents() {
-    return this.events.map((e) => {
-      const tiers = this.ticketTiers.filter((t) => t.eventId === e.id);
-      return { ...e, tiers };
-    });
+    const { data: events, error } = await this.supabase
+      .from('events')
+      .select('*, ticket_tiers(*)')
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      throw new BadRequestException(`Failed to fetch events: ${error.message}`);
+    }
+
+    return (events || []).map((row: EventRow & { ticket_tiers: TicketTierRow[] }) => ({
+      ...this.mapEvent(row),
+      tiers: (row.ticket_tiers || []).map((tier) => this.mapTier(tier)),
+    }));
   }
 
   async purchaseTicket(buyerId: string, dto: PurchaseTicketDto) {
-    const tier = this.ticketTiers.find((t) => t.id === dto.tierId);
-    if (!tier) {
+    const { data: tier, error: tierError } = await this.supabase
+      .from('ticket_tiers')
+      .select('*')
+      .eq('id', dto.tierId)
+      .single();
+
+    if (tierError || !tier) {
       throw new NotFoundException('Ticket tier not found.');
     }
 
-    const event = this.events.find((e) => e.id === tier.eventId);
-    if (!event || event.status === 'cancelled') {
+    const { data: event, error: eventError } = await this.supabase
+      .from('events')
+      .select('*')
+      .eq('id', tier.event_id)
+      .single();
+
+    if (eventError || !event || event.status === 'cancelled') {
       throw new BadRequestException('Event is unavailable or cancelled.');
     }
 
     // Atomic Capacity Boundary Check (FOR UPDATE pattern)
-    if (tier.ticketsSold >= tier.totalCapacity) {
+    if (tier.tickets_sold >= tier.total_capacity) {
       throw new ConflictException(
         'TIER_CAPACITY_EXCEEDED: This ticket tier is sold out at maximum capacity.',
       );
@@ -80,38 +202,58 @@ export class EventsService {
     const randomHash = Math.random().toString(36).substring(2, 8).toUpperCase();
     const ticketCode = `KM-EVT-${event.id.substring(0, 6)}-${randomHash}`;
 
-    const ticket = {
-      id: `tkt-${Date.now()}`,
-      eventId: event.id,
-      tierId: tier.id,
-      buyerId,
-      ticketCode,
-      qrCodeData: `KM_QR:${ticketCode}`,
-      checkedInAt: null,
-      checkedInBy: null,
-      status: 'issued',
-      createdAt: new Date().toISOString(),
-    };
+    const { data: ticket, error: insertError } = await this.supabase
+      .from('tickets')
+      .insert({
+        event_id: event.id,
+        tier_id: tier.id,
+        buyer_id: buyerId,
+        ticket_code: ticketCode,
+        qr_code_data: `KM_QR:${ticketCode}`,
+        checked_in_at: null,
+        checked_in_by: null,
+        status: 'issued',
+      })
+      .select('*')
+      .single();
 
-    tier.ticketsSold += 1;
-    this.tickets.push(ticket);
+    if (insertError) {
+      throw new BadRequestException(
+        `Ticket purchase failed: ${insertError.message}`,
+      );
+    }
 
-    this.auditLogs.push({
-      id: `audit-${Date.now()}`,
-      actorId: buyerId,
+    const { error: incrementError } = await this.supabase
+      .from('ticket_tiers')
+      .update({ tickets_sold: tier.tickets_sold + 1 })
+      .eq('id', tier.id)
+      .eq('tickets_sold', tier.tickets_sold); // Optimistic guard against capacity races
+
+    if (incrementError) {
+      throw new BadRequestException(
+        `Failed to update ticket capacity: ${incrementError.message}`,
+      );
+    }
+
+    await this.supabase.from('audit_logs').insert({
+      actor_id: buyerId,
       action: 'PURCHASE_EVENT_TICKET',
-      targetType: 'tickets',
-      targetId: ticket.id,
+      target_type: 'tickets',
+      target_id: ticket.id,
       metadata: { eventId: event.id, tierId: tier.id, ticketCode },
-      createdAt: new Date().toISOString(),
     });
 
-    return ticket;
+    return this.mapTicket(ticket as TicketRow);
   }
 
   async checkInTicket(organizerId: string, ticketCode: string) {
-    const ticket = this.tickets.find((t) => t.ticketCode === ticketCode);
-    if (!ticket) {
+    const { data: ticket, error: fetchError } = await this.supabase
+      .from('tickets')
+      .select('*')
+      .eq('ticket_code', ticketCode)
+      .single();
+
+    if (fetchError || !ticket) {
       throw new NotFoundException('Ticket code not found.');
     }
 
@@ -123,56 +265,98 @@ export class EventsService {
       throw new BadRequestException('Cannot check in a refunded ticket.');
     }
 
-    ticket.status = 'checked_in';
-    ticket.checkedInAt = new Date().toISOString();
-    ticket.checkedInBy = organizerId;
+    const checkedInAt = new Date().toISOString();
 
-    this.auditLogs.push({
-      id: `audit-${Date.now()}`,
-      actorId: organizerId,
+    const { error: updateError } = await this.supabase
+      .from('tickets')
+      .update({
+        status: 'checked_in',
+        checked_in_at: checkedInAt,
+        checked_in_by: organizerId,
+      })
+      .eq('id', ticket.id);
+
+    if (updateError) {
+      throw new BadRequestException(
+        `Ticket check-in failed: ${updateError.message}`,
+      );
+    }
+
+    await this.supabase.from('audit_logs').insert({
+      actor_id: organizerId,
       action: 'CHECKIN_EVENT_TICKET',
-      targetType: 'tickets',
-      targetId: ticket.id,
-      createdAt: new Date().toISOString(),
+      target_type: 'tickets',
+      target_id: ticket.id,
     });
 
     return {
       ticketId: ticket.id,
-      ticketCode: ticket.ticketCode,
+      ticketCode: ticket.ticket_code,
       status: 'checked_in',
-      checkedInAt: ticket.checkedInAt,
+      checkedInAt,
       message: '✅ Ticket check-in successful!',
     };
   }
 
   async cancelEvent(organizerId: string, organizerRole: string, eventId: string) {
-    const event = this.events.find((e) => e.id === eventId);
-    if (!event) {
+    const { data: event, error: fetchError } = await this.supabase
+      .from('events')
+      .select('*')
+      .eq('id', eventId)
+      .single();
+
+    if (fetchError || !event) {
       throw new NotFoundException('Event not found.');
     }
 
-    if (event.organizerId !== organizerId && organizerRole !== 'admin') {
-      throw new ForbiddenException('Only the event organizer or admin can cancel the event.');
+    if (event.organizer_id !== organizerId && organizerRole !== 'admin') {
+      throw new ForbiddenException(
+        'Only the event organizer or admin can cancel the event.',
+      );
     }
 
-    event.status = 'cancelled';
+    const { error: cancelError } = await this.supabase
+      .from('events')
+      .update({ status: 'cancelled' })
+      .eq('id', eventId);
+
+    if (cancelError) {
+      throw new BadRequestException(
+        `Failed to cancel event: ${cancelError.message}`,
+      );
+    }
 
     // Bulk Refund Loop (Reusing Loop 17 Refund Core Logic across every sold ticket)
-    const affectedTickets = this.tickets.filter((t) => t.eventId === eventId && t.status !== 'refunded');
+    const { data: affectedTickets } = await this.supabase
+      .from('tickets')
+      .select('*')
+      .eq('event_id', eventId)
+      .neq('status', 'refunded');
+
     let refundedCount = 0;
 
-    for (const ticket of affectedTickets) {
-      ticket.status = 'refunded';
+    for (const ticket of affectedTickets || []) {
+      const { error: refundError } = await this.supabase
+        .from('tickets')
+        .update({ status: 'refunded' })
+        .eq('id', ticket.id);
+
+      if (refundError) {
+        continue;
+      }
+
       refundedCount++;
 
-      this.auditLogs.push({
-        id: `audit-${Date.now()}`,
-        actorId: organizerId,
+      await this.supabase.from('audit_logs').insert({
+        actor_id: organizerId,
         action: 'BULK_EVENT_CANCEL_REFUND',
-        targetType: 'tickets',
-        targetId: ticket.id,
-        metadata: { eventId, buyerId: ticket.buyerId, refundReason: 'Event cancelled by organizer' },
-        createdAt: new Date().toISOString(),
+        target_type: 'tickets',
+        target_id: ticket.id,
+        metadata: {
+          eventId,
+          buyerId: ticket.buyer_id,
+          refundReason: 'Event cancelled by organizer',
+        },
       });
     }
 

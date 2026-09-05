@@ -1,9 +1,12 @@
 import {
-  BadRequestException,
   ForbiddenException,
   Injectable,
+  Logger,
   NotFoundException,
+  ServiceUnavailableException,
 } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { ContentType, CreateDiscussionDto } from './dto/create-discussion.dto';
 import { CreateCommentDto } from './dto/create-comment.dto';
 
@@ -16,11 +19,27 @@ export interface UserAccessLevel {
   canWrite: boolean;
 }
 
+interface DiscussionRow {
+  id: string;
+  mentorship_id: string;
+  author_id: string;
+  type: string;
+  body: string;
+  created_at: string;
+  deleted_at: string | null;
+}
+
 @Injectable()
 export class CommunityService {
-  // In-memory / DB abstraction for post & comment operations
-  private discussions: any[] = [];
-  private comments: any[] = [];
+  private readonly logger = new Logger(CommunityService.name);
+  private supabase: SupabaseClient;
+
+  constructor(private readonly configService: ConfigService) {
+    this.supabase = createClient(
+      this.configService.get<string>('SUPABASE_URL', ''),
+      this.configService.get<string>('SUPABASE_SERVICE_ROLE_KEY', ''),
+    );
+  }
 
   async getUserAccessLevel(
     mentorshipId: string,
@@ -28,9 +47,24 @@ export class CommunityService {
     userRole: string,
   ): Promise<UserAccessLevel> {
     const isAdmin = userRole === 'admin';
-    const isMentor = userRole === 'mentor'; // In DB: check if programs.mentor_id === userId
-    const isActiveStudent = true; // In DB: check enrollments.status === 'active'
-    const isDepartedStudent = false; // In DB: check enrollments.status IN ('cancelled', 'refunded')
+    const isMentor = userRole === 'mentor';
+
+    // Real enrollment state for this program.
+    const { data: enrollment, error } = await this.supabase
+      .from('enrollments')
+      .select('status')
+      .eq('program_id', mentorshipId)
+      .eq('student_id', userId)
+      .maybeSingle();
+
+    if (error) {
+      this.logger.warn(`Enrollment lookup failed: ${error.message}`);
+    }
+
+    const status = (enrollment as { status?: string } | null)?.status;
+    const isActiveStudent = status === 'active';
+    const isDepartedStudent =
+      status === 'cancelled' || status === 'refunded' || status === 'expired';
     const isEnrolled = isActiveStudent || isDepartedStudent;
 
     const canWrite = isAdmin || isMentor || isActiveStudent;
@@ -53,16 +87,43 @@ export class CommunityService {
       );
     }
 
-    const posts = this.discussions.filter(
-      (d) => d.mentorshipId === mentorshipId && !d.deletedAt,
-    );
+    const { data: discussions, error } = await this.supabase
+      .from('discussions')
+      .select('*')
+      .eq('mentorship_id', mentorshipId)
+      .is('deleted_at', null)
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      this.logger.error(`Feed query failed: ${error.message}`);
+      throw new ServiceUnavailableException('Could not load the community feed.');
+    }
+
+    const postIds = (discussions || []).map((d: DiscussionRow) => d.id);
+
+    // Comment counts grouped per post.
+    const { data: comments } = await this.supabase
+      .from('comments')
+      .select('post_id')
+      .in('post_id', postIds.length > 0 ? postIds : ['00000000-0000-0000-0000-000000000000']);
+
+    const counts = new Map<string, number>();
+    for (const c of (comments || []) as { post_id: string }[]) {
+      counts.set(c.post_id, (counts.get(c.post_id) ?? 0) + 1);
+    }
 
     return {
       mentorshipId,
       access,
-      posts: posts.map((post) => ({
-        ...post,
-        commentCount: this.comments.filter((c) => c.postId === post.id).length,
+      posts: (discussions || []).map((d: DiscussionRow) => ({
+        id: d.id,
+        mentorshipId: d.mentorship_id,
+        authorId: d.author_id,
+        type: d.type,
+        body: d.body,
+        createdAt: d.created_at,
+        deletedAt: d.deleted_at,
+        commentCount: counts.get(d.id) ?? 0,
       })),
     };
   }
@@ -82,61 +143,131 @@ export class CommunityService {
       );
     }
 
-    const newPost = {
-      id: `post-${Date.now()}`,
-      mentorshipId: dto.mentorshipId,
-      authorId: userId,
-      type: dto.type,
-      body: dto.body,
-      createdAt: new Date().toISOString(),
-      deletedAt: null,
-    };
+    const { data, error } = await this.supabase
+      .from('discussions')
+      .insert({
+        mentorship_id: dto.mentorshipId,
+        author_id: userId,
+        type: dto.type,
+        body: dto.body,
+      })
+      .select('*')
+      .single();
 
-    this.discussions.unshift(newPost);
-    return newPost;
+    if (error) {
+      this.logger.error(`Discussion creation failed: ${error.message}`);
+      throw new ServiceUnavailableException('Could not create the post.');
+    }
+
+    const d = data as DiscussionRow;
+    return {
+      id: d.id,
+      mentorshipId: d.mentorship_id,
+      authorId: d.author_id,
+      type: d.type,
+      body: d.body,
+      createdAt: d.created_at,
+      deletedAt: d.deleted_at,
+    };
   }
 
   async getComments(postId: string) {
-    return this.comments.filter((c) => c.postId === postId);
+    const { data, error } = await this.supabase
+      .from('comments')
+      .select('*')
+      .eq('post_id', postId)
+      .order('created_at', { ascending: true });
+
+    if (error) {
+      this.logger.error(`Comments query failed: ${error.message}`);
+      throw new ServiceUnavailableException('Could not load comments.');
+    }
+
+    return ((data || []) as any[]).map((c) => ({
+      id: c.id,
+      postId: c.post_id,
+      authorId: c.author_id,
+      body: c.body,
+      createdAt: c.created_at,
+    }));
   }
 
   async createComment(userId: string, userRole: string, dto: CreateCommentDto) {
-    const post = this.discussions.find((d) => d.id === dto.postId && !d.deletedAt);
+    const { data: post, error: postErr } = await this.supabase
+      .from('discussions')
+      .select('*')
+      .eq('id', dto.postId)
+      .is('deleted_at', null)
+      .maybeSingle();
+
+    if (postErr) {
+      throw new ServiceUnavailableException('Could not load the post.');
+    }
     if (!post) {
       throw new NotFoundException('Post not found.');
     }
+    const discussion = post as DiscussionRow;
 
-    const access = await this.getUserAccessLevel(post.mentorshipId, userId, userRole);
+    const access = await this.getUserAccessLevel(discussion.mentorship_id, userId, userRole);
     if (!access.canWrite) {
       throw new ForbiddenException(
         'Write access disabled: Departed or un-enrolled students cannot post comments.',
       );
     }
 
-    const newComment = {
-      id: `comment-${Date.now()}`,
-      postId: dto.postId,
-      authorId: userId,
-      body: dto.body,
-      createdAt: new Date().toISOString(),
-    };
+    const { data, error } = await this.supabase
+      .from('comments')
+      .insert({
+        post_id: dto.postId,
+        author_id: userId,
+        body: dto.body,
+      })
+      .select('*')
+      .single();
 
-    this.comments.push(newComment);
-    return newComment;
+    if (error) {
+      this.logger.error(`Comment creation failed: ${error.message}`);
+      throw new ServiceUnavailableException('Could not create the comment.');
+    }
+
+    return {
+      id: data.id,
+      postId: data.post_id,
+      authorId: data.author_id,
+      body: data.body,
+      createdAt: data.created_at,
+    };
   }
 
   async deleteDiscussion(userId: string, userRole: string, discussionId: string) {
-    const post = this.discussions.find((d) => d.id === discussionId);
+    const { data: post, error: postErr } = await this.supabase
+      .from('discussions')
+      .select('*')
+      .eq('id', discussionId)
+      .maybeSingle();
+
+    if (postErr) {
+      throw new ServiceUnavailableException('Could not load the post.');
+    }
     if (!post) {
       throw new NotFoundException('Post not found.');
     }
+    const discussion = post as DiscussionRow;
 
-    const access = await this.getUserAccessLevel(post.mentorshipId, userId, userRole);
-    if (post.authorId !== userId && !access.isMentor && !access.isAdmin) {
+    const access = await this.getUserAccessLevel(discussion.mentorship_id, userId, userRole);
+    if (discussion.author_id !== userId && !access.isMentor && !access.isAdmin) {
       throw new ForbiddenException('Only the post author or mentor can delete this post.');
     }
 
-    post.deletedAt = new Date().toISOString();
+    const { error } = await this.supabase
+      .from('discussions')
+      .update({ deleted_at: new Date().toISOString() })
+      .eq('id', discussionId);
+
+    if (error) {
+      throw new ServiceUnavailableException('Could not delete the post.');
+    }
+
     return { success: true, message: 'Post deleted successfully.' };
   }
 }

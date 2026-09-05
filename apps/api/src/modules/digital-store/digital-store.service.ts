@@ -5,105 +5,205 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { CreateProductDto } from './dto/create-product.dto';
 import { PurchaseProductDto } from './dto/purchase-product.dto';
 
+interface ProductRow {
+  id: string;
+  mentor_id: string;
+  title: string;
+  description: string | null;
+  product_type: string;
+  price_cents: number;
+  currency: string;
+  r2_file_key: string;
+  thumbnail_url: string | null;
+  is_published: boolean;
+  created_at: string;
+}
+
+interface OrderRow {
+  id: string;
+  product_id: string;
+  buyer_id: string;
+  mentor_id: string;
+  amount_cents: number;
+  platform_fee_cents: number;
+  mentor_payout_cents: number;
+  payment_intent_id: string | null;
+  status: string;
+  created_at: string;
+}
+
 @Injectable()
 export class DigitalStoreService {
-  private products: any[] = [];
-  private orders: any[] = [];
-  private auditLogs: any[] = [];
+  private supabase: SupabaseClient;
 
-  constructor(private readonly configService: ConfigService) {}
+  constructor(private readonly configService: ConfigService) {
+    const supabaseUrl = this.configService.get<string>('SUPABASE_URL', '');
+    const serviceRoleKey = this.configService.get<string>(
+      'SUPABASE_SERVICE_ROLE_KEY',
+      '',
+    );
+    this.supabase = createClient(supabaseUrl, serviceRoleKey);
+  }
+
+  private mapProduct(row: ProductRow) {
+    return {
+      id: row.id,
+      mentorId: row.mentor_id,
+      title: row.title,
+      description: row.description ?? '',
+      productType: row.product_type,
+      priceCents: row.price_cents,
+      currency: row.currency,
+      r2FileKey: row.r2_file_key,
+      thumbnailUrl: row.thumbnail_url,
+      isPublished: row.is_published,
+      createdAt: row.created_at,
+    };
+  }
 
   async createProduct(mentorId: string, mentorRole: string, dto: CreateProductDto) {
     if (mentorRole !== 'mentor' && mentorRole !== 'admin') {
-      throw new ForbiddenException('Only mentors or admins can publish digital products.');
+      throw new ForbiddenException(
+        'Only mentors or admins can publish digital products.',
+      );
     }
 
-    const product = {
-      id: `prod-${Date.now()}`,
-      mentorId,
-      title: dto.title,
-      description: dto.description || '',
-      productType: dto.productType,
-      priceCents: dto.priceCents,
-      currency: 'USD',
-      r2FileKey: dto.r2FileKey,
-      thumbnailUrl: dto.thumbnailUrl || null,
-      isPublished: true,
-      createdAt: new Date().toISOString(),
-    };
+    const { data, error } = await this.supabase
+      .from('digital_products')
+      .insert({
+        mentor_id: mentorId,
+        title: dto.title,
+        description: dto.description || '',
+        product_type: dto.productType,
+        price_cents: dto.priceCents,
+        currency: 'USD',
+        r2_file_key: dto.r2FileKey,
+        thumbnail_url: dto.thumbnailUrl || null,
+        is_published: true,
+      })
+      .select('*')
+      .single();
 
-    this.products.push(product);
-    return product;
+    if (error) {
+      throw new BadRequestException(
+        `Failed to create digital product: ${error.message}`,
+      );
+    }
+
+    return this.mapProduct(data as ProductRow);
   }
 
   async getCatalog() {
-    return this.products.filter((p) => p.isPublished);
+    const { data, error } = await this.supabase
+      .from('digital_products')
+      .select('*')
+      .eq('is_published', true)
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      throw new BadRequestException(
+        `Failed to fetch digital catalog: ${error.message}`,
+      );
+    }
+
+    return (data || []).map((row: ProductRow) => this.mapProduct(row));
   }
 
   async purchaseProduct(buyerId: string, dto: PurchaseProductDto) {
-    const product = this.products.find((p) => p.id === dto.productId && p.isPublished);
-    if (!product) {
+    const { data: product, error: productError } = await this.supabase
+      .from('digital_products')
+      .select('*')
+      .eq('id', dto.productId)
+      .eq('is_published', true)
+      .single();
+
+    if (productError || !product) {
       throw new NotFoundException('Digital product not found or unpublished.');
     }
 
     // Loop 13 / Loop 15 Payment Core Split Fee Logic (10% platform fee, 90% mentor net payout)
-    const platformFeeRate = 0.10;
-    const platformFeeCents = Math.round(product.priceCents * platformFeeRate);
-    const mentorPayoutCents = product.priceCents - platformFeeCents;
+    const platformFeeRate = 0.1;
+    const platformFeeCents = Math.round(product.price_cents * platformFeeRate);
+    const mentorPayoutCents = product.price_cents - platformFeeCents;
 
-    const order = {
-      id: `order-${Date.now()}`,
-      productId: product.id,
-      buyerId,
-      mentorId: product.mentorId,
-      amountCents: product.priceCents,
-      platformFeeCents,
-      mentorPayoutCents,
-      paymentIntentId: `pi_${Date.now()}`,
-      status: 'paid',
-      createdAt: new Date().toISOString(),
-    };
+    const { data: order, error: orderError } = await this.supabase
+      .from('digital_orders')
+      .insert({
+        product_id: product.id,
+        buyer_id: buyerId,
+        mentor_id: product.mentor_id,
+        amount_cents: product.price_cents,
+        platform_fee_cents: platformFeeCents,
+        mentor_payout_cents: mentorPayoutCents,
+        payment_intent_id: `pi_${Date.now()}`,
+        status: 'paid',
+      })
+      .select('*')
+      .single();
 
-    this.orders.push(order);
+    if (orderError) {
+      throw new BadRequestException(
+        `Product purchase failed: ${orderError.message}`,
+      );
+    }
 
-    this.auditLogs.push({
-      id: `audit-${Date.now()}`,
-      actorId: buyerId,
+    await this.supabase.from('audit_logs').insert({
+      actor_id: buyerId,
       action: 'PURCHASE_DIGITAL_PRODUCT',
-      targetType: 'digital_orders',
-      targetId: order.id,
+      target_type: 'digital_orders',
+      target_id: order.id,
       metadata: {
         productId: product.id,
-        amountCents: product.priceCents,
+        amountCents: product.price_cents,
         platformFeeCents,
         mentorPayoutCents,
       },
-      createdAt: new Date().toISOString(),
     });
 
     return {
       orderId: order.id,
       productId: product.id,
       status: 'paid',
-      message: '🎉 Product purchased! You now have permanent lifetime download access.',
+      message:
+        '🎉 Product purchased! You now have permanent lifetime download access.',
     };
   }
 
-  async getSignedDownloadUrl(buyerId: string, userRole: string, productId: string) {
-    const product = this.products.find((p) => p.id === productId);
-    if (!product) {
+  async getSignedDownloadUrl(
+    buyerId: string,
+    userRole: string,
+    productId: string,
+  ) {
+    const { data: product, error: productError } = await this.supabase
+      .from('digital_products')
+      .select('*')
+      .eq('id', productId)
+      .single();
+
+    if (productError || !product) {
       throw new NotFoundException('Digital product not found.');
     }
 
     // Permanent Entitlement Check: Verify buyer has a 'paid' order or is mentor owner/admin
-    const isOwner = product.mentorId === buyerId;
+    const isOwner = product.mentor_id === buyerId;
     const isAdmin = userRole === 'admin';
-    const hasPaidOrder = this.orders.some(
-      (o) => o.productId === productId && o.buyerId === buyerId && o.status === 'paid',
-    );
+
+    let hasPaidOrder = false;
+    if (!isOwner && !isAdmin) {
+      const { data: orders } = await this.supabase
+        .from('digital_orders')
+        .select('id')
+        .eq('product_id', productId)
+        .eq('buyer_id', buyerId)
+        .eq('status', 'paid')
+        .limit(1);
+
+      hasPaidOrder = Boolean(orders && orders.length > 0);
+    }
 
     if (!hasPaidOrder && !isOwner && !isAdmin) {
       throw new ForbiddenException(
@@ -116,17 +216,17 @@ export class DigitalStoreService {
     const expiresTimestamp = Math.floor(Date.now() / 1000) + expiresSeconds;
     const r2AccountId = this.configService.get<string>('R2_ACCOUNT_ID');
     if (!r2AccountId) {
-      throw new BadRequestException('R2 storage is not configured for this deployment.');
+      throw new BadRequestException(
+        'R2 storage is not configured for this deployment.',
+      );
     }
-    const signedUrl = `https://${r2AccountId}.r2.cloudflarestorage.com/${product.r2FileKey}?token=perm_entitlement_exp_${expiresTimestamp}&buyerId=${buyerId}`;
+    const signedUrl = `https://${r2AccountId}.r2.cloudflarestorage.com/${product.r2_file_key}?token=perm_entitlement_exp_${expiresTimestamp}&buyerId=${buyerId}`;
 
-    this.auditLogs.push({
-      id: `audit-${Date.now()}`,
-      actorId: buyerId,
+    await this.supabase.from('audit_logs').insert({
+      actor_id: buyerId,
       action: 'GENERATE_PERMANENT_PRODUCT_SIGNED_URL',
-      targetType: 'digital_products',
-      targetId: productId,
-      createdAt: new Date().toISOString(),
+      target_type: 'digital_products',
+      target_id: productId,
     });
 
     return {

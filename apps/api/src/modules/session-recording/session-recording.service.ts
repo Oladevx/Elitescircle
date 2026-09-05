@@ -5,51 +5,132 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { StartRecordingDto } from './dto/start-recording.dto';
 import { ProcessRecordingDto } from './dto/process-recording.dto';
 import { ReportFailureDto } from './dto/report-failure.dto';
 
+interface LiveSessionRow {
+  id: string;
+  host_id: string;
+}
+
+interface SessionRecordingRow {
+  id: string;
+  session_id: string;
+  host_id: string;
+  is_recording_enabled: boolean;
+  recording_status: string;
+  recording_r2_key: string | null;
+  recording_duration_seconds: number | null;
+  recording_failure_reason: string | null;
+  created_at: string;
+  updated_at: string | null;
+}
+
 @Injectable()
 export class SessionRecordingService {
-  private liveSessions: any[] = [];
-  private auditLogs: any[] = [];
+  private supabase: SupabaseClient;
 
-  constructor(private readonly configService: ConfigService) {}
+  constructor(private readonly configService: ConfigService) {
+    const supabaseUrl = this.configService.get<string>('SUPABASE_URL', '');
+    const serviceRoleKey = this.configService.get<string>(
+      'SUPABASE_SERVICE_ROLE_KEY',
+      '',
+    );
+    this.supabase = createClient(supabaseUrl, serviceRoleKey);
+  }
 
-  async startRecording(hostId: string, hostRole: string, sessionId: string, dto: StartRecordingDto) {
-    if (hostRole !== 'mentor' && hostRole !== 'admin') {
-      throw new ForbiddenException('Only the session mentor or admin can opt-in session recording.');
-    }
+  private mapRecording(row: SessionRecordingRow) {
+    return {
+      id: row.session_id,
+      hostId: row.host_id,
+      isRecordingEnabled: row.is_recording_enabled,
+      recordingStatus: row.recording_status,
+      recordingR2Key: row.recording_r2_key,
+      recordingDurationSeconds: row.recording_duration_seconds,
+      recordingFailureReason: row.recording_failure_reason,
+      createdAt: row.created_at,
+      updatedAt: row.updated_at,
+    };
+  }
 
-    const session = this.liveSessions.find((s) => s.id === sessionId);
-    if (!session) {
+  private async fetchLiveSession(sessionId: string): Promise<LiveSessionRow> {
+    const { data, error } = await this.supabase
+      .from('live_sessions')
+      .select('id, host_id')
+      .eq('id', sessionId)
+      .single();
+
+    if (error || !data) {
       throw new NotFoundException('Live session not found.');
     }
+    return data as LiveSessionRow;
+  }
 
-    session.isRecordingEnabled = dto.optIn ?? true;
-    session.recordingStatus = 'recording';
+  private async upsertRecording(
+    sessionId: string,
+    hostId: string,
+    values: Record<string, unknown>,
+  ): Promise<SessionRecordingRow> {
+    const { data, error } = await this.supabase
+      .from('session_recordings')
+      .upsert(
+        {
+          session_id: sessionId,
+          host_id: hostId,
+          ...values,
+        },
+        { onConflict: 'session_id' },
+      )
+      .select('*')
+      .single();
 
-    this.auditLogs.push({
-      id: `audit-${Date.now()}`,
-      actorId: hostId,
-      action: 'START_SESSION_RECORDING',
-      targetType: 'live_sessions',
-      targetId: sessionId,
-      createdAt: new Date().toISOString(),
+    if (error || !data) {
+      throw new BadRequestException(
+        `Failed to persist recording state: ${error?.message ?? 'unknown error'}`,
+      );
+    }
+    return data as SessionRecordingRow;
+  }
+
+  async startRecording(
+    hostId: string,
+    hostRole: string,
+    sessionId: string,
+    dto: StartRecordingDto,
+  ) {
+    if (hostRole !== 'mentor' && hostRole !== 'admin') {
+      throw new ForbiddenException(
+        'Only the session mentor or admin can opt-in session recording.',
+      );
+    }
+
+    const session = await this.fetchLiveSession(sessionId);
+
+    const row = await this.upsertRecording(session.id, session.host_id, {
+      is_recording_enabled: dto.optIn ?? true,
+      recording_status: 'recording',
     });
 
-    return session;
+    await this.supabase.from('audit_logs').insert({
+      actor_id: hostId,
+      action: 'START_SESSION_RECORDING',
+      target_type: 'live_sessions',
+      target_id: sessionId,
+    });
+
+    return this.mapRecording(row);
   }
 
   async processRecording(sessionId: string, dto: ProcessRecordingDto) {
-    const session = this.liveSessions.find((s) => s.id === sessionId);
-    if (!session) {
-      throw new NotFoundException('Live session not found.');
-    }
+    const session = await this.fetchLiveSession(sessionId);
 
-    session.recordingStatus = 'ready';
-    session.recordingR2Key = dto.r2Key;
-    session.recordingDurationSeconds = dto.durationSeconds;
+    await this.upsertRecording(session.id, session.host_id, {
+      recording_status: 'ready',
+      recording_r2_key: dto.r2Key,
+      recording_duration_seconds: dto.durationSeconds,
+    });
 
     return {
       sessionId,
@@ -60,8 +141,28 @@ export class SessionRecordingService {
   }
 
   async getSignedRecordingUrl(userId: string, userRole: string, sessionId: string) {
-    // Enrollment Check: requires a DB enrollments.status === 'active' lookup (not yet wired)
-    const isEnrolled = false;
+    // Enrollment Check: requires a DB enrollments.status === 'active' lookup
+    let isEnrolled = false;
+    if (userRole === 'student') {
+      const { data: session } = await this.supabase
+        .from('live_sessions')
+        .select('mentorship_id')
+        .eq('id', sessionId)
+        .single();
+
+      if (session?.mentorship_id) {
+        const { data: enrollment } = await this.supabase
+          .from('enrollments')
+          .select('id')
+          .eq('program_id', session.mentorship_id)
+          .eq('student_id', userId)
+          .eq('status', 'active')
+          .limit(1);
+
+        isEnrolled = Boolean(enrollment && enrollment.length > 0);
+      }
+    }
+
     const isAdmin = userRole === 'admin';
     const isHost = userRole === 'mentor';
 
@@ -76,18 +177,18 @@ export class SessionRecordingService {
     const expiresTimestamp = Math.floor(Date.now() / 1000) + expiresSeconds;
     const r2AccountId = this.configService.get<string>('R2_ACCOUNT_ID');
     if (!r2AccountId) {
-      throw new BadRequestException('R2 storage is not configured for this deployment.');
+      throw new BadRequestException(
+        'R2 storage is not configured for this deployment.',
+      );
     }
     const signedUrl = `https://${r2AccountId}.r2.cloudflarestorage.com/recordings/${sessionId}/session.mp4?token=signed_exp_${expiresTimestamp}&studentId=${userId}`;
 
-    this.auditLogs.push({
-      id: `audit-${Date.now()}`,
-      actorId: userId,
+    await this.supabase.from('audit_logs').insert({
+      actor_id: userId,
       action: 'GENERATE_RECORDING_SIGNED_URL',
-      targetType: 'live_sessions',
-      targetId: sessionId,
+      target_type: 'live_sessions',
+      target_id: sessionId,
       metadata: { expiresSeconds },
-      createdAt: new Date().toISOString(),
     });
 
     return {
@@ -98,24 +199,31 @@ export class SessionRecordingService {
     };
   }
 
-  async reportFailure(hostId: string, hostRole: string, sessionId: string, dto: ReportFailureDto) {
-    let session = this.liveSessions.find((s) => s.id === sessionId);
-    if (!session) {
-      session = { id: sessionId, hostId };
-      this.liveSessions.push(session);
+  async reportFailure(
+    hostId: string,
+    hostRole: string,
+    sessionId: string,
+    dto: ReportFailureDto,
+  ) {
+    let host_id = hostId;
+    try {
+      const session = await this.fetchLiveSession(sessionId);
+      host_id = session.host_id;
+    } catch {
+      // Session may not exist yet; record failure with the reporting host
     }
 
-    session.recordingStatus = 'failed';
-    session.recordingFailureReason = dto.reason;
+    await this.upsertRecording(sessionId, host_id, {
+      recording_status: 'failed',
+      recording_failure_reason: dto.reason,
+    });
 
-    this.auditLogs.push({
-      id: `audit-${Date.now()}`,
-      actorId: hostId,
+    await this.supabase.from('audit_logs').insert({
+      actor_id: hostId,
       action: 'RECORDING_FAILED_MID_SESSION',
-      targetType: 'live_sessions',
-      targetId: sessionId,
+      target_type: 'live_sessions',
+      target_id: sessionId,
       metadata: { reason: dto.reason },
-      createdAt: new Date().toISOString(),
     });
 
     return {

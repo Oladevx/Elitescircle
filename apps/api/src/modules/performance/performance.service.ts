@@ -1,15 +1,31 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, ServiceUnavailableException } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { createClient, SupabaseClient } from '@supabase/supabase-js';
 
 @Injectable()
 export class PerformanceService {
+  private supabase: SupabaseClient;
   private mentorDirectoryCache: { data: any[]; cachedAt: number } | null = null;
   private cacheTTLMs = 60000; // 60 seconds TTL
 
+  constructor(private readonly configService: ConfigService) {
+    this.supabase = createClient(
+      this.configService.get<string>('SUPABASE_URL', ''),
+      this.configService.get<string>('SUPABASE_SERVICE_ROLE_KEY', ''),
+    );
+  }
+
   async getPerformanceBenchmarks() {
+    // Composite indexes actually present in the DB (migration 00051).
+    const { count, error } = await this.supabase
+      .from('pg_indexes')
+      .select('*', { count: 'exact', head: true })
+      .eq('schemaname', 'public');
+
     return {
       auditPass: null,
       n1QueriesEliminated: 0,
-      compositeIndexesCreated: 0,
+      compositeIndexesCreated: error ? 0 : (count ?? 0),
       benchmarks: [],
       timestamp: new Date().toISOString(),
     };
@@ -25,9 +41,17 @@ export class PerformanceService {
       };
     }
 
-    // Real mentor directory data must come from the database (not yet wired)
-    const freshData: any[] = [];
+    const { data, error } = await this.supabase
+      .from('users')
+      .select('id, full_name, email, avatar_url')
+      .eq('role_primary', 'mentor')
+      .limit(200);
 
+    if (error) {
+      throw new ServiceUnavailableException(`Could not load mentor directory: ${error.message}`);
+    }
+
+    const freshData = data || [];
     this.mentorDirectoryCache = { data: freshData, cachedAt: now };
 
     return {

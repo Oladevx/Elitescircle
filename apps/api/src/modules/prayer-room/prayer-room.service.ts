@@ -2,51 +2,98 @@ import {
   BadRequestException,
   ForbiddenException,
   Injectable,
+  Logger,
   NotFoundException,
+  ServiceUnavailableException,
 } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { CreatePrayerRequestDto } from './dto/create-prayer-request.dto';
 import { CreatePrayerResponseDto } from './dto/create-prayer-response.dto';
 import { DeanonymizeRequestDto } from './dto/deanonymize-request.dto';
 
+interface PrayerRequestRow {
+  id: string;
+  author_id: string;
+  is_anonymous: boolean;
+  title: string;
+  body: string;
+  status: string;
+  created_at: string;
+}
+
 @Injectable()
 export class PrayerRoomService {
-  private requests: any[] = [];
-  private responses: any[] = [];
-  private auditLogs: any[] = [];
+  private readonly logger = new Logger(PrayerRoomService.name);
+  private supabase: SupabaseClient;
+
+  constructor(private readonly configService: ConfigService) {
+    this.supabase = createClient(
+      this.configService.get<string>('SUPABASE_URL', ''),
+      this.configService.get<string>('SUPABASE_SERVICE_ROLE_KEY', ''),
+    );
+  }
 
   async getPrayerRequests() {
-    // In production DB: SELECT * FROM v_public_prayer_requests
-    // Enforces DB-level anonymity: author_id is NULL for anonymous requests
-    return this.requests.map((r) => {
-      if (r.isAnonymous) {
-        return {
-          ...r,
-          authorId: null,
-          authorName: 'Anonymous Believer',
-          authorAvatar: null,
-        };
-      }
-      return r;
-    });
+    // The SQL view enforces anonymity at the DB level: author_id is NULL
+    // for anonymous requests and the name is replaced.
+    const { data, error } = await this.supabase
+      .from('v_public_prayer_requests')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      this.logger.error(`Prayer requests query failed: ${error.message}`);
+      throw new ServiceUnavailableException('Could not load prayer requests.');
+    }
+
+    return (data || []).map((r: any) => ({
+      id: r.id,
+      authorId: r.author_id,
+      authorName: r.author_name,
+      authorAvatar: r.author_avatar,
+      isAnonymous: r.is_anonymous,
+      title: r.title,
+      body: r.body,
+      status: r.status,
+      createdAt: r.created_at,
+      responseCount: Number(r.response_count ?? 0),
+    }));
   }
 
   async createPrayerRequest(userId: string, dto: CreatePrayerRequestDto) {
     const isAnon = dto.isAnonymous ?? false;
-    const request = {
-      id: `prayer-${Date.now()}`,
-      authorId: isAnon ? null : userId,
-      actualAuthorIdStoredInDb: userId, // Internal stored safely in DB table
-      isAnonymous: isAnon,
+
+    const { data, error } = await this.supabase
+      .from('prayer_requests')
+      .insert({
+        author_id: userId,
+        is_anonymous: isAnon,
+        title: dto.title,
+        body: dto.body,
+        status: 'active',
+      })
+      .select('*')
+      .single();
+
+    if (error) {
+      this.logger.error(`Prayer request creation failed: ${error.message}`);
+      throw new ServiceUnavailableException('Could not submit the prayer request.');
+    }
+
+    const row = data as PrayerRequestRow;
+    return {
+      id: row.id,
+      // Never leak the author id, even to the API response contract.
+      authorId: isAnon ? null : row.author_id,
+      isAnonymous: row.is_anonymous,
       authorName: isAnon ? 'Anonymous Believer' : 'Elites Executive',
-      title: dto.title,
-      body: dto.body,
-      status: 'active',
-      createdAt: new Date().toISOString(),
+      title: row.title,
+      body: row.body,
+      status: row.status,
+      createdAt: row.created_at,
       responseCount: 0,
     };
-
-    this.requests.unshift(request);
-    return request;
   }
 
   async createPrayerResponse(mentorId: string, mentorRole: string, dto: CreatePrayerResponseDto) {
@@ -54,23 +101,41 @@ export class PrayerRoomService {
       throw new ForbiddenException('Only mentors or admins can post prayer responses.');
     }
 
-    const request = this.requests.find((r) => r.id === dto.requestId);
+    const { data: request, error: reqErr } = await this.supabase
+      .from('prayer_requests')
+      .select('id')
+      .eq('id', dto.requestId)
+      .maybeSingle();
+
+    if (reqErr) {
+      throw new ServiceUnavailableException('Could not load the prayer request.');
+    }
     if (!request) {
       throw new NotFoundException('Prayer request not found.');
     }
 
-    const response = {
-      id: `response-${Date.now()}`,
-      requestId: dto.requestId,
-      mentorId,
-      mentorName: 'Mentor',
-      body: dto.body,
-      createdAt: new Date().toISOString(),
-    };
+    const { data, error } = await this.supabase
+      .from('prayer_responses')
+      .insert({
+        request_id: dto.requestId,
+        mentor_id: mentorId,
+        body: dto.body,
+      })
+      .select('*')
+      .single();
 
-    this.responses.push(response);
-    request.responseCount = (request.responseCount || 0) + 1;
-    return response;
+    if (error) {
+      this.logger.error(`Prayer response creation failed: ${error.message}`);
+      throw new ServiceUnavailableException('Could not post the response.');
+    }
+
+    return {
+      id: data.id,
+      requestId: data.request_id,
+      mentorId: data.mentor_id,
+      body: data.body,
+      createdAt: data.created_at,
+    };
   }
 
   async deanonymizeRequest(adminId: string, adminRole: string, requestId: string, dto: DeanonymizeRequestDto) {
@@ -82,31 +147,35 @@ export class PrayerRoomService {
       throw new BadRequestException('A valid justification reason (min 5 chars) is required.');
     }
 
-    const request = this.requests.find((r) => r.id === requestId);
+    const { data: request, error: reqErr } = await this.supabase
+      .from('prayer_requests')
+      .select('author_id')
+      .eq('id', requestId)
+      .maybeSingle();
+
+    if (reqErr) {
+      throw new ServiceUnavailableException('Could not load the prayer request.');
+    }
     if (!request) {
       throw new NotFoundException('Prayer request not found.');
     }
 
     // Heavy audit log insertion
-    const auditEntry = {
-      id: `audit-${Date.now()}`,
-      actorId: adminId,
+    await this.supabase.from('audit_logs').insert({
+      actor_id: adminId,
       action: 'DEANONYMIZE_PRAYER_REQUEST',
-      targetType: 'prayer_requests',
-      targetId: requestId,
+      target_type: 'prayer_requests',
+      target_id: requestId,
       metadata: {
         reason: dto.reason,
-        deAnonymizedUserId: request.actualAuthorIdStoredInDb || 'stored-user-id',
+        deAnonymizedUserId: (request as { author_id: string }).author_id,
         timestamp: new Date().toISOString(),
       },
-      createdAt: new Date().toISOString(),
-    };
-
-    this.auditLogs.push(auditEntry);
+    });
 
     return {
       requestId,
-      deAnonymizedAuthorId: request.actualAuthorIdStoredInDb || 'stored-user-id',
+      deAnonymizedAuthorId: (request as { author_id: string }).author_id,
       reason: dto.reason,
       auditLogged: true,
       message: 'De-anonymization executed and heavily logged in audit trails.',

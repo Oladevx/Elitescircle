@@ -1,28 +1,104 @@
-import { ForbiddenException, Injectable } from '@nestjs/common';
+import { ForbiddenException, Injectable, ServiceUnavailableException } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { createClient, SupabaseClient } from '@supabase/supabase-js';
 
 @Injectable()
 export class AdminAnalyticsService {
-  private platformRollup: any;
-  private auditLogs: any[] = [];
+  private supabase: SupabaseClient;
 
-  constructor() {
-    this.platformRollup = {
+  constructor(private readonly configService: ConfigService) {
+    this.supabase = createClient(
+      this.configService.get<string>('SUPABASE_URL', ''),
+      this.configService.get<string>('SUPABASE_SERVICE_ROLE_KEY', ''),
+    );
+  }
+
+  private async count(table: string, filters: Record<string, string> = {}): Promise<number> {
+    let query = this.supabase
+      .from(table)
+      .select('*', { count: 'exact', head: true });
+    for (const [col, value] of Object.entries(filters)) {
+      query = query.eq(col, value);
+    }
+    const { count, error } = await query;
+    if (error) {
+      throw new ServiceUnavailableException(`Rollup query failed on ${table}: ${error.message}`);
+    }
+    return count ?? 0;
+  }
+
+  private async grossRevenueCents(): Promise<number> {
+    const { data, error } = await this.supabase
+      .from('payments')
+      .select('amount_cents')
+      .eq('status', 'successful');
+
+    if (error) {
+      throw new ServiceUnavailableException(`Revenue rollup failed: ${error.message}`);
+    }
+    return ((data || []) as { amount_cents: number }[]).reduce(
+      (sum, p) => sum + (p.amount_cents ?? 0),
+      0,
+    );
+  }
+
+  private async verificationQueuePending(): Promise<number> {
+    const { count, error } = await this.supabase
+      .from('mentor_profiles')
+      .select('*', { count: 'exact', head: true })
+      .eq('verification_status', 'pending');
+    return error ? 0 : (count ?? 0);
+  }
+
+  private async verificationThroughputApproved(): Promise<number> {
+    const { count, error } = await this.supabase
+      .from('mentor_profiles')
+      .select('*', { count: 'exact', head: true })
+      .eq('verification_status', 'approved');
+    return error ? 0 : (count ?? 0);
+  }
+
+  private async buildRollup() {
+    const [
+      totalUsers,
+      totalMentors,
+      totalStudents,
+      gross,
+      pendingVerifications,
+      approvedVerifications,
+    ] = await Promise.all([
+      this.count('users'),
+      this.count('users', { role_primary: 'mentor' }),
+      this.count('users', { role_primary: 'student' }),
+      this.grossRevenueCents(),
+      this.verificationQueuePending(),
+      this.verificationThroughputApproved(),
+    ]);
+
+    const platformNetFeeCents = Math.round(gross * 0.1); // 10% platform fee
+
+    return {
       rollupDate: new Date().toISOString().split('T')[0],
-      totalUsers: 1420,
-      totalMentors: 115,
-      totalStudents: 1305,
-      platformGrossRevenueCents: 16500000, // $165,000.00 gross
-      platformNetFeeCents: 1650000, // $16,500.00 10% platform fee net
-      verificationQueuePending: 4,
-      verificationThroughputApproved: 111,
-      growthRatePercent: 18.4,
-      monthlyRevenueTrend: [
-        { month: 'Jan', gross: 28000, netFee: 2800 },
-        { month: 'Feb', gross: 39000, netFee: 3900 },
-        { month: 'Mar', gross: 44000, netFee: 4400 },
-        { month: 'Apr', gross: 54000, netFee: 5400 },
-      ],
+      totalUsers,
+      totalMentors,
+      totalStudents,
+      platformGrossRevenueCents: gross,
+      platformNetFeeCents,
+      verificationQueuePending: pendingVerifications,
+      verificationThroughputApproved: approvedVerifications,
+      growthRatePercent: null,
+      monthlyRevenueTrend: [],
+      lastComputedAt: new Date().toISOString(),
     };
+  }
+
+  private async audit(actorId: string, action: string) {
+    await this.supabase.from('audit_logs').insert({
+      actor_id: actorId,
+      action,
+      target_type: 'platform_analytics_rollups',
+      target_id: 'system',
+    });
   }
 
   async getPlatformAnalytics(requestingUserId: string, requestingUserRole: string) {
@@ -30,16 +106,9 @@ export class AdminAnalyticsService {
       throw new ForbiddenException('Access denied: Platform Analytics dashboard is restricted to platform operators.');
     }
 
-    this.auditLogs.push({
-      id: `audit-${Date.now()}`,
-      actorId: requestingUserId,
-      action: 'FETCH_ADMIN_PLATFORM_ANALYTICS_ROLLUP',
-      targetType: 'platform_analytics_rollups',
-      targetId: 'system',
-      createdAt: new Date().toISOString(),
-    });
-
-    return this.platformRollup;
+    const rollup = await this.buildRollup();
+    await this.audit(requestingUserId, 'FETCH_ADMIN_PLATFORM_ANALYTICS_ROLLUP');
+    return rollup;
   }
 
   async runPlatformRollup(requestingUserId: string, requestingUserRole: string) {
@@ -47,25 +116,8 @@ export class AdminAnalyticsService {
       throw new ForbiddenException('Access denied: Only platform operators can execute platform rollups.');
     }
 
-    this.platformRollup = {
-      ...this.platformRollup,
-      totalUsers: 1480,
-      totalStudents: 1365,
-      platformGrossRevenueCents: 17800000, // $178,000.00
-      platformNetFeeCents: 1780000, // $17,800.00
-      growthRatePercent: 21.2,
-      lastComputedAt: new Date().toISOString(),
-    };
-
-    this.auditLogs.push({
-      id: `audit-${Date.now()}`,
-      actorId: requestingUserId,
-      action: 'EXECUTE_PLATFORM_ANALYTICS_ROLLUP_JOB',
-      targetType: 'platform_analytics_rollups',
-      targetId: 'system',
-      createdAt: new Date().toISOString(),
-    });
-
-    return this.platformRollup;
+    const rollup = await this.buildRollup();
+    await this.audit(requestingUserId, 'EXECUTE_PLATFORM_ANALYTICS_ROLLUP_JOB');
+    return rollup;
   }
 }
