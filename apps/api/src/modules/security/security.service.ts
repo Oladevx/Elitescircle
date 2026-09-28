@@ -71,13 +71,14 @@ export class SecurityService {
     severity: string = 'warning',
     details: Record<string, any> = {},
     userId?: string,
+    ip?: string,
   ) {
     const { data, error } = await this.supabase
       .from('security_audit_events')
       .insert({
         event_type: eventType,
         user_id: userId || null,
-        ip_address: '127.0.0.1',
+        ip_address: ip || (details as any)?.ip || 'unknown',
         request_path: requestPath,
         severity,
         details,

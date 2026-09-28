@@ -5,6 +5,7 @@ import {
   Patch,
   Body,
   Param,
+  Query,
   UseGuards,
   Req,
 } from '@nestjs/common';
@@ -31,8 +32,8 @@ export class ProgramsController {
   @UseGuards(SupabaseJwtGuard)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'List all programs created by the logged-in mentor' })
-  async getMyPrograms(@Req() req: any) {
-    return this.programsService.getMentorPrograms(req.user.sub);
+  async getMyPrograms(@Req() req: any, @Query('page') page?: string, @Query('limit') limit?: string) {
+    return this.programsService.getMentorPrograms(req.user.sub, { page: Number(page), limit: Number(limit) });
   }
 
   @Get(':id')

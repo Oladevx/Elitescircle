@@ -109,7 +109,9 @@ export class StripePaymentAdapter implements PaymentProvider {
         ? rawBody
         : Buffer.isBuffer(rawBody)
           ? rawBody.toString('utf8')
-          : JSON.stringify(rawBody ?? '');
+          : (() => {
+              throw new Error('Stripe webhook verification requires the raw request body (string or Buffer).');
+            })();
 
     const expected = crypto
       .createHmac('sha256', this.webhookSecret)
@@ -131,8 +133,10 @@ export class StripePaymentAdapter implements PaymentProvider {
     const data = body.data?.object || {};
 
     let eventType: 'payment_succeeded' | 'payment_failed' | 'refund_created' = 'payment_failed';
-    if (type === 'payment_intent.succeeded') {
+    if (type === 'payment_intent.succeeded' || type === 'checkout.session.completed') {
       eventType = 'payment_succeeded';
+    } else if (type === 'checkout.session.expired') {
+      eventType = 'payment_failed';
     } else if (type === 'charge.refunded') {
       eventType = 'refund_created';
     }

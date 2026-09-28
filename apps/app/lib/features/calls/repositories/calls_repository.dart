@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:elites_circle_app/core/config/app_config.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'package:elites_circle_app/core/network/dio_client.dart';
 /// 1-on-1 audio call state, mirrored from the `calls` DB table.
 enum CallStatus { ringing, accepted, declined, ended, missed }
 
@@ -66,34 +67,46 @@ class CallInfo {
 class CallsRepository {
   CallsRepository({SupabaseClient? client, Dio? dio})
       : _client = client ?? Supabase.instance.client,
-        _dio = dio ?? Dio(BaseOptions(baseUrl: AppConfig.apiBaseUrl));
+        _dio = dio ?? createDio();
 
   final SupabaseClient _client;
   final Dio _dio;
 
   String? get _currentUserId => _client.auth.currentUser?.id;
 
+  Options _authOpts() {
+    final token = _client.auth.currentSession?.accessToken;
+    final headers = <String, dynamic>{};
+    if (token != null && token.isNotEmpty) {
+      headers['Authorization'] = 'Bearer $token';
+    }
+    return Options(headers: headers);
+  }
+
   /// Start a call. Returns the created ringing call.
   Future<CallInfo> startCall(String calleeId) async {
     final res = await _dio.post<Map<String, dynamic>>(
       '/calls',
+      options: _authOpts(),
       data: {'calleeId': calleeId},
     );
     return CallInfo.fromJson(res.data!, currentUserId: _currentUserId);
   }
 
   Future<void> accept(String callId) =>
-      _dio.post('/calls/$callId/accept');
+      _dio.post('/calls/$callId/accept', options: _authOpts());
 
   Future<void> decline(String callId) =>
-      _dio.post('/calls/$callId/decline');
+      _dio.post('/calls/$callId/decline', options: _authOpts());
 
-  Future<void> end(String callId) => _dio.post('/calls/$callId/end');
+  Future<void> end(String callId) =>
+      _dio.post('/calls/$callId/end', options: _authOpts());
 
   /// LiveKit join credentials for an accepted (or still ringing) call.
   Future<({String token, String serverUrl, String roomName})> getJoinToken(
       String callId) async {
-    final res = await _dio.get<Map<String, dynamic>>('/calls/$callId/token');
+    final res = await _dio.get<Map<String, dynamic>>('/calls/$callId/token',
+        options: _authOpts());
     final data = res.data!;
     return (
       token: data['token'] as String,
@@ -105,6 +118,7 @@ class CallsRepository {
   Future<List<CallInfo>> fetchHistory({int limit = 50}) async {
     final res = await _dio.get<List<dynamic>>(
       '/calls',
+      options: _authOpts(),
       queryParameters: {'limit': limit},
     );
     return (res.data ?? []).map((e) {

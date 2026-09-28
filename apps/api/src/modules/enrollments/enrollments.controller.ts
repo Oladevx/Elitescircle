@@ -4,6 +4,7 @@ import {
   Post,
   Body,
   Param,
+  Query,
   UseGuards,
   Req,
 } from '@nestjs/common';
@@ -29,8 +30,8 @@ export class EnrollmentsController {
   @UseGuards(SupabaseJwtGuard)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'List all active and pending enrollments for the logged-in student' })
-  async getMyEnrollments(@Req() req: any) {
-    return this.enrollmentsService.getMyEnrollments(req.user.sub);
+  async getMyEnrollments(@Req() req: any, @Query('page') page?: string, @Query('limit') limit?: string) {
+    return this.enrollmentsService.getMyEnrollments(req.user.sub, { page: Number(page), limit: Number(limit) });
   }
 
   @Get('program/:programId/roster')
@@ -40,7 +41,9 @@ export class EnrollmentsController {
   async getProgramRoster(
     @Req() req: any,
     @Param('programId') programId: string,
+    @Query('page') page?: string,
+    @Query('limit') limit?: string,
   ) {
-    return this.enrollmentsService.getProgramRoster(req.user.sub, programId);
+    return this.enrollmentsService.getProgramRoster(req.user.sub, programId, { page: Number(page), limit: Number(limit) });
   }
 }

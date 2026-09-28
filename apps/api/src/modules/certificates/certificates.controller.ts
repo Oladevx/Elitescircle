@@ -3,6 +3,7 @@ import {
   Post,
   Get,
   Param,
+  Query,
   UseGuards,
   Req,
 } from '@nestjs/common';
@@ -27,8 +28,8 @@ export class CertificatesController {
   @UseGuards(SupabaseJwtGuard)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Get earned certificates for logged-in student' })
-  async getMyCertificates(@Req() req: any) {
-    return this.certificatesService.getMyCertificates(req.user.sub);
+  async getMyCertificates(@Req() req: any, @Query('page') page?: string, @Query('limit') limit?: string) {
+    return this.certificatesService.getMyCertificates(req.user.sub, { page: Number(page), limit: Number(limit) });
   }
 
   // PUBLIC UNAUTHENTICATED VERIFICATION ENDPOINT

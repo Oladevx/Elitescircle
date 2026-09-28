@@ -150,12 +150,16 @@ export class ReviewsService {
     };
   }
 
-  async getProgramReviews(programId: string) {
+  async getProgramReviews(programId: string, pagination?: { page?: number; limit?: number }) {
+    const limit = Math.min(Math.max(Number(pagination?.limit) || 20, 1), 100);
+    const page = Math.max(Number(pagination?.page) || 1, 1);
+    const from = (page - 1) * limit;
     const { data, error } = await this.supabase
       .from('reviews')
       .select('*')
       .eq('program_id', programId)
-      .order('created_at', { ascending: false });
+      .order('created_at', { ascending: false })
+      .range(from, from + limit - 1);
 
     if (error) {
       throw new BadRequestException(
@@ -166,12 +170,16 @@ export class ReviewsService {
     return (data || []).map((row: ReviewRow) => this.mapReview(row));
   }
 
-  async getMentorReputation(mentorId: string) {
+  async getMentorReputation(mentorId: string, pagination?: { page?: number; limit?: number }) {
+    const limit = Math.min(Math.max(Number(pagination?.limit) || 20, 1), 100);
+    const page = Math.max(Number(pagination?.page) || 1, 1);
+    const from = (page - 1) * limit;
     const { data: reviews, error } = await this.supabase
       .from('reviews')
       .select('*')
       .eq('mentor_id', mentorId)
-      .order('created_at', { ascending: false });
+      .order('created_at', { ascending: false })
+      .range(from, from + limit - 1);
 
     if (error) {
       throw new BadRequestException(

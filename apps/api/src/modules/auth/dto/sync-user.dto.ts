@@ -7,6 +7,13 @@ export enum UserRoleEnum {
   ADMIN = 'admin',
 }
 
+// Roles a client may self-assign during sync. `admin` is intentionally excluded
+// — privilege escalation must go through an out-of-band admin flow.
+export enum SelfAssignableRoleEnum {
+  STUDENT = 'student',
+  MENTOR = 'mentor',
+}
+
 export class SyncUserDto {
   @ApiProperty({ description: 'Supabase User UUID' })
   @IsString()
@@ -23,10 +30,10 @@ export class SyncUserDto {
   @IsOptional()
   displayName?: string;
 
-  @ApiProperty({ enum: UserRoleEnum, default: UserRoleEnum.STUDENT })
-  @IsEnum(UserRoleEnum)
+  @ApiProperty({ enum: SelfAssignableRoleEnum, default: SelfAssignableRoleEnum.STUDENT })
+  @IsEnum(SelfAssignableRoleEnum)
   @IsOptional()
-  role?: UserRoleEnum;
+  role?: SelfAssignableRoleEnum;
 }
 
 export class RoleUpgradeRequestDto {

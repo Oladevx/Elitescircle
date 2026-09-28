@@ -1,3 +1,4 @@
+import 'package:elites_circle_app/core/utils/safe_parse.dart';
 /// Timezone Conversion Utility (Loop 11)
 /// Translates mentor's recurring weekly cohort schedule into the viewer's local device timezone.
 class TimezoneUtils {
@@ -27,7 +28,7 @@ class TimezoneUtils {
   /// Calculates cohort end date string from start date and duration in weeks.
   static String computeEndDate(String startDateStr, int durationWeeks) {
     try {
-      final start = DateTime.parse(startDateStr);
+      final start = safeParseDateTime(startDateStr);
       final end = start.add(Duration(days: durationWeeks * 7));
       return '${end.year}-${end.month.toString().padLeft(2, '0')}-${end.day.toString().padLeft(2, '0')}';
     } on Exception catch (_) {

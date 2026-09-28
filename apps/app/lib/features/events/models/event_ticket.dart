@@ -1,3 +1,4 @@
+import 'package:elites_circle_app/core/utils/safe_parse.dart';
 class EventTicket {
   final String id;
   final String eventId;
@@ -29,9 +30,9 @@ class EventTicket {
       buyerId: (json['buyer_id'] ?? json['buyerId'] ?? '') as String,
       ticketCode: (json['ticket_code'] ?? json['ticketCode'] ?? '') as String,
       qrCodeData: (json['qr_code_data'] ?? json['qrCodeData'] ?? '') as String,
-      checkedInAt: json['checked_in_at'] != null ? DateTime.parse(json['checked_in_at'] as String) : null,
+      checkedInAt: json['checked_in_at'] != null ? safeParseDateTime(json['checked_in_at']) : null,
       status: json['status'] as String? ?? 'issued',
-      createdAt: json['created_at'] != null ? DateTime.parse(json['created_at'] as String) : DateTime.now(),
+      createdAt: json['created_at'] != null ? safeParseDateTime(json['created_at']) : DateTime.now(),
     );
   }
 

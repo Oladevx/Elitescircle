@@ -11,7 +11,7 @@ export class CreateEnrollmentDto {
   @IsOptional()
   cohortId?: string;
 
-  @ApiProperty({ description: 'Is free program flag', required: false, default: false })
+  @ApiProperty({ description: 'Is free program flag (ignored server-side; derived from program price)', required: false, default: false })
   @IsBoolean()
   @IsOptional()
   isFree?: boolean;

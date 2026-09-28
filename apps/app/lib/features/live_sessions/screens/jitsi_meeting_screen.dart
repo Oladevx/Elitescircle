@@ -12,6 +12,7 @@ import 'package:elites_circle_app/state/auth/auth_providers.dart';
 import 'package:elites_circle_app/state/auth/auth_state.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'package:elites_circle_app/core/utils/safe_parse.dart';
 final activeLiveSessionsProvider =
     FutureProvider<List<LiveSession>>((ref) async {
   final repo = LiveSessionsRepository();
@@ -68,7 +69,17 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
             variant: ECButtonVariant.danger,
             onPressed: () async {
               final url = _overrideUrlController.text.trim();
-              if (url.isNotEmpty) {
+              if (url.isEmpty) return;
+              final uri = Uri.tryParse(url);
+              if (uri == null || uri.scheme.toLowerCase() != 'https' || uri.host.isEmpty) {
+                if (context.mounted) {
+                  ECSnackbar.show(context,
+                      message: 'Fallback link must be a valid https URL.',
+                      type: ECSnackbarType.error);
+                }
+                return;
+              }
+              try {
                 final repo = LiveSessionsRepository();
                 await repo.setEmergencyOverride(session.id, url);
                 ref.invalidate(activeLiveSessionsProvider);
@@ -77,6 +88,12 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
                   ECSnackbar.show(context,
                       message:
                           'Emergency fallback link broadcasted to all participants!');
+                }
+              } catch (e) {
+                if (mounted) {
+                  ECSnackbar.show(context,
+                      message: 'Could not set fallback: $e',
+                      type: ECSnackbarType.error);
                 }
               }
             },
@@ -266,7 +283,15 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
                                       .hasEmergencyOverride
                                   ? (_activeSession!.overrideUrl ?? '')
                                   : '${_activeSession!.serverUrl}/${_activeSession!.roomName}#config.prejoinPageEnabled=false';
-                              final uri = Uri.parse(roomUrl);
+                              final uri = tryParseUri(roomUrl);
+                              if (uri == null) {
+                                if (mounted) {
+                                  ECSnackbar.show(context,
+                                      message: 'Invalid video room link.',
+                                      type: ECSnackbarType.error);
+                                }
+                                return;
+                              }
                               if (await canLaunchUrl(uri)) {
                                 await launchUrl(uri,
                                     mode: LaunchMode.externalApplication);
@@ -471,7 +496,7 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
                                 ),
                                 const Spacer(),
                                 Text(
-                                  '${s.scheduledAt.hour}:${s.scheduledAt.minute.toString().padLeft(2, '0')}',
+                                  '${s.scheduledAt.hour.toString().padLeft(2, '0')}:${s.scheduledAt.minute.toString().padLeft(2, '0')}',
                                   style: Theme.of(context).textTheme.bodySmall,
                                 ),
                               ],
@@ -503,8 +528,8 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
                                 final roomUrl = s.hasEmergencyOverride
                                     ? (s.overrideUrl ?? '')
                                     : '${s.serverUrl}/${s.roomName}';
-                                final uri = Uri.parse(roomUrl);
-                                if (await canLaunchUrl(uri)) {
+                                final uri = tryParseUri(roomUrl);
+                                if (uri != null && await canLaunchUrl(uri)) {
                                   await launchUrl(uri,
                                       mode: LaunchMode.externalApplication);
                                 }

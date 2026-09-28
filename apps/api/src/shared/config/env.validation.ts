@@ -2,6 +2,10 @@ const REQUIRED_IN_PRODUCTION = [
   'SUPABASE_URL',
   'SUPABASE_ANON_KEY',
   'SUPABASE_SERVICE_ROLE_KEY',
+  'PAYSTACK_SECRET_KEY',
+  'STRIPE_WEBHOOK_SECRET',
+  'FLUTTERWAVE_SECRET_HASH',
+  'SUPABASE_WEBHOOK_SECRET',
 ];
 
 /**
@@ -46,6 +50,18 @@ export function validateEnv(config: Record<string, any>): Record<string, any> {
     console.warn(
       `[env] Missing LiveKit configuration: ${missingLivekit.join(', ')} — live sessions and voice calls will be unavailable.`,
     );
+  }
+
+  // Signed URL HMAC secret — optional for backwards compat, but warn loudly
+  // in production since missing secret disables signed-token verification.
+  if (!config.SIGNED_URL_SECRET || String(config.SIGNED_URL_SECRET).trim() === '') {
+    const msg =
+      '[env] SIGNED_URL_SECRET is not set — signed download/recording URLs fall back to SUPABASE_JWT_SECRET or fail closed.';
+    if (isProd) {
+      console.warn(`${msg} Set SIGNED_URL_SECRET in production.`);
+    } else {
+      console.warn(msg);
+    }
   }
 
   if (errors.length > 0) {

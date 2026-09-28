@@ -137,12 +137,22 @@ export class ProfilesService {
     if (isUuid) {
       query = query.eq('user_id', idOrSlug);
     } else {
-      query = query.eq('profiles.slug', idOrSlug);
+      // PostgREST cannot filter on embedded `profiles.slug` in the same query;
+      // resolve the slug via a separate profiles lookup first.
+      const { data: slugProfile, error: slugError } = await this.supabase
+        .from('profiles')
+        .select('user_id')
+        .eq('slug', idOrSlug)
+        .maybeSingle();
+      if (slugError || !slugProfile) {
+        throw new NotFoundException('Verified mentor profile not found.');
+      }
+      query = query.eq('user_id', (slugProfile as { user_id: string }).user_id);
     }
 
     const { data, error } = await query.single();
 
-    if (error || !data || data.verification_status !== 'verified') {
+    if (error || !data || !['verified', 'approved'].includes(String(data.verification_status).toLowerCase())) {
       throw new NotFoundException('Verified mentor profile not found.');
     }
 

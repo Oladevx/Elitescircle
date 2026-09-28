@@ -39,7 +39,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
   void _init() {
     final session = _authRepository.currentSession;
     if (session != null) {
-      _setAuthenticatedUser(session.user);
+      unawaited(_setAuthenticatedUser(session.user));
     } else {
       state = const Unauthenticated();
     }
@@ -52,28 +52,34 @@ class AuthNotifier extends StateNotifier<AuthState> {
           event == supabase.AuthChangeEvent.userUpdated ||
           event == supabase.AuthChangeEvent.tokenRefreshed) {
         if (session != null) {
-          _setAuthenticatedUser(session.user);
+          unawaited(_setAuthenticatedUser(session.user));
         }
       } else if (event == supabase.AuthChangeEvent.signedOut) {
-        if (state is! AuthLoading && state is! AwaitingVerification) {
-          state = const Unauthenticated();
-        }
+        // Signed-out always wins — clear any in-flight role state.
+        state = const Unauthenticated();
       }
     });
   }
 
-  void _setAuthenticatedUser(supabase.User user) {
-    // Fire-and-forget: try to fetch the authoritative role from the
-    // profiles table (which admin may have updated after approval).
-    // Use metadata as a synchronous fallback so the redirect isn't blocked.
-    _resolveRole(user);
+  Future<void> _setAuthenticatedUser(supabase.User user) async {
+    await _resolveRole(user);
   }
 
   Future<void> _resolveRole(supabase.User user) async {
-    final metadataRole =
-        (user.userMetadata?['role_primary'] as String?) ?? 'student';
-    final profileRole = await _profileClient.fetchActiveRole();
-    final role = profileRole ?? metadataRole;
+    // Fail-closed: default to least-privileged role, never admin.
+    var role = 'student';
+    try {
+      final metadataRole =
+          (user.userMetadata?['role_primary'] as String?) ?? 'student';
+      // Only accept known roles from metadata; anything else -> student.
+      const allowed = {'student', 'mentor', 'admin'};
+      final base = allowed.contains(metadataRole) ? metadataRole : 'student';
+      final profileRole = await _profileClient.fetchActiveRole();
+      final candidate = profileRole ?? base;
+      role = allowed.contains(candidate) ? candidate : 'student';
+    } catch (_) {
+      role = 'student';
+    }
 
     state = Authenticated(
       user: user,
@@ -93,7 +99,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
         password: password,
       );
       if (response.user != null) {
-        _setAuthenticatedUser(response.user!);
+        await _setAuthenticatedUser(response.user!);
       } else {
         state = const AuthError('Unable to sign in. Please check your credentials.');
       }
@@ -122,7 +128,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
       );
       final user = response.user;
       if (user != null && response.session != null) {
-        _setAuthenticatedUser(user);
+        await _setAuthenticatedUser(user);
       } else {
         // Email confirmation required (autoconfirm off): a fresh signup has
         // no session. An existing account returns the stored user instead of

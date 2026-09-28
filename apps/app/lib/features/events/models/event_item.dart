@@ -1,3 +1,4 @@
+import 'package:elites_circle_app/core/utils/safe_parse.dart';
 class EventTier {
   final String id;
   final String eventId;
@@ -61,8 +62,8 @@ class EventItem {
       title: json['title'] as String? ?? 'Christian Conference 2026',
       description: json['description'] as String? ?? '',
       location: json['location'] as String? ?? 'Dallas, TX',
-      startTime: json['start_time'] != null ? DateTime.parse(json['start_time'] as String) : DateTime.now(),
-      endTime: json['end_time'] != null ? DateTime.parse(json['end_time'] as String) : DateTime.now().add(const Duration(days: 2)),
+      startTime: json['start_time'] != null ? safeParseDateTime(json['start_time']) : DateTime.now(),
+      endTime: json['end_time'] != null ? safeParseDateTime(json['end_time']) : DateTime.now().add(const Duration(days: 2)),
       status: json['status'] as String? ?? 'upcoming',
       tiers: (json['tiers'] as List? ?? []).map((t) => EventTier.fromJson(t as Map<String, dynamic>)).toList(),
     );

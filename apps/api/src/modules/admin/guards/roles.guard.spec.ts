@@ -33,7 +33,7 @@ describe('RolesGuard', () => {
 
   const singleEqMock = (dbRole: string | null) => ({
     single: jest.fn().mockResolvedValue(
-      dbRole === null ? { data: null, error: { message: 'not found' } } : { data: { active_role: dbRole }, error: null },
+      dbRole === null ? { data: null, error: { message: 'not found' } } : { data: { role_primary: dbRole }, error: null },
     ),
   });
 
@@ -100,7 +100,7 @@ describe('RolesGuard', () => {
     await expect(guard.canActivate(makeContext(user))).resolves.toBe(true);
   });
 
-  it('fails closed on DB errors — falls back to token claim only if it matches', async () => {
+  it('fails closed on DB errors — never falls back to token claim', async () => {
     reflector.getAllAndOverride.mockReturnValue(['admin']);
 
     const chain = singleEqMock(null);
@@ -112,7 +112,7 @@ describe('RolesGuard', () => {
     await expect(guard.canActivate(makeContext(studentClaim))).rejects.toThrow(ForbiddenException);
 
     const adminClaim = { sub: 'u5', user_metadata: { role_primary: 'admin' } };
-    await expect(guard.canActivate(makeContext(adminClaim))).resolves.toBe(true);
+    await expect(guard.canActivate(makeContext(adminClaim))).rejects.toThrow(ForbiddenException);
   });
 
   it('passes through when no roles are declared on the route', async () => {

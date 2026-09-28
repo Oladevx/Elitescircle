@@ -273,6 +273,23 @@ export class LiveSessionsService {
     };
   }
 
+  /** Recording state lives in `session_recordings` (status ready), not on live_sessions. */
+  async getSessionRecording(sessionId: string) {
+    const { data, error } = await this.supabase
+      .from('session_recordings')
+      .select('session_id, recording_status, recording_r2_key, recording_duration_seconds')
+      .eq('session_id', sessionId)
+      .eq('recording_status', 'ready')
+      .maybeSingle();
+    if (error) {
+      throw new ServiceUnavailableException('Could not load session recording.');
+    }
+    if (!data) {
+      throw new NotFoundException('Recording is not available for this session.');
+    }
+    return data;
+  }
+
   private async requireSession(sessionId: string): Promise<LiveSessionRow> {
     const { data, error } = await this.supabase
       .from('live_sessions')

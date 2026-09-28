@@ -1,4 +1,8 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:elites_circle_app/core/config/app_config.dart';
+import 'package:elites_circle_app/core/network/dio_client.dart';
 
 /// Admin Payment Refund & Access Revocation Modal (Loop 17)
 class AdminRefundModal extends StatefulWidget {
@@ -36,6 +40,23 @@ class _AdminRefundModalState extends State<AdminRefundModal> {
     return widget.paymentDate.isAfter(fourteenDaysAgo);
   }
 
+  @override
+  void dispose() {
+    _reasonController.dispose();
+    super.dispose();
+  }
+
+  String _errorMessage(DioException e) {
+    final data = e.response?.data;
+    if (data is Map && data['message'] is String) {
+      return data['message'] as String;
+    }
+    if (e.response?.statusCode == 401 || e.response?.statusCode == 403) {
+      return 'Not authorized to issue refunds.';
+    }
+    return 'Refund failed. Check your connection and try again.';
+  }
+
   Future<void> _executeRefund() async {
     if (_reasonController.text.trim().isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -54,7 +75,38 @@ class _AdminRefundModalState extends State<AdminRefundModal> {
     }
 
     setState(() => _isLoading = true);
-    await Future<void>.delayed(const Duration(milliseconds: 1200));
+    try {
+      final token = Supabase.instance.client.auth.currentSession?.accessToken;
+      if (token == null || token.isEmpty) {
+        throw Exception('Session expired. Please sign in again.');
+      }
+      await createDio().post<Map<String, dynamic>>(
+        '${AppConfig.apiBaseUrl}/payments/refund',
+        options: Options(headers: {'Authorization': 'Bearer $token'}),
+        data: {
+          'paymentId': widget.paymentId,
+          'reason': _reasonController.text.trim(),
+          'fullRefund': _isFullRefund,
+          'forceOverride': _forceOverride,
+        },
+      );
+    } on DioException catch (e) {
+      if (!mounted) return;
+      setState(() => _isLoading = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(_errorMessage(e)), backgroundColor: Colors.red),
+      );
+      return;
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _isLoading = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+            content: Text(e.toString().replaceFirst('Exception: ', '')),
+            backgroundColor: Colors.red),
+      );
+      return;
+    }
 
     if (!mounted) return;
     setState(() => _isLoading = false);

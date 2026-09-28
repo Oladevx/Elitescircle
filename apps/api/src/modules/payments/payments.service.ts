@@ -70,7 +70,9 @@ export class PaymentsService {
     }
 
     // 3. Resolve payment provider adapter using regional rules
-    const mentorCountry = program.mentor_profiles?.payout_country || 'NG';
+    const defaultCountry = this.configService.get<string>('DEFAULT_PAYOUT_COUNTRY', 'NG') || 'NG';
+    const defaultCurrency = this.configService.get<string>('DEFAULT_CURRENCY', 'USD') || 'USD';
+    const mentorCountry = program.mentor_profiles?.payout_country || defaultCountry;
     const providerAdapter = this.providerFactory.getProvider({
       currency: program.currency,
       country: mentorCountry,
@@ -85,7 +87,7 @@ export class PaymentsService {
         program_id: dto.programId,
         enrollment_id: dto.enrollmentId || null,
         amount_cents: program.price_cents,
-        currency: program.currency || 'USD',
+        currency: program.currency || defaultCurrency,
         provider: providerAdapter.providerName,
         idempotency_key: dto.idempotencyKey,
         status: 'pending',
@@ -101,7 +103,7 @@ export class PaymentsService {
     const intentResult = await providerAdapter.createIntent({
       paymentId: paymentRecord.id,
       amountCents: program.price_cents,
-      currency: program.currency || 'USD',
+      currency: program.currency || defaultCurrency,
       userEmail: user.email,
       idempotencyKey: dto.idempotencyKey,
     });
@@ -116,7 +118,7 @@ export class PaymentsService {
       paymentId: paymentRecord.id,
       provider: providerAdapter.providerName,
       amountCents: program.price_cents,
-      currency: program.currency || 'USD',
+      currency: program.currency || defaultCurrency,
       checkoutUrl: intentResult.checkoutUrl,
       clientSecret: intentResult.clientSecret,
       providerTxId: intentResult.providerTxId,

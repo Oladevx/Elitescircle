@@ -7,18 +7,32 @@
 class AppConfig {
   AppConfig._();
 
-  // ── Supabase ───────────────────────────────────────────────
+  // Supabase
   static const String supabaseUrl = String.fromEnvironment('SUPABASE_URL');
   static const String supabaseAnonKey =
       String.fromEnvironment('SUPABASE_ANON_KEY');
 
-  // ── NestJS API ─────────────────────────────────────────────
+  // NestJS API
   static const String apiBaseUrl = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'http://localhost:3001/api/v1',
+    defaultValue: 'https://elitescircle-api.onrender.com/api/v1',
   );
 
-  // ── Environment ────────────────────────────────────────────
+  /// Fail-fast guard for production: never ship localhost/cleartext HTTP.
+  static void assertProdConfig() {
+    if (isProduction) {
+      final u = apiBaseUrl.toLowerCase();
+      assert(!u.contains('localhost') && !u.contains('127.0.0.1'),
+          'PROD apiBaseUrl must not point at localhost: $apiBaseUrl');
+      assert(!u.startsWith('http://'),
+          'PROD apiBaseUrl must use https: $apiBaseUrl');
+      if (u.contains('localhost') || u.startsWith('http://')) {
+        throw StateError('Invalid PROD apiBaseUrl: $apiBaseUrl');
+      }
+    }
+  }
+
+  // Environment
   static const String environment = String.fromEnvironment(
     'ENVIRONMENT',
     defaultValue: 'development',
@@ -26,7 +40,25 @@ class AppConfig {
   static bool get isDevelopment => environment == 'development';
   static bool get isProduction => environment == 'production';
 
-  // ── Platform Fee ───────────────────────────────────────────
+  // Web / links (env-aware, no hardcoded prod URLs elsewhere).
+  static const String siteUrl = String.fromEnvironment(
+    'SITE_URL',
+    defaultValue: 'https://elitescircle.web.app',
+  );
+  static const String verifyBaseUrl = String.fromEnvironment(
+    'VERIFY_BASE_URL',
+    defaultValue: 'https://elitescircle.web.app/verify-certificate',
+  );
+  static const String inviteLinkUrl = String.fromEnvironment(
+    'INVITE_LINK_URL',
+    defaultValue: 'https://elitescircle.web.app/#/landing',
+  );
+  static const String jitsiServerUrl = String.fromEnvironment(
+    'JITSI_SERVER_URL',
+    defaultValue: 'https://meet.jit.si',
+  );
+
+  // Platform fee
   static double get platformFeePercent =>
       double.tryParse(
         String.fromEnvironment('PLATFORM_FEE_PERCENT', defaultValue: '10'),

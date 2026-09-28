@@ -3,10 +3,11 @@ import 'package:elites_circle_app/core/config/app_config.dart';
 import 'package:elites_circle_app/features/live_sessions/models/live_session.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'package:elites_circle_app/core/network/dio_client.dart';
 class LiveSessionsRepository {
   LiveSessionsRepository({SupabaseClient? client, Dio? dio})
       : _client = client ?? Supabase.instance.client,
-        _dio = dio ?? Dio(BaseOptions(baseUrl: AppConfig.apiBaseUrl));
+        _dio = dio ?? createDio();
 
   final SupabaseClient _client;
   final Dio _dio;
@@ -59,7 +60,7 @@ class LiveSessionsRepository {
       'mentorship_id': mentorshipId,
       'title': title,
       'room_name': roomName,
-      'server_url': 'https://meet.jit.si',
+      'server_url': AppConfig.jitsiServerUrl,
       'status': 'scheduled',
     }).select().single();
 
@@ -67,8 +68,12 @@ class LiveSessionsRepository {
   }
 
   Future<void> setEmergencyOverride(String sessionId, String overrideUrl) async {
+    final uri = Uri.tryParse(overrideUrl.trim());
+    if (uri == null || uri.scheme.toLowerCase() != 'https' || uri.host.isEmpty) {
+      throw ArgumentError('Override URL must be a valid https URL.');
+    }
     await _client.from('live_sessions').update({
-      'override_url': overrideUrl,
+      'override_url': overrideUrl.trim(),
     }).eq('id', sessionId);
   }
 

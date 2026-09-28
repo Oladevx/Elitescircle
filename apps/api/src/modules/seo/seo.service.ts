@@ -3,7 +3,7 @@ import { Injectable } from '@nestjs/common';
 @Injectable()
 export class SeoService {
   async getSitemapXml(): Promise<string> {
-    const baseUrl = 'https://elitescircle.web.app';
+    const baseUrl = process.env.SITE_BASE_URL || 'https://elitescircle.web.app';
     const now = new Date().toISOString();
 
     return `<?xml version="1.0" encoding="UTF-8"?>
@@ -36,16 +36,21 @@ export class SeoService {
   }
 
   async getRobotsTxt(): Promise<string> {
+    const baseUrl = process.env.SITE_BASE_URL || 'https://elitescircle.web.app';
     return `User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /student/dashboard
-Sitemap: https://elitescircle.web.app/sitemap.xml`;
+Sitemap: ${baseUrl}/sitemap.xml`;
   }
 
   async getPageMetadata(pagePath: string) {
-    const baseUrl = 'https://elitescircle.web.app';
+    const baseUrl =
+      process.env.SITE_BASE_URL || 'https://elitescircle.web.app';
+    // TODO: integrate real rich-results validation and Core Web Vitals collection
+    // (Search Console / CrUX). Until then report not_implemented, never fake Good scores.
     return {
+      status: 'not_implemented',
       path: pagePath,
       title: 'ElitesCircle — Christian Discipleship & Mentorship Platform',
       description:
@@ -59,12 +64,8 @@ Sitemap: https://elitescircle.web.app/sitemap.xml`;
         logo: `${baseUrl}/assets/logo.png`,
         sameAs: ['https://twitter.com/elitescircle', 'https://linkedin.com/company/elitescircle'],
       },
-      richResultsValidated: true,
-      coreWebVitals: {
-        LCP: '1.2s (Good)',
-        FID: '8ms (Good)',
-        CLS: '0.01 (Good)',
-      },
+      richResultsValidated: null,
+      coreWebVitals: null,
     };
   }
 }

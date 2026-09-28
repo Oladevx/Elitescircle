@@ -145,7 +145,8 @@ export class NotificationsService {
 
     if (channels.includes('fcm_push')) {
       results.fcm_push = await this.dispatchFcmPush(dto.userId, notification);
-      if (results.fcm_push === 'failed') deliveryStatus = 'delivered'; // in-app still delivered
+      // Reflect the real FCM outcome: a failed push stays failed (do not mask as delivered).
+      if (results.fcm_push === 'failed') deliveryStatus = 'failed';
     }
     if (channels.includes('email')) {
       results.email = this.dispatchEmail(notification);

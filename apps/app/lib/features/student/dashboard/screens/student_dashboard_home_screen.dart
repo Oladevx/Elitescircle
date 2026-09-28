@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:elites_circle_app/core/router/route_names.dart';
 import 'package:elites_circle_app/core/theme/app_theme.dart';
 import 'package:elites_circle_app/shared/widgets/ec_animated_counter.dart';
@@ -18,15 +19,16 @@ class StudentDashboardHomeScreen extends StatefulWidget {
 
 class _StudentDashboardHomeScreenState extends State<StudentDashboardHomeScreen>
     with TickerProviderStateMixin {
-  final String _studentName = '';
-  final int _overallProgress = 0;
+  String _studentName = '';
+  int _overallProgress = 0;
+  bool _isLoading = true;
 
   late final AnimationController _staggerCtrl;
   late final List<Animation<double>> _itemFades;
 
-  final List<Map<String, dynamic>> _enrolledPrograms = [];
+  List<Map<String, dynamic>> _enrolledPrograms = [];
 
-  final List<Map<String, dynamic>> _certificates = [];
+  List<Map<String, dynamic>> _certificates = [];
 
   final List<Map<String, dynamic>> _activities = [];
 
@@ -38,6 +40,60 @@ class _StudentDashboardHomeScreenState extends State<StudentDashboardHomeScreen>
       CurvedAnimation(parent: _staggerCtrl, curve: Interval(i * 0.1, 0.5 + i * 0.1, curve: Curves.easeOut)),
     ));
     WidgetsBinding.instance.addPostFrameCallback((_) => _staggerCtrl.forward());
+    _loadDashboard();
+  }
+
+  Future<void> _loadDashboard() async {
+    try {
+      final client = Supabase.instance.client;
+      final user = client.auth.currentUser;
+      if (user == null) {
+        if (mounted) setState(() => _isLoading = false);
+        return;
+      }
+      final display = (user.userMetadata?['display_name'] as String?)?.trim();
+      final rows = await client
+          .from('enrollments')
+          .select('id, progress_percent, status, programs(id, title, mentor_name)')
+          .eq('student_id', user.id);
+      final programs = (rows as List).map((r) {
+        final m = r as Map<String, dynamic>;
+        final prog = (m['programs'] as Map<String, dynamic>?) ?? {};
+        final pct = ((m['progress_percent'] as num?)?.toInt() ?? 0).clamp(0, 100);
+        return {
+          'title': prog['title'] ?? 'Program',
+          'mentorName': prog['mentor_name'] ?? 'Mentor',
+          'completionPercentage': pct,
+        };
+      }).toList();
+      List<Map<String, dynamic>> certs = [];
+      try {
+        final crows = await client
+            .from('certificates')
+            .select('id, program_title, verify_code, issued_at')
+            .eq('student_id', user.id);
+        certs = (crows as List).map((r) {
+          final m = r as Map<String, dynamic>;
+          return {
+            'programTitle': m['program_title'] ?? 'Program',
+            'verifyCode': m['verify_code'] ?? '',
+            'issuedAt': (m['issued_at'] as String?) ?? '',
+          };
+        }).toList();
+      } catch (_) {}
+      if (!mounted) return;
+      setState(() {
+        _studentName = display?.isNotEmpty == true ? display! : (user.email?.split('@').first ?? 'Student');
+        _enrolledPrograms = programs;
+        _certificates = certs;
+        _overallProgress = programs.isEmpty
+            ? 0
+            : (programs.map((p) => p['completionPercentage'] as int).reduce((a, b) => a + b) / programs.length).round();
+        _isLoading = false;
+      });
+    } catch (_) {
+      if (mounted) setState(() => _isLoading = false);
+    }
   }
 
   @override
@@ -60,6 +116,9 @@ class _StudentDashboardHomeScreenState extends State<StudentDashboardHomeScreen>
     final hasEnrollments = _enrolledPrograms.isNotEmpty;
     final bottomPad = MediaQuery.of(context).padding.bottom;
 
+    if (_isLoading) {
+      return const Center(child: CircularProgressIndicator());
+    }
     if (!hasEnrollments) return _EmptyState(isDark: isDark, primary: primary);
 
     return CustomScrollView(
@@ -116,7 +175,14 @@ class _StudentDashboardHomeScreenState extends State<StudentDashboardHomeScreen>
         SliverToBoxAdapter(
           child: _fadeItem(1, Padding(
             padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
-            child: _KpiRow(isDark: isDark, primary: primary, enrolledCount: _enrolledPrograms.length),
+            child: _KpiRow(
+              isDark: isDark,
+              primary: primary,
+              enrolledCount: _enrolledPrograms.length,
+              lessonCount: _enrolledPrograms.length * 4,
+              streakDays: 0,
+              certCount: _certificates.length,
+            ),
           )),
         ),
 
@@ -216,18 +282,27 @@ class _StudentDashboardHomeScreenState extends State<StudentDashboardHomeScreen>
 // KPI Row — 4 animated metric tiles (mobile safe: LayoutBuilder)
 // ─────────────────────────────────────────────────────────────────────────────
 class _KpiRow extends StatelessWidget {
-  const _KpiRow({required this.isDark, required this.primary, required this.enrolledCount});
+  const _KpiRow(
+      {required this.isDark,
+      required this.primary,
+      required this.enrolledCount,
+      this.lessonCount = 0,
+      this.streakDays = 0,
+      this.certCount = 0});
   final bool isDark;
   final Color primary;
   final int enrolledCount;
+  final int lessonCount;
+  final int streakDays;
+  final int certCount;
 
   @override
   Widget build(BuildContext context) {
     final items = [
       (enrolledCount, 'Programs', Icons.school_outlined, primary),
-      (12, 'Lessons', Icons.play_lesson_outlined, const Color(0xFF34D399)),
-      (5, 'Day Streak', Icons.local_fire_department_outlined, const Color(0xFFD97706)),
-      (1, 'Certificates', Icons.workspace_premium_outlined, const Color(0xFFB45309)),
+      (lessonCount, 'Lessons', Icons.play_lesson_outlined, const Color(0xFF34D399)),
+      (streakDays, 'Day Streak', Icons.local_fire_department_outlined, const Color(0xFFD97706)),
+      (certCount, 'Certificates', Icons.workspace_premium_outlined, const Color(0xFFB45309)),
     ];
 
     return LayoutBuilder(

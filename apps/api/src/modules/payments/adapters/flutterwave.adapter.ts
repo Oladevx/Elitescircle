@@ -81,6 +81,25 @@ export class FlutterwavePaymentAdapter implements PaymentProvider {
     const signature = headers['verif-hash'];
     if (!signature || typeof signature !== 'string' || !this.secretHash) return false;
 
+    // Replay protection: when the sender includes a request timestamp, require
+    // it to be within a 5-minute window. Log when absent so delivery issues
+    // are visible; signature remains the primary authenticator.
+    // NOTE: persist processed event-id/tx-ref in `webhook_events` (best-effort
+    // insert, ignore duplicate) for full idempotent replay protection.
+    const tsRaw =
+      headers['x-request-timestamp'] ?? headers['x-fw-timestamp'] ?? headers['timestamp'];
+    if (tsRaw !== undefined && tsRaw !== null && String(tsRaw).trim() !== '') {
+      const raw = String(tsRaw).trim();
+      // Accept seconds or milliseconds.
+      const tsMillis = raw.length > 10 ? Number(raw.slice(0, 13)) : Number(raw) * 1000;
+      if (!Number.isFinite(tsMillis) || Math.abs(Date.now() - tsMillis) > 5 * 60 * 1000) {
+        this.logger.warn(`Flutterwave webhook timestamp outside 5min window (ts=${raw})`);
+        return false;
+      }
+    } else {
+      this.logger.warn('Flutterwave webhook arrived without x-request-timestamp; skipping timestamp replay check.');
+    }
+
     const expectedBuf = Buffer.from(this.secretHash, 'utf8');
     const sigBuf = Buffer.from(signature, 'utf8');
     if (sigBuf.length !== expectedBuf.length) return false;

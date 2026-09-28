@@ -7,8 +7,9 @@ import compression from 'compression';
 import { AppModule } from './app.module';
 
 async function bootstrap() {
+  const isProd = (process.env.NODE_ENV || 'development') === 'production';
   const app = await NestFactory.create(AppModule, {
-    logger: ['error', 'warn', 'log', 'debug'],
+    logger: isProd ? ['error', 'warn'] : ['error', 'warn', 'log', 'debug'],
     // Required so payment webhook signatures (Paystack HMAC-SHA512, Stripe)
     // are verified against the exact bytes the provider sent.
     rawBody: true,
@@ -29,7 +30,13 @@ async function bootstrap() {
   // ── CORS ──────────────────────────────────────────────────
   const allowedOrigins = configService
     .get<string>('CORS_ALLOWED_ORIGINS', 'http://localhost:3000')
-    .split(',');
+    .split(',')
+    .map((o) => o.trim())
+    .filter((o) => o.length > 0);
+
+  if (allowedOrigins.includes('*')) {
+    throw new Error('CORS_ALLOWED_ORIGINS must not contain * when credentials are enabled');
+  }
 
   app.enableCors({
     origin: allowedOrigins,

@@ -1,8 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:elites_circle_app/core/config/app_config.dart';
 
+import 'package:elites_circle_app/core/network/dio_client.dart';
 class ContactRepository {
-  ContactRepository({Dio? dio}) : _dio = dio ?? Dio();
+  ContactRepository({Dio? dio}) : _dio = dio ?? createDio();
 
   final Dio _dio;
 

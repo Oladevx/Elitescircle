@@ -116,13 +116,17 @@ export class BookingService {
     return this.mapSlot(data as AvailabilitySlotRow);
   }
 
-  async getMentorAvailability(mentorId: string) {
+  async getMentorAvailability(mentorId: string, pagination?: { page?: number; limit?: number }) {
+    const limit = Math.min(Math.max(Number(pagination?.limit) || 20, 1), 100);
+    const page = Math.max(Number(pagination?.page) || 1, 1);
+    const from = (page - 1) * limit;
     const { data: slots, error: slotsError } = await this.supabase
       .from('availability_slots')
       .select('*')
       .eq('mentor_id', mentorId)
       .eq('is_active', true)
-      .order('created_at', { ascending: true });
+      .order('created_at', { ascending: true })
+      .range(from, from + limit - 1);
 
     if (slotsError) {
       throw new BadRequestException(
@@ -153,6 +157,19 @@ export class BookingService {
   }
 
   async bookSlot(studentId: string, dto: BookSlotDto) {
+    // Server-side time validation (fail fast, do not trust client).
+    const start = new Date(dto.startTime);
+    const end = new Date(dto.endTime);
+    if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime())) {
+      throw new BadRequestException('Invalid booking start/end time.');
+    }
+    if (!(start < end)) {
+      throw new BadRequestException('Booking start time must be before end time.');
+    }
+    if (start <= new Date()) {
+      throw new BadRequestException('Booking start time must be in the future.');
+    }
+
     const { data: slot, error: slotError } = await this.supabase
       .from('availability_slots')
       .select('*')
@@ -162,6 +179,14 @@ export class BookingService {
 
     if (slotError || !slot) {
       throw new NotFoundException('Availability slot not found or inactive.');
+    }
+
+    // Duration must match the slot's configured duration when known.
+    if (slot.slot_duration_minutes) {
+      const durationMin = (end.getTime() - start.getTime()) / (1000 * 60);
+      if (Math.abs(durationMin - slot.slot_duration_minutes) > 0.5) {
+        throw new BadRequestException('Booking duration does not match the slot duration.');
+      }
     }
 
     // Check for concurrency / double-booking overlap
@@ -196,6 +221,26 @@ export class BookingService {
       .single();
 
     if (insertError) {
+      // Best-effort atomic guard: a unique-constraint race means another
+      // request booked the slot concurrently — surface as a conflict.
+      const msg = (insertError.message || '').toLowerCase();
+      if (msg.includes('duplicate') || msg.includes('unique') || (insertError as any).code === '23505') {
+        // Re-check overlap to confirm the race before reporting conflict.
+        const { data: raced } = await this.supabase
+          .from('bookings')
+          .select('id')
+          .eq('slot_id', dto.slotId)
+          .eq('status', 'confirmed')
+          .lt('start_time', dto.endTime)
+          .gt('end_time', dto.startTime)
+          .limit(1);
+        if (raced && raced.length > 0) {
+          throw new ConflictException(
+            'SLOT_DOUBLE_BOOKING_PREVENTED: This consultation slot has already been booked by another student.',
+          );
+        }
+        throw new ConflictException('Booking conflict: slot was just taken. Please choose another time.');
+      }
       throw new BadRequestException(`Booking failed: ${insertError.message}`);
     }
 

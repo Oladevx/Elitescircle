@@ -1,3 +1,4 @@
+import 'package:elites_circle_app/core/utils/safe_parse.dart';
 class PrayerRequest {
   final String id;
   final String? authorId; // NULL when isAnonymous is true
@@ -35,7 +36,7 @@ class PrayerRequest {
       status: json['status'] as String? ?? 'active',
       responseCount: (json['response_count'] ?? json['responseCount'] ?? 0) as int,
       createdAt: json['created_at'] != null
-          ? DateTime.parse(json['created_at'] as String)
+          ? safeParseDateTime(json['created_at'])
           : DateTime.now(),
     );
   }

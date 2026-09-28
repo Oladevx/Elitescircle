@@ -1,3 +1,4 @@
+import 'package:elites_circle_app/core/config/app_config.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Data repository wrapping Supabase Auth operations.
@@ -9,7 +10,8 @@ class AuthRepository {
 
   /// Production URL used for OAuth redirects and email confirmation links.
   /// Must match the "Site URL" in Supabase Dashboard → Auth → URL Configuration.
-  static const _siteUrl = 'https://elitescircle.web.app';
+  /// Env-aware via [AppConfig.siteUrl] (`--dart-define=SITE_URL=...`).
+  static String get _siteUrl => AppConfig.siteUrl;
 
   User? get currentUser => _client.auth.currentUser;
   Session? get currentSession => _client.auth.currentSession;
@@ -81,7 +83,8 @@ class AuthRepository {
   Future<bool> signInWithGoogle() async {
     return await _client.auth.signInWithOAuth(
       OAuthProvider.google,
-      redirectTo: _siteUrl,
+      // Single redirect: mobile deep-link; web uses Supabase siteUrl.
+      redirectTo: 'io.supabase.elitescircle://login-callback',
     );
   }
 }

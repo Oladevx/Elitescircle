@@ -32,11 +32,24 @@ export class EnrollmentsService {
     studentId: string,
     dto: CreateEnrollmentDto,
   ): Promise<any> {
+    // Do NOT trust client `isFree`. Derive from the program's price_cents.
+    const { data: program, error: programError } = await this.supabase
+      .from('programs')
+      .select('price_cents')
+      .eq('id', dto.programId)
+      .single();
+    if (programError || !program) {
+      throw new NotFoundException('Program not found.');
+    }
+    const serverIsFree = (program.price_cents ?? 0) === 0;
+    if (dto.isFree === true && !serverIsFree) {
+      throw new ForbiddenException('Paid program cannot be enrolled as free.');
+    }
     // Execute atomic RPC procedure
     const { data, error } = await this.supabase.rpc('enroll_student_atomic', {
       p_program_id: dto.programId,
       p_student_id: studentId,
-      p_is_free: dto.isFree ?? false,
+      p_is_free: serverIsFree,
       p_cohort_id: dto.cohortId || null,
     });
 
@@ -64,12 +77,16 @@ export class EnrollmentsService {
     return data;
   }
 
-  async getMyEnrollments(studentId: string): Promise<any[]> {
+  async getMyEnrollments(studentId: string, pagination?: { page?: number; limit?: number }): Promise<any[]> {
+    const limit = Math.min(Math.max(Number(pagination?.limit) || 20, 1), 100);
+    const page = Math.max(Number(pagination?.page) || 1, 1);
+    const from = (page - 1) * limit;
     const { data, error } = await this.supabase
       .from('enrollments')
       .select('*, programs(*, mentor_profiles(*, profiles(*))), cohort_schedules(*)')
       .eq('student_id', studentId)
-      .order('enrolled_at', { ascending: false });
+      .order('enrolled_at', { ascending: false })
+      .range(from, from + limit - 1);
 
     if (error) {
       throw new BadRequestException(`Failed to fetch enrollments: ${error.message}`);
@@ -81,6 +98,7 @@ export class EnrollmentsService {
   async getProgramRoster(
     mentorId: string,
     programId: string,
+    pagination?: { page?: number; limit?: number },
   ): Promise<any[]> {
     // Verify program ownership
     const { data: program } = await this.supabase
@@ -93,11 +111,15 @@ export class EnrollmentsService {
       throw new ForbiddenException('Permission denied.');
     }
 
+    const limit = Math.min(Math.max(Number(pagination?.limit) || 20, 1), 100);
+    const page = Math.max(Number(pagination?.page) || 1, 1);
+    const from = (page - 1) * limit;
     const { data, error } = await this.supabase
       .from('enrollments')
       .select('*, profiles:student_id(*), cohort_schedules(*)')
       .eq('program_id', programId)
-      .order('enrolled_at', { ascending: false });
+      .order('enrolled_at', { ascending: false })
+      .range(from, from + limit - 1);
 
     if (error) {
       throw new BadRequestException(`Failed to fetch program roster: ${error.message}`);

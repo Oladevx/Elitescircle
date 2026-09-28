@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Student Quiz Player Screen (Loop 21)
 /// Interactive quiz taking UI with radio option buttons, per-question autosave status indicator, and instant auto-grading summary.
@@ -47,13 +48,36 @@ class _StudentQuizPlayerScreenState extends State<StudentQuizPlayerScreen> {
       _isAutosaving = true;
     });
 
-    // Simulated per-question autosave
-    Future.delayed(const Duration(milliseconds: 600), () {
-      if (mounted) setState(() => _isAutosaving = false);
-    });
+    // Persist draft answer to Supabase (quiz_attempts); fall back to local
+    // autosave indicator if the table/row is unavailable.
+    _persistDraft(questionId, optionIndex);
   }
 
-  void _submitQuiz() {
+  Future<void> _persistDraft(String questionId, int optionIndex) async {
+    try {
+      final client = Supabase.instance.client;
+      final user = client.auth.currentUser;
+      if (user == null) {
+        if (mounted) setState(() => _isAutosaving = false);
+        return;
+      }
+      await client.from('quiz_attempts').upsert(
+        {
+          'user_id': user.id,
+          'question_id': questionId,
+          'selected_option': optionIndex,
+          'updated_at': DateTime.now().toIso8601String(),
+        },
+        onConflict: 'user_id,question_id',
+      );
+    } catch (_) {
+      // Draft persistence is best-effort; quiz remains usable offline.
+    } finally {
+      if (mounted) setState(() => _isAutosaving = false);
+    }
+  }
+
+  Future<void> _submitQuiz() async {
     if (_userAnswers.length < _questions.length) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Please answer all questions before submitting.')),
@@ -62,18 +86,38 @@ class _StudentQuizPlayerScreenState extends State<StudentQuizPlayerScreen> {
     }
 
     setState(() => _isSubmitting = true);
-    Future.delayed(const Duration(milliseconds: 1000), () {
+    int correct = 0;
+    for (final q in _questions) {
+      if (_userAnswers[q['id']] == q['correctOptionIndex']) {
+        correct += 1;
+      }
+    }
+    final scorePct = ((correct / _questions.length) * 100).round();
+    final passed = scorePct >= 70;
+
+    // Real persistence: insert into quiz_attempts. Never fake success —
+    // surface a clear error if Supabase is unreachable/misconfigured.
+    try {
+      final client = Supabase.instance.client;
+      final user = client.auth.currentUser;
+      if (user == null) throw Exception('Not implemented: sign in required to submit quiz.');
+      await client.from('quiz_attempts').insert({
+        'user_id': user.id,
+        'answers': _userAnswers,
+        'score_pct': scorePct,
+        'passed': passed,
+        'submitted_at': DateTime.now().toIso8601String(),
+      });
+    } catch (e) {
       if (!mounted) return;
       setState(() => _isSubmitting = false);
-
-      int correct = 0;
-      for (final q in _questions) {
-        if (_userAnswers[q['id']] == q['correctOptionIndex']) {
-          correct += 1;
-        }
-      }
-      final scorePct = ((correct / _questions.length) * 100).round();
-      final passed = scorePct >= 70;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Not implemented: could not save quiz attempt ($e).')),
+      );
+      return;
+    }
+    if (!mounted) return;
+    setState(() => _isSubmitting = false);
 
       showDialog<void>(
         context: context,
@@ -123,7 +167,6 @@ class _StudentQuizPlayerScreenState extends State<StudentQuizPlayerScreen> {
           ],
         ),
       );
-    });
   }
 
   @override
@@ -223,8 +266,8 @@ class _StudentQuizPlayerScreenState extends State<StudentQuizPlayerScreen> {
             style: ElevatedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 14)),
             child: Text(_isSubmitting ? 'Auto-Grading Answers...' : 'Submit Quiz (${_userAnswers.length}/${_questions.length})'),
           ),
+          ),
         ),
-      ),
-    );
+      );
   }
 }

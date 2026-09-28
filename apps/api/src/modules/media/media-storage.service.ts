@@ -7,6 +7,7 @@ import {
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
+import * as crypto from 'crypto';
 import { RequestPresignedUploadDto } from './dto/request-presigned-url.dto';
 import { ConfirmUploadDto } from './dto/confirm-upload.dto';
 
@@ -24,6 +25,37 @@ export class MediaStorageService {
     );
     this.supabase = createClient(supabaseUrl, serviceRoleKey);
     this.bucketName = this.configService.get<string>('R2_BUCKET_NAME', 'elitescircle-media');
+  }
+
+  private getSignedSecret(): string {
+    return (
+      this.configService.get<string>('SIGNED_URL_SECRET', '') ||
+      this.configService.get<string>('SUPABASE_JWT_SECRET', '') ||
+      ''
+    );
+  }
+
+  private signToken(payload: string, exp: number): string {
+    const secret = this.getSignedSecret();
+    const hmac = crypto.createHmac('sha256', secret).update(`${payload}:${exp}`, 'utf8').digest('hex');
+    return `${exp}.${hmac}`;
+  }
+
+  validateSignedToken(payload: string, token: string): boolean {
+    try {
+      const [expStr, hmac] = String(token).split('.');
+      const exp = Number(expStr);
+      if (!expStr || !hmac || !Number.isFinite(exp)) return false;
+      if (Math.floor(Date.now() / 1000) > exp) return false;
+      const secret = this.getSignedSecret();
+      if (!secret) return false;
+      const expected = crypto.createHmac('sha256', secret).update(`${payload}:${exp}`, 'utf8').digest('hex');
+      const a = Buffer.from(hmac, 'utf8');
+      const b = Buffer.from(expected, 'utf8');
+      return a.length === b.length && crypto.timingSafeEqual(a, b);
+    } catch {
+      return false;
+    }
   }
 
   async generatePresignedUploadUrl(
@@ -98,12 +130,12 @@ export class MediaStorageService {
       throw new BadRequestException(`Failed to confirm upload: ${updateError.message}`);
     }
 
-    // If lessonId exists, attach content_url to lesson
+    // If lessonId exists, attach content_url to lesson (never overwrite description)
     if (asset.lesson_id) {
       await this.supabase
         .from('lessons')
         .update({
-          description: asset.file_name,
+          content_url: asset.file_key,
           updated_at: new Date().toISOString(),
         })
         .eq('id', asset.lesson_id);
@@ -158,13 +190,15 @@ export class MediaStorageService {
       }
     }
 
-    // Generate short-lived (60-minute) signed streaming URL
+    // Generate short-lived (60-minute) signed streaming URL (HMAC, exp-bound)
     const expiresAt = new Date(Date.now() + 3600 * 1000).toISOString();
     const r2AccountId = this.configService.get<string>('R2_ACCOUNT_ID');
     if (!r2AccountId) {
       throw new BadRequestException('R2 storage is not configured for this deployment.');
     }
-    const playbackUrl = `https://${r2AccountId}.r2.cloudflarestorage.com/${this.bucketName}/${asset.file_key}?token=signed_stream_${assetId}_${Date.now()}`;
+    const exp = Math.floor(new Date(expiresAt).getTime() / 1000);
+    const token = this.signToken(`${asset.file_key}`, exp);
+    const playbackUrl = `https://${r2AccountId}.r2.cloudflarestorage.com/${this.bucketName}/${asset.file_key}?token=${token}`;
 
     return {
       playbackUrl,

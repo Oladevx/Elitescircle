@@ -8,10 +8,27 @@ class CommunityRepository {
       : _client = client ?? Supabase.instance.client;
 
   final SupabaseClient _client;
+  final List<StreamController<List<DiscussionPost>>> _controllers = [];
+  final List<RealtimeChannel> _channels = [];
+
+  /// Closes all open feed controllers and removes Realtime channels.
+  Future<void> dispose() async {
+    for (final c in _controllers) {
+      if (!c.isClosed) await c.close();
+    }
+    _controllers.clear();
+    for (final ch in _channels) {
+      try {
+        await _client.removeChannel(ch);
+      } catch (_) {}
+    }
+    _channels.clear();
+  }
 
   /// Stream of live post updates via Supabase Realtime scoped per mentorshipId
   Stream<List<DiscussionPost>> subscribeToFeed(String mentorshipId) {
     final controller = StreamController<List<DiscussionPost>>();
+    _controllers.add(controller);
     final List<DiscussionPost> currentPosts = [];
 
     // Fetch initial posts from Supabase database
@@ -23,8 +40,9 @@ class CommunityRepository {
     });
 
     // Subscribe to Supabase Realtime Broadcast Channel scoped per mentorship_id
+    RealtimeChannel? channel;
     try {
-      final channel = _client.channel('public:discussions:mentorship_id=$mentorshipId');
+      channel = _client.channel('public:discussions:mentorship_id=$mentorshipId');
 
       channel.onPostgresChanges(
         event: PostgresChangeEvent.insert,
@@ -65,8 +83,19 @@ class CommunityRepository {
         },
       );
 
-      channel.subscribe();
+      channel!.subscribe();
+      _channels.add(channel!);
     } catch (_) {}
+
+    final chan = channel;
+    controller.onCancel = () async {
+      try {
+        if (chan != null) await _client.removeChannel(chan);
+      } catch (_) {}
+      if (chan != null) _channels.remove(chan);
+      if (!controller.isClosed) await controller.close();
+      _controllers.remove(controller);
+    };
 
     return controller.stream;
   }

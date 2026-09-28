@@ -1,4 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:elites_circle_app/core/config/app_config.dart';
+import 'package:elites_circle_app/core/utils/safe_parse.dart';
+import 'package:elites_circle_app/shared/widgets/ec_snackbar.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 /// Student Certificate Modal (Loop 23)
 /// Displays earned certificate with official badge, verify code, shareable link, and PDF download button.
@@ -25,10 +30,50 @@ class StudentCertificateModal extends StatefulWidget {
 }
 
 class _StudentCertificateModalState extends State<StudentCertificateModal> {
+  Future<void> _copyLink(String verifyUrl) async {
+    try {
+      await Clipboard.setData(ClipboardData(text: verifyUrl));
+      if (mounted) {
+        ECSnackbar.show(context,
+            message: 'Verification link copied!', type: ECSnackbarType.success);
+      }
+    } catch (e) {
+      if (mounted) {
+        ECSnackbar.show(context,
+            message: 'Copy failed: $e', type: ECSnackbarType.error);
+      }
+    }
+  }
+
+  Future<void> _downloadPdf() async {
+    final uri = tryParseUri(widget.pdfUrl);
+    if (uri == null) {
+      if (mounted) {
+        ECSnackbar.show(context,
+            message: 'Invalid certificate PDF link.',
+            type: ECSnackbarType.error);
+      }
+      return;
+    }
+    try {
+      final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
+      if (!ok && mounted) {
+        ECSnackbar.show(context,
+            message: 'Could not open PDF download.',
+            type: ECSnackbarType.error);
+      }
+    } catch (e) {
+      if (mounted) {
+        ECSnackbar.show(context,
+            message: 'Download failed: $e', type: ECSnackbarType.error);
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final verifyUrl = 'https://elitescircle.academy/verify/${widget.verifyCode}';
+    final verifyUrl = '${AppConfig.verifyBaseUrl}/${widget.verifyCode}';
 
     return Container(
       padding: const EdgeInsets.all(24.0),
@@ -82,11 +127,7 @@ class _StudentCertificateModalState extends State<StudentCertificateModal> {
                 ],
               ),
               OutlinedButton.icon(
-                onPressed: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('Copied public verification link: $verifyUrl')),
-                  );
-                },
+                onPressed: () => _copyLink(verifyUrl),
                 icon: const Icon(Icons.copy_rounded, size: 16),
                 label: const Text('Copy Link'),
               ),
@@ -96,11 +137,7 @@ class _StudentCertificateModalState extends State<StudentCertificateModal> {
           SizedBox(
             width: double.infinity,
             child: ElevatedButton.icon(
-              onPressed: () {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Downloading official PDF certificate...'), backgroundColor: Colors.green),
-                );
-              },
+              onPressed: _downloadPdf,
               icon: const Icon(Icons.picture_as_pdf_rounded),
               label: const Text('Download PDF Certificate'),
               style: ElevatedButton.styleFrom(

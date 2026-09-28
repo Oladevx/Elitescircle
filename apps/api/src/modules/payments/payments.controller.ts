@@ -8,6 +8,7 @@ import {
   Req,
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
+import { Throttle } from '@nestjs/throttler';
 import { PaymentsService } from './payments.service';
 import { CreatePaymentIntentDto } from './dto/create-payment-intent.dto';
 import { SupabaseJwtGuard } from '../auth/guards/supabase-jwt.guard';
@@ -29,6 +30,7 @@ export class PaymentsController {
   }
 
   @Post('webhook/:provider')
+  @Throttle({ short: { limit: 20, ttl: 1000 } })
   @ApiOperation({ summary: 'Receive and verify provider webhook events (Paystack, Flutterwave, Stripe)' })
   async handleWebhook(
     @Param('provider') provider: string,

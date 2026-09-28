@@ -54,7 +54,7 @@ export class ProgramsService {
         description: dto.description,
         type: dto.type,
         price_cents: dto.priceCents,
-        currency: dto.currency || 'USD',
+        currency: dto.currency || this.configService.get<string>('DEFAULT_CURRENCY', 'USD') || 'USD',
         max_students: dto.maxStudents || null,
         duration_days: dto.durationDays || null,
         slug: slug,
@@ -138,7 +138,7 @@ export class ProgramsService {
         .eq('user_id', mentorId)
         .single();
 
-      if (!mentor || mentor.verification_status !== 'verified') {
+      if (!mentor || !['verified', 'approved'].includes(String(mentor.verification_status).toLowerCase())) {
         throw new ForbiddenException(
           'Unverified mentors cannot publish paid programs. Only verified mentors can publish paid programs.',
         );
@@ -232,12 +232,16 @@ export class ProgramsService {
     return { success: true, data };
   }
 
-  async getMentorPrograms(mentorId: string): Promise<any[]> {
+  async getMentorPrograms(mentorId: string, pagination?: { page?: number; limit?: number }): Promise<any[]> {
+    const limit = Math.min(Math.max(Number(pagination?.limit) || 20, 1), 100);
+    const page = Math.max(Number(pagination?.page) || 1, 1);
+    const from = (page - 1) * limit;
     const { data, error } = await this.supabase
       .from('programs')
       .select('*, enrollments(count)')
       .eq('mentor_id', mentorId)
-      .order('created_at', { ascending: false });
+      .order('created_at', { ascending: false })
+      .range(from, from + limit - 1);
 
     if (error) {
       throw new BadRequestException(`Failed to fetch mentor programs: ${error.message}`);

@@ -44,12 +44,23 @@ export class PaymentReconciliationService {
 
     for (const payment of pendingPayments) {
       try {
-        const adapter = this.providerFactory.getAdapterByName(payment.provider);
+        let adapter: any;
+        try {
+          adapter = this.providerFactory.getAdapterByName(payment.provider);
+        } catch (err: any) {
+          // No provider client available — do NOT auto-finalize. Leave pending.
+          this.logger.warn(`Reconciliation: unknown provider for payment ${payment.id}; leaving pending.`);
+          continue;
+        }
+        if (!adapter || typeof adapter.verifyPaymentStatus !== 'function') {
+          // No provider verification API wired up — never mark succeeded on
+          // local fields alone (e.g. provider_tx_id presence). Leave pending.
+          this.logger.warn(`Reconciliation: no provider verification for payment ${payment.id}; leaving pending.`);
+          continue;
+        }
 
-        // In production, queries provider transaction status endpoint.
-        // If provider confirms payment was successful:
-        const isProviderSuccess = Boolean(payment.provider_tx_id);
-
+        // Only mark succeeded if provider verification says so.
+        const isProviderSuccess = await adapter.verifyPaymentStatus(payment.provider_tx_id);
         if (isProviderSuccess) {
           const { data: result, error: rpcError } = await this.supabase.rpc(
             'finalize_paid_enrollment_atomic',

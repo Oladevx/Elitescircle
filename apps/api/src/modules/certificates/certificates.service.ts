@@ -96,12 +96,16 @@ export class CertificatesService {
     return certificate;
   }
 
-  async getMyCertificates(studentId: string): Promise<any[]> {
+  async getMyCertificates(studentId: string, pagination?: { page?: number; limit?: number }): Promise<any[]> {
+    const limit = Math.min(Math.max(Number(pagination?.limit) || 20, 1), 100);
+    const page = Math.max(Number(pagination?.page) || 1, 1);
+    const from = (page - 1) * limit;
     const { data, error } = await this.supabase
       .from('certificates')
       .select('*')
       .eq('student_id', studentId)
-      .order('issued_at', { ascending: false });
+      .order('issued_at', { ascending: false })
+      .range(from, from + limit - 1);
 
     if (error) {
       throw new BadRequestException(`Failed to fetch certificates: ${error.message}`);

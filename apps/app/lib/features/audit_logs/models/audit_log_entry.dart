@@ -1,3 +1,4 @@
+import 'package:elites_circle_app/core/utils/safe_parse.dart';
 class AuditLogEntry {
   final String id;
   final String actorId;
@@ -31,7 +32,7 @@ class AuditLogEntry {
       targetId: (json['target_id'] ?? json['targetId'] ?? '') as String,
       metadata: json['metadata'] as Map<String, dynamic>? ?? {},
       ipAddress: (json['ip_address'] ?? json['ipAddress'] ?? '127.0.0.1') as String,
-      createdAt: json['created_at'] != null ? DateTime.parse(json['created_at'] as String) : DateTime.now(),
+      createdAt: json['created_at'] != null ? safeParseDateTime(json['created_at']) : DateTime.now(),
     );
   }
 }

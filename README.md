@@ -35,9 +35,6 @@ pnpm install
 # Start NestJS API
 cd apps/api && pnpm run start:dev
 
-# Start Next.js
-cd apps/web && pnpm run dev
-
 # Start Flutter (web)
 cd apps/app && flutter run -d chrome
 
@@ -89,7 +86,6 @@ See [docs/architecture.md](docs/architecture.md) for the full engineering bluepr
 | App | Status |
 |---|---|
 | API (`apps/api`) | Implemented — 40 feature modules (~8k lines), payments/webhooks/AI/analytics live |
-| Web (`apps/web`) | Scaffolded — Next.js SEO shell (metadata/mentors/programs/verify pages) |
 | App (`apps/app`) | Implemented — Flutter web/mobile product with landing, dashboards, admin, live video |
 
 ## Loop Progress

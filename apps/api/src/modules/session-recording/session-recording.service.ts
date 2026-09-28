@@ -6,6 +6,7 @@ import {
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
+import * as crypto from 'crypto';
 import { StartRecordingDto } from './dto/start-recording.dto';
 import { ProcessRecordingDto } from './dto/process-recording.dto';
 import { ReportFailureDto } from './dto/report-failure.dto';
@@ -39,6 +40,37 @@ export class SessionRecordingService {
       '',
     );
     this.supabase = createClient(supabaseUrl, serviceRoleKey);
+  }
+
+  private getSignedSecret(): string {
+    return (
+      this.configService.get<string>('SIGNED_URL_SECRET', '') ||
+      this.configService.get<string>('SUPABASE_JWT_SECRET', '') ||
+      ''
+    );
+  }
+
+  private signToken(payload: string, exp: number): string {
+    const secret = this.getSignedSecret();
+    const hmac = crypto.createHmac('sha256', secret).update(`${payload}:${exp}`, 'utf8').digest('hex');
+    return `${exp}.${hmac}`;
+  }
+
+  validateSignedToken(payload: string, token: string): boolean {
+    try {
+      const [expStr, hmac] = String(token).split('.');
+      const exp = Number(expStr);
+      if (!expStr || !hmac || !Number.isFinite(exp)) return false;
+      if (Math.floor(Date.now() / 1000) > exp) return false;
+      const secret = this.getSignedSecret();
+      if (!secret) return false;
+      const expected = crypto.createHmac('sha256', secret).update(`${payload}:${exp}`, 'utf8').digest('hex');
+      const a = Buffer.from(hmac, 'utf8');
+      const b = Buffer.from(expected, 'utf8');
+      return a.length === b.length && crypto.timingSafeEqual(a, b);
+    } catch {
+      return false;
+    }
   }
 
   private mapRecording(row: SessionRecordingRow) {
@@ -164,7 +196,18 @@ export class SessionRecordingService {
     }
 
     const isAdmin = userRole === 'admin';
-    const isHost = userRole === 'mentor';
+    // Host check must compare the session's host_id to the requesting user, not the role.
+    let isHost = false;
+    try {
+      const live = await this.supabase
+        .from('live_sessions')
+        .select('host_id')
+        .eq('id', sessionId)
+        .maybeSingle();
+      isHost = (live?.data as { host_id?: string } | null)?.host_id === userId;
+    } catch {
+      isHost = false;
+    }
 
     if (!isEnrolled && !isAdmin && !isHost) {
       throw new ForbiddenException(
@@ -172,7 +215,7 @@ export class SessionRecordingService {
       );
     }
 
-    // Generate enrollment-scoped short-lived signed R2 URL (15 minute expiry)
+    // Generate enrollment-scoped short-lived signed R2 URL (15 minute expiry, HMAC exp-bound)
     const expiresSeconds = 900;
     const expiresTimestamp = Math.floor(Date.now() / 1000) + expiresSeconds;
     const r2AccountId = this.configService.get<string>('R2_ACCOUNT_ID');
@@ -181,7 +224,8 @@ export class SessionRecordingService {
         'R2 storage is not configured for this deployment.',
       );
     }
-    const signedUrl = `https://${r2AccountId}.r2.cloudflarestorage.com/recordings/${sessionId}/session.mp4?token=signed_exp_${expiresTimestamp}&studentId=${userId}`;
+    const token = this.signToken(`${sessionId}:${userId}`, expiresTimestamp);
+    const signedUrl = `https://${r2AccountId}.r2.cloudflarestorage.com/recordings/${sessionId}/session.mp4?token=${token}&studentId=${userId}`;
 
     await this.supabase.from('audit_logs').insert({
       actor_id: userId,

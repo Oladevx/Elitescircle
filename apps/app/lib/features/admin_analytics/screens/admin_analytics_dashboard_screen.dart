@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:elites_circle_app/core/theme/app_theme.dart';
+import 'package:elites_circle_app/core/utils/safe_parse.dart';
 import 'package:elites_circle_app/features/admin_analytics/models/platform_analytics_summary.dart';
 import 'package:elites_circle_app/features/admin_analytics/repositories/admin_analytics_repository.dart';
 import 'package:elites_circle_app/shared/widgets/ec_animated_counter.dart';
@@ -304,10 +305,11 @@ class _AdminAnalyticsDashboardScreenState
           child: Padding(
             padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
             child: analyticsAsync.when(
-              data: (summary) => Column(
-                children: [
-                  GridView.count(
-                    crossAxisCount: MediaQuery.of(context).size.width > 600 ? 4 : 2,
+              data: (summary) => LayoutBuilder(
+                builder: (context, constraints) {
+                  final isWide = constraints.maxWidth > 600;
+                  return GridView.count(
+                    crossAxisCount: isWide ? 4 : 2,
                     crossAxisSpacing: 12,
                     mainAxisSpacing: 12,
                     shrinkWrap: true,
@@ -318,8 +320,8 @@ class _AdminAnalyticsDashboardScreenState
                       _KpiTile(title: 'Total Users', value: summary.totalUsers.toString(), subtitle: '${summary.totalMentors} M / ${summary.totalStudents} S', icon: Icons.people_alt_rounded, color: const Color(0xFF60A5FA), isDark: isDark),
                       _KpiTile(title: 'KYC Queue', value: '${summary.verificationQueuePending} Pending', subtitle: '${summary.verificationThroughputApproved} Verified', icon: Icons.badge_rounded, color: const Color(0xFFF59E0B), isDark: isDark),
                     ],
-                  ),
-                ],
+                  );
+                },
               ),
               loading: () => const Center(child: CircularProgressIndicator()),
               error: (err, _) => Text('Error: $err'),
@@ -343,7 +345,59 @@ class _PlatformHealthStrip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final narrow = constraints.maxWidth < 600;
+        if (narrow) {
+          // Stack vertically on narrow / split-screen widths.
+          return Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: isDark ? AppTheme.surfaceDark : AppTheme.surfaceLight,
+              borderRadius: BorderRadius.circular(AppRadius.lg),
+              border: Border.all(color: isDark ? AppTheme.dividerDark : AppTheme.dividerLight),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      width: 10, height: 10,
+                      decoration: const BoxDecoration(color: Color(0xFF34D399), shape: BoxShape.circle,
+                        boxShadow: [BoxShadow(color: Color(0xFF34D399), blurRadius: 6, spreadRadius: 1)]),
+                    ),
+                    const SizedBox(width: 8),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('Users Online Now', style: GoogleFonts.manrope(fontSize: 10, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                        ECAnimatedCounter(value: 142, style: GoogleFonts.fraunces(fontSize: 18, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                      ],
+                    ),
+                  ],
+                ),
+                const Divider(height: 20),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Revenue Today', style: GoogleFonts.manrope(fontSize: 10, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                    Text(formatCents(485000), style: GoogleFonts.fraunces(fontSize: 18, fontWeight: FontWeight.w800, color: const Color(0xFF34D399))),
+                  ],
+                ),
+                const Divider(height: 20),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('New Signups Today', style: GoogleFonts.manrope(fontSize: 10, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                    ECAnimatedCounter(value: 28, style: GoogleFonts.fraunces(fontSize: 18, fontWeight: FontWeight.w800, color: primary)),
+                  ],
+                ),
+              ],
+            ),
+          );
+        }
+        return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: isDark ? AppTheme.surfaceDark : AppTheme.surfaceLight,
@@ -381,7 +435,7 @@ class _PlatformHealthStrip extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text('Revenue Today', style: GoogleFonts.manrope(fontSize: 10, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
-                  Text('\$4,850.00', style: GoogleFonts.fraunces(fontSize: 18, fontWeight: FontWeight.w800, color: const Color(0xFF34D399))),
+                  Text(formatCents(485000), style: GoogleFonts.fraunces(fontSize: 18, fontWeight: FontWeight.w800, color: const Color(0xFF34D399))),
                 ],
               ),
             ),
@@ -401,6 +455,8 @@ class _PlatformHealthStrip extends StatelessWidget {
           ),
         ],
       ),
+    );
+      },
     );
   }
 }
@@ -427,15 +483,35 @@ class _SystemStatusStrip extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppRadius.md),
         border: Border.all(color: isDark ? AppTheme.dividerDark : AppTheme.dividerLight),
       ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: services.map((s) => Row(
-          children: [
-            Container(width: 7, height: 7, decoration: BoxDecoration(color: s.$3, shape: BoxShape.circle)),
-            const SizedBox(width: 6),
-            Text(s.$1, style: GoogleFonts.manrope(fontSize: 11, fontWeight: FontWeight.w600, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
-          ],
-        )).toList(),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final narrow = constraints.maxWidth < 600;
+          final chips = services.map((s) => Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(width: 7, height: 7, decoration: BoxDecoration(color: s.$3, shape: BoxShape.circle)),
+              const SizedBox(width: 6),
+              Text(s.$1, style: GoogleFonts.manrope(fontSize: 11, fontWeight: FontWeight.w600, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+            ],
+          )).toList();
+          if (narrow) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (var i = 0; i < chips.length; i++) ...[
+                  chips[i],
+                  if (i != chips.length - 1) const SizedBox(height: 8),
+                ],
+              ],
+            );
+          }
+          return Wrap(
+            spacing: 12,
+            runSpacing: 8,
+            alignment: WrapAlignment.spaceBetween,
+            children: chips,
+          );
+        },
       ),
     );
   }

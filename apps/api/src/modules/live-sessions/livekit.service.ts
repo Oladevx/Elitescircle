@@ -44,7 +44,7 @@ export class LiveKitService {
       at.addGrant({
         roomJoin: true,
         room: params.roomName,
-        canPublish: params.isHost ?? true,
+        canPublish: params.isHost ?? false,
         canSubscribe: true,
         canPublishData: true,
       });

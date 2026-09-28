@@ -40,11 +40,11 @@ are missing or the service is still waking up on Render's free tier.
 Add these environment variables in the Render Dashboard for `elitescircle-api`:
 
 ```text
-SUPABASE_URL=https://zniczbbjktgvxshymfsu.supabase.co
-SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpuaWN6YmJqa3RndnhzaHltZnN1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ4OTU1MzYsImV4cCI6MjEwMDQ3MTUzNn0.vo4xAYZrAC1kxGzIt3k1F4M2YVShWW3971Aj78q0TyU
+SUPABASE_URL=https://<project-ref>.supabase.co
+SUPABASE_ANON_KEY=<anon-key>
 SUPABASE_SERVICE_ROLE_KEY=<your-service-role-key>
 SUPABASE_JWT_SECRET=<your-jwt-secret>
-CORS_ALLOWED_ORIGINS=https://elitescircle.web.app
+CORS_ALLOWED_ORIGINS=https://elitescircle.web.app,https://elitescircle.firebaseapp.com
 PAYSTACK_SECRET_KEY=<your-paystack-secret>
 PLATFORM_FEE_PERCENT=10
 ```
@@ -55,11 +55,11 @@ Alternatively, build and run locally with Docker:
 
 ```text
 docker build -t elitescircle-api ./apps/api
-docker run -p 3000:3000 --env-file apps/api/.env elitescircle-api
+docker run -p 10000:10000 --env-file apps/api/.env elitescircle-api
 ```
 
-The container listens on `PORT`, while local development can continue using
-`NESTJS_PORT=3001`.
+The container listens on `PORT` (10000 on Render/Docker). `NESTJS_PORT` is only
+a local-dev fallback when `PORT` is unset (see `apps/api/src/main.ts`).
 
 The API must expose:
 
@@ -84,10 +84,11 @@ FIREBASE_SERVICE_ACCOUNT_ELITESCIRCLE
 https://api.example.com/api/v1
 ```
 
-## Web Configuration
+## Web Configuration (Flutter Web)
 
-Set `NEXT_PUBLIC_API_URL` for the Next.js deployment to the same API base URL,
-including `/api/v1`. This is required for certificate verification.
+The Flutter web app reads `API_BASE_URL` via `--dart-define` (see CI). It must
+include `/api/v1`. Certificate verification is served by the Flutter
+`/verify-certificate/:id` route — there is no separate Next.js app.
 
 ## Security
 

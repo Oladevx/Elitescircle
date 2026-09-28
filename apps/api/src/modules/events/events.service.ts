@@ -2,6 +2,8 @@ import {
   BadRequestException,
   ConflictException,
   ForbiddenException,
+  HttpException,
+  HttpStatus,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
@@ -56,6 +58,37 @@ export class EventsService {
       '',
     );
     this.supabase = createClient(supabaseUrl, serviceRoleKey);
+  }
+
+  private toRange(page?: number, limit?: number): { from: number; to: number } {
+    const safeLimit = Math.min(Math.max(Number(limit) || 20, 1), 100);
+    const safePage = Math.max(Number(page) || 1, 1);
+    const from = (safePage - 1) * safeLimit;
+    return { from, to: from + safeLimit - 1 };
+  }
+
+  private async requireSucceededPayment(buyerId: string, dto: PurchaseTicketDto, priceCents: number): Promise<void> {
+    if ((priceCents ?? 0) === 0) return; // Free tiers allow direct issuance
+    const ref = dto.paymentId || dto.paymentReference;
+    if (!ref) {
+      throw new HttpException('Payment verification required before issuing ticket.', HttpStatus.PAYMENT_REQUIRED);
+    }
+    const { data: byId } = await this.supabase
+      .from('payments')
+      .select('id')
+      .eq('id', ref)
+      .eq('user_id', buyerId)
+      .eq('status', 'succeeded')
+      .limit(1);
+    if (byId && byId.length > 0) return;
+    const { data: byTx } = await this.supabase
+      .from('payments')
+      .select('id')
+      .eq('provider_tx_id', ref)
+      .eq('status', 'succeeded')
+      .limit(1);
+    if (byTx && byTx.length > 0) return;
+    throw new HttpException('No succeeded payment found for this ticket. Complete payment first.', HttpStatus.PAYMENT_REQUIRED);
   }
 
   private mapEvent(row: EventRow) {
@@ -155,11 +188,13 @@ export class EventsService {
     };
   }
 
-  async getEvents() {
+  async getEvents(pagination?: { page?: number; limit?: number }) {
+    const { from, to } = this.toRange(pagination?.page, pagination?.limit);
     const { data: events, error } = await this.supabase
       .from('events')
       .select('*, ticket_tiers(*)')
-      .order('created_at', { ascending: false });
+      .order('created_at', { ascending: false })
+      .range(from, to);
 
     if (error) {
       throw new BadRequestException(`Failed to fetch events: ${error.message}`);
@@ -198,6 +233,9 @@ export class EventsService {
         'TIER_CAPACITY_EXCEEDED: This ticket tier is sold out at maximum capacity.',
       );
     }
+
+    // Require verified payment for paid tiers; free tiers (price_cents==0) issue directly.
+    await this.requireSucceededPayment(buyerId, dto, tier.price_cents);
 
     const randomHash = Math.random().toString(36).substring(2, 8).toUpperCase();
     const ticketCode = `KM-EVT-${event.id.substring(0, 6)}-${randomHash}`;
@@ -368,3 +406,4 @@ export class EventsService {
     };
   }
 }
+

@@ -2,10 +2,11 @@ import 'package:dio/dio.dart';
 import 'package:elites_circle_app/core/config/app_config.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'package:elites_circle_app/core/network/dio_client.dart';
 class SessionRecordingRepository {
   SessionRecordingRepository({SupabaseClient? client, Dio? dio})
       : _client = client ?? Supabase.instance.client,
-        _dio = dio ?? Dio();
+        _dio = dio ?? createDio();
 
   final SupabaseClient _client;
   final Dio _dio;

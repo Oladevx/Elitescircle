@@ -79,7 +79,7 @@ export class CommunityService {
     };
   }
 
-  async getMentorshipFeed(mentorshipId: string, userId: string, userRole: string) {
+  async getMentorshipFeed(mentorshipId: string, userId: string, userRole: string, pagination?: { page?: number; limit?: number }) {
     const access = await this.getUserAccessLevel(mentorshipId, userId, userRole);
     if (!access.isAdmin && !access.isMentor && !access.isEnrolled) {
       throw new ForbiddenException(
@@ -87,12 +87,16 @@ export class CommunityService {
       );
     }
 
+    const limit = Math.min(Math.max(Number(pagination?.limit) || 20, 1), 100);
+    const page = Math.max(Number(pagination?.page) || 1, 1);
+    const from = (page - 1) * limit;
     const { data: discussions, error } = await this.supabase
       .from('discussions')
       .select('*')
       .eq('mentorship_id', mentorshipId)
       .is('deleted_at', null)
-      .order('created_at', { ascending: false });
+      .order('created_at', { ascending: false })
+      .range(from, from + limit - 1);
 
     if (error) {
       this.logger.error(`Feed query failed: ${error.message}`);
@@ -171,12 +175,16 @@ export class CommunityService {
     };
   }
 
-  async getComments(postId: string) {
+  async getComments(postId: string, pagination?: { page?: number; limit?: number }) {
+    const limit = Math.min(Math.max(Number(pagination?.limit) || 20, 1), 100);
+    const page = Math.max(Number(pagination?.page) || 1, 1);
+    const from = (page - 1) * limit;
     const { data, error } = await this.supabase
       .from('comments')
       .select('*')
       .eq('post_id', postId)
-      .order('created_at', { ascending: true });
+      .order('created_at', { ascending: true })
+      .range(from, from + limit - 1);
 
     if (error) {
       this.logger.error(`Comments query failed: ${error.message}`);

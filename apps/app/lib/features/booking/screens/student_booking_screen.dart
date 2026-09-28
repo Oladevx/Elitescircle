@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import 'package:elites_circle_app/core/theme/app_theme.dart';
 import 'package:elites_circle_app/features/booking/models/availability_slot.dart';
 import 'package:elites_circle_app/features/booking/models/consultation_booking.dart';
@@ -8,6 +9,7 @@ import 'package:elites_circle_app/shared/widgets/ec_button.dart';
 import 'package:elites_circle_app/shared/widgets/ec_snackbar.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'package:elites_circle_app/core/utils/safe_parse.dart';
 final availableSlotsProvider =
     FutureProvider.family<List<AvailabilitySlot>, String>((ref, mentorId) async {
   final repo = BookingRepository();
@@ -232,6 +234,7 @@ class _StudentBookingScreenState extends ConsumerState<StudentBookingScreen> {
                       child: RadioListTile<AvailabilitySlot>(
                         value: s,
                         groupValue: _selectedSlot,
+                        isThreeLine: true,
                         activeColor: Theme.of(context).colorScheme.primary,
                         title: Text('${s.dayName}s: ${s.startTime} - ${s.endTime}'),
                         subtitle: Text('Timezone: ${s.timezone}'),
@@ -326,7 +329,7 @@ class _StudentBookingScreenState extends ConsumerState<StudentBookingScreen> {
                               ],
                             ),
                             const SizedBox(height: AppSpacing.sm),
-                            Text('Session: ${b.startTime.month}/${b.startTime.day} at ${b.startTime.hour}:${b.startTime.minute.toString().padLeft(2, '0')}'),
+                            Text('Session: ${DateFormat.yMMMd().add_jm().format(b.startTime.toLocal())} (${b.startTime.timeZoneName})'),
                             const SizedBox(height: AppSpacing.xs),
                             Text(
                               isFree
@@ -346,21 +349,53 @@ class _StudentBookingScreenState extends ConsumerState<StudentBookingScreen> {
                               alignment: WrapAlignment.end,
                               children: [
                                 OutlinedButton.icon(
-                                  onPressed: () {
+                                  onPressed: () async {
                                     final startStr = b.startTime.toUtc().toIso8601String().replaceAll(RegExp(r'[-:]'), '').split('.')[0] + 'Z';
                                     final endStr = b.endTime.toUtc().toIso8601String().replaceAll(RegExp(r'[-:]'), '').split('.')[0] + 'Z';
                                     final gCalUrl = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=${Uri.encodeComponent('ElitesCircle Mentorship: ${b.mentorName}')}&dates=$startStr/$endStr&details=${Uri.encodeComponent('1-on-1 Spiritual Mentorship & Discipleship Session with ${b.mentorName} on ElitesCircle.\nJoin Live Room: https://elitescircle.web.app/student/recordings')}';
-                                    launchUrl(Uri.parse(gCalUrl), mode: LaunchMode.externalApplication);
+                                    final gCalUri = tryParseUri(gCalUrl);
+                                    if (gCalUri == null) {
+                                      if (context.mounted) {
+                                        ECSnackbar.show(context, message: 'Invalid calendar link.', type: ECSnackbarType.error);
+                                      }
+                                      return;
+                                    }
+                                    try {
+                                      final ok = await launchUrl(gCalUri, mode: LaunchMode.externalApplication);
+                                      if (!ok && context.mounted) {
+                                        ECSnackbar.show(context, message: 'Could not open calendar app.', type: ECSnackbarType.error);
+                                      }
+                                    } catch (e) {
+                                      if (context.mounted) {
+                                        ECSnackbar.show(context, message: 'Could not open calendar: $e', type: ECSnackbarType.error);
+                                      }
+                                    }
                                   },
                                   icon: const Icon(Icons.calendar_month_rounded, size: 16),
                                   label: const Text('Add to Calendar'),
                                 ),
                                 ElevatedButton.icon(
-                                  onPressed: () {
-                                    ECSnackbar.show(
-                                      context,
-                                      message: 'Connecting to 1-on-1 Live Room for session with ${b.mentorName}...',
-                                    );
+                                  onPressed: () async {
+                                    final roomUrl = b.meetingUrl?.trim().isNotEmpty == true
+                                        ? b.meetingUrl!.trim()
+                                        : 'https://elitescircle.web.app/student/recordings';
+                                    final uri = tryParseUri(roomUrl);
+                                    if (uri == null) {
+                                      if (context.mounted) {
+                                        ECSnackbar.show(context, message: 'Invalid meeting link.', type: ECSnackbarType.error);
+                                      }
+                                      return;
+                                    }
+                                    try {
+                                      final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
+                                      if (!ok && context.mounted) {
+                                        ECSnackbar.show(context, message: 'Could not launch live room.', type: ECSnackbarType.error);
+                                      }
+                                    } catch (e) {
+                                      if (context.mounted) {
+                                        ECSnackbar.show(context, message: 'Could not join room: $e', type: ECSnackbarType.error);
+                                      }
+                                    }
                                   },
                                   icon: const Icon(Icons.video_call_rounded, size: 18),
                                   label: const Text('Join Room'),

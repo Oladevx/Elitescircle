@@ -26,8 +26,8 @@ export class AdminController {
 
   @Get('verifications')
   @ApiOperation({ summary: 'Get pending mentor verification queue' })
-  async getPendingVerifications() {
-    return this.adminService.getPendingVerifications();
+  async getPendingVerifications(@Query('page') page?: string, @Query('limit') limit?: string) {
+    return this.adminService.getPendingVerifications({ page: Number(page), limit: Number(limit) });
   }
 
   @Post('verifications/:id/approve')
@@ -48,8 +48,8 @@ export class AdminController {
 
   @Get('users')
   @ApiOperation({ summary: 'Search and list platform users' })
-  async getUsers(@Query('search') search?: string) {
-    return this.adminService.getUsers(search);
+  async getUsers(@Query('search') search?: string, @Query('page') page?: string, @Query('limit') limit?: string) {
+    return this.adminService.getUsers(search, { page: Number(page), limit: Number(limit) });
   }
 
   @Post('users/:id/suspend')

@@ -4,6 +4,7 @@ import {
   Get,
   Param,
   Post,
+  Query,
   Request,
   UseGuards,
 } from '@nestjs/common';
@@ -31,8 +32,8 @@ export class BookingController {
   }
 
   @Get('mentors/:mentorId/slots')
-  async getMentorAvailability(@Param('mentorId') mentorId: string) {
-    return this.bookingService.getMentorAvailability(mentorId);
+  async getMentorAvailability(@Param('mentorId') mentorId: string, @Query('page') page?: string, @Query('limit') limit?: string) {
+    return this.bookingService.getMentorAvailability(mentorId, { page: Number(page), limit: Number(limit) });
   }
 
   @Post('book')

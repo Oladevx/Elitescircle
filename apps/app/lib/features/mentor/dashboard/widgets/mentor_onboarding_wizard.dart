@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:elites_circle_app/core/config/app_config.dart';
 import 'package:elites_circle_app/core/router/route_names.dart';
 import 'package:elites_circle_app/core/theme/app_theme.dart';
 import 'package:elites_circle_app/shared/widgets/ec_button.dart';
@@ -35,7 +36,7 @@ class MentorOnboardingWizard extends StatelessWidget {
 
   void _copyInviteLink(BuildContext context) {
     Clipboard.setData(
-      const ClipboardData(text: 'https://elitescircle.web.app/#/landing'),
+      ClipboardData(text: AppConfig.inviteLinkUrl),
     );
     ECSnackbar.show(
       context,

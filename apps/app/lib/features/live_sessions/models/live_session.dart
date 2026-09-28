@@ -1,3 +1,5 @@
+import 'package:elites_circle_app/core/config/app_config.dart';
+import 'package:elites_circle_app/core/utils/safe_parse.dart';
 class LiveSession {
   final String id;
   final String? mentorshipId;
@@ -18,7 +20,7 @@ class LiveSession {
     required this.hostId,
     required this.title,
     required this.roomName,
-    this.serverUrl = 'https://meet.jit.si',
+    this.serverUrl = AppConfig.jitsiServerUrl,
     required this.status,
     required this.scheduledAt,
     this.overrideUrl,
@@ -33,11 +35,11 @@ class LiveSession {
       hostId: (json['host_id'] ?? json['hostId'] ?? '') as String,
       title: json['title'] as String? ?? 'Cohort Live Session',
       roomName: (json['room_name'] ?? json['roomName'] ?? '') as String,
-      serverUrl: (json['server_url'] ?? json['serverUrl'] ?? 'https://meet.jit.si') as String,
+      serverUrl: (json['server_url'] ?? json['serverUrl'] ?? AppConfig.jitsiServerUrl) as String,
       status: json['status'] as String? ?? 'scheduled',
-      scheduledAt: json['scheduled_at'] != null ? DateTime.parse(json['scheduled_at'] as String) : DateTime.now(),
+      scheduledAt: json['scheduled_at'] != null ? safeParseDateTime(json['scheduled_at']) : DateTime.now(),
       overrideUrl: (json['override_url'] ?? json['overrideUrl']) as String?,
-      createdAt: json['created_at'] != null ? DateTime.parse(json['created_at'] as String) : DateTime.now(),
+      createdAt: json['created_at'] != null ? safeParseDateTime(json['created_at']) : DateTime.now(),
     );
   }
 

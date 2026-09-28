@@ -1,3 +1,4 @@
+import 'package:elites_circle_app/core/utils/safe_parse.dart';
 class CommunityReport {
   final String id;
   final String targetType; // 'discussion' or 'comment'
@@ -36,10 +37,10 @@ class CommunityReport {
       status: json['status'] as String? ?? 'pending',
       targetSnippet: (json['target_snippet'] ?? json['targetSnippet']) as String?,
       createdAt: json['created_at'] != null
-          ? DateTime.parse(json['created_at'] as String)
+          ? safeParseDateTime(json['created_at'])
           : DateTime.now(),
       resolvedAt: json['resolved_at'] != null
-          ? DateTime.parse(json['resolved_at'] as String)
+          ? safeParseDateTime(json['resolved_at'])
           : null,
       resolutionNotes: (json['resolution_notes'] ?? json['resolutionNotes']) as String?,
     );

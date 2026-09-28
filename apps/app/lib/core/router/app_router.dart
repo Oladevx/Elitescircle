@@ -114,6 +114,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       }
 
       if (auth is Unauthenticated || auth is AuthError) {
+        if (loc.startsWith('/student')) return RouteNames.login;
         if (loc == RouteNames.verifyEmail || loc == RouteNames.splash) {
           return '/landing';
         }
@@ -121,6 +122,20 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       }
 
       if (auth is Authenticated) {
+        // ── Role guards (fail-closed): enforce before any role home redirect.
+        final role = auth.role;
+        if (loc.startsWith('/admin') && role != 'admin') {
+          return '/';
+        }
+        if (loc.startsWith('/mentor') &&
+            role != 'mentor' &&
+            role != 'admin') {
+          return '/';
+        }
+        if (loc.startsWith('/student') && role.isEmpty) {
+          return RouteNames.login;
+        }
+
         if (!auth.isEmailVerified) {
           return loc == RouteNames.verifyEmail ? null : RouteNames.verifyEmail;
         }

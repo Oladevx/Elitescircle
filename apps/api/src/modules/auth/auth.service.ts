@@ -1,4 +1,4 @@
-import { Injectable, Logger, BadRequestException } from '@nestjs/common';
+import { Injectable, Logger, BadRequestException, ForbiddenException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { SyncUserDto, RoleUpgradeRequestDto } from './dto/sync-user.dto';
@@ -20,7 +20,11 @@ export class AuthService {
 
   async syncUser(dto: SyncUserDto): Promise<{ success: boolean }> {
     const { userId, email, displayName, role } = dto;
-    const userRole = role || 'student';
+    // Fail closed: clients may only self-assign student|mentor. Reject `admin`.
+    if ((role as string) === 'admin') {
+      throw new ForbiddenException('Self-assigning the admin role is not allowed.');
+    }
+    const userRole = role === 'mentor' ? 'mentor' : 'student';
     const name = displayName || email.split('@')[0];
 
     // Upsert into users table

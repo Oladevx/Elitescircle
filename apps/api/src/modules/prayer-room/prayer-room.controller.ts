@@ -4,6 +4,7 @@ import {
   Get,
   Param,
   Post,
+  Query,
   Request,
   UseGuards,
 } from '@nestjs/common';
@@ -23,8 +24,8 @@ export class PrayerRoomController {
   constructor(private readonly prayerRoomService: PrayerRoomService) {}
 
   @Get('prayer-requests')
-  async getPrayerRequests() {
-    return this.prayerRoomService.getPrayerRequests();
+  async getPrayerRequests(@Query('page') page?: string, @Query('limit') limit?: string) {
+    return this.prayerRoomService.getPrayerRequests({ page: Number(page), limit: Number(limit) });
   }
 
   @Post('prayer-requests')

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Student Assignment Submit Modal (Loop 20)
 /// Allows students to submit text or file responses with version history preservation.
@@ -42,7 +43,26 @@ class _StudentAssignmentSubmitModalState extends State<StudentAssignmentSubmitMo
     }
 
     setState(() => _isSubmitting = true);
-    await Future<void>.delayed(const Duration(milliseconds: 1000));
+    try {
+      final client = Supabase.instance.client;
+      final user = client.auth.currentUser;
+      if (user == null) throw Exception('Not implemented: sign in required to submit.');
+      await client.from('assignment_submissions').insert({
+        'assignment_id': widget.assignmentId,
+        'student_id': user.id,
+        'body': _textController.text.trim(),
+        'file_name': _selectedFileName,
+        'version': widget.currentVersion,
+        'submitted_at': DateTime.now().toIso8601String(),
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _isSubmitting = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Not implemented: could not save submission ($e).')),
+      );
+      return;
+    }
 
     if (!mounted) return;
     setState(() => _isSubmitting = false);

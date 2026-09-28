@@ -77,7 +77,7 @@ export class MentorAnalyticsService {
       ? await this.supabase
           .from('payments')
           .select('amount_cents, enrollments!inner(programs!inner(mentor_id))')
-          .eq('status', 'successful')
+          .eq('status', 'succeeded')
           .eq('enrollments.programs.mentor_id', mentorId)
       : { data: [], error: null };
 

@@ -1,28 +1,132 @@
-﻿import 'package:flutter/material.dart';
+﻿import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:elites_circle_app/core/config/app_config.dart';
+import 'package:elites_circle_app/core/network/dio_client.dart';
 import 'package:elites_circle_app/core/theme/app_theme.dart';
-import 'package:elites_circle_app/shared/widgets/ec_badge.dart';
+import 'package:elites_circle_app/core/utils/safe_parse.dart';
 import 'package:elites_circle_app/shared/widgets/ec_button.dart';
 import 'package:elites_circle_app/shared/widgets/ec_card.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-/// Public Verifiable Discipleship Diploma & Certificate Screen.
-/// Accessible publicly without auth via `/verify-certificate/:certId`.
-class PublicVerifyCertificateScreen extends StatelessWidget {
+/// Public Verifiable Diploma & Certificate Screen.
+/// Verifies [certId] against the backend; shows NOT FOUND on invalid.
+class PublicVerifyCertificateScreen extends StatefulWidget {
   const PublicVerifyCertificateScreen({required this.certId, super.key});
 
   final String certId;
+
+  @override
+  State<PublicVerifyCertificateScreen> createState() =>
+      _PublicVerifyCertificateScreenState();
+}
+
+class _PublicVerifyCertificateScreenState
+    extends State<PublicVerifyCertificateScreen> {
+  bool _isLoading = true;
+  String? _error;
+  Map<String, dynamic>? _cert;
+
+  @override
+  void initState() {
+    super.initState();
+    _verify();
+  }
+
+  Future<void> _verify() async {
+    setState(() {
+      _isLoading = true;
+      _error = null;
+    });
+    try {
+      // Prefer backend verify API (applies signature/anti-forgery checks).
+      try {
+        final res = await createDio().get<Map<String, dynamic>>(
+          '${AppConfig.apiBaseUrl}/certificates/verify/${Uri.encodeComponent(widget.certId)}',
+        );
+        final data = res.data;
+        if (data != null && (data['valid'] == true || data['certificate'] != null)) {
+          if (!mounted) return;
+          setState(() {
+            _cert = (data['certificate'] as Map<String, dynamic>?) ?? data;
+            _isLoading = false;
+          });
+          return;
+        }
+        throw Exception('NOT FOUND');
+      } on DioException catch (e) {
+        if (e.response?.statusCode == 404) throw Exception('NOT FOUND');
+        // Fall through to Supabase lookup when backend is unreachable.
+      }
+      final rows = await Supabase.instance.client
+          .from('certificates')
+          .select('*')
+          .or('verify_code.eq.${widget.certId},id.eq.${widget.certId}')
+          .limit(1);
+      final list = rows as List;
+      if (list.isEmpty) throw Exception('NOT FOUND');
+      if (!mounted) return;
+      setState(() {
+        _cert = list.first as Map<String, dynamic>;
+        _isLoading = false;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _error = 'NOT FOUND';
+        _isLoading = false;
+      });
+    }
+  }
+
+  Future<void> _launch(Uri? uri) async {
+    if (uri == null) return;
+    await launchUrl(uri, mode: LaunchMode.externalApplication);
+  }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
-    final studentName = 'Faithful Disciple';
-    final programTitle = 'Kingdom Leadership & Spiritual Mentorship Cohort';
-    final mentorName = 'Pastor David & Verified Mentors';
-    final issueDate = 'August 2026';
-    final verifyCode = certId.isEmpty ? 'EC-2026-CERT-8842' : certId;
+    if (_isLoading) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
+    if (_error != null || _cert == null) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('ElitesCircle Verification')),
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.cancel_outlined, size: 64, color: Colors.red),
+              const SizedBox(height: 16),
+              const Text('NOT FOUND',
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 22)),
+              const SizedBox(height: 8),
+              Text('No verified credential matches "${widget.certId}".',
+                  style: theme.textTheme.bodyMedium),
+              const SizedBox(height: 16),
+              ECButton(label: 'Retry', onPressed: _verify),
+            ],
+          ),
+        ),
+      );
+    }
+
+    final c = _cert!;
+    final studentName =
+        (c['student_name'] ?? c['studentName'] ?? 'Faithful Disciple') as String;
+    final programTitle = (c['program_title'] ??
+        c['programTitle'] ??
+        'Kingdom Leadership & Spiritual Mentorship Cohort') as String;
+    final mentorName =
+        (c['mentor_name'] ?? c['mentorName'] ?? 'Verified Mentors') as String;
+    final issueDate =
+        (c['issued_at'] ?? c['issueDate'] ?? c['created_at'] ?? '') as String;
+    final verifyCode =
+        (c['verify_code'] ?? c['verifyCode'] ?? widget.certId) as String;
 
     return Scaffold(
       appBar: AppBar(
@@ -134,9 +238,10 @@ class PublicVerifyCertificateScreen extends StatelessWidget {
                         const Divider(),
                         const SizedBox(height: AppSpacing.md),
 
-                        // Metadata Grid
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceAround,
+                        // Metadata — Wrap to prevent 320px overflow
+                        Wrap(
+                          spacing: 12,
+                          runSpacing: 8,
                           children: [
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -170,27 +275,28 @@ class PublicVerifyCertificateScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: AppSpacing.xl),
 
-                // Share actions
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                // Share actions — Wrap to prevent 320px overflow
+                Wrap(
+                  spacing: 12,
+                  runSpacing: 8,
+                  alignment: WrapAlignment.center,
                   children: [
                     ECButton(
                       label: 'Share on LinkedIn',
                       icon: Icons.share_rounded,
                       variant: ECButtonVariant.primary,
                       onPressed: () {
-                        final url = 'https://www.linkedin.com/sharing/share-offsite/?url=${Uri.encodeComponent('https://elitescircle.web.app/verify-certificate/$verifyCode')}';
-                        launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+                        final url = 'https://www.linkedin.com/sharing/share-offsite/?url=${Uri.encodeComponent('${AppConfig.verifyBaseUrl}/$verifyCode')}';
+                        _launch(tryParseUri(url));
                       },
                     ),
-                    const SizedBox(width: AppSpacing.md),
                     ECButton(
                       label: 'Share on WhatsApp',
                       variant: ECButtonVariant.secondary,
                       onPressed: () {
-                        final text = 'I just completed $programTitle on ElitesCircle! Verified credential: https://elitescircle.web.app/verify-certificate/$verifyCode';
+                        final text = 'I just completed $programTitle on ElitesCircle! Verified credential: ${AppConfig.verifyBaseUrl}/$verifyCode';
                         final url = 'https://api.whatsapp.com/send?text=${Uri.encodeComponent(text)}';
-                        launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+                        _launch(tryParseUri(url));
                       },
                     ),
                   ],

@@ -1,6 +1,8 @@
 import {
   BadRequestException,
   ForbiddenException,
+  HttpException,
+  HttpStatus,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
@@ -49,6 +51,49 @@ export class DigitalStoreService {
     this.supabase = createClient(supabaseUrl, serviceRoleKey);
   }
 
+  private defaultCurrency(): string {
+    return this.configService.get<string>('DEFAULT_CURRENCY', 'USD') || 'USD';
+  }
+
+  private platformFeeRate(): number {
+    const raw = this.configService.get<string>('PLATFORM_FEE_PERCENT', '10');
+    const parsed = Number(raw);
+    if (!Number.isFinite(parsed) || parsed < 0 || parsed > 100) return 0.1;
+    return parsed / 100;
+  }
+
+  private toRange(page?: number, limit?: number): { from: number; to: number } {
+    const safeLimit = Math.min(Math.max(Number(limit) || 20, 1), 100);
+    const safePage = Math.max(Number(page) || 1, 1);
+    const from = (safePage - 1) * safeLimit;
+    return { from, to: from + safeLimit - 1 };
+  }
+
+  private async requireSucceededPayment(buyerId: string, dto: PurchaseProductDto, amountCents: number): Promise<void> {
+    if ((amountCents ?? 0) === 0) return; // Free items allow direct entitlement
+    const ref = dto.paymentId || dto.paymentReference;
+    if (!ref) {
+      throw new HttpException('Payment verification required before issuing paid order.', HttpStatus.PAYMENT_REQUIRED);
+    }
+    // Accept either internal payment id or provider tx reference; must be succeeded.
+    const { data: byId } = await this.supabase
+      .from('payments')
+      .select('id')
+      .eq('id', ref)
+      .eq('user_id', buyerId)
+      .eq('status', 'succeeded')
+      .limit(1);
+    if (byId && byId.length > 0) return;
+    const { data: byTx } = await this.supabase
+      .from('payments')
+      .select('id')
+      .eq('provider_tx_id', ref)
+      .eq('status', 'succeeded')
+      .limit(1);
+    if (byTx && byTx.length > 0) return;
+    throw new HttpException('No succeeded payment found for this purchase. Complete payment first.', HttpStatus.PAYMENT_REQUIRED);
+  }
+
   private mapProduct(row: ProductRow) {
     return {
       id: row.id,
@@ -80,7 +125,7 @@ export class DigitalStoreService {
         description: dto.description || '',
         product_type: dto.productType,
         price_cents: dto.priceCents,
-        currency: 'USD',
+        currency: this.defaultCurrency(),
         r2_file_key: dto.r2FileKey,
         thumbnail_url: dto.thumbnailUrl || null,
         is_published: true,
@@ -97,12 +142,14 @@ export class DigitalStoreService {
     return this.mapProduct(data as ProductRow);
   }
 
-  async getCatalog() {
+  async getCatalog(pagination?: { page?: number; limit?: number }) {
+    const { from, to } = this.toRange(pagination?.page, pagination?.limit);
     const { data, error } = await this.supabase
       .from('digital_products')
       .select('*')
       .eq('is_published', true)
-      .order('created_at', { ascending: false });
+      .order('created_at', { ascending: false })
+      .range(from, to);
 
     if (error) {
       throw new BadRequestException(
@@ -125,10 +172,12 @@ export class DigitalStoreService {
       throw new NotFoundException('Digital product not found or unpublished.');
     }
 
-    // Loop 13 / Loop 15 Payment Core Split Fee Logic (10% platform fee, 90% mentor net payout)
-    const platformFeeRate = 0.1;
+    // Platform fee from env; payment must be verified before issuing paid order.
+    const platformFeeRate = this.platformFeeRate();
     const platformFeeCents = Math.round(product.price_cents * platformFeeRate);
     const mentorPayoutCents = product.price_cents - platformFeeCents;
+
+    await this.requireSucceededPayment(buyerId, dto, product.price_cents);
 
     const { data: order, error: orderError } = await this.supabase
       .from('digital_orders')
@@ -238,3 +287,4 @@ export class DigitalStoreService {
     };
   }
 }
+

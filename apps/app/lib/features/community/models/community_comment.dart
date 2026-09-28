@@ -1,3 +1,4 @@
+import 'package:elites_circle_app/core/utils/safe_parse.dart';
 class CommunityComment {
   final String id;
   final String postId;
@@ -26,7 +27,7 @@ class CommunityComment {
       authorAvatar: (json['author_avatar'] ?? json['authorAvatar']) as String?,
       body: json['body'] as String? ?? '',
       createdAt: json['created_at'] != null
-          ? DateTime.parse(json['created_at'] as String)
+          ? safeParseDateTime(json['created_at'])
           : DateTime.now(),
     );
   }

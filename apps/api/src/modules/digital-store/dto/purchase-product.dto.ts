@@ -8,4 +8,12 @@ export class PurchaseProductDto {
   @IsString()
   @IsOptional()
   paymentMethodId?: string;
+
+  @IsString()
+  @IsOptional()
+  paymentId?: string;
+
+  @IsString()
+  @IsOptional()
+  paymentReference?: string;
 }

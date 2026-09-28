@@ -45,23 +45,28 @@ export class RolesGuard implements CanActivate {
     const user = request.user;
     const userId: string | undefined = user?.sub ?? user?.id;
 
+    if (!userId) {
+      throw new ForbiddenException('Insufficient permissions. Requires one of roles: [' + requiredRoles.join(', ') + ']');
+    }
+
     let userRole = extractUserRole(user);
 
     // Re-verify against the DB — the JWT claim may be stale or user-editable.
-    if (userId) {
-      try {
-        const { data, error } = await this.supabase
-          .from('profiles')
-          .select('active_role')
-          .eq('id', userId)
-          .single();
+    // Fail closed: on DB miss/error, deny access (never fall back to user_metadata).
+    try {
+      const { data, error } = await this.supabase
+        .from('users')
+        .select('role_primary')
+        .eq('id', userId)
+        .single();
 
-        if (!error && data?.active_role) {
-          userRole = data.active_role;
-        }
-      } catch {
-        // Fall back to the token claim; never fail open on transport errors.
+      if (error || !data?.role_primary) {
+        throw new ForbiddenException('Insufficient permissions. Role could not be verified.');
       }
+      userRole = data.role_primary;
+    } catch (err: any) {
+      if (err instanceof ForbiddenException) throw err;
+      throw new ForbiddenException('Insufficient permissions. Role could not be verified.');
     }
 
     if (!requiredRoles.includes(userRole)) {

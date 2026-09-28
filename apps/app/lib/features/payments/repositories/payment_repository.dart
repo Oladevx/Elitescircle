@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:elites_circle_app/core/config/app_config.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'package:elites_circle_app/core/network/dio_client.dart';
 class PaymentIntentResult {
   const PaymentIntentResult({
     required this.paymentId,
@@ -45,7 +46,7 @@ class PaymentIntentResult {
 /// webhook after payment succeeds — never by the client.
 class PaymentRepository {
   PaymentRepository({Dio? dio, SupabaseClient? client})
-      : _dio = dio ?? Dio(),
+      : _dio = dio ?? createDio(),
         _client = client ?? Supabase.instance.client;
 
   final Dio _dio;

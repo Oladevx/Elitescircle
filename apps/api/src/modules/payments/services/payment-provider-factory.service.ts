@@ -1,4 +1,4 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { PaymentProvider } from '../interfaces/payment-provider.interface';
 import { PaystackPaymentAdapter } from '../adapters/paystack.adapter';
 import { FlutterwavePaymentAdapter } from '../adapters/flutterwave.adapter';
@@ -51,14 +51,15 @@ export class PaymentProviderFactory {
   }
 
   getAdapterByName(name: string): PaymentProvider {
-    switch (name.toLowerCase()) {
+    switch ((name || '').toLowerCase()) {
       case 'paystack':
         return this.paystackAdapter;
       case 'flutterwave':
         return this.flutterwaveAdapter;
       case 'stripe':
-      default:
         return this.stripeAdapter;
+      default:
+        throw new NotFoundException(`Unknown payment provider: ${name}`);
     }
   }
 }

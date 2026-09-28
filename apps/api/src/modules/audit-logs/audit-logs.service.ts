@@ -78,6 +78,7 @@ export class AuditLogsService {
     targetType: string,
     targetId: string,
     metadata: Record<string, any> = {},
+    ip?: string,
   ) {
     const { data, error } = await this.supabase
       .from('audit_logs')
@@ -88,7 +89,7 @@ export class AuditLogsService {
         target_type: targetType,
         target_id: targetId,
         metadata,
-        ip_address: '127.0.0.1',
+        ip_address: ip || (metadata as any)?.ip || 'unknown',
       })
       .select('*')
       .single();

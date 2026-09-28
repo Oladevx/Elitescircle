@@ -1,3 +1,5 @@
+import 'package:elites_circle_app/core/utils/safe_parse.dart';
+
 class PlatformAnalyticsSummary {
   final String rollupDate;
   final int totalUsers;
@@ -35,6 +37,6 @@ class PlatformAnalyticsSummary {
     );
   }
 
-  String get formattedGrossRevenue => '\$${(platformGrossRevenueCents / 100).toStringAsFixed(2)}';
-  String get formattedNetFee => '\$${(platformNetFeeCents / 100).toStringAsFixed(2)}';
+  String get formattedGrossRevenue => formatCents(platformGrossRevenueCents);
+  String get formattedNetFee => formatCents(platformNetFeeCents);
 }

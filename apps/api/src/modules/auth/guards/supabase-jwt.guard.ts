@@ -26,11 +26,15 @@ export class SupabaseJwtGuard implements CanActivate {
     const request = context.switchToHttp().getRequest();
     const authHeader = request.headers.authorization;
 
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+    if (!authHeader || typeof authHeader !== 'string' || !authHeader.startsWith('Bearer ')) {
       throw new UnauthorizedException('Missing or invalid Authorization header');
     }
 
-    const token = authHeader.split(' ')[1];
+    const parts = authHeader.split(' ');
+    if (parts.length !== 2 || !parts[1]) {
+      throw new UnauthorizedException('Missing or invalid Authorization header');
+    }
+    const token = parts[1];
 
     try {
       const decodedToken = await this.verifyJwtToken(token);
@@ -43,18 +47,36 @@ export class SupabaseJwtGuard implements CanActivate {
 
   private verifyJwtToken(token: string): Promise<any> {
     return new Promise((resolve, reject) => {
+      const expectedIssuer =
+        this.configService.get<string>('SUPABASE_JWT_ISS') ||
+        this.configService.get<string>('SUPABASE_JWT_ISSUER') ||
+        undefined;
+      const expectedAudience =
+        this.configService.get<string>('SUPABASE_JWT_AUD') ||
+        this.configService.get<string>('SUPABASE_JWT_AUDIENCE') ||
+        undefined;
       jwt.verify(
         token,
         (header, callback) => {
+          if (!header || !header.kid) {
+            return callback(new Error('Missing key id (kid) in token header'));
+          }
           this.jwksClientInstance.getSigningKey(header.kid, (err, key) => {
             if (err) {
               return callback(err);
             }
             const signingKey = key?.getPublicKey();
+            if (!signingKey) {
+              return callback(new Error('Unable to resolve signing key'));
+            }
             callback(null, signingKey);
           });
         },
-        { algorithms: ['RS256'] },
+        {
+          algorithms: ['RS256'],
+          ...(expectedIssuer ? { issuer: expectedIssuer } : {}),
+          ...(expectedAudience ? { audience: expectedAudience } : {}),
+        },
         (err, decoded) => {
           if (err) {
             return reject(err);

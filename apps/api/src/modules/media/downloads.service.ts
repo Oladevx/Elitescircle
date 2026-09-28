@@ -7,6 +7,7 @@ import {
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
+import * as crypto from 'crypto';
 
 /**
  * Entitlement-checked, short-lived signed download/playback URLs for
@@ -25,15 +26,48 @@ export class DownloadsService {
     this.bucketName = this.configService.get<string>('R2_BUCKET_NAME', 'elitescircle-media');
   }
 
+  private getSignedSecret(): string {
+    return (
+      this.configService.get<string>('SIGNED_URL_SECRET', '') ||
+      this.configService.get<string>('SUPABASE_JWT_SECRET', '') ||
+      ''
+    );
+  }
+
+  private signToken(payload: string, exp: number): string {
+    const secret = this.getSignedSecret();
+    const hmac = crypto.createHmac('sha256', secret).update(`${payload}:${exp}`, 'utf8').digest('hex');
+    return `${exp}.${hmac}`;
+  }
+
+  validateSignedToken(payload: string, token: string): boolean {
+    try {
+      const [expStr, hmac] = String(token).split('.');
+      const exp = Number(expStr);
+      if (!expStr || !hmac || !Number.isFinite(exp)) return false;
+      if (Math.floor(Date.now() / 1000) > exp) return false;
+      const secret = this.getSignedSecret();
+      if (!secret) return false;
+      const expected = crypto.createHmac('sha256', secret).update(`${payload}:${exp}`, 'utf8').digest('hex');
+      const a = Buffer.from(hmac, 'utf8');
+      const b = Buffer.from(expected, 'utf8');
+      return a.length === b.length && crypto.timingSafeEqual(a, b);
+    } catch {
+      return false;
+    }
+  }
+
   private signedUrl(fileKey: string, scope: string): { url: string; expiresAt: string } {
     const r2AccountId = this.configService.get<string>('R2_ACCOUNT_ID');
     if (!r2AccountId) {
       throw new BadRequestException('R2 storage is not configured for this deployment.');
     }
     const expiresAt = new Date(Date.now() + 15 * 60 * 1000).toISOString();
+    const exp = Math.floor(new Date(expiresAt).getTime() / 1000);
+    const token = this.signToken(`${scope}:${fileKey}`, exp);
     const url =
       `https://${r2AccountId}.r2.cloudflarestorage.com/${this.bucketName}/${fileKey}` +
-      `?token=signed_${scope}_${Date.now()}`;
+      `?token=${token}`;
     return { url, expiresAt };
   }
 
@@ -112,11 +146,19 @@ export class DownloadsService {
       throw new ForbiddenException('You do not have access to this session recording.');
     }
 
-    if (session.recording_status !== 'ready' || !session.recording_r2_key) {
+    // Recording state lives in `session_recordings` (status ready), not on live_sessions.
+    const { data: recording, error: recError } = await this.supabase
+      .from('session_recordings')
+      .select('recording_r2_key, recording_status')
+      .eq('session_id', sessionId)
+      .eq('recording_status', 'ready')
+      .maybeSingle();
+
+    if (recError || !recording?.recording_r2_key) {
       throw new NotFoundException('Recording is not available for this session.');
     }
 
     this.logger.log(`Issued recording playback URL for session ${sessionId} to user ${userId}`);
-    return this.signedUrl(session.recording_r2_key, 'recording_playback');
+    return this.signedUrl((recording as any).recording_r2_key, 'recording_playback');
   }
 }

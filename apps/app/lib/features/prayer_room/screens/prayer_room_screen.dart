@@ -48,8 +48,16 @@ class _PrayerRoomScreenState extends ConsumerState<PrayerRoomScreen> {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
+      useSafeArea: true,
       backgroundColor: Colors.transparent,
-      builder: (context) => _PrayerResponsesSheet(request: request, userRole: userRole),
+      builder: (context) => DraggableScrollableSheet(
+        initialChildSize: 0.75,
+        minChildSize: 0.4,
+        maxChildSize: 0.95,
+        expand: false,
+        builder: (context, scrollController) =>
+            _PrayerResponsesSheet(request: request, userRole: userRole, scrollController: scrollController),
+      ),
     );
   }
 
@@ -254,9 +262,10 @@ class _PrayerRoomScreenState extends ConsumerState<PrayerRoomScreen> {
 }
 
 class _PrayerResponsesSheet extends ConsumerStatefulWidget {
-  const _PrayerResponsesSheet({required this.request, required this.userRole});
+  const _PrayerResponsesSheet({required this.request, required this.userRole, this.scrollController});
   final PrayerRequest request;
   final String userRole;
+  final ScrollController? scrollController;
 
   @override
   ConsumerState<_PrayerResponsesSheet> createState() => _PrayerResponsesSheetState();
@@ -293,12 +302,16 @@ class _PrayerResponsesSheetState extends ConsumerState<_PrayerResponsesSheet> {
     final responsesAsync = ref.watch(prayerResponsesProvider(widget.request.id));
 
     return Container(
-      height: MediaQuery.of(context).size.height * 0.75,
       decoration: BoxDecoration(
         color: isDark ? const Color(0xFF120E22) : Colors.white,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(AppRadius.xl)),
       ),
-      padding: const EdgeInsets.all(20),
+      padding: EdgeInsets.only(
+        left: 20,
+        right: 20,
+        top: 20,
+        bottom: 20 + MediaQuery.of(context).viewInsets.bottom,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -315,6 +328,7 @@ class _PrayerResponsesSheetState extends ConsumerState<_PrayerResponsesSheet> {
                   return Center(child: Text('No responses yet. Write a word of faith!', style: GoogleFonts.manrope(fontSize: 13, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)));
                 }
                 return ListView.builder(
+                  controller: widget.scrollController,
                   itemCount: responses.length,
                   itemBuilder: (context, i) {
                     final r = responses[i];

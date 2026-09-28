@@ -1,3 +1,4 @@
+import 'package:elites_circle_app/core/utils/safe_parse.dart';
 class DigitalProduct {
   final String id;
   final String mentorId;
@@ -37,7 +38,7 @@ class DigitalProduct {
       r2FileKey: (json['r2_file_key'] ?? json['r2FileKey'] ?? '') as String,
       thumbnailUrl: (json['thumbnail_url'] ?? json['thumbnailUrl']) as String?,
       isPublished: (json['is_published'] ?? json['isPublished'] ?? true) as bool,
-      createdAt: json['created_at'] != null ? DateTime.parse(json['created_at'] as String) : DateTime.now(),
+      createdAt: json['created_at'] != null ? safeParseDateTime(json['created_at']) : DateTime.now(),
     );
   }
 

@@ -1,3 +1,4 @@
+import 'package:elites_circle_app/core/utils/safe_parse.dart';
 class ProgramReview {
   final String id;
   final String programId;
@@ -28,7 +29,7 @@ class ProgramReview {
       studentName: (json['student_name'] ?? json['studentName'] ?? 'Enrolled Student') as String,
       rating: json['rating'] as int? ?? 5,
       comment: json['comment'] as String? ?? '',
-      createdAt: json['created_at'] != null ? DateTime.parse(json['created_at'] as String) : DateTime.now(),
+      createdAt: json['created_at'] != null ? safeParseDateTime(json['created_at']) : DateTime.now(),
     );
   }
 }

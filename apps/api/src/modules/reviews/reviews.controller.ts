@@ -4,6 +4,7 @@ import {
   Get,
   Param,
   Post,
+  Query,
   Request,
   UseGuards,
 } from '@nestjs/common';
@@ -30,12 +31,12 @@ export class ReviewsController {
   }
 
   @Get('program/:programId')
-  async getProgramReviews(@Param('programId') programId: string) {
-    return this.reviewsService.getProgramReviews(programId);
+  async getProgramReviews(@Param('programId') programId: string, @Query('page') page?: string, @Query('limit') limit?: string) {
+    return this.reviewsService.getProgramReviews(programId, { page: Number(page), limit: Number(limit) });
   }
 
   @Get('mentor/:mentorId')
-  async getMentorReputation(@Param('mentorId') mentorId: string) {
-    return this.reviewsService.getMentorReputation(mentorId);
+  async getMentorReputation(@Param('mentorId') mentorId: string, @Query('page') page?: string, @Query('limit') limit?: string) {
+    return this.reviewsService.getMentorReputation(mentorId, { page: Number(page), limit: Number(limit) });
   }
 }

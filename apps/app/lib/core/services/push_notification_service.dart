@@ -2,6 +2,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:elites_circle_app/features/notifications/repositories/notifications_repository.dart';
 
@@ -9,7 +10,12 @@ import 'package:elites_circle_app/features/notifications/repositories/notificati
 /// static entry point outside any class.
 @pragma('vm:entry-point')
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  await Firebase.initializeApp(); // options already baked in from main isolate
+  final options = PushNotificationService.optionsFromEnvironment();
+  if (options != null) {
+    await Firebase.initializeApp(options: options);
+  } else {
+    await Firebase.initializeApp();
+  }
   // Background deliveries are shown by the system tray; nothing else to do.
 }
 
@@ -43,25 +49,25 @@ class PushNotificationService {
     );
   }
 
+  static FirebaseOptions? optionsFromEnvironment() => _optionsFromEnvironment();
+
   /// Safe to call before login; token registration waits for a signed-in user.
   static Future<void> initialize() async {
     if (_initialized || kIsWeb) return;
-    _initialized = true;
 
     final options = _optionsFromEnvironment();
+    if (options == null) {
+      debugPrint(
+        'FIREBASE_* dart-defines not provided — push notifications disabled.',
+      );
+      return;
+    }
     try {
       if (Firebase.apps.isEmpty) {
         await Firebase.initializeApp(options: options);
       }
     } catch (err) {
       debugPrint('Firebase init skipped: $err');
-      return;
-    }
-
-    if (options == null) {
-      debugPrint(
-        'FIREBASE_* dart-defines not provided — push notifications disabled.',
-      );
       return;
     }
 
@@ -93,10 +99,14 @@ class PushNotificationService {
       _registerToken(token);
     });
     _registerToken(await messaging.getToken());
+    // Only mark initialized after the full pipeline succeeded.
+    _initialized = true;
   }
 
   static Future<void> _registerToken(String? token) async {
-    if (token == null) return;
+    if (token == null || token.isEmpty) return;
+    // Require a logged-in user before writing to `fcm_tokens`.
+    if (Supabase.instance.client.auth.currentUser == null) return;
     try {
       final repo = NotificationsRepository();
       await repo.registerFcmToken(token);

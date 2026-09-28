@@ -7,6 +7,7 @@ import 'package:elites_circle_app/features/payments/repositories/payment_reposit
 import 'package:elites_circle_app/shared/widgets/ec_button.dart';
 import 'package:elites_circle_app/shared/widgets/ec_snackbar.dart';
 
+import 'package:elites_circle_app/core/utils/safe_parse.dart';
 /// Real checkout sheet: creates a payment intent via the API, then opens the
 /// provider's hosted checkout page (Paystack / Flutterwave / Stripe resolved
 /// server-side by the mentor's region). The app never marks a payment as
@@ -88,10 +89,11 @@ class _PaymentCheckoutModalState extends State<PaymentCheckoutModal> {
         );
       }
 
-      final launched = await launchUrl(
-        Uri.parse(url),
-        mode: LaunchMode.externalApplication,
-      );
+      final launched = await (() async {
+        final uri = tryParseUri(url);
+        if (uri == null) throw Exception('Invalid checkout link.');
+        return launchUrl(uri, mode: LaunchMode.externalApplication);
+      })();
       if (!launched) {
         throw Exception('Could not open the checkout page. Please try again.');
       }
@@ -113,7 +115,9 @@ class _PaymentCheckoutModalState extends State<PaymentCheckoutModal> {
   Future<void> _reopenCheckout() async {
     final url = _intent?.checkoutUrl;
     if (url == null) return;
-    await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+    final uri = tryParseUri(url);
+    if (uri == null) return;
+    await launchUrl(uri, mode: LaunchMode.externalApplication);
   }
 
   @override

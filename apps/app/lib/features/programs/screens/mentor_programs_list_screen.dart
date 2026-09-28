@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:elites_circle_app/core/theme/app_theme.dart';
+import 'package:elites_circle_app/core/utils/safe_parse.dart';
 import 'package:elites_circle_app/features/programs/screens/program_editor_screen.dart';
 import 'package:elites_circle_app/shared/widgets/ec_badge.dart';
 import 'package:elites_circle_app/shared/widgets/ec_button.dart';
@@ -9,7 +11,7 @@ import 'package:elites_circle_app/shared/widgets/ec_empty_state.dart';
 import 'package:elites_circle_app/shared/widgets/ec_modal.dart';
 import 'package:elites_circle_app/shared/widgets/ec_snackbar.dart';
 
-/// Mentor Program Management List Screen (Loop 10)
+/// Mentor Program Management List Screen — backed by Supabase `programs`.
 class MentorProgramsListScreen extends ConsumerStatefulWidget {
   const MentorProgramsListScreen({super.key});
 
@@ -20,41 +22,43 @@ class MentorProgramsListScreen extends ConsumerStatefulWidget {
 
 class _MentorProgramsListScreenState
     extends ConsumerState<MentorProgramsListScreen> {
-  final List<Map<String, dynamic>> _programs = [
-    {
-      'id': 'p1',
-      'title': 'Christian Leadership & Ministry Foundations',
-      'description': '12-week intensive cohort for emerging pastors and ministry team leaders.',
-      'type': 'cohort',
-      'priceCents': 15000,
-      'currency': 'USD',
-      'status': 'published',
-      'maxStudents': 25,
-      'enrolledCount': 18,
-    },
-    {
-      'id': 'p2',
-      'title': 'Personal Discipleship & Biblical Ethics',
-      'description': 'Self-paced video & workbook curriculum on daily spiritual disciplines.',
-      'type': 'self_paced',
-      'priceCents': 0,
-      'currency': 'USD',
-      'status': 'published',
-      'maxStudents': null,
-      'enrolledCount': 42,
-    },
-    {
-      'id': 'p3',
-      'title': '1-on-1 Pastoral Mentorship & Coaching',
-      'description': 'Direct monthly consultation and spiritual direction sessions.',
-      'type': 'one_on_one',
-      'priceCents': 25000,
-      'currency': 'USD',
-      'status': 'draft',
-      'maxStudents': 5,
-      'enrolledCount': 0,
-    },
-  ];
+  List<Map<String, dynamic>> _programs = [];
+  bool _isLoading = true;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    setState(() {
+      _isLoading = true;
+      _error = null;
+    });
+    try {
+      final client = Supabase.instance.client;
+      final mentorId = client.auth.currentUser?.id;
+      if (mentorId == null) throw Exception('Please sign in again.');
+      final rows = await client
+          .from('programs')
+          .select('*')
+          .eq('mentor_id', mentorId)
+          .order('created_at', ascending: false);
+      if (!mounted) return;
+      setState(() {
+        _programs = (rows as List).map((e) => e as Map<String, dynamic>).toList();
+        _isLoading = false;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _error = e.toString().replaceFirst('Exception: ', '');
+        _isLoading = false;
+      });
+    }
+  }
 
   void _publishProgram(Map<String, dynamic> program) {
     setState(() {
@@ -68,7 +72,7 @@ class _MentorProgramsListScreenState
   }
 
   void _archiveProgram(Map<String, dynamic> program) {
-    final activeCount = program['enrolledCount'] as int;
+    final activeCount = (program['enrolledCount'] as int?) ?? 0;
     if (activeCount > 0 && program['status'] == 'published') {
       ECModal.show<void>(
         context: context,
@@ -110,6 +114,23 @@ class _MentorProgramsListScreenState
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
+    if (_isLoading) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
+    if (_error != null) {
+      return Scaffold(
+        body: Center(
+          child: ECEmptyState(
+            title: 'Something went wrong',
+            message: _error!,
+            icon: Icons.error_outline_rounded,
+            actionLabel: 'Retry',
+            onAction: _load,
+          ),
+        ),
+      );
+    }
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Program Management'),
@@ -134,102 +155,111 @@ class _MentorProgramsListScreenState
           ),
         ],
       ),
-      body: _programs.isEmpty
-          ? ECEmptyState(
-              title: 'No Programs Created',
-              message: 'Start by creating your first mentorship program listing.',
-              actionLabel: 'Create Program',
-              onAction: () async {
-                final result = await Navigator.of(context).push<Map<String, dynamic>>(
-                  MaterialPageRoute(
-                    builder: (context) => const ProgramEditorScreen(),
+      body: RefreshIndicator(
+        onRefresh: _load,
+        child: _programs.isEmpty
+            ? ListView(
+                children: [
+                  const SizedBox(height: 64),
+                  ECEmptyState(
+                    title: 'No Programs Created',
+                    message: 'Start by creating your first mentorship program listing.',
+                    actionLabel: 'Create Program',
+                    onAction: () async {
+                      final result = await Navigator.of(context).push<Map<String, dynamic>>(
+                        MaterialPageRoute(
+                          builder: (context) => const ProgramEditorScreen(),
+                        ),
+                      );
+                      if (result != null) {
+                        setState(() => _programs.insert(0, result));
+                      }
+                    },
                   ),
-                );
-                if (result != null) {
-                  setState(() => _programs.insert(0, result));
-                }
-              },
-            )
-          : ListView.builder(
-              padding: const EdgeInsets.all(AppSpacing.lg),
-              itemCount: _programs.length,
-              itemBuilder: (context, index) {
-                final item = _programs[index];
-                final priceCents = item['priceCents'] as int;
-                final priceStr = priceCents == 0
-                    ? 'FREE'
-                    : '\$${(priceCents / 100).toStringAsFixed(2)} USD';
+                ],
+              )
+            : ListView.builder(
+                padding: const EdgeInsets.all(AppSpacing.lg),
+                itemCount: _programs.length,
+                itemBuilder: (context, index) {
+                  final item = _programs[index];
+                  final priceCents = (item['priceCents'] ?? item['price_cents'] ?? 0) as int;
+                  final currency = (item['currency'] as String?) ?? 'USD';
+                  final priceStr = priceCents == 0
+                      ? 'FREE'
+                      : formatCents(priceCents, currency: currency);
 
-                ECBadgeVariant badgeVariant;
-                switch (item['status']) {
-                  case 'published':
-                    badgeVariant = ECBadgeVariant.success;
-                  case 'full':
-                    badgeVariant = ECBadgeVariant.warning;
-                  case 'closed':
-                    badgeVariant = ECBadgeVariant.error;
-                  case 'archived':
-                    badgeVariant = ECBadgeVariant.outline;
-                  case 'draft':
-                  default:
-                    badgeVariant = ECBadgeVariant.primary;
-                }
+                  ECBadgeVariant badgeVariant;
+                  switch (item['status']) {
+                    case 'published':
+                      badgeVariant = ECBadgeVariant.success;
+                    case 'full':
+                      badgeVariant = ECBadgeVariant.warning;
+                    case 'closed':
+                      badgeVariant = ECBadgeVariant.error;
+                    case 'archived':
+                      badgeVariant = ECBadgeVariant.outline;
+                    case 'draft':
+                    default:
+                      badgeVariant = ECBadgeVariant.primary;
+                  }
 
-                return Padding(
-                  padding: const EdgeInsets.only(bottom: AppSpacing.md),
-                  child: ECCard(
-                    title: item['title'] as String,
-                    subtitle: '${(item['type'] as String).replaceAll('_', ' ').toUpperCase()} • $priceStr',
-                    action: ECBadge(
-                      label: (item['status'] as String).toUpperCase(),
-                      variant: badgeVariant,
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          item['description'] as String,
-                          style: theme.textTheme.bodyMedium,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                        const SizedBox(height: AppSpacing.sm),
-                        Row(
-                          children: [
-                            Icon(Icons.people_outline_rounded, size: 16, color: theme.colorScheme.primary),
-                            const SizedBox(width: 4),
-                            Text(
-                              'Students: ${item['enrolledCount']}${item['maxStudents'] != null ? " / ${item['maxStudents']}" : ""}',
-                              style: theme.textTheme.bodySmall,
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: AppSpacing.md),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          children: [
-                            if (item['status'] == 'draft') ...[
-                              ECButton(
-                                label: 'Publish',
-                                size: ECButtonSize.small,
-                                onPressed: () => _publishProgram(item),
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: AppSpacing.md),
+                    child: ECCard(
+                      title: (item['title'] as String?) ?? 'Untitled',
+                      subtitle: '${((item['type'] as String?) ?? 'cohort').replaceAll('_', ' ').toUpperCase()} • $priceStr',
+                      action: ECBadge(
+                        label: ((item['status'] as String?) ?? 'draft').toUpperCase(),
+                        variant: badgeVariant,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            (item['description'] as String?) ?? '',
+                            style: theme.textTheme.bodyMedium,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          const SizedBox(height: AppSpacing.sm),
+                          Row(
+                            children: [
+                              Icon(Icons.people_outline_rounded, size: 16, color: theme.colorScheme.primary),
+                              const SizedBox(width: 4),
+                              Text(
+                                'Students: ${item['enrolledCount'] ?? 0}${item['maxStudents'] != null ? " / ${item['maxStudents']}" : ""}',
+                                style: theme.textTheme.bodySmall,
                               ),
-                              const SizedBox(width: AppSpacing.sm),
                             ],
-                            ECButton(
-                              label: 'Archive',
-                              variant: ECButtonVariant.ghost,
-                              size: ECButtonSize.small,
-                              onPressed: () => _archiveProgram(item),
-                            ),
-                          ],
-                        ),
-                      ],
+                          ),
+                          const SizedBox(height: AppSpacing.md),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: [
+                              if (item['status'] == 'draft') ...[
+                                ECButton(
+                                  label: 'Publish',
+                                  size: ECButtonSize.small,
+                                  onPressed: () => _publishProgram(item),
+                                ),
+                                const SizedBox(width: AppSpacing.sm),
+                              ],
+                              ECButton(
+                                label: 'Archive',
+                                variant: ECButtonVariant.ghost,
+                                size: ECButtonSize.small,
+                                onPressed: () => _archiveProgram(item),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                );
-              },
-            ),
+                  );
+                },
+              ),
+      ),
     );
   }
 }

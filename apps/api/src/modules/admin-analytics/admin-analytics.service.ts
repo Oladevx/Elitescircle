@@ -27,11 +27,18 @@ export class AdminAnalyticsService {
     return count ?? 0;
   }
 
+  private platformFeeRate(): number {
+    const raw = this.configService.get<string>('PLATFORM_FEE_PERCENT', '10');
+    const parsed = Number(raw);
+    if (!Number.isFinite(parsed) || parsed < 0 || parsed > 100) return 0.1;
+    return parsed / 100;
+  }
+
   private async grossRevenueCents(): Promise<number> {
     const { data, error } = await this.supabase
       .from('payments')
       .select('amount_cents')
-      .eq('status', 'successful');
+      .eq('status', 'succeeded');
 
     if (error) {
       throw new ServiceUnavailableException(`Revenue rollup failed: ${error.message}`);
@@ -75,7 +82,7 @@ export class AdminAnalyticsService {
       this.verificationThroughputApproved(),
     ]);
 
-    const platformNetFeeCents = Math.round(gross * 0.1); // 10% platform fee
+    const platformNetFeeCents = Math.round(gross * this.platformFeeRate());
 
     return {
       rollupDate: new Date().toISOString().split('T')[0],

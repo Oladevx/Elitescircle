@@ -1,3 +1,4 @@
+import 'package:elites_circle_app/core/utils/safe_parse.dart';
 class DiscussionPost {
   final String id;
   final String mentorshipId;
@@ -34,10 +35,10 @@ class DiscussionPost {
       body: json['body'] as String? ?? '',
       commentCount: (json['comment_count'] ?? json['commentCount'] ?? 0) as int,
       createdAt: json['created_at'] != null
-          ? DateTime.parse(json['created_at'] as String)
+          ? safeParseDateTime(json['created_at'])
           : DateTime.now(),
       deletedAt: json['deleted_at'] != null
-          ? DateTime.parse(json['deleted_at'] as String)
+          ? safeParseDateTime(json['deleted_at'])
           : null,
     );
   }

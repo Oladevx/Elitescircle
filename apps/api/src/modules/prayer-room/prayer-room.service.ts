@@ -34,13 +34,17 @@ export class PrayerRoomService {
     );
   }
 
-  async getPrayerRequests() {
+  async getPrayerRequests(pagination?: { page?: number; limit?: number }) {
     // The SQL view enforces anonymity at the DB level: author_id is NULL
     // for anonymous requests and the name is replaced.
+    const limit = Math.min(Math.max(Number(pagination?.limit) || 20, 1), 100);
+    const page = Math.max(Number(pagination?.page) || 1, 1);
+    const from = (page - 1) * limit;
     const { data, error } = await this.supabase
       .from('v_public_prayer_requests')
       .select('*')
-      .order('created_at', { ascending: false });
+      .order('created_at', { ascending: false })
+      .range(from, from + limit - 1);
 
     if (error) {
       this.logger.error(`Prayer requests query failed: ${error.message}`);

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:elites_circle_app/core/theme/app_theme.dart';
@@ -141,7 +142,9 @@ class _RecordingPlaybackScreenState
                     ),
                     const SizedBox(height: AppSpacing.xs),
                     Text(
-                      _activeSignedUrl!,
+                      _activeSignedUrl!.length > 32
+                          ? '${_activeSignedUrl!.substring(0, 32)}•••masked•••'
+                          : '•••masked stream URL•••',
                       style:
                           const TextStyle(color: Colors.white60, fontSize: 10),
                       textAlign: TextAlign.center,
@@ -236,14 +239,15 @@ class _RecordingPlaybackScreenState
                                   ),
                                 ),
                                 const SizedBox(width: AppSpacing.sm),
-                                TextButton.icon(
-                                  onPressed: () => _simulateRecordingFailure(s),
-                                  icon: const Icon(Icons.error_outline_rounded,
-                                      size: 16, color: Colors.red),
-                                  label: const Text('Simulate Failure',
-                                      style: TextStyle(
-                                          color: Colors.red, fontSize: 12)),
-                                ),
+                                if (kDebugMode)
+                                  TextButton.icon(
+                                    onPressed: () => _simulateRecordingFailure(s),
+                                    icon: const Icon(Icons.error_outline_rounded,
+                                        size: 16, color: Colors.red),
+                                    label: const Text('Simulate Failure',
+                                        style: TextStyle(
+                                            color: Colors.red, fontSize: 12)),
+                                  ),
                               ],
                             ),
                           ],

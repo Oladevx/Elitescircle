@@ -1,3 +1,4 @@
+import 'package:elites_circle_app/core/utils/safe_parse.dart';
 class DigitalOrder {
   final String id;
   final String productId;
@@ -31,7 +32,7 @@ class DigitalOrder {
       platformFeeCents: (json['platform_fee_cents'] ?? json['platformFeeCents'] ?? 0) as int,
       mentorPayoutCents: (json['mentor_payout_cents'] ?? json['mentorPayoutCents'] ?? 0) as int,
       status: json['status'] as String? ?? 'paid',
-      createdAt: json['created_at'] != null ? DateTime.parse(json['created_at'] as String) : DateTime.now(),
+      createdAt: json['created_at'] != null ? safeParseDateTime(json['created_at']) : DateTime.now(),
     );
   }
 }

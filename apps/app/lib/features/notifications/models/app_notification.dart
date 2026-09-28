@@ -1,3 +1,4 @@
+import 'package:elites_circle_app/core/utils/safe_parse.dart';
 class AppNotification {
   final String id;
   final String userId;
@@ -34,7 +35,7 @@ class AppNotification {
       deliveryStatus: (json['delivery_status'] ?? json['deliveryStatus'] ?? 'delivered') as String,
       isRead: (json['is_read'] ?? json['isRead'] ?? false) as bool,
       data: json['data'] as Map<String, dynamic>? ?? {},
-      createdAt: json['created_at'] != null ? DateTime.parse(json['created_at'] as String) : DateTime.now(),
+      createdAt: json['created_at'] != null ? safeParseDateTime(json['created_at']) : DateTime.now(),
     );
   }
 }

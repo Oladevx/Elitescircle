@@ -1,3 +1,4 @@
+import 'package:elites_circle_app/core/utils/safe_parse.dart';
 class PrayerResponse {
   final String id;
   final String requestId;
@@ -26,7 +27,7 @@ class PrayerResponse {
       mentorAvatar: (json['mentor_avatar'] ?? json['mentorAvatar']) as String?,
       body: json['body'] as String? ?? '',
       createdAt: json['created_at'] != null
-          ? DateTime.parse(json['created_at'] as String)
+          ? safeParseDateTime(json['created_at'])
           : DateTime.now(),
     );
   }

@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:elites_circle_app/core/theme/app_theme.dart';
+import 'package:elites_circle_app/core/utils/safe_parse.dart';
 import 'package:elites_circle_app/features/digital_store/models/digital_product.dart';
 import 'package:elites_circle_app/features/digital_store/repositories/digital_store_repository.dart';
 import 'package:elites_circle_app/shared/widgets/ec_button.dart';
 import 'package:elites_circle_app/shared/widgets/ec_snackbar.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 final storeCatalogProvider = FutureProvider<List<DigitalProduct>>((ref) async {
   final repo = DigitalStoreRepository();
@@ -102,12 +104,29 @@ class _DigitalStoreCatalogScreenState
     try {
       final repo = DigitalStoreRepository();
       final signedUrl = await repo.fetchSignedDownloadUrl(product.id);
-      if (mounted) {
-        ECSnackbar.show(
-          context,
-          message:
-              '🔒 Permanent entitlement verified! Signed download URL generated.',
-        );
+      final uri = tryParseUri(signedUrl);
+      if (uri == null) {
+        if (mounted) {
+          ECSnackbar.show(context,
+              message: 'Invalid download link.', type: ECSnackbarType.error);
+        }
+        return;
+      }
+      try {
+        final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
+        if (!ok && mounted) {
+          ECSnackbar.show(context,
+              message: 'Could not open download.', type: ECSnackbarType.error);
+        } else if (mounted) {
+          ECSnackbar.show(context,
+              message: 'Download started — lifetime access verified.',
+              type: ECSnackbarType.success);
+        }
+      } catch (e) {
+        if (mounted) {
+          ECSnackbar.show(context,
+              message: 'Download failed: $e', type: ECSnackbarType.error);
+        }
       }
     } catch (e) {
       if (mounted) {

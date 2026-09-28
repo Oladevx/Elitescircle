@@ -11,6 +11,7 @@ import 'package:elites_circle_app/shared/widgets/ec_card.dart';
 import 'package:elites_circle_app/shared/widgets/ec_empty_state.dart';
 import 'package:elites_circle_app/shared/widgets/ec_text_field.dart';
 
+import 'package:elites_circle_app/core/network/dio_client.dart';
 class _RosterEntry {
   const _RosterEntry({
     required this.studentName,
@@ -39,7 +40,7 @@ class MentorRosterScreen extends StatefulWidget {
 class _MentorRosterScreenState extends State<MentorRosterScreen> {
   final _searchController = TextEditingController();
   final SupabaseClient _client = Supabase.instance.client;
-  late final Dio _dio = Dio();
+  late final Dio _dio = createDio();
 
   bool _isLoading = true;
   String? _error;
@@ -65,7 +66,15 @@ class _MentorRosterScreenState extends State<MentorRosterScreen> {
     });
 
     try {
-      final mentorId = _client.auth.currentUser!.id;
+      final mentorId = _client.auth.currentUser?.id;
+      if (mentorId == null) {
+        if (!mounted) return;
+        setState(() {
+          _error = 'Please sign in again to view your roster.';
+          _isLoading = false;
+        });
+        return;
+      }
 
       final programsResponse = await _client
           .from('programs')
@@ -77,13 +86,11 @@ class _MentorRosterScreenState extends State<MentorRosterScreen> {
           .toList();
 
       final entries = <_RosterEntry>[];
-      final session = _client.auth.currentSession;
+      final token = _client.auth.currentSession?.accessToken;
       for (final program in programs) {
         final response = await _dio.get<List<dynamic>>(
           '${AppConfig.apiBaseUrl}/enrollments/program/${program['id']}/roster',
-          options: Options(
-            headers: {'Authorization': 'Bearer ${session?.accessToken}'},
-          ),
+          options: authOptions(token),
         );
 
         for (final row in (response.data ?? const <dynamic>[])) {

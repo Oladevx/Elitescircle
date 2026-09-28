@@ -1,8 +1,6 @@
 import 'dart:math' as math;
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:supabase_flutter/supabase_flutter.dart' hide AuthState;
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:elites_circle_app/core/router/route_names.dart';
@@ -51,6 +49,17 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
         CurvedAnimation(parent: _entryCtrl, curve: const Interval(0.4, 1.0, curve: Curves.easeOut)));
 
     WidgetsBinding.instance.addPostFrameCallback((_) => _entryCtrl.forward());
+
+    // Subscribe once in initState (never inside build) so navigation side
+    // effects don't re-register on every rebuild.
+    ref.listenManual<AuthState>(authStateNotifierProvider, (previous, next) {
+      if (!mounted) return;
+      if (next is AwaitingVerification) {
+        ECSnackbar.show(context, message: 'Please confirm your email address before signing in.', type: ECSnackbarType.warning);
+      } else if (next is AuthError) {
+        ECSnackbar.show(context, message: next.message, type: ECSnackbarType.error);
+      }
+    });
   }
 
   @override
@@ -72,18 +81,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
   }
 
   Future<void> _signInWithGoogle() async {
-    try {
-      final res = await Supabase.instance.client.auth.signInWithOAuth(
-        OAuthProvider.google,
-        redirectTo: kIsWeb ? null : 'io.supabase.elitescircle://login-callback',
-      );
-      if (!res && mounted) {
-        ECSnackbar.show(context, message: 'Enable Google Sign-In in Supabase Dashboard.', type: ECSnackbarType.error);
-      }
-    } catch (e) {
-      if (mounted) {
-        ECSnackbar.show(context, message: 'Google Sign-In not yet configured.', type: ECSnackbarType.error);
-      }
+    // Route through the shared repository + notifier so loading state,
+    // redirect URI, and error handling stay in one place.
+    await ref.read(authStateNotifierProvider.notifier).signInWithGoogle();
+    if (!mounted) return;
+    final s = ref.read(authStateNotifierProvider);
+    if (s is AuthError) {
+      ECSnackbar.show(context, message: s.message, type: ECSnackbarType.error);
     }
   }
 
@@ -93,14 +97,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
     final isLoading = authState is AuthLoading;
     final size = MediaQuery.of(context).size;
     final isMobile = size.width < AppBreakpoints.tablet;
-
-    ref.listen<AuthState>(authStateNotifierProvider, (_, next) {
-      if (next is AwaitingVerification && mounted) {
-        ECSnackbar.show(context, message: 'Please confirm your email address before signing in.', type: ECSnackbarType.warning);
-      } else if (next is AuthError && mounted) {
-        ECSnackbar.show(context, message: next.message, type: ECSnackbarType.error);
-      }
-    });
 
     return Scaffold(
       body: Stack(
@@ -280,6 +276,15 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
                                     ),
 
                                     const SizedBox(height: 12),
+                                    ECButton(
+                                      label: 'Continue with Google',
+                                      icon: Icons.g_mobiledata_rounded,
+                                      variant: ECButtonVariant.secondary,
+                                      isLoading: isLoading,
+                                      onPressed:
+                                          isLoading ? null : _signInWithGoogle,
+                                      fullWidth: true,
+                                    ),
                                   ],
                                 ),
                               ),

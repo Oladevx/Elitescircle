@@ -4,6 +4,7 @@ import {
   Get,
   Param,
   Post,
+  Query,
   Request,
   UseGuards,
 } from '@nestjs/common';
@@ -31,8 +32,8 @@ export class EventsController {
   }
 
   @Get()
-  async getEvents() {
-    return this.eventsService.getEvents();
+  async getEvents(@Query('page') page?: string, @Query('limit') limit?: string) {
+    return this.eventsService.getEvents({ page: Number(page), limit: Number(limit) });
   }
 
   @Post('tickets/purchase')

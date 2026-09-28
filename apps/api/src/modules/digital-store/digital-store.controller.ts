@@ -4,6 +4,7 @@ import {
   Get,
   Param,
   Post,
+  Query,
   Request,
   UseGuards,
 } from '@nestjs/common';
@@ -29,8 +30,8 @@ export class DigitalStoreController {
   }
 
   @Get('products')
-  async getCatalog() {
-    return this.digitalStoreService.getCatalog();
+  async getCatalog(@Query('page') page?: string, @Query('limit') limit?: string) {
+    return this.digitalStoreService.getCatalog({ page: Number(page), limit: Number(limit) });
   }
 
   @Post('products/:id/purchase')

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:elites_circle_app/core/router/route_names.dart';
 import 'package:elites_circle_app/core/theme/app_theme.dart';
+import 'package:elites_circle_app/core/utils/safe_parse.dart';
 import 'package:elites_circle_app/features/live_sessions/widgets/create_live_class_modal.dart';
 import 'package:elites_circle_app/features/mentor/dashboard/widgets/mentor_onboarding_wizard.dart';
 import 'package:elites_circle_app/shared/widgets/ec_animated_counter.dart';
@@ -352,7 +353,7 @@ class _MentorKpiRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final items = [
-      (0, '\$0.00', 'Gross Revenue', Icons.payments_outlined, AppTheme.secondaryDark, true),
+      (0, formatCents(0), 'Gross Revenue', Icons.payments_outlined, AppTheme.secondaryDark, true),
       (0, '0', 'Active Disciples', Icons.groups_outlined, primary, false),
       (0, '0', 'Cohorts Live', Icons.auto_stories_outlined, const Color(0xFF34D399), false),
       (0, '0h', 'Hours Streamed', Icons.timer_outlined, const Color(0xFF8B5CF6), false),
@@ -399,7 +400,7 @@ class _MentorKpiRow extends StatelessWidget {
                   ),
                   const SizedBox(height: 10),
                   if (item.$6)
-                    Text('\$0.00', style: GoogleFonts.fraunces(
+                    Text(formatCents(0), style: GoogleFonts.fraunces(
                       fontSize: 22, fontWeight: FontWeight.w800, letterSpacing: -0.5,
                       color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight,
                     ))

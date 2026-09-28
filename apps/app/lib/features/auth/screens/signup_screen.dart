@@ -25,6 +25,24 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
   String _selectedRole = 'student'; // 'student' | 'mentor'
 
   @override
+  void initState() {
+    super.initState();
+    // Subscribe once in initState (never inside build).
+    ref.listenManual<AuthState>(authStateNotifierProvider, (previous, next) {
+      if (!mounted) return;
+      if (next is AwaitingVerification) {
+        ECSnackbar.show(
+          context,
+          message: 'Account created! Please check ${next.email} to confirm your account.',
+          type: ECSnackbarType.success,
+        );
+      } else if (next is AuthError) {
+        ECSnackbar.show(context, message: next.message, type: ECSnackbarType.error);
+      }
+    });
+  }
+
+  @override
   void dispose() {
     _nameController.dispose();
     _emailController.dispose();
@@ -47,22 +65,6 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
   Widget build(BuildContext context) {
     final authState = ref.watch(authStateNotifierProvider);
     final isLoading = authState is AuthLoading;
-
-    ref.listen<AuthState>(authStateNotifierProvider, (previous, next) {
-      if (next is AwaitingVerification) {
-        ECSnackbar.show(
-          context,
-          message: 'Account created! Please check ${next.email} to confirm your account.',
-          type: ECSnackbarType.success,
-        );
-      } else if (next is AuthError) {
-        ECSnackbar.show(
-          context,
-          message: next.message,
-          type: ECSnackbarType.error,
-        );
-      }
-    });
 
     return Scaffold(
       appBar: AppBar(
