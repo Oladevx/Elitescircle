@@ -24,7 +24,10 @@ class AudioCallScreen extends StatefulWidget {
 
 class _AudioCallScreenState extends State<AudioCallScreen> {
   late final CallsRepository _repository;
-  final Room _room = Room();
+  // Audio-optimized room: adaptive bitrate + dynacast keeps voice clear on 3G.
+  late final Room _room = Room(
+    roomOptions: const RoomOptions(adaptiveStream: true, dynacast: true),
+  );
 
   bool _connecting = true;
   bool _micMuted = false;
@@ -38,12 +41,15 @@ class _AudioCallScreenState extends State<AudioCallScreen> {
   void initState() {
     super.initState();
     _repository = widget.repository ?? CallsRepository();
+    // Subscribe BEFORE connect so we never miss the peer joining first.
+    _cancelEventsListen = _room.events.listen(_handleEvent);
     _connect();
   }
 
   @override
   void dispose() {
     _cancelEventsListen?.call();
+    _room.disconnect().catchError((_) {});
     _room.dispose();
     super.dispose();
   }
@@ -51,21 +57,43 @@ class _AudioCallScreenState extends State<AudioCallScreen> {
   Future<void> _connect() async {
     try {
       final creds = await _repository.getJoinToken(widget.callId);
-      await _room.connect(creds.serverUrl, creds.token);
+      if (creds.serverUrl.isEmpty || creds.token.isEmpty) {
+        throw StateError('Missing LiveKit credentials.');
+      }
+      await _room.connect(
+        creds.serverUrl,
+        creds.token,
+        connectOptions: const ConnectOptions(autoSubscribe: true),
+      );
 
       // Audio-only: enable mic, never camera.
       final local = _room.localParticipant;
       await local?.setMicrophoneEnabled(true);
-      await local?.setCameraEnabled(false);
+      try {
+        await local?.setCameraEnabled(false);
+      } catch (_) {
+        // Camera may be unavailable — audio-only is all we need.
+      }
+      // Route to speaker by default for hands-free fellowship calls.
+      try {
+        await _room.setSpeakerOn(_speakerOn);
+      } catch (_) {}
 
-      _cancelEventsListen = _room.events.listen(_handleEvent);
+      // Peer may already be in the room before we subscribed.
+      final hasRemote = _room.remoteParticipants.isNotEmpty;
 
-      if (mounted) setState(() => _connecting = false);
+      if (mounted) {
+        setState(() {
+          _connecting = false;
+          _remoteConnected = hasRemote;
+        });
+      }
     } catch (err) {
       if (mounted) {
         setState(() {
           _connecting = false;
-          _error = 'Could not connect the call. Please try again.';
+          _error =
+              'Could not connect the call. Check mic permission and LiveKit setup, then try again.';
         });
       }
     }
@@ -88,14 +116,20 @@ class _AudioCallScreenState extends State<AudioCallScreen> {
   }
 
   Future<void> _toggleMute() async {
-    await _room.localParticipant?.setMicrophoneEnabled(_micMuted);
-    setState(() => _micMuted = !_micMuted);
+    final nextMuted = !_micMuted;
+    // setMicrophoneEnabled takes "enabled", which is the inverse of muted.
+    await _room.localParticipant?.setMicrophoneEnabled(!nextMuted);
+    if (mounted) setState(() => _micMuted = nextMuted);
   }
 
-  void _toggleSpeaker() {
-    // LiveKit routes to the speakerphone on mobile by default; hardware
-    // output selection is only available on desktop builds.
-    setState(() => _speakerOn = !_speakerOn);
+  Future<void> _toggleSpeaker() async {
+    final next = !_speakerOn;
+    try {
+      await _room.setSpeakerOn(next);
+    } catch (_) {
+      // Desktop/web may not support speaker routing — keep UI in sync anyway.
+    }
+    if (mounted) setState(() => _speakerOn = next);
   }
 
   Future<void> _hangUp() async {

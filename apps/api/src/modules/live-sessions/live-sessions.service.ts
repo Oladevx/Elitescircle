@@ -194,11 +194,13 @@ export class LiveSessionsService {
       }
     }
 
+    // Audio-first fellowship room: everyone publishes mic, nobody publishes video.
     const tokenResult = await this.liveKitService.generateToken({
       roomName: session.room_name,
       participantIdentity: userId,
       participantName: userName || (isHost ? 'Host Mentor' : 'Disciple'),
       isHost,
+      canPublish: true,
     });
 
     return {

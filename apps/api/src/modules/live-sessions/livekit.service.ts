@@ -21,17 +21,27 @@ export class LiveKitService {
   }
 
   get isConfigured(): boolean {
-    return !!this.apiKey && !!this.apiSecret;
+    return !!this.apiKey && !!this.apiSecret && !!this.serverUrl;
   }
 
+  /**
+   * Audio-only by design: every participant gets publish + subscribe so 1-1
+   * voice calls are two-way. Video is never published — clients must never
+   * enable the camera (see AudioCallScreen). `isHost` is kept only for
+   * display-name fallback and future room-admin use; it no longer gates
+   * `canPublish` (gating it muted the callee).
+   */
   async generateToken(params: {
     roomName: string;
     participantIdentity: string;
     participantName: string;
     isHost?: boolean;
+    canPublish?: boolean;
   }): Promise<{ token: string; serverUrl: string; roomName: string }> {
     if (!this.isConfigured) {
-      throw new Error('LIVEKIT_API_KEY and LIVEKIT_API_SECRET must be configured.');
+      throw new Error(
+        'LIVEKIT_API_KEY, LIVEKIT_API_SECRET and LIVEKIT_URL must be configured.',
+      );
     }
 
     try {
@@ -44,7 +54,7 @@ export class LiveKitService {
       at.addGrant({
         roomJoin: true,
         room: params.roomName,
-        canPublish: params.isHost ?? false,
+        canPublish: params.canPublish ?? true,
         canSubscribe: true,
         canPublishData: true,
       });

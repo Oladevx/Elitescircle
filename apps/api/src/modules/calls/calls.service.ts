@@ -202,11 +202,13 @@ export class CallsService {
     }
 
     const isCaller = call.caller_id === userId;
+    // Audio-only 1-1 call: BOTH sides must publish their microphone.
     const tokenResult = await this.liveKitService.generateToken({
       roomName: call.room_name,
       participantIdentity: userId,
       participantName: displayName || (isCaller ? 'Caller' : 'Recipient'),
       isHost: isCaller,
+      canPublish: true,
     });
 
     return {
