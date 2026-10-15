@@ -58,30 +58,37 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   // Supabase credentials are injected at build time — never committed.
-  //   flutter run \
-  //     --dart-define=SUPABASE_URL=https://your-project.supabase.co \
-  //     --dart-define=SUPABASE_ANON_KEY=your-anon-key
   const url = String.fromEnvironment('SUPABASE_URL');
   const anonKey = String.fromEnvironment('SUPABASE_ANON_KEY');
 
   if (url.isEmpty || anonKey.isEmpty) {
-    throw StateError(
-      'Missing Supabase configuration. Supply SUPABASE_URL and '
-      'SUPABASE_ANON_KEY via --dart-define (see README).',
+    debugPrint(
+      'WARNING: Missing Supabase configuration. Supply SUPABASE_URL and '
+      'SUPABASE_ANON_KEY via --dart-define.',
     );
   }
 
-  await Supabase.initialize(
-    url: url,
-    anonKey: anonKey,
-    authOptions: FlutterAuthClientOptions(
-      localStorage: SecureSessionStorage(),
-    ),
-  );
+  try {
+    await Supabase.initialize(
+      url: url,
+      anonKey: anonKey,
+      authOptions: FlutterAuthClientOptions(
+        localStorage: kIsWeb ? null : SecureSessionStorage(),
+      ),
+    );
+  } catch (e, st) {
+    debugPrint('Supabase initialization error: $e\n$st');
+  }
 
-  // FCM push (safe no-op when FIREBASE_* dart-defines are absent or on web).
-  await PushNotificationService.initialize();
-  FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+  // FCM push: on mobile only. Safe no-op on web.
+  if (!kIsWeb) {
+    try {
+      await PushNotificationService.initialize();
+      FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+    } catch (e) {
+      debugPrint('FCM initialization error: $e');
+    }
+  }
 
   runApp(
     const ProviderScope(
@@ -97,14 +104,17 @@ class ElitesCircleApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(appRouterProvider);
 
-    return IncomingCallListener(
-      child: MaterialApp.router(
-        title: 'ElitesCircle',
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.light,
-        darkTheme: AppTheme.dark,
-        routerConfig: router,
-      ),
+    return MaterialApp.router(
+      title: 'ElitesCircle',
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      routerConfig: router,
+      builder: (context, child) {
+        return IncomingCallListener(
+          child: child ?? const SizedBox.shrink(),
+        );
+      },
     );
   }
 }
