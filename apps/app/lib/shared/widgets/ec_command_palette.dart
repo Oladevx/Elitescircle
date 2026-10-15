@@ -73,9 +73,9 @@ class _ECCommandPaletteState extends State<ECCommandPalette> {
       badge: 'Cohorts',
     ),
     CommandItem(
-      title: 'Join Live Room / Class',
-      subtitle: 'Interactive Jitsi video call room with mentor',
-      icon: Icons.video_call_rounded,
+      title: 'Join Live Audio Room',
+      subtitle: 'Interactive voice fellowship room with mentor',
+      icon: Icons.headset_mic_rounded,
       route: '/live',
       badge: 'LIVE NOW',
     ),

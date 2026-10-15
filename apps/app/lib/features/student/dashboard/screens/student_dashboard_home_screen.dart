@@ -385,7 +385,7 @@ class _LiveSessionBanner extends StatelessWidget {
           Container(
             width: 40, height: 40,
             decoration: BoxDecoration(color: const Color(0xFF34D399).withValues(alpha: 0.15), borderRadius: BorderRadius.circular(AppRadius.sm)),
-            child: const Icon(Icons.video_call_rounded, color: Color(0xFF34D399), size: 20),
+            child: const Icon(Icons.headset_mic_rounded, color: Color(0xFF34D399), size: 20),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -412,7 +412,7 @@ class _LiveSessionBanner extends StatelessWidget {
                 Text('Weekly Discipleship & Q&A', style: GoogleFonts.fraunces(fontSize: 14, fontWeight: FontWeight.w600,
                   color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
                   maxLines: 1, overflow: TextOverflow.ellipsis),
-                Text('Cohort Live Room • Weekly Fellowship', style: GoogleFonts.manrope(fontSize: 12,
+                Text('Live Audio Fellowship • Weekly Voice Room', style: GoogleFonts.manrope(fontSize: 12,
                   color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight),
                   maxLines: 1, overflow: TextOverflow.ellipsis),
               ],
@@ -506,7 +506,7 @@ class _ActivityItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final Map<String, dynamic> typeMap = {
       'assignment': (Icons.assignment_outlined, const Color(0xFF7C3AED)),
-      'session': (Icons.video_call_outlined, const Color(0xFF34D399)),
+      'session': (Icons.headset_mic_outlined, const Color(0xFF34D399)),
       'cert': (Icons.workspace_premium_outlined, const Color(0xFFD97706)),
     };
     final type = activity['type'] as String;

@@ -28,14 +28,14 @@ class _CreateLiveClassModalState extends State<CreateLiveClassModal> {
   final _customUrlController = TextEditingController();
   
   String _selectedCohort = 'Leadership Circle 2026';
-  String _selectedProvider = '⚡ Jitsi Meet (Default - Zero Setup)';
+  String _selectedProvider = '⚡ Jitsi Audio Room (Zero Setup)';
   bool _isInstantLaunch = true;
   bool _isSubmitting = false;
 
   final List<String> _providers = [
-    '⚡ Jitsi Meet (Default - Zero Setup)',
+    '⚡ Jitsi Audio Room (Zero Setup)',
     'Google Meet',
-    'Zoom Meetings',
+    'Zoom Audio',
   ];
 
   final List<String> _availableCohorts = [
@@ -110,15 +110,15 @@ class _CreateLiveClassModalState extends State<CreateLiveClassModal> {
                   Container(
                     width: 40, height: 40,
                     decoration: BoxDecoration(gradient: AppGradients.royalPurple, borderRadius: BorderRadius.circular(AppRadius.md)),
-                    child: const Icon(Icons.video_call_rounded, color: Colors.white, size: 22),
+                    child: const Icon(Icons.record_voice_over_rounded, color: Colors.white, size: 22),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Create Live Class', style: GoogleFonts.fraunces(fontSize: 18, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
-                        Text('Choose Jitsi, Google Meet, or Zoom', style: GoogleFonts.manrope(fontSize: 12, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                        Text('Create Audio Session', style: GoogleFonts.fraunces(fontSize: 18, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                        Text('Broadcast live audio fellowship to your cohort', style: GoogleFonts.manrope(fontSize: 12, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                       ],
                     ),
                   ),
@@ -138,8 +138,8 @@ class _CreateLiveClassModalState extends State<CreateLiveClassModal> {
               ),
               const SizedBox(height: 14),
 
-              // Video Platform Provider Selector
-              Text('Video Call Provider', style: GoogleFonts.manrope(fontSize: 13, fontWeight: FontWeight.w600, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+              // Audio Platform Provider Selector
+              Text('Audio Room Provider', style: GoogleFonts.manrope(fontSize: 13, fontWeight: FontWeight.w600, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
               const SizedBox(height: 6),
               SingleChildScrollView(
                 scrollDirection: Axis.horizontal,

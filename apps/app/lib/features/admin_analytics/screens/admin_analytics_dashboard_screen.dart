@@ -287,8 +287,8 @@ class _AdminAnalyticsDashboardScreenState
                       ),
                       SwitchListTile(
                         dense: true,
-                        title: Text('Live Jitsi Session Broadcaster', style: GoogleFonts.manrope(fontSize: 13, fontWeight: FontWeight.w600, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
-                        subtitle: Text('Allow mentors to launch video meeting rooms', style: GoogleFonts.manrope(fontSize: 11, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                        title: Text('Live Audio Session Broadcaster', style: GoogleFonts.manrope(fontSize: 13, fontWeight: FontWeight.w600, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                        subtitle: Text('Allow mentors to launch voice fellowship rooms', style: GoogleFonts.manrope(fontSize: 11, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
                         value: _flagJitsiIntegration,
                         activeColor: primary,
                         onChanged: (v) => setState(() => _flagJitsiIntegration = v),

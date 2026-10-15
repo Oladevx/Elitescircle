@@ -147,7 +147,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
       final errorStr = error.toString();
       if (errorStr.contains('rate limit')) {
         state = const AuthError(
-          'Email confirmation limit reached for today. Please check your email inbox or sign in with Google.',
+          'Email confirmation limit reached for today. Please check your email inbox to confirm your account or sign in with your email and password.',
         );
       } else if (error is supabase.AuthException) {
         state = AuthError(error.message);

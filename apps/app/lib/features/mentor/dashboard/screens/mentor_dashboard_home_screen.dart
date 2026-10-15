@@ -118,8 +118,8 @@ class _MentorDashboardHomeScreenState extends ConsumerState<MentorDashboardHomeS
                     runSpacing: 10,
                     children: [
                       ECButton(
-                        label: 'Create Live Class',
-                        icon: Icons.video_call_rounded,
+                        label: 'Create Audio Session',
+                        icon: Icons.mic_rounded,
                         size: ECButtonSize.small,
                         onPressed: () => CreateLiveClassModal.show(context),
                       ),
@@ -170,7 +170,7 @@ class _MentorDashboardHomeScreenState extends ConsumerState<MentorDashboardHomeS
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('Upcoming Live Sessions',
+                    Text('Upcoming Audio Sessions',
                       style: GoogleFonts.fraunces(fontSize: 16, fontWeight: FontWeight.w700,
                         color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                     TextButton(
@@ -180,7 +180,7 @@ class _MentorDashboardHomeScreenState extends ConsumerState<MentorDashboardHomeS
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                         textStyle: GoogleFonts.manrope(fontSize: 12, fontWeight: FontWeight.w500),
                       ),
-                      child: const Text('Manage Rooms →'),
+                      child: const Text('Manage Audio Rooms →'),
                     ),
                   ],
                 ),
@@ -202,7 +202,7 @@ class _MentorDashboardHomeScreenState extends ConsumerState<MentorDashboardHomeS
                             color: primary.withValues(alpha: 0.12),
                             borderRadius: BorderRadius.circular(AppRadius.md),
                           ),
-                          child: Icon(Icons.video_camera_front_rounded, size: 20, color: primary),
+                          child: Icon(Icons.headset_mic_rounded, size: 20, color: primary),
                         ),
                         const SizedBox(width: 12),
                         Expanded(

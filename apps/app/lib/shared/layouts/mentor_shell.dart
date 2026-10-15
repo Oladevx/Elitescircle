@@ -31,9 +31,9 @@ class MentorShell extends ConsumerWidget {
     ),
     NavDestinationItem(
       route: RouteNames.mentorLiveSessions,
-      label: 'Live Rooms',
-      icon: Icons.video_camera_front_outlined,
-      selectedIcon: Icons.video_camera_front_rounded,
+      label: 'Audio Rooms',
+      icon: Icons.headset_mic_outlined,
+      selectedIcon: Icons.headset_mic_rounded,
     ),
     NavDestinationItem(
       route: RouteNames.mentorStudents,

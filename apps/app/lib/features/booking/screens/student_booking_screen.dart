@@ -397,8 +397,8 @@ class _StudentBookingScreenState extends ConsumerState<StudentBookingScreen> {
                                       }
                                     }
                                   },
-                                  icon: const Icon(Icons.video_call_rounded, size: 18),
-                                  label: const Text('Join Room'),
+                                  icon: const Icon(Icons.headset_mic_rounded, size: 18),
+                                  label: const Text('Join Voice Room'),
                                   style: ElevatedButton.styleFrom(
                                     backgroundColor: Theme.of(context).colorScheme.primary,
                                     foregroundColor: Colors.white,

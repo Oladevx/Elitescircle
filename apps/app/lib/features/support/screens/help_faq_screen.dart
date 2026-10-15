@@ -15,7 +15,7 @@ class _HelpFaqScreenState extends State<HelpFaqScreen> {
   final List<Map<String, String>> _faqs = [
     {
       'question': 'How do live 1-on-1 mentorship bookings work?',
-      'answer': 'Students select an open availability slot on the mentor profile, complete checkout via Stripe, and receive an instant calendar invite with a secure Jitsi video room link.',
+      'answer': 'Students select an open availability slot on the mentor profile, complete checkout via Stripe, and receive an instant calendar invite with a secure Jitsi audio room link.',
     },
     {
       'question': 'What is the refund policy for programs & events?',

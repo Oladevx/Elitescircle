@@ -80,17 +80,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
     }
   }
 
-  Future<void> _signInWithGoogle() async {
-    // Route through the shared repository + notifier so loading state,
-    // redirect URI, and error handling stay in one place.
-    await ref.read(authStateNotifierProvider.notifier).signInWithGoogle();
-    if (!mounted) return;
-    final s = ref.read(authStateNotifierProvider);
-    if (s is AuthError) {
-      ECSnackbar.show(context, message: s.message, type: ECSnackbarType.error);
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final authState = ref.watch(authStateNotifierProvider);
@@ -275,16 +264,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
                                       size: ECButtonSize.large,
                                     ),
 
-                                    const SizedBox(height: 12),
-                                    ECButton(
-                                      label: 'Continue with Google',
-                                      icon: Icons.g_mobiledata_rounded,
-                                      variant: ECButtonVariant.secondary,
-                                      isLoading: isLoading,
-                                      onPressed:
-                                          isLoading ? null : _signInWithGoogle,
-                                      fullWidth: true,
-                                    ),
                                   ],
                                 ),
                               ),

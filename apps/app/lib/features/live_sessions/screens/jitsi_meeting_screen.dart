@@ -54,7 +54,7 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
             const SizedBox(height: AppSpacing.md),
             ECTextField(
               controller: _overrideUrlController,
-              label: 'Fallback Video Link',
+              label: 'Fallback Audio Link',
               hint: 'https://meet.google.com/xyz-abc-123',
             ),
           ],
@@ -115,13 +115,13 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('ElitesCircle Live Studio'),
+        title: const Text('ElitesCircle Audio Studio'),
         actions: [
           if (isMentorOrAdmin)
             Padding(
               padding: const EdgeInsets.only(right: 8.0),
               child: ECButton(
-                label: 'Create Live Class',
+                label: 'Create Audio Session',
                 icon: Icons.add_rounded,
                 size: ECButtonSize.small,
                 onPressed: () => CreateLiveClassModal.show(context),
@@ -140,12 +140,12 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
           children: [
             Row(
               children: [
-                const Icon(Icons.video_camera_front_rounded,
+                const Icon(Icons.headset_mic_rounded,
                     size: 28, color: Colors.red),
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: Text(
-                    'LiveKit & WebRTC Fellowship Rooms',
+                    'Live Audio Fellowship Rooms',
                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
@@ -181,7 +181,7 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
                       Icon(Icons.info_outline_rounded,
                           color: primary, size: 20),
                       const SizedBox(width: 8),
-                      Text('Live Classroom Instructions',
+                      Text('Audio Fellowship Instructions',
                           style: GoogleFonts.fraunces(
                               fontSize: 14,
                               fontWeight: FontWeight.w700,
@@ -192,7 +192,7 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    '1. Click "Launch HD Video Call" below to join your live cohort session.\n'
+                    '1. Click "Join Live Audio Fellowship" below to join your voice session.\n' + '2. Video is disabled by default to minimize bandwidth and keep the focus purely on the Word and fellowship.\n'
                     '2. Adaptive Dynacast automatically prioritizes crystal-clear audio even on fluctuating 3G/4G networks.\n'
                     '3. Prefer Google Meet or Zoom? Use "Set Zoom/Meet Fallback" below to broadcast a direct meeting link to all disciples instantly!',
                     style: GoogleFonts.manrope(
@@ -257,7 +257,7 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          const Icon(Icons.video_call_rounded,
+                          const Icon(Icons.headset_mic_rounded,
                               size: 64, color: Colors.white70),
                           const SizedBox(height: AppSpacing.md),
                           Text(
@@ -275,19 +275,20 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
                           ),
                           const SizedBox(height: AppSpacing.lg),
                           ECButton(
-                            label: 'Launch HD Video Call',
-                            icon: Icons.video_call_rounded,
+                            label: 'Join Live Audio Fellowship',
+                            icon: Icons.mic_rounded,
+                            icon: Icons.headset_mic_rounded,
                             size: ECButtonSize.large,
                             onPressed: () async {
                               final roomUrl = _activeSession!
                                       .hasEmergencyOverride
                                   ? (_activeSession!.overrideUrl ?? '')
-                                  : '${_activeSession!.serverUrl}/${_activeSession!.roomName}#config.prejoinPageEnabled=false';
+                                  : '${_activeSession!.serverUrl}/${_activeSession!.roomName}#config.startWithVideoMuted=true&config.disableVideo=true&config.prejoinPageEnabled=false';
                               final uri = tryParseUri(roomUrl);
                               if (uri == null) {
                                 if (mounted) {
                                   ECSnackbar.show(context,
-                                      message: 'Invalid video room link.',
+                                      message: 'Invalid audio room link.',
                                       type: ECSnackbarType.error);
                                 }
                                 return;
@@ -298,13 +299,13 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
                                 if (mounted) {
                                   ECSnackbar.show(context,
                                       message:
-                                          'Connected to Live HD Jitsi Session!');
+                                          'Connected to Live Audio Fellowship!');
                                 }
                               } else {
                                 if (mounted) {
                                   ECSnackbar.show(context,
                                       message:
-                                          'Could not launch video room: $roomUrl',
+                                          'Could not launch audio room: $roomUrl',
                                       type: ECSnackbarType.error);
                                 }
                               }
@@ -383,8 +384,8 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
                         ECSnackbar.show(
                           context,
                           message: _isRoomLocked
-                              ? 'Locked video room.'
-                              : 'Unlocked video room.',
+                              ? 'Locked audio room.'
+                              : 'Unlocked audio room.',
                         );
                       },
                       icon: Icon(_isRoomLocked
@@ -433,7 +434,7 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
                 if (sessions.isEmpty) {
                   return const Padding(
                     padding: EdgeInsets.all(AppSpacing.lg),
-                    child: Text('No upcoming live video sessions.'),
+                    child: Text('No upcoming live audio sessions.'),
                   );
                 }
 
@@ -520,14 +521,14 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
                             const SizedBox(height: AppSpacing.md),
                             ECButton(
                               label: s.isLive
-                                  ? 'Join Live Jitsi Video'
+                                  ? 'Join Live Audio Room'
                                   : 'Enter Meeting Room',
-                              icon: Icons.video_call_rounded,
+                              icon: Icons.headset_mic_rounded,
                               onPressed: () async {
                                 setState(() => _activeSession = s);
                                 final roomUrl = s.hasEmergencyOverride
                                     ? (s.overrideUrl ?? '')
-                                    : '${s.serverUrl}/${s.roomName}';
+                                    : '${s.serverUrl}/${s.roomName}#config.startWithVideoMuted=true&config.disableVideo=true&config.prejoinPageEnabled=false';
                                 final uri = tryParseUri(roomUrl);
                                 if (uri != null && await canLaunchUrl(uri)) {
                                   await launchUrl(uri,

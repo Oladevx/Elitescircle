@@ -608,7 +608,7 @@ class _HowItWorksSection extends StatelessWidget {
       (
         Icons.groups_rounded,
         'Join a Cohort',
-        'Learn in structured cohorts with live video meetings, lesson materials, and assignments.'
+        'Learn in structured cohorts with live audio sessions, lesson materials, and assignments.'
       ),
       (
         Icons.favorite_rounded,

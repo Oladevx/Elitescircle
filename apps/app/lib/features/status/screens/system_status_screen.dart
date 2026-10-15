@@ -63,7 +63,7 @@ class SystemStatusScreen extends StatelessWidget {
                           'OPERATIONAL', 'Reconciliation Active', Colors.green),
                       const Divider(height: 1),
                       _buildServiceTile(
-                          'Jitsi WebRTC Video Servers',
+                          'Jitsi WebRTC Audio Servers',
                           'OPERATIONAL',
                           'Live Room Capacity 100%',
                           Colors.green),
