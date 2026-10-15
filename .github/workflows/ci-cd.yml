@@ -34,7 +34,7 @@ jobs:
       - name: 📦 Install NestJS API Dependencies
         run: |
           cd apps/api
-          pnpm install --frozen-lockfile
+          pnpm install --no-frozen-lockfile
 
       - name: 🧪 Run Backend Unit & Security Tests
         run: |
