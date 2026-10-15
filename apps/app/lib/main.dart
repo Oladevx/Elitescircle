@@ -57,9 +57,14 @@ class SecureSessionStorage extends LocalStorage {
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Supabase credentials are injected at build time — never committed.
-  const url = String.fromEnvironment('SUPABASE_URL');
-  const anonKey = String.fromEnvironment('SUPABASE_ANON_KEY');
+  final url = const String.fromEnvironment('SUPABASE_URL')
+      .replaceAll('\uFEFF', '')
+      .replaceAll('\u200B', '')
+      .trim();
+  final anonKey = const String.fromEnvironment('SUPABASE_ANON_KEY')
+      .replaceAll('\uFEFF', '')
+      .replaceAll('\u200B', '')
+      .trim();
 
   if (url.isEmpty || anonKey.isEmpty) {
     debugPrint(

@@ -79,6 +79,8 @@ jobs:
             exit 1
           fi
           API_BASE_URL="${API_BASE_URL:-https://elitescircle-api.onrender.com/api/v1}"
+          SUPABASE_URL=$(printf '%s' "$SUPABASE_URL" | sed 's/^\xef\xbb\xbf//' | tr -d '\r\n[:space:]')
+          SUPABASE_ANON_KEY=$(printf '%s' "$SUPABASE_ANON_KEY" | sed 's/^\xef\xbb\xbf//' | tr -d '\r\n[:space:]')
           test -d build/web || echo "::warning::build/web missing before build"
           flutter build web --release --no-tree-shake-icons --no-wasm-dry-run \
             --dart-define=SUPABASE_URL="$SUPABASE_URL" \
