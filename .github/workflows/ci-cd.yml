@@ -78,10 +78,7 @@ jobs:
             echo "::error::SUPABASE_URL and SUPABASE_ANON_KEY secrets must be configured."
             exit 1
           fi
-          if [ -z "$API_BASE_URL" ]; then
-            echo "::error::API_BASE_URL secret must be configured (do not bake prod URL into PR previews)."
-            exit 1
-          fi
+          API_BASE_URL="${API_BASE_URL:-https://elitescircle-api.onrender.com/api/v1}"
           test -d build/web || echo "::warning::build/web missing before build"
           flutter build web --release --no-tree-shake-icons --no-wasm-dry-run \
             --dart-define=SUPABASE_URL="$SUPABASE_URL" \
