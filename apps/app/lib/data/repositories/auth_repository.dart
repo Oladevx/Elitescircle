@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:elites_circle_app/core/config/app_config.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -84,7 +85,7 @@ class AuthRepository {
     return await _client.auth.signInWithOAuth(
       OAuthProvider.google,
       // Single redirect: mobile deep-link; web uses Supabase siteUrl.
-      redirectTo: 'io.supabase.elitescircle://login-callback',
+      redirectTo: kIsWeb ? null : 'io.supabase.elitescircle://login-callback',
     );
   }
 }
