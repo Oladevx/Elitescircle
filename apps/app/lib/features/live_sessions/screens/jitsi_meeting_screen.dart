@@ -192,9 +192,10 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    '1. Click "Join Live Audio Fellowship" below to join your voice session.\n' + '2. Video is disabled by default to minimize bandwidth and keep the focus purely on the Word and fellowship.\n'
-                    '2. Adaptive Dynacast automatically prioritizes crystal-clear audio even on fluctuating 3G/4G networks.\n'
-                    '3. Prefer Google Meet or Zoom? Use "Set Zoom/Meet Fallback" below to broadcast a direct meeting link to all disciples instantly!',
+                    '1. Click "Join Live Audio Fellowship" below to join your voice session.\n'
+                    '2. Video is disabled by default to minimize bandwidth and keep the focus purely on the Word and fellowship.\n'
+                    '3. Adaptive Dynacast automatically prioritizes crystal-clear audio even on fluctuating 3G/4G networks.\n'
+                    '4. Prefer Google Meet or Zoom? Use "Set Zoom/Meet Fallback" below to broadcast a direct meeting link to all disciples instantly!',
                     style: GoogleFonts.manrope(
                         fontSize: 12,
                         height: 1.5,
@@ -276,7 +277,6 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
                           const SizedBox(height: AppSpacing.lg),
                           ECButton(
                             label: 'Join Live Audio Fellowship',
-                            icon: Icons.mic_rounded,
                             icon: Icons.headset_mic_rounded,
                             size: ECButtonSize.large,
                             onPressed: () async {
