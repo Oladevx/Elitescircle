@@ -57,7 +57,7 @@ export class SupabaseJwtGuard implements CanActivate {
         undefined;
       jwt.verify(
         token,
-        (header, callback) => {
+        (header: jwt.JwtHeader, callback: jwt.SigningKeyCallback) => {
           if (!header || !header.kid) {
             return callback(new Error('Missing key id (kid) in token header'));
           }
@@ -77,7 +77,7 @@ export class SupabaseJwtGuard implements CanActivate {
           ...(expectedIssuer ? { issuer: expectedIssuer } : {}),
           ...(expectedAudience ? { audience: expectedAudience } : {}),
         },
-        (err, decoded) => {
+        (err: Error | null, decoded: any) => {
           if (err) {
             return reject(err);
           }
