@@ -93,7 +93,7 @@ class _AdminAnalyticsDashboardScreenState
     );
   }
 
-  void _showAnnouncementModal() {
+  void _showAnnouncementModal(int totalUsers) {
     final titleCtrl = TextEditingController();
     final bodyCtrl = TextEditingController();
     showDialog(
@@ -116,7 +116,7 @@ class _AdminAnalyticsDashboardScreenState
             size: ECButtonSize.small,
             onPressed: () {
               Navigator.pop(ctx);
-              ECSnackbar.show(context, message: 'Broadcast queued for 2,480 active users!', type: ECSnackbarType.success);
+              ECSnackbar.show(context, message: 'Broadcast queued for $totalUsers active users!', type: ECSnackbarType.success);
             },
           ),
         ],
@@ -130,6 +130,7 @@ class _AdminAnalyticsDashboardScreenState
     final isDark = theme.brightness == Brightness.dark;
     final primary = isDark ? AppTheme.primaryDark : AppTheme.primaryLight;
     final analyticsAsync = ref.watch(platformAnalyticsProvider);
+    final summary = analyticsAsync.valueOrNull;
     final bottomPad = MediaQuery.of(context).padding.bottom;
 
     return CustomScrollView(
@@ -172,7 +173,7 @@ class _AdminAnalyticsDashboardScreenState
         SliverToBoxAdapter(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
-            child: _PlatformHealthStrip(isDark: isDark, primary: primary),
+            child: _PlatformHealthStrip(isDark: isDark, primary: primary, summary: summary),
           ),
         ),
 
@@ -201,16 +202,16 @@ class _AdminAnalyticsDashboardScreenState
                         ? Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Expanded(flex: 3, child: _RevenueTrendCard(isDark: isDark, primary: primary)),
+                              Expanded(flex: 3, child: _RevenueTrendCard(isDark: isDark, primary: primary, summary: summary)),
                               const SizedBox(width: 14),
-                              Expanded(flex: 2, child: _RoleDistributionDonutCard(isDark: isDark, primary: primary)),
+                              Expanded(flex: 2, child: _RoleDistributionDonutCard(isDark: isDark, primary: primary, summary: summary)),
                             ],
                           )
                         : Column(
                             children: [
-                              _RevenueTrendCard(isDark: isDark, primary: primary),
+                              _RevenueTrendCard(isDark: isDark, primary: primary, summary: summary),
                               const SizedBox(height: 14),
-                              _RoleDistributionDonutCard(isDark: isDark, primary: primary),
+                              _RoleDistributionDonutCard(isDark: isDark, primary: primary, summary: summary),
                             ],
                           );
                   },
@@ -245,7 +246,7 @@ class _AdminAnalyticsDashboardScreenState
                       label: 'Send Broadcast Announcement',
                       icon: Icons.campaign_rounded,
                       size: ECButtonSize.small,
-                      onPressed: _showAnnouncementModal,
+                      onPressed: () => _showAnnouncementModal(summary?.totalUsers ?? 0),
                     ),
                   ],
                 ),
@@ -336,20 +337,29 @@ class _AdminAnalyticsDashboardScreenState
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 1. Platform Health Strip (Users Online, Revenue Today, New Signups)
+// 1. Platform Health Strip (Real platform users, live revenue, mentor & student ratio)
 // ─────────────────────────────────────────────────────────────────────────────
 class _PlatformHealthStrip extends StatelessWidget {
-  const _PlatformHealthStrip({required this.isDark, required this.primary});
+  const _PlatformHealthStrip({
+    required this.isDark,
+    required this.primary,
+    this.summary,
+  });
   final bool isDark;
   final Color primary;
+  final PlatformAnalyticsSummary? summary;
 
   @override
   Widget build(BuildContext context) {
+    final totalUsers = summary?.totalUsers ?? 0;
+    final grossRev = summary?.formattedGrossRevenue ?? formatCents(0);
+    final mentors = summary?.totalMentors ?? 0;
+    final students = summary?.totalStudents ?? 0;
+
     return LayoutBuilder(
       builder: (context, constraints) {
         final narrow = constraints.maxWidth < 600;
         if (narrow) {
-          // Stack vertically on narrow / split-screen widths.
           return Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
@@ -371,8 +381,8 @@ class _PlatformHealthStrip extends StatelessWidget {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Users Online Now', style: GoogleFonts.manrope(fontSize: 10, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
-                        ECAnimatedCounter(value: 142, style: GoogleFonts.fraunces(fontSize: 18, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                        Text('Total Registered Users', style: GoogleFonts.manrope(fontSize: 10, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                        ECAnimatedCounter(value: totalUsers, style: GoogleFonts.fraunces(fontSize: 18, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
                       ],
                     ),
                   ],
@@ -381,16 +391,16 @@ class _PlatformHealthStrip extends StatelessWidget {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Revenue Today', style: GoogleFonts.manrope(fontSize: 10, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
-                    Text(formatCents(485000), style: GoogleFonts.fraunces(fontSize: 18, fontWeight: FontWeight.w800, color: const Color(0xFF34D399))),
+                    Text('Total Platform Volume', style: GoogleFonts.manrope(fontSize: 10, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                    Text(grossRev, style: GoogleFonts.fraunces(fontSize: 18, fontWeight: FontWeight.w800, color: const Color(0xFF34D399))),
                   ],
                 ),
                 const Divider(height: 20),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('New Signups Today', style: GoogleFonts.manrope(fontSize: 10, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
-                    ECAnimatedCounter(value: 28, style: GoogleFonts.fraunces(fontSize: 18, fontWeight: FontWeight.w800, color: primary)),
+                    Text('Community Ratio', style: GoogleFonts.manrope(fontSize: 10, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                    Text('$mentors Mentors • $students Students', style: GoogleFonts.manrope(fontSize: 13, fontWeight: FontWeight.w700, color: primary)),
                   ],
                 ),
               ],
@@ -398,64 +408,64 @@ class _PlatformHealthStrip extends StatelessWidget {
           );
         }
         return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: isDark ? AppTheme.surfaceDark : AppTheme.surfaceLight,
-        borderRadius: BorderRadius.circular(AppRadius.lg),
-        border: Border.all(color: isDark ? AppTheme.dividerDark : AppTheme.dividerLight),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Row(
-              children: [
-                Container(
-                  width: 10, height: 10,
-                  decoration: const BoxDecoration(color: Color(0xFF34D399), shape: BoxShape.circle,
-                    boxShadow: [BoxShadow(color: Color(0xFF34D399), blurRadius: 6, spreadRadius: 1)]),
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: isDark ? AppTheme.surfaceDark : AppTheme.surfaceLight,
+            borderRadius: BorderRadius.circular(AppRadius.lg),
+            border: Border.all(color: isDark ? AppTheme.dividerDark : AppTheme.dividerLight),
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Row(
+                  children: [
+                    Container(
+                      width: 10, height: 10,
+                      decoration: const BoxDecoration(color: Color(0xFF34D399), shape: BoxShape.circle,
+                        boxShadow: [BoxShadow(color: Color(0xFF34D399), blurRadius: 6, spreadRadius: 1)]),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('Total Registered Users', style: GoogleFonts.manrope(fontSize: 10, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                          ECAnimatedCounter(value: totalUsers, style: GoogleFonts.fraunces(fontSize: 18, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
-                const SizedBox(width: 8),
-                Expanded(
+              ),
+              Container(width: 1, height: 36, color: isDark ? AppTheme.dividerDark : AppTheme.dividerLight),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 12),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Users Online Now', style: GoogleFonts.manrope(fontSize: 10, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
-                      ECAnimatedCounter(value: 142, style: GoogleFonts.fraunces(fontSize: 18, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+                      Text('Total Platform Volume', style: GoogleFonts.manrope(fontSize: 10, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                      Text(grossRev, style: GoogleFonts.fraunces(fontSize: 18, fontWeight: FontWeight.w800, color: const Color(0xFF34D399))),
                     ],
                   ),
                 ),
-              ],
-            ),
-          ),
-          Container(width: 1, height: 36, color: isDark ? AppTheme.dividerDark : AppTheme.dividerLight),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.only(left: 12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('Revenue Today', style: GoogleFonts.manrope(fontSize: 10, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
-                  Text(formatCents(485000), style: GoogleFonts.fraunces(fontSize: 18, fontWeight: FontWeight.w800, color: const Color(0xFF34D399))),
-                ],
               ),
-            ),
-          ),
-          Container(width: 1, height: 36, color: isDark ? AppTheme.dividerDark : AppTheme.dividerLight),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.only(left: 12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('New Signups Today', style: GoogleFonts.manrope(fontSize: 10, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
-                  ECAnimatedCounter(value: 28, style: GoogleFonts.fraunces(fontSize: 18, fontWeight: FontWeight.w800, color: primary)),
-                ],
+              Container(width: 1, height: 36, color: isDark ? AppTheme.dividerDark : AppTheme.dividerLight),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('Community Ratio', style: GoogleFonts.manrope(fontSize: 10, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight)),
+                      Text('$mentors Mentors • $students Students', style: GoogleFonts.manrope(fontSize: 13, fontWeight: FontWeight.w700, color: primary)),
+                    ],
+                  ),
+                ),
               ),
-            ),
+            ],
           ),
-        ],
-      ),
-    );
+        );
       },
     );
   }
@@ -518,16 +528,23 @@ class _SystemStatusStrip extends StatelessWidget {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 3. Revenue Trend Card (Line / Sparkline visual)
+// 3. Revenue Trend Card (Real gross revenue volume display)
 // ─────────────────────────────────────────────────────────────────────────────
 class _RevenueTrendCard extends StatelessWidget {
-  const _RevenueTrendCard({required this.isDark, required this.primary});
+  const _RevenueTrendCard({
+    required this.isDark,
+    required this.primary,
+    this.summary,
+  });
   final bool isDark;
   final Color primary;
+  final PlatformAnalyticsSummary? summary;
 
   @override
   Widget build(BuildContext context) {
-    final points = [40.0, 55.0, 35.0, 70.0, 65.0, 90.0, 110.0];
+    final revCents = summary?.platformGrossRevenueCents ?? 0;
+    final growth = summary?.growthRatePercent ?? 0.0;
+
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -541,26 +558,31 @@ class _RevenueTrendCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Revenue Trend (7 Days)', style: GoogleFonts.fraunces(fontSize: 14, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
-              Text('+24.8%', style: GoogleFonts.manrope(fontSize: 11, fontWeight: FontWeight.w700, color: const Color(0xFF34D399))),
+              Text('Revenue Telemetry', style: GoogleFonts.fraunces(fontSize: 14, fontWeight: FontWeight.w700, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight)),
+              Text('${growth >= 0 ? '+' : ''}${growth.toStringAsFixed(1)}%', style: GoogleFonts.manrope(fontSize: 11, fontWeight: FontWeight.w700, color: const Color(0xFF34D399))),
             ],
           ),
           const SizedBox(height: 16),
-          SizedBox(
-            height: 80,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: points.map((p) => Container(
-                width: 24,
-                height: (p / 110.0) * 75,
-                decoration: BoxDecoration(
-                  gradient: AppGradients.royalPurple,
-                  borderRadius: BorderRadius.circular(4),
+          if (revCents == 0)
+            Container(
+              height: 80,
+              alignment: Alignment.center,
+              child: Text(
+                'No settled transactions recorded yet for this billing cycle.',
+                style: GoogleFonts.manrope(fontSize: 12, color: isDark ? AppTheme.onSurfaceDark : AppTheme.onSurfaceLight),
+                textAlign: TextAlign.center,
+              ),
+            )
+          else
+            SizedBox(
+              height: 80,
+              child: Center(
+                child: Text(
+                  summary?.formattedGrossRevenue ?? formatCents(0),
+                  style: GoogleFonts.fraunces(fontSize: 24, fontWeight: FontWeight.w800, color: primary),
                 ),
-              )).toList(),
+              ),
             ),
-          ),
         ],
       ),
     );
@@ -568,15 +590,29 @@ class _RevenueTrendCard extends StatelessWidget {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 4. Role Distribution Donut Card
+// 4. Role Distribution Donut Card (Real proportions)
 // ─────────────────────────────────────────────────────────────────────────────
 class _RoleDistributionDonutCard extends StatelessWidget {
-  const _RoleDistributionDonutCard({required this.isDark, required this.primary});
+  const _RoleDistributionDonutCard({
+    required this.isDark,
+    required this.primary,
+    this.summary,
+  });
   final bool isDark;
   final Color primary;
+  final PlatformAnalyticsSummary? summary;
 
   @override
   Widget build(BuildContext context) {
+    final total = summary?.totalUsers ?? 0;
+    final students = summary?.totalStudents ?? 0;
+    final mentors = summary?.totalMentors ?? 0;
+    final admins = (total - students - mentors).clamp(0, total);
+
+    final studentPct = total > 0 ? ((students / total) * 100).round() : 0;
+    final mentorPct = total > 0 ? ((mentors / total) * 100).round() : 0;
+    final adminPct = total > 0 ? ((admins / total) * 100).round() : 0;
+
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -597,17 +633,17 @@ class _RoleDistributionDonutCard extends StatelessWidget {
                   shape: BoxShape.circle,
                   border: Border.all(color: primary, width: 8),
                 ),
-                child: Center(child: Text('2.4k', style: GoogleFonts.manrope(fontSize: 12, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight))),
+                child: Center(child: Text(total.toString(), style: GoogleFonts.manrope(fontSize: 12, fontWeight: FontWeight.w800, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight))),
               ),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(
                   children: [
-                    _RoleItem(label: 'Students (75%)', color: primary, isDark: isDark),
+                    _RoleItem(label: 'Students: $students ($studentPct%)', color: primary, isDark: isDark),
                     const SizedBox(height: 4),
-                    _RoleItem(label: 'Mentors (20%)', color: const Color(0xFFB45309), isDark: isDark),
+                    _RoleItem(label: 'Mentors: $mentors ($mentorPct%)', color: const Color(0xFFB45309), isDark: isDark),
                     const SizedBox(height: 4),
-                    _RoleItem(label: 'Admins (5%)', color: const Color(0xFFDC2626), isDark: isDark),
+                    _RoleItem(label: 'Admins: $admins ($adminPct%)', color: const Color(0xFFDC2626), isDark: isDark),
                   ],
                 ),
               ),
