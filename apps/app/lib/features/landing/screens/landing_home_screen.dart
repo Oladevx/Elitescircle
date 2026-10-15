@@ -444,13 +444,13 @@ class _LandingHeroSection extends StatelessWidget {
 
               // Title
               Text(
-                'Equip Disciples. Build Cohorts.\nMultiply Your Ministry Impact.',
+                'Christian Mentorship & Discipleship,\nStructured and Simple.',
                 textAlign: TextAlign.center,
                 style: GoogleFonts.fraunces(
-                  fontSize: isMobile ? 30 : (isDesktop ? 52 : 40),
+                  fontSize: isMobile ? 28 : (isDesktop ? 48 : 36),
                   fontWeight: FontWeight.w800,
-                  letterSpacing: -1.5,
-                  height: 1.1,
+                  letterSpacing: -1.2,
+                  height: 1.15,
                   color: isDark
                       ? AppTheme.onBackgroundDark
                       : AppTheme.onBackgroundLight,
@@ -461,13 +461,13 @@ class _LandingHeroSection extends StatelessWidget {
 
               // Subtitle
               ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 740),
+                constraints: const BoxConstraints(maxWidth: 620),
                 child: Text(
-                  'A sacred, structured sanctuary for verified Christian mentors, pastors, and teachers to host transformational cohorts, lead live fellowships, and walk closely with disciples in faith and calling.',
+                  'Connect with verified mentors, join live discipleship cohorts, and grow together in faith, leadership, and ministry.',
                   textAlign: TextAlign.center,
                   style: GoogleFonts.manrope(
-                    fontSize: isMobile ? 15 : 18,
-                    height: 1.6,
+                    fontSize: isMobile ? 15 : 17,
+                    height: 1.5,
                     color: isDark
                         ? AppTheme.onSurfaceDark
                         : AppTheme.onSurfaceLight,
@@ -540,37 +540,37 @@ class _LandingVisionSection extends StatelessWidget {
                 child: Column(
                   children: [
                     Icon(Icons.volunteer_activism_rounded,
-                        size: 40, color: primary),
-                    const SizedBox(height: 16),
+                        size: 36, color: primary),
+                    const SizedBox(height: 14),
                     Text(
-                      'OUR KINGDOM VISION',
+                      'BUILT FOR IMPACT',
                       style: GoogleFonts.manrope(
-                          fontSize: 12,
+                          fontSize: 11,
                           fontWeight: FontWeight.w700,
-                          letterSpacing: 1.2,
+                          letterSpacing: 1.1,
                           color: primary),
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'Equipping the Saints for Spiritual Maturity',
+                      'Everything Your Ministry Needs in One Platform',
                       textAlign: TextAlign.center,
                       style: GoogleFonts.fraunces(
-                          fontSize: isDesktop ? 30 : 24,
+                          fontSize: isDesktop ? 26 : 22,
                           fontWeight: FontWeight.w800,
-                          letterSpacing: -0.6,
+                          letterSpacing: -0.5,
                           color: isDark
                               ? AppTheme.onBackgroundDark
                               : AppTheme.onBackgroundLight),
                     ),
                     const SizedBox(height: 12),
                     ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 740),
+                      constraints: const BoxConstraints(maxWidth: 620),
                       child: Text(
-                        'True discipleship is relational, structured, and rooted in the Word. ElitesCircle brings your teachings, live meetings, assignments, and prayer requests into one focused sanctuary — empowering mentors to equip faithful leaders who will equip others (2 Timothy 2:2).',
+                        'Manage curriculum, host live sessions, review assignments, and build real community—without juggling multiple disconnected tools.',
                         textAlign: TextAlign.center,
                         style: GoogleFonts.manrope(
-                            fontSize: 15,
-                            height: 1.6,
+                            fontSize: 14,
+                            height: 1.5,
                             color: isDark
                                 ? AppTheme.onSurfaceDark
                                 : AppTheme.onSurfaceLight),
@@ -602,36 +602,36 @@ class _HowItWorksSection extends StatelessWidget {
     final studentSteps = [
       (
         Icons.search_rounded,
-        'Find a Verified Mentor',
-        'Browse vetted pastors, teachers, and marketplace Christian leaders with verified ministry fruit.'
+        'Find a Mentor',
+        'Browse verified leaders across ministry, leadership, and Christian discipleship.'
       ),
       (
         Icons.groups_rounded,
-        'Join a Transformative Cohort',
-        'Learn in structured 4-to-12 week cohorts with weekly live sessions, biblical curriculum, and assignments.'
+        'Join a Cohort',
+        'Learn in structured cohorts with live video meetings, lesson materials, and assignments.'
       ),
       (
         Icons.favorite_rounded,
-        'Grow in Fellowship & Prayer',
-        'Submit prayer requests, receive pastoral guidance, and build lifelong kingdom relationships with fellow disciples.'
+        'Community & Prayer',
+        'Share prayer requests, interact with fellow students, and receive personal guidance.'
       ),
     ];
 
     final mentorSteps = [
       (
         Icons.menu_book_rounded,
-        'Launch Your Cohort',
-        'Define your discipleship syllabus, live meeting schedule, and curriculum in minutes.'
+        'Create a Program',
+        'Set up your syllabus, lesson schedule, and cohort capacity in minutes.'
       ),
       (
         Icons.people_alt_rounded,
-        'Gather & Disciple Believers',
-        'Invite serious believers into an intimate, structured learning community that you shepherd.'
+        'Teach & Guide',
+        'Host interactive live classes, review assignments, and nurture disciples.'
       ),
       (
-        Icons.verified_rounded,
-        'Sustainable Ministry Steward',
-        'Offer free access or set paid enrollment with seamless, automated dual-currency payouts (NGN & USD).'
+        Icons.payments_rounded,
+        'Manage Enrollments',
+        'Offer free access or paid programs with automated, secure payouts.'
       ),
     ];
 
@@ -821,22 +821,22 @@ class _LandingPricingSection extends StatelessWidget {
                       color: primary,
                       letterSpacing: 1.2)),
               const SizedBox(height: 8),
-              Text('Disciples Learn Free. Mentors Grow With the Right Plan.',
+              Text('Simple, Transparent Pricing for Mentors',
                   textAlign: TextAlign.center,
                   style: GoogleFonts.fraunces(
-                      fontSize: isDesktop ? 34 : 26,
+                      fontSize: isDesktop ? 30 : 24,
                       fontWeight: FontWeight.w800,
-                      letterSpacing: -0.8,
+                      letterSpacing: -0.6,
                       color: isDark
                           ? AppTheme.onBackgroundDark
                           : AppTheme.onBackgroundLight)),
-              const SizedBox(height: 12),
+              const SizedBox(height: 10),
               Text(
-                  'Students join and access free cohorts at zero platform cost. Mentors choose a subscription tier to launch cohorts, host live sessions, and steward disciples.',
+                  'Free for students. Mentors pick a plan to host cohorts, stream live classes, and manage disciples.',
                   textAlign: TextAlign.center,
                   style: GoogleFonts.manrope(
                       fontSize: 14,
-                      height: 1.5,
+                      height: 1.4,
                       color: isDark
                           ? AppTheme.onSurfaceDark
                           : AppTheme.onSurfaceLight)),

@@ -54,48 +54,43 @@ class AboutScreen extends StatelessWidget {
                 const Divider(),
                 const SizedBox(height: 24),
 
-                // Core Mission for Christian Leaders
-                Text('Discipleship for Faithful Leaders', style: GoogleFonts.fraunces(fontSize: 20, fontWeight: FontWeight.w800, color: primary)),
+                // Core Mission
+                Text('Our Mission', style: GoogleFonts.fraunces(fontSize: 20, fontWeight: FontWeight.w800, color: primary)),
                 const SizedBox(height: 10),
                 Text(
-                  'ElitesCircle exists to help Christians grow in faith, character, and competence. Pastors, ministry leaders, and everyday believers all face the same challenge—living faithfully in every area of life while serving others well.',
+                  'ElitesCircle connects Christians with verified mentors through structured discipleship cohorts, live teaching sessions, and prayer support.',
                   style: GoogleFonts.manrope(fontSize: 14, height: 1.6, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
                 ),
-                const SizedBox(height: 12),
-                Text(
-                  'We connect believers with verified mentors, structured discipleship programs, live teaching sessions, and intercessory prayer support—all in one trusted community.',
-                  style: GoogleFonts.manrope(fontSize: 14, height: 1.6, color: isDark ? AppTheme.onBackgroundDark : AppTheme.onBackgroundLight),
-                ),
-                const SizedBox(height: 32),
+                const SizedBox(height: 28),
 
-                // 4 Strategic Pillars for Christian Leaders
-                Text('Four Pillars of Christian Discipleship', style: GoogleFonts.fraunces(fontSize: 20, fontWeight: FontWeight.w800, color: primary)),
+                // Core Pillars
+                Text('What We Offer', style: GoogleFonts.fraunces(fontSize: 20, fontWeight: FontWeight.w800, color: primary)),
                 const SizedBox(height: 14),
 
                 _AboutPillarTile(
-                  title: '1. Pastoral & Personal Care',
-                  desc: 'A confidential, safe space for pastors and leaders to receive encouragement, wisdom, and spiritual refreshment without public vulnerability.',
+                  title: '1. Mentorship & Pastoral Care',
+                  desc: 'A supportive, private space for believers to receive counsel, encouragement, and spiritual direction.',
                   icon: Icons.volunteer_activism_rounded,
                   color: primary,
                   isDark: isDark,
                 ),
                 _AboutPillarTile(
-                  title: '2. Faithful Stewardship & Everyday Wisdom',
-                  desc: 'Biblical stewardship, ethical work, and practical wisdom for serving God faithfully in business, ministry, and family life.',
+                  title: '2. Biblical Stewardship & Wisdom',
+                  desc: 'Practical, scriptural guidance for faith, career, family, and leadership.',
                   icon: Icons.account_balance_rounded,
                   color: const Color(0xFFB45309),
                   isDark: isDark,
                 ),
                 _AboutPillarTile(
-                  title: '3. Verified Peer Mentorship Circles',
-                  desc: 'Vetted small-group circles connecting Christians with seasoned mentors for shared learning, prayer, and mutual accountability.',
+                  title: '3. Structured Cohort Learning',
+                  desc: 'Multi-week programs with weekly live meetings, assignments, and mentor feedback.',
                   icon: Icons.groups_rounded,
                   color: const Color(0xFF34D399),
                   isDark: isDark,
                 ),
                 _AboutPillarTile(
-                  title: '4. 24/7 Global Intercessory Network',
-                  desc: 'A platform-wide prayer wall where Christian leaders share prayer requests with optional anonymity, standing together in agreement across time zones.',
+                  title: '4. Prayer Wall & Fellowship',
+                  desc: 'A dedicated space to share prayer requests with optional anonymity and pray for one another.',
                   icon: Icons.auto_awesome_rounded,
                   color: const Color(0xFF8B5CF6),
                   isDark: isDark,
