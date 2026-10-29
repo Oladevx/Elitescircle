@@ -8,7 +8,10 @@ class AppConfig {
   AppConfig._();
 
   // Supabase
-  static const String supabaseUrl = String.fromEnvironment('SUPABASE_URL');
+  static const String supabaseUrl = String.fromEnvironment(
+    'SUPABASE_URL',
+    defaultValue: 'https://zniczbbjktgvxshymfsu.supabase.co',
+  );
   static const String supabaseAnonKey =
       String.fromEnvironment('SUPABASE_ANON_KEY');
 
