@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -37,22 +36,10 @@ class _StudyMaterialsScreenState extends ConsumerState<StudyMaterialsScreen>
   final Map<String, int> _selectedAnswers = {};
 
   int _progressPercent = 0;
-  String _programTitle = 'Kingdom Discipleship Cohort';
+  String _programTitle = 'Discipleship Cohort';
   String? _enrollmentId;
   bool _isUpdatingProgress = false;
-
-  // Interactive audio player state
-  bool _isPlayingAudio = false;
-  int _audioSeconds = 0;
-  static const int _audioTotalSeconds = 240; // 4:00 audio teaching
-  Timer? _audioTimer;
-
-  static const _moduleTitles = [
-    'Module 1: Foundations in the Word',
-    'Module 2: Secret Prayer & Voice Fellowship',
-    'Module 3: Servant Leadership & Character',
-    'Module 4: Commissioning & Multiplication',
-  ];
+  List<String> _moduleTitles = [];
 
   @override
   void initState() {
@@ -63,7 +50,6 @@ class _StudyMaterialsScreenState extends ConsumerState<StudyMaterialsScreen>
 
   @override
   void dispose() {
-    _audioTimer?.cancel();
     _tabController.dispose();
     super.dispose();
   }
@@ -85,6 +71,29 @@ class _StudyMaterialsScreenState extends ConsumerState<StudyMaterialsScreen>
         }
       } catch (_) {}
 
+      try {
+        final mods = await client
+            .from('curriculum_modules')
+            .select('title')
+            .eq('program_id', widget.lessonId)
+            .order('order_index', ascending: true);
+        if ((mods as List).isNotEmpty) {
+          _moduleTitles =
+              mods.map((m) => (m['title'] as String?) ?? 'Module').toList();
+        } else {
+          final fallbackMods = await client
+              .from('modules')
+              .select('title')
+              .eq('program_id', widget.lessonId)
+              .order('order_index', ascending: true);
+          if ((fallbackMods as List).isNotEmpty) {
+            _moduleTitles = fallbackMods
+                .map((m) => (m['title'] as String?) ?? 'Module')
+                .toList();
+          }
+        }
+      } catch (_) {}
+
       final row = await client
           .from('enrollments')
           .select('id, progress_percent')
@@ -93,40 +102,14 @@ class _StudyMaterialsScreenState extends ConsumerState<StudyMaterialsScreen>
           .maybeSingle();
 
       if (!mounted) return;
-      if (row != null) {
-        setState(() {
+      setState(() {
+        if (row != null) {
           _enrollmentId = row['id'] as String?;
           _progressPercent =
               ((row['progress_percent'] as num?)?.toInt() ?? 0).clamp(0, 100);
-        });
-      }
-    } catch (_) {}
-  }
-
-  void _toggleAudioPlayback() {
-    setState(() {
-      _isPlayingAudio = !_isPlayingAudio;
-    });
-    if (_isPlayingAudio) {
-      _audioTimer?.cancel();
-      _audioTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
-        if (!mounted) {
-          timer.cancel();
-          return;
         }
-        setState(() {
-          if (_audioSeconds < _audioTotalSeconds) {
-            _audioSeconds++;
-          } else {
-            _isPlayingAudio = false;
-            _audioSeconds = 0;
-            timer.cancel();
-          }
-        });
       });
-    } else {
-      _audioTimer?.cancel();
-    }
+    } catch (_) {}
   }
 
   Future<void> _completeNextModule() async {
@@ -202,12 +185,6 @@ class _StudyMaterialsScreenState extends ConsumerState<StudyMaterialsScreen>
         type: ECSnackbarType.error,
       );
     }
-  }
-
-  String _fmtDuration(int secs) {
-    final m = (secs ~/ 60).toString().padLeft(2, '0');
-    final s = (secs % 60).toString().padLeft(2, '0');
-    return '$m:$s';
   }
 
   @override
@@ -399,131 +376,6 @@ class _StudyMaterialsScreenState extends ConsumerState<StudyMaterialsScreen>
                               onPressed:
                                   _isUpdatingProgress ? null : _claimCertificate,
                             ),
-                        ],
-                      ),
-                    ),
-
-                    // Interactive In-App Audio Teaching Player Card
-                    Container(
-                      margin: const EdgeInsets.only(bottom: 18),
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          colors: [
-                            const Color(0xFF6366F1).withValues(alpha: 0.18),
-                            const Color(0xFF8B5CF6).withValues(alpha: 0.08),
-                          ],
-                        ),
-                        borderRadius: BorderRadius.circular(AppRadius.lg),
-                        border: Border.all(
-                          color: const Color(0xFF6366F1).withValues(alpha: 0.3),
-                        ),
-                      ),
-                      child: Column(
-                        children: [
-                          Row(
-                            children: [
-                              Container(
-                                padding: const EdgeInsets.all(10),
-                                decoration: BoxDecoration(
-                                  color: const Color(0xFF6366F1),
-                                  borderRadius:
-                                      BorderRadius.circular(AppRadius.sm),
-                                ),
-                                child: Icon(
-                                  _isPlayingAudio
-                                      ? Icons.graphic_eq_rounded
-                                      : Icons.headphones_rounded,
-                                  color: Colors.white,
-                                  size: 22,
-                                ),
-                              ),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Row(
-                                      children: [
-                                        const Flexible(
-                                          child: Text(
-                                            'Mentor Voice Teaching Stream',
-                                            style: TextStyle(
-                                              fontWeight: FontWeight.bold,
-                                              fontSize: 13,
-                                            ),
-                                            overflow: TextOverflow.ellipsis,
-                                          ),
-                                        ),
-                                        const SizedBox(width: 6),
-                                        Container(
-                                          padding: const EdgeInsets.symmetric(
-                                            horizontal: 6,
-                                            vertical: 2,
-                                          ),
-                                          decoration: BoxDecoration(
-                                            color: const Color(0xFF10B981)
-                                                .withValues(alpha: 0.15),
-                                            borderRadius:
-                                                BorderRadius.circular(4),
-                                          ),
-                                          child: const Text(
-                                            'AUDIO ONLY • -85% DATA',
-                                            style: TextStyle(
-                                              fontSize: 9,
-                                              fontWeight: FontWeight.w900,
-                                              color: Color(0xFF10B981),
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                    const SizedBox(height: 2),
-                                    Text(
-                                      _isPlayingAudio
-                                          ? 'Playing voice session (${_fmtDuration(_audioSeconds)} / ${_fmtDuration(_audioTotalSeconds)})'
-                                          : 'Tap play to listen to the audio teaching while reading the study notes below.',
-                                      style: TextStyle(
-                                        fontSize: 11,
-                                        color: isDark
-                                            ? AppTheme.onSurfaceDark
-                                            : AppTheme.onSurfaceLight,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              IconButton(
-                                icon: Icon(
-                                  _isPlayingAudio
-                                      ? Icons.pause_circle_filled_rounded
-                                      : Icons.play_circle_filled_rounded,
-                                  color: const Color(0xFF6366F1),
-                                  size: 38,
-                                ),
-                                onPressed: _toggleAudioPlayback,
-                              ),
-                            ],
-                          ),
-                          if (_isPlayingAudio || _audioSeconds > 0) ...[
-                            const SizedBox(height: 8),
-                            SliderTheme(
-                              data: SliderTheme.of(context).copyWith(
-                                trackHeight: 3,
-                                thumbShape: const RoundSliderThumbShape(
-                                  enabledThumbRadius: 6,
-                                ),
-                              ),
-                              child: Slider(
-                                value: _audioSeconds.toDouble(),
-                                max: _audioTotalSeconds.toDouble(),
-                                activeColor: const Color(0xFF6366F1),
-                                onChanged: (val) {
-                                  setState(() => _audioSeconds = val.round());
-                                },
-                              ),
-                            ),
-                          ],
                         ],
                       ),
                     ),

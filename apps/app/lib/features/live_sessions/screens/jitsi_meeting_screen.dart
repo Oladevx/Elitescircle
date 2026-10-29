@@ -10,6 +10,7 @@ import 'package:elites_circle_app/features/live_sessions/models/live_session.dar
 import 'package:elites_circle_app/features/live_sessions/repositories/live_sessions_repository.dart';
 import 'package:elites_circle_app/features/live_sessions/widgets/create_live_class_modal.dart';
 import 'package:elites_circle_app/shared/widgets/ec_button.dart';
+import 'package:elites_circle_app/shared/widgets/ec_empty_state.dart';
 import 'package:elites_circle_app/shared/widgets/ec_snackbar.dart';
 import 'package:elites_circle_app/shared/widgets/ec_text_field.dart';
 import 'package:elites_circle_app/state/auth/auth_providers.dart';
@@ -18,21 +19,7 @@ import 'package:elites_circle_app/state/auth/auth_state.dart';
 final activeLiveSessionsProvider =
     FutureProvider<List<LiveSession>>((ref) async {
   final repo = LiveSessionsRepository();
-  final list = await repo.fetchLiveSessions();
-  if (list.isNotEmpty) return list;
-
-  // Always provide the 24/7 Open Upper Room when no scheduled session is active yet
-  return [
-    LiveSession(
-      id: 'upper-room-open',
-      hostId: 'upper-room',
-      title: 'Kingdom Upper Room — 24/7 Live Audio Fellowship',
-      roomName: 'elitescircle-kingdom-upper-room',
-      status: 'live',
-      scheduledAt: DateTime.now(),
-      createdAt: DateTime.now(),
-    ),
-  ];
+  return repo.fetchLiveSessions();
 });
 
 class JitsiMeetingScreen extends ConsumerStatefulWidget {
@@ -48,16 +35,12 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
   bool _isHandRaised = false;
   bool _isMutedAll = false;
   bool _isRoomLocked = false;
-  String _lastReaction = '🙌 Amen!';
+  String? _lastReaction;
 
   final _overrideUrlController = TextEditingController();
   final _stageChatController = TextEditingController();
-  final List<Map<String, String>> _stageMessages = [
-    {
-      'sender': 'Fellowship Host',
-      'text': 'Welcome to the Live Audio Fellowship Stage! Tap Mic to speak or share a Scripture below.',
-    },
-  ];
+  final List<Map<String, String>> _stageMessages = [];
+  final Map<String, String> _remoteParticipants = {};
 
   RealtimeChannel? _roomChannel;
 
@@ -69,8 +52,10 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
     super.dispose();
   }
 
-  void _joinStage(LiveSession session, String displayName) {
+  void _joinStage(LiveSession session, String displayName, String userRole) {
     _roomChannel?.unsubscribe();
+    _remoteParticipants.clear();
+    _stageMessages.clear();
     final channel = Supabase.instance.client.channel('stage-${session.roomName}');
     channel
         .onBroadcast(
@@ -78,18 +63,34 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
           callback: (payload) {
             if (!mounted) return;
             final type = payload['type'] as String? ?? 'chat';
-            final sender = payload['sender'] as String? ?? 'Believer';
+            final sender = payload['sender'] as String? ?? '';
+            final role = payload['role'] as String? ?? 'STUDENT';
             final text = payload['text'] as String? ?? '';
             setState(() {
-              if (type == 'reaction') {
+              if (sender.isNotEmpty && sender != displayName) {
+                _remoteParticipants[sender] = role;
+              }
+              if (type == 'reaction' && text.isNotEmpty) {
                 _lastReaction = '$sender: $text';
-              } else if (text.isNotEmpty) {
+              } else if (type == 'chat' && text.isNotEmpty) {
                 _stageMessages.insert(0, {'sender': sender, 'text': text});
               }
             });
           },
         )
-        .subscribe();
+        .subscribe((status, [_]) {
+          if (status == RealtimeSubscribeStatus.subscribed) {
+            channel.sendBroadcastMessage(
+              event: 'stage-event',
+              payload: {
+                'type': 'join',
+                'sender': displayName,
+                'role': userRole.toUpperCase(),
+                'text': '',
+              },
+            );
+          }
+        });
 
     setState(() {
       _activeSession = session;
@@ -390,20 +391,12 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
                     ),
                     const SizedBox(height: 18),
 
-                    // Speakers Grid (Clubhouse / Spaces style)
+                    // Speakers Grid (Only Real Connected Participants)
                     Wrap(
                       spacing: 20,
                       runSpacing: 16,
                       alignment: WrapAlignment.center,
                       children: [
-                        _SpeakerPod(
-                          name: 'Cohort Shepherd',
-                          role: 'HOST SPEAKER',
-                          isSpeaking: true,
-                          isMuted: false,
-                          isHandRaised: false,
-                          accentColor: const Color(0xFFD97706),
-                        ),
                         _SpeakerPod(
                           name: displayName,
                           role: userRole.toUpperCase(),
@@ -412,42 +405,53 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
                           isHandRaised: _isHandRaised,
                           accentColor: const Color(0xFF10B981),
                         ),
+                        for (final entry in _remoteParticipants.entries)
+                          _SpeakerPod(
+                            name: entry.key,
+                            role: entry.value,
+                            isSpeaking: true,
+                            isMuted: false,
+                            isHandRaised: false,
+                            accentColor: const Color(0xFFD97706),
+                          ),
                       ],
                     ),
                     const SizedBox(height: 18),
 
-                    // Live Reaction Banner
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 8,
-                      ),
-                      decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.07),
-                        borderRadius: BorderRadius.circular(AppRadius.md),
-                      ),
-                      child: Row(
-                        children: [
-                          const Icon(
-                            Icons.auto_awesome_rounded,
-                            color: Color(0xFFD97706),
-                            size: 16,
-                          ),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: Text(
-                              'Fellowship Pulse: $_lastReaction',
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
+                    // Live Reaction Banner (shown only when a real reaction is sent)
+                    if (_lastReaction != null) ...[
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 8,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.07),
+                          borderRadius: BorderRadius.circular(AppRadius.md),
+                        ),
+                        child: Row(
+                          children: [
+                            const Icon(
+                              Icons.auto_awesome_rounded,
+                              color: Color(0xFFD97706),
+                              size: 16,
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                'Live Reaction: $_lastReaction',
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 14),
+                      const SizedBox(height: 14),
+                    ],
 
                     // Stage Controls (Mic, Hand Raise, Reactions, External Bridge)
                     Wrap(
@@ -675,6 +679,22 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
 
             sessionsAsync.when(
               data: (sessions) {
+                if (sessions.isEmpty) {
+                  return ECEmptyState(
+                    icon: Icons.headset_mic_outlined,
+                    title: 'No Live Audio Rooms Scheduled',
+                    message: isMentorOrAdmin
+                        ? 'Create a live audio session above to host your cohort in real time.'
+                        : 'When your mentor starts or schedules a live audio session, it will appear here.',
+                    actionLabel: isMentorOrAdmin ? 'Create Audio Session' : null,
+                    onAction: isMentorOrAdmin
+                        ? () async {
+                            await CreateLiveClassModal.show(context);
+                            ref.invalidate(activeLiveSessionsProvider);
+                          }
+                        : null,
+                  );
+                }
                 return ListView.separated(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
@@ -782,7 +802,7 @@ class _JitsiMeetingScreenState extends ConsumerState<JitsiMeetingScreen> {
                               size: ECButtonSize.small,
                               onPressed: isCurrent
                                   ? null
-                                  : () => _joinStage(s, displayName),
+                                  : () => _joinStage(s, displayName, userRole),
                             ),
                           ],
                         ),

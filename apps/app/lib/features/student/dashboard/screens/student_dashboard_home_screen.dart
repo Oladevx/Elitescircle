@@ -424,20 +424,21 @@ class _StudentDashboardHomeScreenState extends State<StudentDashboardHomeScreen>
             ),
           ),
 
-          // ── 4. Live Audio Fellowship Banner ──────────────────────────────────
-          SliverToBoxAdapter(
-            child: _fadeItem(
-              2,
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 18, 20, 0),
-                child: _LiveSessionBanner(
-                  isDark: isDark,
-                  primary: primary,
-                  session: _nextLiveSession,
+          // ── 4. Live Audio Fellowship Banner (only when a real session is scheduled/live) ──
+          if (_nextLiveSession != null)
+            SliverToBoxAdapter(
+              child: _fadeItem(
+                2,
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 18, 20, 0),
+                  child: _LiveSessionBanner(
+                    isDark: isDark,
+                    primary: primary,
+                    session: _nextLiveSession,
+                  ),
                 ),
               ),
             ),
-          ),
 
           // ── 5. Enrolled Programs Section ─────────────────────────────────────
           SliverToBoxAdapter(
@@ -522,7 +523,7 @@ class _StudentDashboardHomeScreenState extends State<StudentDashboardHomeScreen>
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'Start Your First Discipleship Cohort',
+                                    'No Enrolled Cohorts Yet',
                                     style: GoogleFonts.fraunces(
                                       fontSize: 15,
                                       fontWeight: FontWeight.w700,
@@ -532,7 +533,7 @@ class _StudentDashboardHomeScreenState extends State<StudentDashboardHomeScreen>
                                     ),
                                   ),
                                   Text(
-                                    'Join a mentor-led cohort or try the interactive Biblical Leadership Foundations classroom right now.',
+                                    'Explore verified mentors and enroll in a published cohort to begin.',
                                     style: GoogleFonts.manrope(
                                       fontSize: 12,
                                       color: isDark
@@ -546,26 +547,12 @@ class _StudentDashboardHomeScreenState extends State<StudentDashboardHomeScreen>
                           ],
                         ),
                         const SizedBox(height: 14),
-                        Wrap(
-                          spacing: 10,
-                          runSpacing: 8,
-                          children: [
-                            ECButton(
-                              label: 'Browse Cohorts',
-                              icon: Icons.people_rounded,
-                              size: ECButtonSize.small,
-                              onPressed: () =>
-                                  context.go(RouteNames.studentMentors),
-                            ),
-                            ECButton(
-                              label: 'Open Sample Classroom',
-                              icon: Icons.play_lesson_rounded,
-                              variant: ECButtonVariant.secondary,
-                              size: ECButtonSize.small,
-                              onPressed: () =>
-                                  context.go('/student/learning/les-101'),
-                            ),
-                          ],
+                        ECButton(
+                          label: 'Browse Mentors & Cohorts',
+                          icon: Icons.people_rounded,
+                          size: ECButtonSize.small,
+                          onPressed: () =>
+                              context.go(RouteNames.studentMentors),
                         ),
                       ],
                     ),
