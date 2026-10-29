@@ -34,6 +34,7 @@ class _StudentShellState extends ConsumerState<StudentShell>
     (RouteNames.studentHome, 'Discipleship Home', Icons.home_outlined, Icons.home_rounded),
     (RouteNames.studentMentors, 'Explore Mentors', Icons.people_outline, Icons.people_rounded),
     (RouteNames.studentPrograms, 'My Cohorts', Icons.school_outlined, Icons.school_rounded),
+    (RouteNames.studentLiveSessions, 'Audio Rooms', Icons.headset_mic_outlined, Icons.headset_mic_rounded),
     (RouteNames.studentPrayerRoom, 'Prayer & Fellowship', Icons.volunteer_activism_outlined, Icons.volunteer_activism_rounded),
     (RouteNames.studentNotifications, 'Notifications', Icons.notifications_outlined, Icons.notifications_rounded),
     (RouteNames.studentProfile, 'My Profile & Growth', Icons.person_outline, Icons.person_rounded),

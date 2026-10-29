@@ -1,17 +1,33 @@
 import 'package:dio/dio.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:elites_circle_app/core/config/app_config.dart';
-
 import 'package:elites_circle_app/core/network/dio_client.dart';
+
 class ContactRepository {
-  ContactRepository({Dio? dio}) : _dio = dio ?? createDio();
+  ContactRepository({Dio? dio, SupabaseClient? client})
+      : _dio = dio ?? createDio(),
+        _client = client;
 
   final Dio _dio;
+  final SupabaseClient? _client;
 
   Future<void> submitInquiry({
     required String name,
     required String email,
     String? message,
   }) async {
+    try {
+      final client = _client ?? Supabase.instance.client;
+      await client.from('contact_inquiries').insert({
+        'name': name.trim(),
+        'email': email.trim(),
+        'message': (message ?? '').trim(),
+      });
+      return;
+    } catch (_) {
+      // Fall back to REST API if direct Supabase insert fails
+    }
+
     try {
       await _dio.post<void>(
         '${AppConfig.apiBaseUrl}/contact/inquiries',

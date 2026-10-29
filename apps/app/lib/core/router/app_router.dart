@@ -302,6 +302,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             builder: (context, state) => const StudentBookingScreen(),
           ),
           GoRoute(
+            path: RouteNames.studentLiveSessions,
+            builder: (context, state) => const JitsiMeetingScreen(),
+          ),
+          GoRoute(
             path: '/student/recordings',
             builder: (context, state) => const RecordingPlaybackScreen(),
           ),

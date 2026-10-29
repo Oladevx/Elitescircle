@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:elites_circle_app/core/router/route_names.dart';
 import 'package:elites_circle_app/core/theme/app_theme.dart';
 import 'package:elites_circle_app/shared/widgets/ec_avatar.dart';
@@ -23,6 +24,7 @@ class _StudentProfileScreenState extends ConsumerState<StudentProfileScreen> {
   final _nameController = TextEditingController();
   final _bioController = TextEditingController();
   String _selectedTimezone = 'UTC';
+  bool _isSaving = false;
 
   static const _timezones = [
     'UTC',
@@ -37,7 +39,32 @@ class _StudentProfileScreenState extends ConsumerState<StudentProfileScreen> {
   void initState() {
     super.initState();
     final user = ref.read(currentUserProvider);
-    _nameController.text = user?.email?.split('@')[0] ?? '';
+    _nameController.text =
+        (user?.userMetadata?['display_name'] as String?) ??
+            user?.email?.split('@')[0] ??
+            '';
+    _loadProfile();
+  }
+
+  Future<void> _loadProfile() async {
+    final user = Supabase.instance.client.auth.currentUser;
+    if (user == null) return;
+    try {
+      final row = await Supabase.instance.client
+          .from('profiles')
+          .select('*')
+          .eq('id', user.id)
+          .maybeSingle();
+      if (row != null && mounted) {
+        setState(() {
+          final name = row['display_name'] ?? row['full_name'];
+          if (name != null && '$name'.trim().isNotEmpty) {
+            _nameController.text = '$name';
+          }
+          _bioController.text = '${row['bio'] ?? ''}';
+        });
+      }
+    } catch (_) {}
   }
 
   @override
@@ -47,13 +74,37 @@ class _StudentProfileScreenState extends ConsumerState<StudentProfileScreen> {
     super.dispose();
   }
 
-  void _save() {
-    if (_formKey.currentState?.validate() ?? false) {
-      ECSnackbar.show(
-        context,
-        message: 'Student profile updated successfully!',
-        type: ECSnackbarType.success,
-      );
+  Future<void> _save() async {
+    if (!(_formKey.currentState?.validate() ?? false)) return;
+    final user = Supabase.instance.client.auth.currentUser;
+    if (user == null) return;
+    setState(() => _isSaving = true);
+    try {
+      await Supabase.instance.client.from('profiles').upsert({
+        'id': user.id,
+        'user_id': user.id,
+        'email': user.email ?? '',
+        'full_name': _nameController.text.trim(),
+        'display_name': _nameController.text.trim(),
+        'bio': _bioController.text.trim(),
+      });
+      if (mounted) {
+        ECSnackbar.show(
+          context,
+          message: 'Student profile updated successfully!',
+          type: ECSnackbarType.success,
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        ECSnackbar.show(
+          context,
+          message: 'Could not save profile: $e',
+          type: ECSnackbarType.error,
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isSaving = false);
     }
   }
 
@@ -132,6 +183,7 @@ class _StudentProfileScreenState extends ConsumerState<StudentProfileScreen> {
                   ECButton(
                     label: 'Save Profile',
                     fullWidth: true,
+                    isLoading: _isSaving,
                     onPressed: _save,
                   ),
 

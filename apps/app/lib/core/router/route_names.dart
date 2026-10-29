@@ -20,6 +20,7 @@ abstract class RouteNames {
   static const String studentCommunity = '/student/community/:programId';
   static const String studentPrayerRoom = '/student/prayer-room';
   static const String studentBookings = '/student/bookings';
+  static const String studentLiveSessions = '/student/live-sessions';
   static const String studentStore = '/student/store';
   static const String studentEvents = '/student/events';
   static const String studentNotifications = '/student/notifications';

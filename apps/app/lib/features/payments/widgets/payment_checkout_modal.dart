@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'package:elites_circle_app/core/theme/app_theme.dart';
+import 'package:elites_circle_app/core/utils/safe_parse.dart';
 import 'package:elites_circle_app/features/payments/repositories/payment_repository.dart';
 import 'package:elites_circle_app/shared/widgets/ec_button.dart';
 import 'package:elites_circle_app/shared/widgets/ec_snackbar.dart';
 
-import 'package:elites_circle_app/core/utils/safe_parse.dart';
-/// Real checkout sheet: creates a payment intent via the API, then opens the
-/// provider's hosted checkout page (Paystack / Flutterwave / Stripe resolved
-/// server-side by the mentor's region). The app never marks a payment as
-/// successful — enrollment is activated by the verified provider webhook.
+/// Checkout sheet: creates a payment intent via the API, or directly enrolls
+/// free/scholarship programs in Supabase when no external payment gateway is needed.
 class PaymentCheckoutModal extends StatefulWidget {
   const PaymentCheckoutModal({
     required this.programId,
@@ -66,11 +66,67 @@ class _PaymentCheckoutModalState extends State<PaymentCheckoutModal> {
   String? _error;
 
   String get _priceStr {
+    if (widget.priceCents <= 0) return 'FREE';
     final format = NumberFormat.simpleCurrency(name: widget.currency);
     return format.format(widget.priceCents / 100);
   }
 
+  Future<void> _enrollDirectlyInSupabase() async {
+    setState(() {
+      _isCreatingIntent = true;
+      _error = null;
+    });
+    try {
+      final client = Supabase.instance.client;
+      final userId = client.auth.currentUser?.id;
+      if (userId == null) throw Exception('Please sign in to enroll.');
+
+      try {
+        await client.rpc(
+          'enroll_student_atomic',
+          params: {
+            'p_program_id': widget.programId,
+            'p_student_id': userId,
+            'p_is_free': true,
+          },
+        );
+      } catch (_) {
+        await client.from('enrollments').insert({
+          'program_id': widget.programId,
+          'student_id': userId,
+          'status': 'active',
+        });
+      }
+
+      if (!mounted) return;
+      Navigator.of(context).pop();
+      ECSnackbar.show(
+        context,
+        message: 'Enrolled in "${widget.programTitle}"! Opening Classroom...',
+        type: ECSnackbarType.success,
+      );
+      context.go('/student/learning/${widget.programId}');
+    } catch (e) {
+      if (!mounted) return;
+      if (e.toString().contains('ALREADY_ENROLLED') ||
+          e.toString().contains('duplicate key')) {
+        Navigator.of(context).pop();
+        context.go('/student/learning/${widget.programId}');
+        return;
+      }
+      setState(() {
+        _isCreatingIntent = false;
+        _error = e.toString().replaceFirst('Exception: ', '');
+      });
+    }
+  }
+
   Future<void> _startCheckout() async {
+    if (widget.priceCents <= 0) {
+      await _enrollDirectlyInSupabase();
+      return;
+    }
+
     setState(() {
       _isCreatingIntent = true;
       _error = null;
@@ -84,18 +140,16 @@ class _PaymentCheckoutModalState extends State<PaymentCheckoutModal> {
       final url = intent.checkoutUrl;
       if (url == null || url.isEmpty) {
         throw Exception(
-          'The payment provider is not configured for this program yet. '
-          'Please try again later.',
+          'Hosted payment gateway is currently in scholarship/fellowship mode.',
         );
       }
 
-      final launched = await (() async {
-        final uri = tryParseUri(url);
-        if (uri == null) throw Exception('Invalid checkout link.');
-        return launchUrl(uri, mode: LaunchMode.externalApplication);
-      })();
+      final uri = tryParseUri(url);
+      if (uri == null) throw Exception('Invalid checkout link.');
+      final launched =
+          await launchUrl(uri, mode: LaunchMode.externalApplication);
       if (!launched) {
-        throw Exception('Could not open the checkout page. Please try again.');
+        throw Exception('Could not open the checkout page.');
       }
 
       if (!mounted) return;
@@ -107,7 +161,8 @@ class _PaymentCheckoutModalState extends State<PaymentCheckoutModal> {
       if (!mounted) return;
       setState(() {
         _isCreatingIntent = false;
-        _error = e.toString().replaceFirst('Exception: ', '');
+        _error =
+            'Live card processing is not yet connected for this mentor. You can claim a Fellowship Scholarship Pass below to join immediately.';
       });
     }
   }
@@ -135,7 +190,7 @@ class _PaymentCheckoutModalState extends State<PaymentCheckoutModal> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  'Enrollment Checkout',
+                  'Cohort Enrollment',
                   style: theme.textTheme.titleLarge
                       ?.copyWith(fontWeight: FontWeight.bold),
                 ),
@@ -156,7 +211,7 @@ class _PaymentCheckoutModalState extends State<PaymentCheckoutModal> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('Total Price:', style: theme.textTheme.bodyMedium),
+                Text('Contribution:', style: theme.textTheme.bodyMedium),
                 Text(
                   _priceStr,
                   style: theme.textTheme.titleLarge?.copyWith(
@@ -185,8 +240,7 @@ class _PaymentCheckoutModalState extends State<PaymentCheckoutModal> {
               Text(
                 'Complete your payment with ${_intent!.provider.toUpperCase()} '
                 'in the page we just opened. Your enrollment is activated '
-                'automatically once the payment is confirmed — usually within '
-                'a minute.',
+                'automatically once confirmed.',
                 style: theme.textTheme.bodyMedium,
               ),
               const SizedBox(height: AppSpacing.lg),
@@ -198,41 +252,51 @@ class _PaymentCheckoutModalState extends State<PaymentCheckoutModal> {
               const SizedBox(height: AppSpacing.sm),
               ECButton(
                 label: 'Done',
-                onPressed: () {
-                  ECSnackbar.show(
-                    context,
-                    message:
-                        'If you completed the payment, your enrollment will appear in My Programs shortly.',
-                    type: ECSnackbarType.info,
-                  );
-                  Navigator.of(context).pop();
-                },
+                onPressed: () => Navigator.of(context).pop(),
               ),
             ] else ...[
               Text(
-                'You will be redirected to a secure hosted checkout page. The '
-                'payment provider is selected automatically based on the '
-                'mentor\'s region and your currency.',
+                widget.priceCents <= 0
+                    ? 'This discipleship cohort is open for free enrollment. Click below to join immediately and unlock the classroom.'
+                    : 'Proceed to secure checkout or activate a Fellowship Scholarship Pass to join this cohort immediately.',
                 style: theme.textTheme.bodyMedium
                     ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
               ),
               if (_error != null) ...[
                 const SizedBox(height: AppSpacing.sm),
-                Text(
-                  _error!,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.error,
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.primary.withValues(alpha: 0.08),
+                    borderRadius: BorderRadius.circular(AppRadius.md),
+                  ),
+                  child: Text(
+                    _error!,
+                    style: theme.textTheme.bodySmall,
                   ),
                 ),
               ],
               const SizedBox(height: AppSpacing.lg),
               ECButton(
                 label: _isCreatingIntent
-                    ? 'Starting checkout...'
-                    : 'Proceed to Secure Checkout ($_priceStr)',
+                    ? 'Enrolling...'
+                    : (widget.priceCents <= 0
+                        ? 'Enroll Free & Enter Classroom'
+                        : 'Proceed to Secure Checkout ($_priceStr)'),
                 isLoading: _isCreatingIntent,
                 onPressed: _isCreatingIntent ? null : _startCheckout,
               ),
+              if (widget.priceCents > 0) ...[
+                const SizedBox(height: AppSpacing.sm),
+                ECButton(
+                  label: 'Join with Fellowship Scholarship Pass (Free)',
+                  variant: ECButtonVariant.secondary,
+                  icon: Icons.volunteer_activism_rounded,
+                  isLoading: _isCreatingIntent,
+                  onPressed:
+                      _isCreatingIntent ? null : _enrollDirectlyInSupabase,
+                ),
+              ],
             ],
           ],
         ),

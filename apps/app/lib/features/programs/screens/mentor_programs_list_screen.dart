@@ -43,12 +43,24 @@ class _MentorProgramsListScreenState
       if (mentorId == null) throw Exception('Please sign in again.');
       final rows = await client
           .from('programs')
-          .select('*')
+          .select('*, enrollments(count)')
           .eq('mentor_id', mentorId)
           .order('created_at', ascending: false);
+
+      final list = (rows as List).map((e) {
+        final map = Map<String, dynamic>.from(e as Map);
+        final enrollAgg = map['enrollments'];
+        int count = (map['enrolled_count'] as num?)?.toInt() ?? 0;
+        if (enrollAgg is List && enrollAgg.isNotEmpty) {
+          count = (enrollAgg.first['count'] as num?)?.toInt() ?? count;
+        }
+        map['enrolledCount'] = count;
+        return map;
+      }).toList();
+
       if (!mounted) return;
       setState(() {
-        _programs = (rows as List).map((e) => e as Map<String, dynamic>).toList();
+        _programs = list;
         _isLoading = false;
       });
     } catch (e) {
@@ -60,15 +72,58 @@ class _MentorProgramsListScreenState
     }
   }
 
-  void _publishProgram(Map<String, dynamic> program) {
-    setState(() {
-      program['status'] = 'published';
-    });
-    ECSnackbar.show(
-      context,
-      message: 'Program "${program['title']}" published successfully!',
-      type: ECSnackbarType.success,
-    );
+  Future<void> _publishProgram(Map<String, dynamic> program) async {
+    try {
+      final id = program['id'] as String;
+      await Supabase.instance.client.from('programs').update({
+        'status': 'published',
+        'published_at': DateTime.now().toIso8601String(),
+      }).eq('id', id);
+
+      if (!mounted) return;
+      setState(() {
+        program['status'] = 'published';
+      });
+      ECSnackbar.show(
+        context,
+        message: 'Program "${program['title']}" is now LIVE in the Mentor Directory!',
+        type: ECSnackbarType.success,
+      );
+    } on PostgrestException catch (e) {
+      if (!mounted) return;
+      final msg = e.message.contains('Unverified mentors cannot publish paid programs')
+          ? 'Paid programs require mentor verification. Edit the program price to \$0 (Free) to publish immediately.'
+          : e.message;
+      ECSnackbar.show(context, message: msg, type: ECSnackbarType.error);
+    } catch (e) {
+      if (!mounted) return;
+      ECSnackbar.show(
+        context,
+        message: 'Could not publish: $e',
+        type: ECSnackbarType.error,
+      );
+    }
+  }
+
+  Future<void> _updateStatus(Map<String, dynamic> program, String newStatus, String msg) async {
+    try {
+      final id = program['id'] as String;
+      await Supabase.instance.client
+          .from('programs')
+          .update({'status': newStatus}).eq('id', id);
+      if (!mounted) return;
+      setState(() {
+        program['status'] = newStatus;
+      });
+      ECSnackbar.show(context, message: msg);
+    } catch (e) {
+      if (!mounted) return;
+      ECSnackbar.show(
+        context,
+        message: 'Could not update program: $e',
+        type: ECSnackbarType.error,
+      );
+    }
   }
 
   void _archiveProgram(Map<String, dynamic> program) {
@@ -85,11 +140,8 @@ class _MentorProgramsListScreenState
             label: 'Close Enrollment First',
             variant: ECButtonVariant.secondary,
             onPressed: () {
-              setState(() {
-                program['status'] = 'closed';
-              });
               Navigator.of(context).pop();
-              ECSnackbar.show(context, message: 'Enrollment closed.');
+              _updateStatus(program, 'closed', 'Enrollment closed.');
             },
           ),
           ECButton(
@@ -101,13 +153,18 @@ class _MentorProgramsListScreenState
       return;
     }
 
-    setState(() {
-      program['status'] = 'archived';
-    });
-    ECSnackbar.show(
-      context,
-      message: 'Program archived.',
+    _updateStatus(program, 'archived', 'Program archived.');
+  }
+
+  Future<void> _openEditor([Map<String, dynamic>? program]) async {
+    final result = await Navigator.of(context).push<Map<String, dynamic>>(
+      MaterialPageRoute(
+        builder: (context) => ProgramEditorScreen(program: program),
+      ),
     );
+    if (result != null) {
+      await _load();
+    }
   }
 
   @override
@@ -141,16 +198,7 @@ class _MentorProgramsListScreenState
               label: 'Create Program',
               icon: Icons.add_rounded,
               size: ECButtonSize.small,
-              onPressed: () async {
-                final result = await Navigator.of(context).push<Map<String, dynamic>>(
-                  MaterialPageRoute(
-                    builder: (context) => const ProgramEditorScreen(),
-                  ),
-                );
-                if (result != null) {
-                  setState(() => _programs.insert(0, result));
-                }
-              },
+              onPressed: () => _openEditor(),
             ),
           ),
         ],
@@ -163,18 +211,10 @@ class _MentorProgramsListScreenState
                   const SizedBox(height: 64),
                   ECEmptyState(
                     title: 'No Programs Created',
-                    message: 'Start by creating your first mentorship program listing.',
+                    message:
+                        'Create your first mentorship program or discipleship cohort so students can discover and join you.',
                     actionLabel: 'Create Program',
-                    onAction: () async {
-                      final result = await Navigator.of(context).push<Map<String, dynamic>>(
-                        MaterialPageRoute(
-                          builder: (context) => const ProgramEditorScreen(),
-                        ),
-                      );
-                      if (result != null) {
-                        setState(() => _programs.insert(0, result));
-                      }
-                    },
+                    onAction: () => _openEditor(),
                   ),
                 ],
               )
@@ -183,11 +223,14 @@ class _MentorProgramsListScreenState
                 itemCount: _programs.length,
                 itemBuilder: (context, index) {
                   final item = _programs[index];
-                  final priceCents = (item['priceCents'] ?? item['price_cents'] ?? 0) as int;
+                  final priceCents =
+                      ((item['price_cents'] ?? item['priceCents'] ?? 0) as num)
+                          .toInt();
                   final currency = (item['currency'] as String?) ?? 'USD';
                   final priceStr = priceCents == 0
                       ? 'FREE'
                       : formatCents(priceCents, currency: currency);
+                  final maxStu = item['max_students'] ?? item['maxStudents'];
 
                   ECBadgeVariant badgeVariant;
                   switch (item['status']) {
@@ -208,9 +251,11 @@ class _MentorProgramsListScreenState
                     padding: const EdgeInsets.only(bottom: AppSpacing.md),
                     child: ECCard(
                       title: (item['title'] as String?) ?? 'Untitled',
-                      subtitle: '${((item['type'] as String?) ?? 'cohort').replaceAll('_', ' ').toUpperCase()} • $priceStr',
+                      subtitle:
+                          '${((item['type'] as String?) ?? 'cohort').replaceAll('_', ' ').toUpperCase()} • $priceStr',
                       action: ECBadge(
-                        label: ((item['status'] as String?) ?? 'draft').toUpperCase(),
+                        label: ((item['status'] as String?) ?? 'draft')
+                            .toUpperCase(),
                         variant: badgeVariant,
                       ),
                       child: Column(
@@ -225,32 +270,42 @@ class _MentorProgramsListScreenState
                           const SizedBox(height: AppSpacing.sm),
                           Row(
                             children: [
-                              Icon(Icons.people_outline_rounded, size: 16, color: theme.colorScheme.primary),
+                              Icon(Icons.people_outline_rounded,
+                                  size: 16, color: theme.colorScheme.primary),
                               const SizedBox(width: 4),
                               Text(
-                                'Students: ${item['enrolledCount'] ?? 0}${item['maxStudents'] != null ? " / ${item['maxStudents']}" : ""}',
+                                'Disciples Enrolled: ${item['enrolledCount'] ?? 0}${maxStu != null ? " / $maxStu" : ""}',
                                 style: theme.textTheme.bodySmall,
                               ),
                             ],
                           ),
                           const SizedBox(height: AppSpacing.md),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.end,
+                          Wrap(
+                            spacing: AppSpacing.sm,
+                            runSpacing: AppSpacing.xs,
+                            alignment: WrapAlignment.end,
                             children: [
-                              if (item['status'] == 'draft') ...[
+                              ECButton(
+                                label: 'Edit',
+                                icon: Icons.edit_outlined,
+                                variant: ECButtonVariant.secondary,
+                                size: ECButtonSize.small,
+                                onPressed: () => _openEditor(item),
+                              ),
+                              if (item['status'] != 'published')
                                 ECButton(
-                                  label: 'Publish',
+                                  label: 'Publish Live',
+                                  icon: Icons.rocket_launch_rounded,
                                   size: ECButtonSize.small,
                                   onPressed: () => _publishProgram(item),
                                 ),
-                                const SizedBox(width: AppSpacing.sm),
-                              ],
-                              ECButton(
-                                label: 'Archive',
-                                variant: ECButtonVariant.ghost,
-                                size: ECButtonSize.small,
-                                onPressed: () => _archiveProgram(item),
-                              ),
+                              if (item['status'] != 'archived')
+                                ECButton(
+                                  label: 'Archive',
+                                  variant: ECButtonVariant.ghost,
+                                  size: ECButtonSize.small,
+                                  onPressed: () => _archiveProgram(item),
+                                ),
                             ],
                           ),
                         ],

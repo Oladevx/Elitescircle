@@ -204,15 +204,25 @@ class _PrayerRoomScreenState extends ConsumerState<PrayerRoomScreen> {
                             Row(
                               children: [
                                 GestureDetector(
-                                  onTap: () {
+                                  onTap: () async {
+                                    final newlyPrayed = !hasPrayed;
                                     setState(() {
                                       if (hasPrayed) {
                                         _prayedRequestIds.remove(req.id);
                                       } else {
                                         _prayedRequestIds.add(req.id);
-                                        ECSnackbar.show(context, message: '🙏 You stood in prayer for this request!', type: ECSnackbarType.success);
                                       }
                                     });
+                                    if (newlyPrayed) {
+                                      ECSnackbar.show(context, message: '🙏 You stood in prayer for this request!', type: ECSnackbarType.success);
+                                      try {
+                                        await PrayerRoomRepository().createPrayerResponse(
+                                          requestId: req.id,
+                                          body: '🙏 Standing with you in prayer and agreement!',
+                                        );
+                                        ref.invalidate(prayerRequestsProvider);
+                                      } catch (_) {}
+                                    }
                                   },
                                   child: AnimatedContainer(
                                     duration: const Duration(milliseconds: 200),

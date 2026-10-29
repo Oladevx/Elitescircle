@@ -1,28 +1,38 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:elites_circle_app/core/theme/app_theme.dart';
 import 'package:elites_circle_app/features/payments/widgets/payment_checkout_modal.dart';
+import 'package:elites_circle_app/shared/widgets/ec_badge.dart';
 import 'package:elites_circle_app/shared/widgets/ec_button.dart';
 import 'package:elites_circle_app/shared/widgets/ec_empty_state.dart';
+import 'package:elites_circle_app/shared/widgets/ec_snackbar.dart';
 import 'package:elites_circle_app/shared/widgets/ec_text_field.dart';
 
 class DirectoryProgram {
   const DirectoryProgram({
     required this.id,
     required this.title,
+    required this.description,
     required this.priceCents,
     required this.currency,
+    this.type = 'cohort',
   });
 
   final String id;
   final String title;
+  final String description;
   final int priceCents;
   final String currency;
+  final String type;
 
-  String get priceFormatted =>
-      NumberFormat.simpleCurrency(name: currency).format(priceCents / 100);
+  bool get isFree => priceCents <= 0;
+
+  String get priceFormatted => isFree
+      ? 'FREE'
+      : NumberFormat.simpleCurrency(name: currency).format(priceCents / 100);
 }
 
 class MentorDirectoryEntry {
@@ -33,6 +43,7 @@ class MentorDirectoryEntry {
     required this.bio,
     required this.avatarUrl,
     required this.programs,
+    this.isVerified = true,
   });
 
   final String mentorUserId;
@@ -41,6 +52,7 @@ class MentorDirectoryEntry {
   final String? bio;
   final String? avatarUrl;
   final List<DirectoryProgram> programs;
+  final bool isVerified;
 }
 
 class StudentMentorDirectoryScreen extends StatefulWidget {
@@ -59,6 +71,8 @@ class _StudentMentorDirectoryScreenState
   bool _isLoading = true;
   String? _error;
   List<MentorDirectoryEntry> _mentors = [];
+  Set<String> _enrolledProgramIds = {};
+  String? _enrollingProgramId;
 
   @override
   void initState() {
@@ -79,19 +93,99 @@ class _StudentMentorDirectoryScreenState
     });
 
     try {
-      final response = await _client
-          .from('mentor_profiles')
-          .select(
-            'user_id, ministry_name, '
-            'profiles(display_name, bio, avatar_url), '
-            'programs(id, title, price_cents, currency, status, deleted_at)',
-          )
-          .eq('verification_status', 'verified');
+      final userId = _client.auth.currentUser?.id;
+      if (userId != null) {
+        try {
+          final enrolledRows = await _client
+              .from('enrollments')
+              .select('program_id')
+              .eq('student_id', userId);
+          _enrolledProgramIds = (enrolledRows as List)
+              .map((r) => (r as Map)['program_id'] as String?)
+              .whereType<String>()
+              .toSet();
+        } catch (_) {}
+      }
 
-      final entries = (response as List)
-          .map((row) => _entryFromJson(row as Map<String, dynamic>))
-          .where((e) => e.programs.isNotEmpty)
-          .toList()
+      // Query all published programs directly so no published program is hidden
+      final progRows = await _client
+          .from('programs')
+          .select('id, mentor_id, title, description, type, price_cents, currency, status, deleted_at')
+          .eq('status', 'published');
+
+      final publishedPrograms = (progRows as List)
+          .map((r) => Map<String, dynamic>.from(r as Map))
+          .where((p) => p['deleted_at'] == null)
+          .toList();
+
+      final mentorIds = publishedPrograms
+          .map((p) => p['mentor_id'] as String?)
+          .whereType<String>()
+          .toSet()
+          .toList();
+
+      final profileByUserId = <String, Map<String, dynamic>>{};
+      final mentorMetaByUserId = <String, Map<String, dynamic>>{};
+
+      if (mentorIds.isNotEmpty) {
+        try {
+          final profs = await _client
+              .from('profiles')
+              .select('user_id, display_name, bio, avatar_url')
+              .inFilter('user_id', mentorIds);
+          for (final p in (profs as List)) {
+            final m = Map<String, dynamic>.from(p as Map);
+            final uid = m['user_id'] as String?;
+            if (uid != null) profileByUserId[uid] = m;
+          }
+        } catch (_) {}
+
+        try {
+          final mProfs = await _client
+              .from('mentor_profiles')
+              .select('user_id, ministry_name, verification_status')
+              .inFilter('user_id', mentorIds);
+          for (final mp in (mProfs as List)) {
+            final m = Map<String, dynamic>.from(mp as Map);
+            final uid = m['user_id'] as String?;
+            if (uid != null) mentorMetaByUserId[uid] = m;
+          }
+        } catch (_) {}
+      }
+
+      // Group published programs by mentor
+      final programsByMentor = <String, List<DirectoryProgram>>{};
+      for (final p in publishedPrograms) {
+        final mid = (p['mentor_id'] as String?) ?? '';
+        if (mid.isEmpty) continue;
+        programsByMentor.putIfAbsent(mid, () => []).add(
+              DirectoryProgram(
+                id: p['id'] as String,
+                title: (p['title'] as String?) ?? 'Mentorship Program',
+                description: (p['description'] as String?) ?? '',
+                priceCents: (p['price_cents'] as num?)?.toInt() ?? 0,
+                currency: (p['currency'] as String?) ?? 'USD',
+                type: (p['type'] as String?) ?? 'cohort',
+              ),
+            );
+      }
+
+      final entries = programsByMentor.entries.map((e) {
+        final mid = e.key;
+        final prof = profileByUserId[mid] ?? const {};
+        final mMeta = mentorMetaByUserId[mid] ?? const {};
+        return MentorDirectoryEntry(
+          mentorUserId: mid,
+          displayName: (prof['display_name'] as String?)?.isNotEmpty == true
+              ? prof['display_name'] as String
+              : ((mMeta['ministry_name'] as String?) ?? 'Kingdom Mentor'),
+          ministryName: mMeta['ministry_name'] as String?,
+          bio: prof['bio'] as String?,
+          avatarUrl: prof['avatar_url'] as String?,
+          programs: e.value,
+          isVerified: (mMeta['verification_status'] as String?) == 'verified',
+        );
+      }).toList()
         ..sort((a, b) => a.displayName.compareTo(b.displayName));
 
       if (!mounted) return;
@@ -108,32 +202,21 @@ class _StudentMentorDirectoryScreenState
     }
   }
 
-  MentorDirectoryEntry _entryFromJson(Map<String, dynamic> json) {
-    final profile = (json['profiles'] as Map<String, dynamic>?) ?? const {};
-    final programs = ((json['programs'] as List?) ?? const [])
-        .map((p) => p as Map<String, dynamic>)
-        .where((p) =>
-            p['status'] == 'published' && p['deleted_at'] == null)
-        .map((p) => DirectoryProgram(
-              id: p['id'] as String,
-              title: p['title'] as String? ?? 'Mentorship Program',
-              priceCents: (p['price_cents'] as num?)?.toInt() ?? 0,
-              currency: p['currency'] as String? ?? 'USD',
-            ))
-        .toList();
+  Future<void> _handleEnroll(
+    MentorDirectoryEntry mentor,
+    DirectoryProgram program,
+  ) async {
+    if (_enrolledProgramIds.contains(program.id)) {
+      context.go('/student/learning/${program.id}');
+      return;
+    }
 
-    return MentorDirectoryEntry(
-      mentorUserId: json['user_id'] as String,
-      displayName: (profile['display_name'] as String?) ?? 'Mentor',
-      ministryName: json['ministry_name'] as String?,
-      bio: profile['bio'] as String?,
-      avatarUrl: profile['avatar_url'] as String?,
-      programs: programs,
-    );
-  }
+    if (program.isFree) {
+      await _enrollFreeDirectly(program);
+      return;
+    }
 
-  void _openCheckout(MentorDirectoryEntry mentor, DirectoryProgram program) {
-    PaymentCheckoutModal.show(
+    await PaymentCheckoutModal.show(
       context,
       programId: program.id,
       programTitle: program.title,
@@ -141,6 +224,65 @@ class _StudentMentorDirectoryScreenState
       currency: program.currency,
       mentorName: mentor.displayName,
     );
+    await _loadMentors();
+  }
+
+  Future<void> _enrollFreeDirectly(DirectoryProgram program) async {
+    final userId = _client.auth.currentUser?.id;
+    if (userId == null) {
+      ECSnackbar.show(
+        context,
+        message: 'Please sign in to join this program.',
+        type: ECSnackbarType.error,
+      );
+      return;
+    }
+
+    setState(() => _enrollingProgramId = program.id);
+    try {
+      try {
+        await _client.rpc(
+          'enroll_student_atomic',
+          params: {
+            'p_program_id': program.id,
+            'p_student_id': userId,
+            'p_is_free': true,
+          },
+        );
+      } catch (_) {
+        await _client.from('enrollments').insert({
+          'program_id': program.id,
+          'student_id': userId,
+          'status': 'active',
+        });
+      }
+
+      if (!mounted) return;
+      setState(() {
+        _enrolledProgramIds.add(program.id);
+        _enrollingProgramId = null;
+      });
+      ECSnackbar.show(
+        context,
+        message: 'Enrolled in "${program.title}"! Opening your classroom...',
+        type: ECSnackbarType.success,
+      );
+      context.go('/student/learning/${program.id}');
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _enrollingProgramId = null);
+      if (e.toString().contains('ALREADY_ENROLLED') ||
+          e.toString().contains('duplicate key')) {
+        setState(() => _enrolledProgramIds.add(program.id));
+        context.go('/student/learning/${program.id}');
+        return;
+      }
+      ECSnackbar.show(
+        context,
+        message: 'Could not enroll: $e',
+        type: ECSnackbarType.error,
+      );
+    }
   }
 
   @override
@@ -154,7 +296,7 @@ class _StudentMentorDirectoryScreenState
         m.displayName,
         m.ministryName ?? '',
         m.bio ?? '',
-        ...m.programs.map((p) => p.title),
+        ...m.programs.map((p) => '${p.title} ${p.description}'),
       ].join(' ').toLowerCase();
       return haystack.contains(query);
     }).toList();
@@ -167,22 +309,40 @@ class _StudentMentorDirectoryScreenState
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                'Connect with Verified Faith-Based Mentors',
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                      fontWeight: FontWeight.bold,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Explore Mentors & Discipleship Cohorts',
+                          style:
+                              Theme.of(context).textTheme.headlineSmall?.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                        ),
+                        const SizedBox(height: AppSpacing.xs),
+                        const Text(
+                          'Join live audio fellowship cohorts, structured scripture study, and 1-on-1 spiritual mentorship.',
+                        ),
+                      ],
                     ),
-              ),
-              const SizedBox(height: AppSpacing.xs),
-              const Text(
-                'Browse published mentorship programs from mentors who have '
-                'completed our verification process.',
+                  ),
+                  IconButton(
+                    icon: const Icon(Icons.refresh_rounded),
+                    tooltip: 'Refresh Directory',
+                    onPressed: _loadMentors,
+                  ),
+                ],
               ),
               const SizedBox(height: AppSpacing.lg),
               ECTextField(
                 controller: _searchController,
-                label: 'Search Mentors',
-                hint: 'Search by name, ministry, or program',
+                label: 'Search Mentors or Cohorts',
+                hint: 'Search by mentor name, ministry, or topic...',
+                prefixIcon: const Icon(Icons.search_rounded),
                 onChanged: (_) => setState(() {}),
               ),
               const SizedBox(height: AppSpacing.lg),
@@ -210,12 +370,13 @@ class _StudentMentorDirectoryScreenState
     }
 
     if (mentors.isEmpty) {
-      return const ECEmptyState(
-        title: 'No mentors available yet',
+      return ECEmptyState(
+        title: 'No Published Cohorts Yet',
         message:
-            'Verified mentors will appear here once they publish their '
-            'programs. Check back soon.',
+            'Mentors appear here as soon as they publish a discipleship program from the Mentor Console.',
         icon: Icons.people_outline_rounded,
+        actionLabel: 'Refresh Directory',
+        onAction: _loadMentors,
       );
     }
 
@@ -224,7 +385,7 @@ class _StudentMentorDirectoryScreenState
       child: GridView.builder(
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: isDesktop ? 3 : 1,
-          childAspectRatio: isDesktop ? 0.9 : 1.3,
+          childAspectRatio: isDesktop ? 0.85 : 1.15,
           crossAxisSpacing: AppSpacing.lg,
           mainAxisSpacing: AppSpacing.lg,
         ),
@@ -238,6 +399,8 @@ class _StudentMentorDirectoryScreenState
   Widget _buildMentorCard(BuildContext context, MentorDirectoryEntry mentor) {
     final program = mentor.programs.first;
     final theme = Theme.of(context);
+    final isEnrolled = _enrolledProgramIds.contains(program.id);
+    final isEnrolling = _enrollingProgramId == program.id;
 
     return Card(
       elevation: 0,
@@ -256,7 +419,8 @@ class _StudentMentorDirectoryScreenState
               children: [
                 CircleAvatar(
                   radius: 24,
-                  backgroundColor: theme.colorScheme.primary.withValues(alpha: 0.12),
+                  backgroundColor:
+                      theme.colorScheme.primary.withValues(alpha: 0.12),
                   child: Text(
                     mentor.displayName.substring(0, 1).toUpperCase(),
                     style: TextStyle(
@@ -270,14 +434,28 @@ class _StudentMentorDirectoryScreenState
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        mentor.displayName,
-                        style: const TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 16,
-                        ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                      Row(
+                        children: [
+                          Flexible(
+                            child: Text(
+                              mentor.displayName,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 16,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          if (mentor.isVerified) ...[
+                            const SizedBox(width: 4),
+                            Icon(
+                              Icons.verified_rounded,
+                              size: 16,
+                              color: theme.colorScheme.primary,
+                            ),
+                          ],
+                        ],
                       ),
                       if (mentor.ministryName?.isNotEmpty ?? false)
                         Text(
@@ -292,45 +470,61 @@ class _StudentMentorDirectoryScreenState
                     ],
                   ),
                 ),
+                ECBadge(
+                  label: program.type.replaceAll('_', ' ').toUpperCase(),
+                  variant: ECBadgeVariant.primary,
+                ),
               ],
             ),
             const SizedBox(height: AppSpacing.md),
             Text(
               program.title,
               style: TextStyle(
-                fontWeight: FontWeight.w600,
+                fontWeight: FontWeight.w700,
                 color: theme.colorScheme.primary,
-                fontSize: 13,
+                fontSize: 14,
               ),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
-            if (mentor.bio?.isNotEmpty ?? false) ...[
-              const SizedBox(height: AppSpacing.xs),
-              Text(
-                mentor.bio!,
-                maxLines: 3,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontSize: 13, height: 1.4),
-              ),
-            ],
+            const SizedBox(height: AppSpacing.xs),
+            Text(
+              program.description.isNotEmpty
+                  ? program.description
+                  : (mentor.bio ?? 'Structured Christian mentorship & live audio fellowship.'),
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(fontSize: 13, height: 1.4),
+            ),
             const Spacer(),
+            const Divider(),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Expanded(
                   child: Text(
-                    '${program.priceFormatted}${mentor.programs.length > 1 ? '+' : ''}',
-                    style: const TextStyle(
+                    program.priceFormatted,
+                    style: TextStyle(
                       fontWeight: FontWeight.bold,
                       fontSize: 16,
+                      color: program.isFree
+                          ? const Color(0xFF10B981)
+                          : theme.colorScheme.onSurface,
                     ),
                   ),
                 ),
                 ECButton(
-                  label: 'Enroll',
+                  label: isEnrolled
+                      ? 'Open Classroom'
+                      : (program.isFree ? 'Join Free' : 'Enroll'),
+                  icon: isEnrolled
+                      ? Icons.play_lesson_rounded
+                      : Icons.arrow_forward_rounded,
+                  isLoading: isEnrolling,
                   size: ECButtonSize.small,
-                  onPressed: () => _openCheckout(mentor, program),
+                  onPressed: isEnrolling
+                      ? null
+                      : () => _handleEnroll(mentor, program),
                 ),
               ],
             ),

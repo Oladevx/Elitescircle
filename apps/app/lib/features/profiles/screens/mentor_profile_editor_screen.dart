@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:elites_circle_app/core/theme/app_theme.dart';
 import 'package:elites_circle_app/shared/widgets/ec_badge.dart';
 import 'package:elites_circle_app/shared/widgets/ec_button.dart';
@@ -28,6 +29,90 @@ class _MentorProfileEditorScreenState
   final List<String> _testimonies = [];
   String _status = 'unverified'; // 'unverified' | 'pending' | 'verified' | 'rejected'
   String? _rejectionReason;
+  bool _isSaving = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadProfile();
+  }
+
+  Future<void> _loadProfile() async {
+    final user = Supabase.instance.client.auth.currentUser;
+    if (user == null) return;
+    try {
+      final profile = await Supabase.instance.client
+          .from('profiles')
+          .select('*')
+          .eq('id', user.id)
+          .maybeSingle();
+      if (profile != null) {
+        _bioController.text = '${profile['bio'] ?? ''}';
+      }
+      final mentor = await Supabase.instance.client
+          .from('mentor_profiles')
+          .select('*')
+          .eq('id', user.id)
+          .maybeSingle();
+      if (mentor != null && mounted) {
+        setState(() {
+          _ministryController.text = '${mentor['ministry_name'] ?? ''}';
+          _status = '${mentor['verification_status'] ?? 'unverified'}';
+          if (_status == 'approved') _status = 'verified';
+          _rejectionReason = mentor['rejection_reason']?.toString();
+          final rawTestimonies = mentor['testimonies'];
+          if (rawTestimonies is List) {
+            _testimonies
+              ..clear()
+              ..addAll(rawTestimonies.map((e) => e.toString()));
+          }
+        });
+      }
+    } catch (_) {}
+  }
+
+  Future<void> _saveProfile() async {
+    final user = Supabase.instance.client.auth.currentUser;
+    if (user == null) return;
+    setState(() => _isSaving = true);
+    try {
+      await Supabase.instance.client.from('profiles').upsert({
+        'id': user.id,
+        'user_id': user.id,
+        'email': user.email ?? '',
+        'full_name': (user.userMetadata?['display_name'] as String?) ??
+            user.email?.split('@').first ??
+            'Kingdom Mentor',
+        'display_name': (user.userMetadata?['display_name'] as String?) ??
+            user.email?.split('@').first ??
+            'Kingdom Mentor',
+        'bio': _bioController.text.trim(),
+      });
+      await Supabase.instance.client.from('mentor_profiles').upsert({
+        'id': user.id,
+        'user_id': user.id,
+        'ministry_name': _ministryController.text.trim(),
+        'testimonies': _testimonies,
+      });
+      if (mounted) {
+        ECSnackbar.show(
+          context,
+          message: 'Profile changes saved to Supabase!',
+          type: ECSnackbarType.success,
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        ECSnackbar.show(
+          context,
+          message: 'Failed to save profile: $e',
+          type: ECSnackbarType.error,
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isSaving = false);
+    }
+  }
 
   @override
   void dispose() {
@@ -77,11 +162,27 @@ class _MentorProfileEditorScreenState
         ),
         ECButton(
           label: 'Submit Application',
-          onPressed: () {
+          onPressed: () async {
             if (_refDetailsController.text.trim().isEmpty) {
               ECSnackbar.show(context, message: 'Please enter verification details');
               return;
             }
+            final user = Supabase.instance.client.auth.currentUser;
+            if (user != null) {
+              try {
+                await Supabase.instance.client.from('mentor_verifications').insert({
+                  'mentor_id': user.id,
+                  'name': (user.userMetadata?['display_name'] as String?) ??
+                      user.email?.split('@').first ??
+                      'Mentor',
+                  'email': user.email ?? '',
+                  'ministry_name': _ministryController.text.trim(),
+                  'credentials': _refDetailsController.text.trim(),
+                  'status': 'pending',
+                });
+              } catch (_) {}
+            }
+            if (!mounted) return;
             setState(() {
               _status = 'pending';
               _rejectionReason = null;
@@ -249,13 +350,8 @@ class _MentorProfileEditorScreenState
                   ECButton(
                     label: 'Save Profile Changes',
                     fullWidth: true,
-                    onPressed: () {
-                      ECSnackbar.show(
-                        context,
-                        message: 'Profile changes saved successfully!',
-                        type: ECSnackbarType.success,
-                      );
-                    },
+                    isLoading: _isSaving,
+                    onPressed: _saveProfile,
                   ),
                 ],
               ),
