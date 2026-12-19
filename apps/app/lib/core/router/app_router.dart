@@ -229,7 +229,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: RouteNames.signup,
         name: 'signup',
-        builder: (context, state) => const SignupScreen(),
+        builder: (context, state) => SignupScreen(
+          initialRole: state.uri.queryParameters['role'],
+          initialEmail: state.uri.queryParameters['email'],
+        ),
       ),
       GoRoute(
         path: RouteNames.verifyEmail,
